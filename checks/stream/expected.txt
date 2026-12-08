@@ -1,0 +1,5 @@
+stream     [start block "Hello" " there" stop message_delta message_stop] "Hello there", end_turn, 7 output tokens
+error      [start block "Hello"] error: HTTP 200, overloaded_error: Overloaded
+cut        [start block "Hello" " there" stop] error: HTTP 200, unexpected response: the stream ended before message_stop
+whole      [] "Hello there", end_turn, 1 output tokens
+overloaded [] error: HTTP 529, overloaded_error: Overloaded

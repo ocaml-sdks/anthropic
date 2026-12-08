@@ -1,0 +1,16 @@
+(* checks/stream with Anthropic_eio. *)
+
+open Common
+
+let () =
+  Eio_main.run @@ fun env ->
+  let conn = Openapi_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
+  let client = Anthropic_eio.Client.from_env conn in
+  List.iter
+    (fun name ->
+      let events = ref [] in
+      let on_event e = events := event e :: !events in
+      match Anthropic_eio.stream ~retry:Anthropic_eio.no_retry ~on_event client (op name) with
+      | m -> line name !events (message m)
+      | exception Anthropic_eio.Error e -> line name !events (Format.asprintf "error: %a" Openapi_runner.pp_error e))
+    cases

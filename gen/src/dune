@@ -1,0 +1,5 @@
+; Anthropic's front end of openapi-gen: its profile and the library.
+; Run by gen/gen-api.sh; not installed.
+(executable
+ (name anthropic_gen)
+ (libraries openapi-gen yojson))

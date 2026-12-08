@@ -1,0 +1,39 @@
+== text, two pieces, a ping
+  events: message_start content_block_start content_block_delta content_block_delta content_block_stop message_delta message_stop
+  stopped: true
+  message: {"id":"msg_01","type":"message","role":"assistant","content":[{"type":"text","citations":null,"text":"Hello, world"}],"model":"claude-opus-5-5","stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"cache_creation":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"inference_geo":null,"input_tokens":25,"output_tokens":15,"output_tokens_details":null,"server_tool_use":null,"service_tier":"standard","speed":null},"diagnostics":null,"container":null}
+== a tool, its input in pieces; a tool without input
+  events: message_start content_block_start content_block_stop content_block_start content_block_delta content_block_delta content_block_delta content_block_stop content_block_start content_block_stop message_delta message_stop
+  stopped: true
+  message: {"id":"msg_01","type":"message","role":"assistant","content":[{"type":"text","citations":null,"text":"Let me check."},{"type":"tool_use","caller":{"type":"direct"},"id":"toolu_01","input":{"location":"San Francisco, CA","unit":"celsius"},"name":"get_weather"},{"type":"tool_use","caller":{"type":"direct"},"id":"toolu_02","input":{},"name":"get_time"}],"model":"claude-opus-5-5","stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"cache_creation":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"inference_geo":null,"input_tokens":25,"output_tokens":89,"output_tokens_details":null,"server_tool_use":null,"service_tier":"standard","speed":null},"diagnostics":null,"container":null}
+== thinking, then its signature; citations
+  events: message_start content_block_start content_block_delta content_block_delta content_block_delta content_block_stop content_block_start content_block_delta content_block_delta content_block_stop message_delta message_stop
+  stopped: true
+  message: {"id":"msg_01","type":"message","role":"assistant","content":[{"type":"thinking","signature":"EqQBCgIYAhIM","thinking":"Two plus two is four."},{"type":"text","citations":[{"type":"char_location","cited_text":"The sky is blue.","document_index":0,"document_title":"Notes","end_char_index":16,"file_id":null,"start_char_index":0}],"text":"The sky is blue."}],"model":"claude-opus-5-5","stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"cache_creation":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"inference_geo":null,"input_tokens":25,"output_tokens":40,"output_tokens_details":null,"server_tool_use":null,"service_tier":"standard","speed":null},"diagnostics":null,"container":null}
+== the usage's totals: those sent replace the message's
+  events: message_start message_delta message_stop
+  stopped: true
+  message: {"id":"msg_01","type":"message","role":"assistant","content":[],"model":"claude-opus-5-5","stop_reason":"max_tokens","stop_sequence":null,"stop_details":null,"usage":{"cache_creation":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":12,"inference_geo":null,"input_tokens":30,"output_tokens":64,"output_tokens_details":null,"server_tool_use":{"web_fetch_requests":0,"web_search_requests":1},"service_tier":"standard","speed":null},"diagnostics":null,"container":null}
+== an event of a kind to come, and a delta of a kind to come
+  events: message_start other content_block_start content_block_delta content_block_stop message_delta message_stop
+  stopped: true
+  message: {"id":"msg_01","type":"message","role":"assistant","content":[{"type":"text","citations":null,"text":"a"}],"model":"claude-opus-5-5","stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"cache_creation":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"inference_geo":null,"input_tokens":25,"output_tokens":2,"output_tokens_details":null,"server_tool_use":null,"service_tier":"standard","speed":null},"diagnostics":null,"container":null}
+== an error in the stream
+  error: HTTP 200, overloaded_error: Overloaded
+  stopped: false
+== a tool's input that is not JSON
+  error: HTTP 200, unexpected response: the input of a tool is not JSON: Expected JSON value but found end of text (at .a)
+  stopped: false
+== an event before message_start
+  error: HTTP 200, unexpected response: an event before message_start
+  stopped: false
+== data that is not JSON
+  error: HTTP 200, unexpected response: Expected: object member or } but found o
+  stopped: false
+== the message so far
+  text so far: "Hal", stopped: false
+== no blank line at the end
+  2 events, then 1; stopped: true
+== beta: compaction, fallback
+  8 events
+  message: {"id":"msg_01","type":"message","role":"assistant","content":[{"type":"fallback","from":{"model":"claude-opus-5"},"to":{"model":"claude-sonnet-5-5"},"trigger":{"category":null,"type":"refusal"}},{"type":"compaction","content":"Summary of the conversation.","encrypted_content":null}],"model":"claude-sonnet-5-5","stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"cache_creation":null,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"fallback_credit":null,"inference_geo":null,"input_tokens":25,"iterations":null,"output_tokens":3,"output_tokens_details":null,"server_tool_use":null,"service_tier":"standard","speed":null},"diagnostics":null,"context_management":null,"container":null}

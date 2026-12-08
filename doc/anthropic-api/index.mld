@@ -1,0 +1,38 @@
+{0 anthropic-api}
+
+Bindings for the whole Claude API: all 447 operations, generated from
+Anthropic's OpenAPI specification. A function describes a request and
+decodes its response; a runner sends it:
+{{:https://ocaml-sdks.github.io/anthropic/anthropic-api-lwt/index.html}anthropic-api-lwt},
+{{:https://ocaml-sdks.github.io/anthropic/anthropic-api-eio/index.html}anthropic-api-eio} or
+{{:https://ocaml-sdks.github.io/anthropic/anthropic-api-async/index.html}anthropic-api-async}.
+
+{[
+let main () =
+  let client = Anthropic_lwt.Client.from_env () in
+  Anthropic_lwt.all client (Anthropic_api.Models.list ())
+]}
+
+{1 Where to start}
+
+{ul
+{- {{:https://github.com/ocaml-sdks/anthropic#readme}The README}: installing, a first message,
+   streaming, errors and retries.}
+{- {!Anthropic_api}: the groups of operations, such as
+   {!Anthropic_api.Messages}, {!Anthropic_api.Models} and their beta
+   versions, such as {!Anthropic_api.Beta_messages}, and every schema's
+   type, such as {!Anthropic_api.Message}.}
+{- {!Anthropic_stream}, in the library [anthropic-api.stream]: the
+   message that a stream's events build.}}
+
+{1 The packages}
+
+{ul
+{- anthropic-api, this package: the operations and their types, with
+   no I/O.}
+{- {{:https://ocaml-sdks.github.io/anthropic/anthropic-api-lwt/index.html}anthropic-api-lwt},
+   {{:https://ocaml-sdks.github.io/anthropic/anthropic-api-eio/index.html}anthropic-api-eio} and
+   {{:https://ocaml-sdks.github.io/anthropic/anthropic-api-async/index.html}anthropic-api-async}: the runners,
+   which send them with Lwt, Eio or Async, and stream messages.}}
+
+{!modules: Anthropic_api Anthropic_stream}

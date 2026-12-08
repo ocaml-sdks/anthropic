@@ -1,0 +1,5 @@
+; The Claude API with openapi-eio.
+(library
+ (name anthropic_eio)
+ (public_name anthropic-api-eio)
+ (libraries anthropic_api anthropic_stream openapi-runtime openapi-runtime.runner openapi-eio eio cstruct))

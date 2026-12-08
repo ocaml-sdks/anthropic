@@ -1,0 +1,5 @@
+; The Claude API with openapi-async.
+(library
+ (name anthropic_async)
+ (public_name anthropic-api-async)
+ (libraries anthropic_api anthropic_stream openapi-runtime openapi-runtime.runner openapi-async async_kernel))

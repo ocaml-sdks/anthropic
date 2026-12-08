@@ -1,0 +1,23 @@
+## 0.1.0 (unreleased)
+
+First release, with openapi-gen 0.1.0.
+
+- `anthropic-api`: the 447 operations of the Claude API, in 25 groups
+  (`Messages`, `Models`, `Files`, `Skills`, `User_profiles`, the Admin
+  API's `Organizations`, and their beta versions, including those of
+  managed agents on Amazon Bedrock), with a type and a jsont codec for
+  each of their schemas, generated from the specification that
+  Anthropic's Python SDK ships.
+- `anthropic-api.stream`: a streamed message's events, typed, and the
+  message they build, as Anthropic's TypeScript SDK builds it: text and
+  thinking piece by piece, a tool's input once its block ends, the
+  usage's totals, and an error in the stream raised as an error.
+- `anthropic-api-lwt`, `anthropic-api-eio` and `anthropic-api-async`: the
+  runners of openapi-gen with the API's base URL, the version header
+  `anthropic-version: 2023-06-01`, the key from `ANTHROPIC_API_KEY` in
+  `x-api-key`, retries as Anthropic's SDKs make them (409 and every
+  method), and a timeout of 10 minutes for each attempt; and `stream` and
+  `beta_stream`, which give a streamed message's events as they come and
+  the message they build.
+- `gen/update-spec.sh` and a weekly workflow, which follow the
+  specification and open a pull request when it changes.

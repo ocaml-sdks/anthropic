@@ -1,0 +1,7 @@
+{0 anthropic-api-lwt}
+
+Send the Claude API's operations with Lwt, with the API's base URL,
+version header, retry rules and a 10-minute timeout, and stream
+messages. See {!Anthropic_lwt} and the {{:https://github.com/ocaml-sdks/anthropic#readme}README}.
+
+{!modules: Anthropic_lwt}
