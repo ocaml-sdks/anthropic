@@ -1,0 +1,12 @@
+in chunks of 7 bytes:
+  sum: text 4
+  bad: invalid_request_error, max_tokens: Field required
+  late: expired
+  stopped: canceled
+whole:
+  sum: text 4
+  bad: invalid_request_error, max_tokens: Field required
+  late: expired
+  stopped: canceled
+not a result:
+  Unexpected, line {"custom_id":"x"}

@@ -2903,6 +2903,36 @@ module Beta_message_batch_processing_status =
 
 module Beta_request_counts = Schemas_beta_messages_2.Beta_request_counts
 module Beta_message_batch = Schemas_beta_messages_2.Beta_message_batch
+module Beta_succeeded_result = Schemas_beta_messages_2.Beta_succeeded_result
+
+module Beta_invalid_request_error =
+  Schemas_beta_messages_2.Beta_invalid_request_error
+
+module Beta_authentication_error =
+  Schemas_beta_messages_2.Beta_authentication_error
+
+module Beta_billing_error = Schemas_beta_messages_2.Beta_billing_error
+module Beta_permission_error = Schemas_beta_messages_2.Beta_permission_error
+module Beta_not_found_error = Schemas_beta_messages_2.Beta_not_found_error
+module Beta_rate_limit_error = Schemas_beta_messages_2.Beta_rate_limit_error
+
+module Beta_gateway_timeout_error =
+  Schemas_beta_messages_2.Beta_gateway_timeout_error
+
+module Beta_api_error = Schemas_beta_messages_2.Beta_api_error
+module Beta_overloaded_error = Schemas_beta_messages_2.Beta_overloaded_error
+
+module Beta_error_response_error =
+  Schemas_beta_messages_2.Beta_error_response_error
+
+module Beta_error_response = Schemas_beta_messages_2.Beta_error_response
+module Beta_errored_result = Schemas_beta_messages_2.Beta_errored_result
+
+module Beta_message_batch_individual_response_result =
+  Schemas_beta_messages_2.Beta_message_batch_individual_response_result
+
+module Beta_message_batch_individual_response =
+  Schemas_beta_messages_2.Beta_message_batch_individual_response
 
 module Beta_message_start_event =
   Schemas_beta_messages_2.Beta_message_start_event
@@ -2951,7 +2981,7 @@ module Beta_content_block_stop_event =
   Schemas_beta_messages_2.Beta_content_block_stop_event
 
 module Beta_message_stream_event =
-  Schemas_beta_messages_2.Beta_message_stream_event
+  Schemas_beta_messages_3.Beta_message_stream_event
 
 module Beta_capability_support = Schemas_beta_models.Beta_capability_support
 
@@ -3804,6 +3834,26 @@ module Container = Schemas_messages_3.Container
 module Message = Schemas_messages_3.Message
 module Request_counts = Schemas_messages_3.Request_counts
 module Message_batch = Schemas_messages_3.Message_batch
+module Succeeded_result = Schemas_messages_3.Succeeded_result
+module Invalid_request_error = Schemas_messages_3.Invalid_request_error
+module Authentication_error = Schemas_messages_3.Authentication_error
+module Billing_error = Schemas_messages_3.Billing_error
+module Permission_error = Schemas_messages_3.Permission_error
+module Not_found_error = Schemas_messages_3.Not_found_error
+module Rate_limit_error = Schemas_messages_3.Rate_limit_error
+module Gateway_timeout_error = Schemas_messages_3.Gateway_timeout_error
+module Api_error = Schemas_messages_3.Api_error
+module Overloaded_error = Schemas_messages_3.Overloaded_error
+module Error_response_error = Schemas_messages_3.Error_response_error
+module Error_response = Schemas_messages_3.Error_response
+module Errored_result = Schemas_messages_3.Errored_result
+
+module Message_batch_individual_response_result =
+  Schemas_messages_3.Message_batch_individual_response_result
+
+module Message_batch_individual_response =
+  Schemas_messages_3.Message_batch_individual_response
+
 module Message_start_event = Schemas_messages_3.Message_start_event
 module Message_delta = Schemas_messages_3.Message_delta
 module Message_delta_usage = Schemas_messages_3.Message_delta_usage
@@ -3831,8 +3881,8 @@ module Content_block_delta_event_delta =
   Schemas_messages_3.Content_block_delta_event_delta
 
 module Content_block_delta_event = Schemas_messages_3.Content_block_delta_event
-module Content_block_stop_event = Schemas_messages_3.Content_block_stop_event
-module Message_stream_event = Schemas_messages_3.Message_stream_event
+module Content_block_stop_event = Schemas_messages_4.Content_block_stop_event
+module Message_stream_event = Schemas_messages_4.Message_stream_event
 module Capability_support = Schemas_models.Capability_support
 
 module Context_management_capability =

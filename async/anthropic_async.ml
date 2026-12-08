@@ -43,3 +43,27 @@ let beta_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_respo
     op =
   stream_with Anthropic_stream.beta_messages ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry
     ?credentials ?on_event client op
+
+let results_with make ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry ?credentials ~on_result
+    client op =
+  download ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry ?credentials client op
+  >>= fun d ->
+  Monitor.protect
+    ~finally:(fun () ->
+      Pipe.close_read d.body;
+      return ())
+    (fun () ->
+      let r = make () in
+      let results l = Deferred.List.iter ~how:`Sequential l ~f:on_result in
+      Pipe.iter d.body ~f:(fun chunk -> results (Anthropic_batch.feed r chunk)) >>= fun () ->
+      transferred d >>= fun () -> results (Anthropic_batch.finish r))
+
+let batch_results ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry ?credentials ~on_result
+    client op =
+  results_with Anthropic_batch.results ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry
+    ?credentials ~on_result client op
+
+let beta_batch_results ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry ?credentials
+    ~on_result client op =
+  results_with Anthropic_batch.beta_results ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry
+    ?credentials ~on_result client op

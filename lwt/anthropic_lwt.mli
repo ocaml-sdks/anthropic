@@ -60,3 +60,44 @@ val beta_stream :
   Anthropic_api.Beta_message.t Openapi_runtime.op ->
   Anthropic_api.Beta_message.t Lwt.t
 (** [beta_stream client op] is {!stream} for [Beta_messages.create]. *)
+
+(** {1 Results of message batches} *)
+
+val batch_results :
+  ?timeout:float ->
+  ?retry:retry ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
+  on_result:(Anthropic_api.Message_batch_individual_response.t -> unit Lwt.t) ->
+  Client.t ->
+  string Openapi_runtime.op ->
+  unit Lwt.t
+(** [batch_results ~on_result client op] sends [op], from
+    [Messages.batches_results], and gives [on_result] each result of the
+    batch as it arrives, without holding the whole response, which can be
+    large. The promise waits for [on_result] before reading on, and fails
+    with {!Error} if a line is not a result ({!Anthropic_batch.feed}).
+    [timeout] applies to each wait for the next piece of the body.
+
+    [run client op] gives the whole response instead, which
+    {!Anthropic_batch.decode} decodes. *)
+
+val beta_batch_results :
+  ?timeout:float ->
+  ?retry:retry ->
+  ?idempotent:bool ->
+  ?follow_redirects:bool ->
+  ?headers:(string * string) list ->
+  ?on_response:(status:int -> headers:(string * string) list -> unit) ->
+  ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
+  ?credentials:bool ->
+  on_result:(Anthropic_api.Beta_message_batch_individual_response.t -> unit Lwt.t) ->
+  Client.t ->
+  string Openapi_runtime.op ->
+  unit Lwt.t
+(** [beta_batch_results ~on_result client op] is {!batch_results} for
+    [Beta_messages.batches_results]. *)

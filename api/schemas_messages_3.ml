@@ -2514,6 +2514,359 @@ module Message_batch = struct
     }
 end
 
+module Succeeded_result = struct
+  type t = { message : Message.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Succeeded_result" (fun message -> { message })
+    |> Jsont.Object.mem "message" Message.jsont ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
+end
+
+module Invalid_request_error = struct
+  type t = { message : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Invalid_request_error" (fun message -> { message })
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
+end
+
+module Authentication_error = struct
+  type t = { message : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Authentication_error" (fun message -> { message })
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
+end
+
+module Billing_error = struct
+  type t = { message : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Billing_error" (fun message -> { message })
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
+end
+
+module Permission_error = struct
+  type t = { message : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Permission_error" (fun message -> { message })
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
+end
+
+module Not_found_error = struct
+  type t = { message : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Not_found_error" (fun message -> { message })
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
+end
+
+module Rate_limit_error = struct
+  type t = { message : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Rate_limit_error" (fun message -> { message })
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
+end
+
+module Gateway_timeout_error = struct
+  type t = { message : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Gateway_timeout_error" (fun message -> { message })
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
+end
+
+module Api_error = struct
+  type t = { message : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Api_error" (fun message -> { message })
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
+end
+
+module Overloaded_error = struct
+  type t = { message : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Overloaded_error" (fun message -> { message })
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
+end
+
+module Error_response_error = struct
+  type case =
+    | Invalid_request_error of Invalid_request_error.t
+    | Authentication_error of Authentication_error.t
+    | Billing_error of Billing_error.t
+    | Permission_error of Permission_error.t
+    | Not_found_error of Not_found_error.t
+    | Rate_limit_error of Rate_limit_error.t
+    | Timeout_error of Gateway_timeout_error.t
+    | Api_error of Api_error.t
+    | Overloaded_error of Overloaded_error.t
+    | Other of Jsont.json
+
+  type t = { type_ : case }
+
+  let jsont =
+    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+    let known =
+      [
+        "invalid_request_error";
+        "authentication_error";
+        "billing_error";
+        "permission_error";
+        "not_found_error";
+        "rate_limit_error";
+        "timeout_error";
+        "api_error";
+        "overloaded_error";
+      ]
+    in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+    let case_Invalid_request_error =
+      Jsont.Object.Case.map (Stdlib.Option.Some "invalid_request_error")
+        Invalid_request_error.jsont ~dec:(fun x -> Invalid_request_error x)
+    in
+    let case_Authentication_error =
+      Jsont.Object.Case.map (Stdlib.Option.Some "authentication_error")
+        Authentication_error.jsont ~dec:(fun x -> Authentication_error x)
+    in
+    let case_Billing_error =
+      Jsont.Object.Case.map (Stdlib.Option.Some "billing_error")
+        Billing_error.jsont ~dec:(fun x -> Billing_error x)
+    in
+    let case_Permission_error =
+      Jsont.Object.Case.map (Stdlib.Option.Some "permission_error")
+        Permission_error.jsont ~dec:(fun x -> Permission_error x)
+    in
+    let case_Not_found_error =
+      Jsont.Object.Case.map (Stdlib.Option.Some "not_found_error")
+        Not_found_error.jsont ~dec:(fun x -> Not_found_error x)
+    in
+    let case_Rate_limit_error =
+      Jsont.Object.Case.map (Stdlib.Option.Some "rate_limit_error")
+        Rate_limit_error.jsont ~dec:(fun x -> Rate_limit_error x)
+    in
+    let case_Timeout_error =
+      Jsont.Object.Case.map (Stdlib.Option.Some "timeout_error")
+        Gateway_timeout_error.jsont ~dec:(fun x -> Timeout_error x)
+    in
+    let case_Api_error =
+      Jsont.Object.Case.map (Stdlib.Option.Some "api_error") Api_error.jsont
+        ~dec:(fun x -> Api_error x)
+    in
+    let case_Overloaded_error =
+      Jsont.Object.Case.map (Stdlib.Option.Some "overloaded_error")
+        Overloaded_error.jsont ~dec:(fun x -> Overloaded_error x)
+    in
+    let case_other =
+      Jsont.Object.Case.map Stdlib.Option.None
+        (Jsont.Object.map Stdlib.Fun.id
+        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+        |> Jsont.Object.finish)
+        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+    in
+    Jsont.Object.map ~kind:"Error_response_error" (fun type_ -> { type_ })
+    |> Jsont.Object.case_mem "type"
+         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+         ~tag_compare
+         ~enc:(fun (r : t) -> r.type_)
+         ~enc_case:(function
+           | Invalid_request_error x ->
+               Jsont.Object.Case.value case_Invalid_request_error x
+           | Authentication_error x ->
+               Jsont.Object.Case.value case_Authentication_error x
+           | Billing_error x -> Jsont.Object.Case.value case_Billing_error x
+           | Permission_error x ->
+               Jsont.Object.Case.value case_Permission_error x
+           | Not_found_error x -> Jsont.Object.Case.value case_Not_found_error x
+           | Rate_limit_error x ->
+               Jsont.Object.Case.value case_Rate_limit_error x
+           | Timeout_error x -> Jsont.Object.Case.value case_Timeout_error x
+           | Api_error x -> Jsont.Object.Case.value case_Api_error x
+           | Overloaded_error x ->
+               Jsont.Object.Case.value case_Overloaded_error x
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Openapi_runtime.Tagged.encode_other tagged j))
+         Jsont.Object.Case.
+           [
+             make case_Invalid_request_error;
+             make case_Authentication_error;
+             make case_Billing_error;
+             make case_Permission_error;
+             make case_Not_found_error;
+             make case_Rate_limit_error;
+             make case_Timeout_error;
+             make case_Api_error;
+             make case_Overloaded_error;
+             make case_other;
+           ]
+    |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
+end
+
+module Error_response = struct
+  type t = {
+    error : Error_response_error.t;
+    request_id : string option;
+    type_ : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Error_response" (fun error request_id type_ ->
+        { error; request_id; type_ })
+    |> Jsont.Object.mem "error" Error_response_error.jsont ~enc:(fun (r : t) ->
+        r.error)
+    |> Jsont.Object.mem "request_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.request_id)
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~error ?request_id ~type_ () = { error; request_id; type_ }
+end
+
+module Errored_result = struct
+  type t = { error : Error_response.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Errored_result" (fun error -> { error })
+    |> Jsont.Object.mem "error" Error_response.jsont ~enc:(fun (r : t) ->
+        r.error)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~error () = { error }
+end
+
+module Message_batch_individual_response_result = struct
+  type case =
+    | Succeeded of Succeeded_result.t
+    | Errored of Errored_result.t
+    | Canceled
+    | Expired
+    | Other of Jsont.json
+
+  type t = { type_ : case }
+
+  let jsont =
+    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+    let known = [ "succeeded"; "errored"; "canceled"; "expired" ] in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+    let case_Succeeded =
+      Jsont.Object.Case.map (Stdlib.Option.Some "succeeded")
+        Succeeded_result.jsont ~dec:(fun x -> Succeeded x)
+    in
+    let case_Errored =
+      Jsont.Object.Case.map (Stdlib.Option.Some "errored") Errored_result.jsont
+        ~dec:(fun x -> Errored x)
+    in
+    let case_Canceled =
+      Jsont.Object.Case.map (Stdlib.Option.Some "canceled")
+        (Jsont.Object.map ~kind:"canceled" ()
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+        ~dec:(fun () -> Canceled)
+    in
+    let case_Expired =
+      Jsont.Object.Case.map (Stdlib.Option.Some "expired")
+        (Jsont.Object.map ~kind:"expired" ()
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+        ~dec:(fun () -> Expired)
+    in
+    let case_other =
+      Jsont.Object.Case.map Stdlib.Option.None
+        (Jsont.Object.map Stdlib.Fun.id
+        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+        |> Jsont.Object.finish)
+        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+    in
+    Jsont.Object.map ~kind:"Message_batch_individual_response_result"
+      (fun type_ -> { type_ })
+    |> Jsont.Object.case_mem "type"
+         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+         ~tag_compare
+         ~enc:(fun (r : t) -> r.type_)
+         ~enc_case:(function
+           | Succeeded x -> Jsont.Object.Case.value case_Succeeded x
+           | Errored x -> Jsont.Object.Case.value case_Errored x
+           | Canceled -> Jsont.Object.Case.value case_Canceled ()
+           | Expired -> Jsont.Object.Case.value case_Expired ()
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Openapi_runtime.Tagged.encode_other tagged j))
+         Jsont.Object.Case.
+           [
+             make case_Succeeded;
+             make case_Errored;
+             make case_Canceled;
+             make case_Expired;
+             make case_other;
+           ]
+    |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
+end
+
+module Message_batch_individual_response = struct
+  type t = {
+    custom_id : string;
+    result : Message_batch_individual_response_result.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Message_batch_individual_response"
+      (fun custom_id result -> { custom_id; result })
+    |> Jsont.Object.mem "custom_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.custom_id)
+    |> Jsont.Object.mem "result" Message_batch_individual_response_result.jsont
+         ~enc:(fun (r : t) -> r.result)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~custom_id ~result () = { custom_id; result }
+end
+
 module Message_start_event = struct
   type t = { message : Message.t }
 
@@ -3039,107 +3392,4 @@ module Content_block_delta_event = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~delta ~index () = { delta; index }
-end
-
-module Content_block_stop_event = struct
-  type t = { index : int }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Content_block_stop_event" (fun index -> { index })
-    |> Jsont.Object.mem "index" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~index () = { index }
-end
-
-module Message_stream_event = struct
-  type case =
-    | Message_start of Message_start_event.t
-    | Message_delta of Message_delta_event.t
-    | Message_stop
-    | Content_block_start of Content_block_start_event.t
-    | Content_block_delta of Content_block_delta_event.t
-    | Content_block_stop of Content_block_stop_event.t
-    | Other of Jsont.json
-
-  type t = { type_ : case }
-
-  let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known =
-      [
-        "message_start";
-        "message_delta";
-        "message_stop";
-        "content_block_start";
-        "content_block_delta";
-        "content_block_stop";
-      ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Message_start =
-      Jsont.Object.Case.map (Stdlib.Option.Some "message_start")
-        Message_start_event.jsont ~dec:(fun x -> Message_start x)
-    in
-    let case_Message_delta =
-      Jsont.Object.Case.map (Stdlib.Option.Some "message_delta")
-        Message_delta_event.jsont ~dec:(fun x -> Message_delta x)
-    in
-    let case_Message_stop =
-      Jsont.Object.Case.map (Stdlib.Option.Some "message_stop")
-        (Jsont.Object.map ~kind:"message_stop" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Message_stop)
-    in
-    let case_Content_block_start =
-      Jsont.Object.Case.map (Stdlib.Option.Some "content_block_start")
-        Content_block_start_event.jsont ~dec:(fun x -> Content_block_start x)
-    in
-    let case_Content_block_delta =
-      Jsont.Object.Case.map (Stdlib.Option.Some "content_block_delta")
-        Content_block_delta_event.jsont ~dec:(fun x -> Content_block_delta x)
-    in
-    let case_Content_block_stop =
-      Jsont.Object.Case.map (Stdlib.Option.Some "content_block_stop")
-        Content_block_stop_event.jsont ~dec:(fun x -> Content_block_stop x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Message_stream_event" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Message_start x -> Jsont.Object.Case.value case_Message_start x
-           | Message_delta x -> Jsont.Object.Case.value case_Message_delta x
-           | Message_stop -> Jsont.Object.Case.value case_Message_stop ()
-           | Content_block_start x ->
-               Jsont.Object.Case.value case_Content_block_start x
-           | Content_block_delta x ->
-               Jsont.Object.Case.value case_Content_block_delta x
-           | Content_block_stop x ->
-               Jsont.Object.Case.value case_Content_block_stop x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Message_start;
-             make case_Message_delta;
-             make case_Message_stop;
-             make case_Content_block_start;
-             make case_Content_block_delta;
-             make case_Content_block_stop;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
-
-  let make ~type_ () = { type_ }
 end

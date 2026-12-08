@@ -38,3 +38,25 @@ let beta_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_respo
     op =
   stream_with Anthropic_stream.beta_messages ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry
     ?credentials ?on_event client op
+
+let results_with make ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry ?credentials ~on_result
+    client op =
+  let* d = download ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry ?credentials client op in
+  Lwt.finalize
+    (fun () ->
+      let r = make () in
+      let* () = Lwt_stream.iter_s (fun chunk -> Lwt_list.iter_s on_result (Anthropic_batch.feed r chunk)) d.body in
+      Lwt_list.iter_s on_result (Anthropic_batch.finish r))
+    (fun () ->
+      d.close ();
+      Lwt.return_unit)
+
+let batch_results ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry ?credentials ~on_result
+    client op =
+  results_with Anthropic_batch.results ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry
+    ?credentials ~on_result client op
+
+let beta_batch_results ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry ?credentials
+    ~on_result client op =
+  results_with Anthropic_batch.beta_results ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry
+    ?credentials ~on_result client op

@@ -37,3 +37,28 @@ let beta_stream ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_respo
     op =
   stream_with Anthropic_stream.beta_messages ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry
     ?credentials ?on_event client op
+
+let results_with make ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry ?credentials ~on_result
+    client op =
+  download ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry ?credentials client op (fun d ->
+      let r = make () in
+      let buf = Cstruct.create 65536 in
+      let rec loop () =
+        match Eio.Flow.single_read d.body buf with
+        | n ->
+            List.iter on_result (Anthropic_batch.feed r (Cstruct.to_string ~len:n buf));
+            loop ()
+        | exception End_of_file -> ()
+      in
+      loop ();
+      List.iter on_result (Anthropic_batch.finish r))
+
+let batch_results ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry ?credentials ~on_result
+    client op =
+  results_with Anthropic_batch.results ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry
+    ?credentials ~on_result client op
+
+let beta_batch_results ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry ?credentials
+    ~on_result client op =
+  results_with Anthropic_batch.beta_results ?timeout ?retry ?idempotent ?follow_redirects ?headers ?on_response ?on_retry
+    ?credentials ~on_result client op

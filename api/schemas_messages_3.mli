@@ -1709,7 +1709,7 @@ Example: [container_011CpZohnwH4vuy7gazohgSP]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [message] member of {!Anthropic_api.Message_start_event.t}.
+(** Type of the [message] member of {!Anthropic_api.Succeeded_result.t}.
 
 @canonical Anthropic_api.Message *)
 module Message : sig
@@ -1938,6 +1938,277 @@ For Message Batches, this is always ["message_batch"]. *)
     request_counts:Request_counts.t ->
     ?results_url:string ->
     type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** SucceededResult
+
+@canonical Anthropic_api.Succeeded_result *)
+module Succeeded_result : sig
+  type t = { message : Message.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:Message.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** InvalidRequestError
+
+@canonical Anthropic_api.Invalid_request_error *)
+module Invalid_request_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** AuthenticationError
+
+@canonical Anthropic_api.Authentication_error *)
+module Authentication_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** BillingError
+
+@canonical Anthropic_api.Billing_error *)
+module Billing_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** PermissionError
+
+@canonical Anthropic_api.Permission_error *)
+module Permission_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** NotFoundError
+
+@canonical Anthropic_api.Not_found_error *)
+module Not_found_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** RateLimitError
+
+@canonical Anthropic_api.Rate_limit_error *)
+module Rate_limit_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** GatewayTimeoutError
+
+@canonical Anthropic_api.Gateway_timeout_error *)
+module Gateway_timeout_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** APIError
+
+@canonical Anthropic_api.Api_error *)
+module Api_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** OverloadedError
+
+@canonical Anthropic_api.Overloaded_error *)
+module Overloaded_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [error] member of {!Anthropic_api.Error_response.t}.
+
+@canonical Anthropic_api.Error_response_error *)
+module Error_response_error : sig
+  type case =
+    | Invalid_request_error of Invalid_request_error.t
+    | Authentication_error of Authentication_error.t
+    | Billing_error of Billing_error.t
+    | Permission_error of Permission_error.t
+    | Not_found_error of Not_found_error.t
+    | Rate_limit_error of Rate_limit_error.t
+    | Timeout_error of Gateway_timeout_error.t
+    | Api_error of Api_error.t
+    | Overloaded_error of Overloaded_error.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [error] member of {!Anthropic_api.Errored_result.t}.
+
+@canonical Anthropic_api.Error_response *)
+module Error_response : sig
+  type t = {
+    error : Error_response_error.t;
+    request_id : string option;
+    type_ : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    error:Error_response_error.t ->
+    ?request_id:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** ErroredResult
+
+@canonical Anthropic_api.Errored_result *)
+module Errored_result : sig
+  type t = { error : Error_response.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : error:Error_response.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Processing result for this request.
+
+Contains a Message output if processing was successful, an error response if processing failed, or the reason why processing was not attempted, such as cancellation or expiration.
+
+@canonical Anthropic_api.Message_batch_individual_response_result *)
+module Message_batch_individual_response_result : sig
+  type case =
+    | Succeeded of Succeeded_result.t
+    | Errored of Errored_result.t
+    | Canceled
+    | Expired
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** This is a single line in the response [.jsonl] file and does not represent the response as a whole.
+
+@canonical Anthropic_api.Message_batch_individual_response *)
+module Message_batch_individual_response : sig
+  type t = {
+    custom_id : string;
+        (** Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests, as results may be given out of request order.
+
+Must be unique for each request within the Message Batch.
+
+Example: [my-custom-id-1]. *)
+    result : Message_batch_individual_response_result.t;
+        (** Processing result for this request.
+
+Contains a Message output if processing was successful, an error response if processing failed, or the reason why processing was not attempted, such as cancellation or expiration. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    custom_id:string ->
+    result:Message_batch_individual_response_result.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2237,40 +2508,5 @@ module Content_block_delta_event : sig
   (** JSON codec. *)
 
   val make : delta:Content_block_delta_event_delta.t -> index:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** ContentBlockStopEvent
-
-@canonical Anthropic_api.Content_block_stop_event *)
-module Content_block_stop_event : sig
-  type t = { index : int }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : index:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Message_stream_event *)
-module Message_stream_event : sig
-  type case =
-    | Message_start of Message_start_event.t
-    | Message_delta of Message_delta_event.t
-    | Message_stop
-    | Content_block_start of Content_block_start_event.t
-    | Content_block_delta of Content_block_delta_event.t
-    | Content_block_stop of Content_block_stop_event.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

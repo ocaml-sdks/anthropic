@@ -1,6 +1,9 @@
-; Streamed messages: their events, and the message they build. No I/O:
+; Streamed messages: their events, and the message they build; and the
+; results of message batches, line by line. No I/O:
 ; the runners of anthropic-api-lwt, -eio and -async use it.
 (library
  (name anthropic_stream)
+ (modules anthropic_stream anthropic_batch)
+ (wrapped false)
  (public_name anthropic-api.stream)
  (libraries anthropic_api openapi-runtime openapi-runtime.runner jsont jsont.bytesrw))

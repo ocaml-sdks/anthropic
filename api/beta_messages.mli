@@ -18,9 +18,13 @@ module Beta_advisor_tool_result_error_code =
 
 module Beta_all_thinking_turns = Schemas_beta_messages.Beta_all_thinking_turns
 module Beta_allowed_caller = Schemas_dc2badf7.Beta_allowed_caller
+module Beta_api_error = Schemas_beta_messages_2.Beta_api_error
 
 module Beta_assistant_input_message =
   Schemas_beta_messages_2.Beta_assistant_input_message
+
+module Beta_authentication_error =
+  Schemas_beta_messages_2.Beta_authentication_error
 
 module Beta_base64_image_source = Schemas_beta_messages.Beta_base64_image_source
 
@@ -43,6 +47,7 @@ module Beta_bash_tool_20241022_cache_control_ttl =
 
 module Beta_bash_tool_20250124 = Schemas_dc2badf7.Beta_bash_tool_20250124
 module Beta_bill_to = Schemas_beta_messages.Beta_bill_to
+module Beta_billing_error = Schemas_beta_messages_2.Beta_billing_error
 module Beta_billing_policy = Schemas_beta_messages.Beta_billing_policy
 
 module Beta_browser_close_tab_config =
@@ -355,6 +360,12 @@ module Beta_delete_message_batch_response =
 module Beta_diagnostics = Schemas_dc2badf7_3.Beta_diagnostics
 module Beta_diagnostics_param = Schemas_beta_messages_2.Beta_diagnostics_param
 module Beta_effort_level = Schemas_beta_messages_2.Beta_effort_level
+module Beta_error_response = Schemas_beta_messages_2.Beta_error_response
+
+module Beta_error_response_error =
+  Schemas_beta_messages_2.Beta_error_response_error
+
+module Beta_errored_result = Schemas_beta_messages_2.Beta_errored_result
 module Beta_fallback_config_v2 = Schemas_beta_messages_2.Beta_fallback_config_v2
 
 module Beta_fallback_config_v2_thinking =
@@ -389,6 +400,9 @@ module Beta_file_document_source =
 
 module Beta_file_image_source = Schemas_beta_messages.Beta_file_image_source
 
+module Beta_gateway_timeout_error =
+  Schemas_beta_messages_2.Beta_gateway_timeout_error
+
 module Beta_input_content_block =
   Schemas_beta_messages_2.Beta_input_content_block
 
@@ -411,6 +425,9 @@ module Beta_input_tokens_trigger =
 
 module Beta_input_transformation = Schemas_dc2badf7_2.Beta_input_transformation
 
+module Beta_invalid_request_error =
+  Schemas_beta_messages_2.Beta_invalid_request_error
+
 module Beta_iterations_usage_item =
   Schemas_dc2badf7_2.Beta_iterations_usage_item
 
@@ -428,6 +445,12 @@ module Beta_message_batch = Schemas_beta_messages_2.Beta_message_batch
 
 module Beta_message_batch_individual_request_params =
   Schemas_beta_messages_2.Beta_message_batch_individual_request_params
+
+module Beta_message_batch_individual_response =
+  Schemas_beta_messages_2.Beta_message_batch_individual_response
+
+module Beta_message_batch_individual_response_result =
+  Schemas_beta_messages_2.Beta_message_batch_individual_response_result
 
 module Beta_message_batch_processing_status =
   Schemas_fb39c401.Beta_message_batch_processing_status
@@ -447,16 +470,20 @@ module Beta_message_start_event =
   Schemas_beta_messages_2.Beta_message_start_event
 
 module Beta_message_stream_event =
-  Schemas_beta_messages_2.Beta_message_stream_event
+  Schemas_beta_messages_3.Beta_message_stream_event
 
 module Beta_metadata = Schemas_beta_messages_2.Beta_metadata
+module Beta_not_found_error = Schemas_beta_messages_2.Beta_not_found_error
 module Beta_output_config = Schemas_beta_messages_2.Beta_output_config
 
 module Beta_output_tokens_details =
   Schemas_dc2badf7_2.Beta_output_tokens_details
 
+module Beta_overloaded_error = Schemas_beta_messages_2.Beta_overloaded_error
+module Beta_permission_error = Schemas_beta_messages_2.Beta_permission_error
 module Beta_plain_text_source = Schemas_dc2badf7.Beta_plain_text_source
 module Beta_plain_text_source_2 = Schemas_beta_messages.Beta_plain_text_source_2
+module Beta_rate_limit_error = Schemas_beta_messages_2.Beta_rate_limit_error
 
 module Beta_request_advisor_redacted_result_block =
   Schemas_beta_messages.Beta_request_advisor_redacted_result_block
@@ -959,6 +986,7 @@ module Beta_skill_params = Schemas_beta_messages_2.Beta_skill_params
 module Beta_speed = Schemas_b4ba460e.Beta_speed
 module Beta_stop_details = Schemas_dc2badf7_2.Beta_stop_details
 module Beta_stop_reason = Schemas_dc2badf7_2.Beta_stop_reason
+module Beta_succeeded_result = Schemas_beta_messages_2.Beta_succeeded_result
 
 module Beta_system_input_message =
   Schemas_beta_messages_2.Beta_system_input_message

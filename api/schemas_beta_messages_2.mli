@@ -2253,6 +2253,277 @@ For Message Batches, this is always ["message_batch"]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** SucceededResult
+
+@canonical Anthropic_api.Beta_succeeded_result *)
+module Beta_succeeded_result : sig
+  type t = { message : Schemas_dc2badf7_3.Beta_message.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:Schemas_dc2badf7_3.Beta_message.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** InvalidRequestError
+
+@canonical Anthropic_api.Beta_invalid_request_error *)
+module Beta_invalid_request_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** AuthenticationError
+
+@canonical Anthropic_api.Beta_authentication_error *)
+module Beta_authentication_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** BillingError
+
+@canonical Anthropic_api.Beta_billing_error *)
+module Beta_billing_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** PermissionError
+
+@canonical Anthropic_api.Beta_permission_error *)
+module Beta_permission_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** NotFoundError
+
+@canonical Anthropic_api.Beta_not_found_error *)
+module Beta_not_found_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** RateLimitError
+
+@canonical Anthropic_api.Beta_rate_limit_error *)
+module Beta_rate_limit_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** GatewayTimeoutError
+
+@canonical Anthropic_api.Beta_gateway_timeout_error *)
+module Beta_gateway_timeout_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** APIError
+
+@canonical Anthropic_api.Beta_api_error *)
+module Beta_api_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** OverloadedError
+
+@canonical Anthropic_api.Beta_overloaded_error *)
+module Beta_overloaded_error : sig
+  type t = {
+    message : string;
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [error] member of {!Anthropic_api.Beta_error_response.t}.
+
+@canonical Anthropic_api.Beta_error_response_error *)
+module Beta_error_response_error : sig
+  type case =
+    | Invalid_request_error of Beta_invalid_request_error.t
+    | Authentication_error of Beta_authentication_error.t
+    | Billing_error of Beta_billing_error.t
+    | Permission_error of Beta_permission_error.t
+    | Not_found_error of Beta_not_found_error.t
+    | Rate_limit_error of Beta_rate_limit_error.t
+    | Timeout_error of Beta_gateway_timeout_error.t
+    | Api_error of Beta_api_error.t
+    | Overloaded_error of Beta_overloaded_error.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [error] member of {!Anthropic_api.Beta_errored_result.t}.
+
+@canonical Anthropic_api.Beta_error_response *)
+module Beta_error_response : sig
+  type t = {
+    error : Beta_error_response_error.t;
+    request_id : string option;
+    type_ : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    error:Beta_error_response_error.t ->
+    ?request_id:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** ErroredResult
+
+@canonical Anthropic_api.Beta_errored_result *)
+module Beta_errored_result : sig
+  type t = { error : Beta_error_response.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : error:Beta_error_response.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Processing result for this request.
+
+Contains a Message output if processing was successful, an error response if processing failed, or the reason why processing was not attempted, such as cancellation or expiration.
+
+@canonical Anthropic_api.Beta_message_batch_individual_response_result *)
+module Beta_message_batch_individual_response_result : sig
+  type case =
+    | Succeeded of Beta_succeeded_result.t
+    | Errored of Beta_errored_result.t
+    | Canceled
+    | Expired
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** This is a single line in the response [.jsonl] file and does not represent the response as a whole.
+
+@canonical Anthropic_api.Beta_message_batch_individual_response *)
+module Beta_message_batch_individual_response : sig
+  type t = {
+    custom_id : string;
+        (** Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests, as results may be given out of request order.
+
+Must be unique for each request within the Message Batch.
+
+Example: [my-custom-id-1]. *)
+    result : Beta_message_batch_individual_response_result.t;
+        (** Processing result for this request.
+
+Contains a Message output if processing was successful, an error response if processing failed, or the reason why processing was not attempted, such as cancellation or expiration. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    custom_id:string ->
+    result:Beta_message_batch_individual_response_result.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** MessageStartEvent
 
 @canonical Anthropic_api.Beta_message_start_event *)
@@ -2630,27 +2901,5 @@ module Beta_content_block_stop_event : sig
   (** JSON codec. *)
 
   val make : index:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_message_stream_event *)
-module Beta_message_stream_event : sig
-  type case =
-    | Message_start of Beta_message_start_event.t
-    | Message_delta of Beta_message_delta_event.t
-    | Message_stop
-    | Content_block_start of Beta_content_block_start_event.t
-    | Content_block_delta of Beta_content_block_delta_event.t
-    | Content_block_stop of Beta_content_block_stop_event.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

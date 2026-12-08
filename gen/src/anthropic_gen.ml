@@ -24,10 +24,14 @@ let profile =
         | Some (`List (_ :: _ as l)) ->
             [ ("anthropic-beta", String.concat "," (List.filter_map (function `String f -> Some f | _ -> None) l)) ]
         | _ -> []);
-    (* The events of streamed messages (stream: true), which the
-       specification describes but no operation returns. *)
+    (* The events of streamed messages (stream: true) and the lines of a
+       batch's results, which the specification describes but no
+       operation returns. *)
     extra_schemas =
-      (function "messages" -> [ "MessageStreamEvent" ] | "beta_messages" -> [ "BetaMessageStreamEvent" ] | _ -> []);
+      (function
+      | "messages" -> [ "MessageStreamEvent"; "MessageBatchIndividualResponse" ]
+      | "beta_messages" -> [ "BetaMessageStreamEvent"; "BetaMessageBatchIndividualResponse" ]
+      | _ -> []);
     (* As Anthropic's own SDKs: 409 retried, and every method. *)
     retry_rules =
       Some "{ Retry.default_rules with classify = Retry.classify ~conflict:true; retry_all_methods = true }";

@@ -10,5 +10,5 @@
  (name readme_examples)
  (modules readme)
  (enabled_if (and (= %{profile} dev) %{bin-available:ocaml-mdx}))
- (libraries anthropic_api anthropic_lwt anthropic_eio openapi-runtime openapi-runtime.runner openapi-lwt openapi-lwt-curl
+ (libraries anthropic_api anthropic_lwt anthropic_eio anthropic_stream openapi-runtime openapi-runtime.runner openapi-lwt openapi-lwt-curl
   openapi-eio lwt lwt.unix eio eio_main))

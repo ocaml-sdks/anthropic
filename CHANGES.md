@@ -21,5 +21,9 @@ First release, with openapi-gen 0.1.0.
   method), and a timeout of 10 minutes for each attempt; and `stream` and
   `beta_stream`, which give a streamed message's events as they come and
   the message they build.
+- `anthropic-api.stream` also has `Anthropic_batch`, which decodes a
+  message batch's results line by line, and the runners have
+  `batch_results` and `beta_batch_results`, which give each result as it
+  arrives.
 - `gen/update-spec.sh` and a weekly workflow, which follow the
   specification and open a pull request when it changes.

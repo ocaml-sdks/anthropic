@@ -127,6 +127,29 @@ attempt may take 10 minutes; `Client.make ~timeout` or the `~timeout` of
 one call changes that. A stream's timeout is the longest wait for its
 next piece.
 
+### Message batches
+
+A batch sends many messages at once, at half the price, and answers
+within a day, usually within minutes. `A.Messages.batches_create` sends
+the batch, and `A.Messages.batches_retrieve` says when it has ended.
+Its results come as one line of JSON for each request, in no particular
+order, and there can be many. `Anthropic_lwt.batch_results` decodes them
+as they arrive and gives each to a function of yours:
+
+```ocaml
+let print_results client id =
+  Anthropic_lwt.batch_results client (A.Messages.batches_results ~message_batch_id:id ())
+    ~on_result:(fun (r : A.Message_batch_individual_response.t) ->
+      (match r.result.type_ with
+      | Succeeded s -> Printf.printf "%s: %d output tokens\n" r.custom_id s.message.usage.output_tokens
+      | Errored _ | Canceled | Expired | Other _ -> Printf.printf "%s: no message\n" r.custom_id);
+      Lwt.return_unit)
+```
+
+Each result names the request it answers with the `custom_id` you gave
+it. `Anthropic_batch.decode` decodes results that you have read
+yourself, such as the whole response from `Anthropic_lwt.run`.
+
 ### Lists, beta features and the Admin API
 
 The operations that list things, such as `A.Models.list`, return a page
@@ -209,6 +232,11 @@ The checks:
   which is billed.
 - `checks/live/stream_check.exe` streams three short messages, which
   costs a few hundred tokens of Claude Haiku.
+- `checks/live/files_batch_check.exe` uploads, reads and deletes a small
+  file, then sends a batch of two short messages to Claude Haiku, reads
+  its results and deletes it. A batch may take a while: after 30 minutes
+  the check stops and prints the batch's ID, which a second run takes to
+  resume.
 
 ## License
 

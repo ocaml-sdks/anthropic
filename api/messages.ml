@@ -3,7 +3,9 @@
 [@@@warning "-30"]
 
 module Allowed_caller = Schemas_messages_2.Allowed_caller
+module Api_error = Schemas_messages_3.Api_error
 module Assistant_input_message = Schemas_messages.Assistant_input_message
+module Authentication_error = Schemas_messages_3.Authentication_error
 module Base64_image_source = Schemas_messages.Base64_image_source
 module Base64_pdf_source = Schemas_messages.Base64_pdf_source
 module Base64_pdf_source_2 = Schemas_messages_3.Base64_pdf_source_2
@@ -43,6 +45,7 @@ module Beta_usage_service_tier = Schemas_6522d5bc.Beta_usage_service_tier
 module Beta_web_search_tool_20260318_response_inclusion =
   Schemas_6522d5bc.Beta_web_search_tool_20260318_response_inclusion
 
+module Billing_error = Schemas_messages_3.Billing_error
 module Browser_close_tab_config = Schemas_messages_2.Browser_close_tab_config
 
 module Browser_double_click_config =
@@ -216,7 +219,7 @@ module Content_block_start_event = Schemas_messages_3.Content_block_start_event
 module Content_block_start_event_content_block =
   Schemas_messages_3.Content_block_start_event_content_block
 
-module Content_block_stop_event = Schemas_messages_3.Content_block_stop_event
+module Content_block_stop_event = Schemas_messages_4.Content_block_stop_event
 
 module Count_message_tokens_params =
   Schemas_messages_2.Count_message_tokens_params
@@ -250,8 +253,12 @@ module Delete_message_batch_response =
 module Diagnostics = Schemas_messages_3.Diagnostics
 module Diagnostics_param = Schemas_messages_2.Diagnostics_param
 module Effort_level = Schemas_messages.Effort_level
+module Error_response = Schemas_messages_3.Error_response
+module Error_response_error = Schemas_messages_3.Error_response_error
+module Errored_result = Schemas_messages_3.Errored_result
 module File_document_source = Schemas_messages.File_document_source
 module File_image_source = Schemas_messages.File_image_source
+module Gateway_timeout_error = Schemas_messages_3.Gateway_timeout_error
 module Input_content_block = Schemas_messages.Input_content_block
 
 module Input_json_content_block_delta =
@@ -260,6 +267,7 @@ module Input_json_content_block_delta =
 module Input_message_content = Schemas_messages.Input_message_content
 module Input_message_union = Schemas_messages.Input_message_union
 module Input_schema = Schemas_messages_2.Input_schema
+module Invalid_request_error = Schemas_messages_3.Invalid_request_error
 module Json_output_format = Schemas_messages.Json_output_format
 module Memory_tool_20250818 = Schemas_messages_2.Memory_tool_20250818
 module Message = Schemas_messages_3.Message
@@ -268,16 +276,26 @@ module Message_batch = Schemas_messages_3.Message_batch
 module Message_batch_individual_request_params =
   Schemas_messages_3.Message_batch_individual_request_params
 
+module Message_batch_individual_response =
+  Schemas_messages_3.Message_batch_individual_response
+
+module Message_batch_individual_response_result =
+  Schemas_messages_3.Message_batch_individual_response_result
+
 module Message_delta = Schemas_messages_3.Message_delta
 module Message_delta_event = Schemas_messages_3.Message_delta_event
 module Message_delta_usage = Schemas_messages_3.Message_delta_usage
 module Message_start_event = Schemas_messages_3.Message_start_event
-module Message_stream_event = Schemas_messages_3.Message_stream_event
+module Message_stream_event = Schemas_messages_4.Message_stream_event
 module Metadata = Schemas_messages_2.Metadata
+module Not_found_error = Schemas_messages_3.Not_found_error
 module Output_config = Schemas_messages.Output_config
 module Output_tokens_details = Schemas_messages_3.Output_tokens_details
+module Overloaded_error = Schemas_messages_3.Overloaded_error
+module Permission_error = Schemas_messages_3.Permission_error
 module Plain_text_source = Schemas_messages.Plain_text_source
 module Plain_text_source_2 = Schemas_messages_3.Plain_text_source_2
+module Rate_limit_error = Schemas_messages_3.Rate_limit_error
 
 module Request_bash_code_execution_output_block =
   Schemas_messages.Request_bash_code_execution_output_block
@@ -603,6 +621,7 @@ module Skill_params_type = Schemas_messages_2.Skill_params_type
 module Speed = Schemas_messages.Speed
 module Stop_details = Schemas_messages_3.Stop_details
 module Stop_reason = Schemas_messages_3.Stop_reason
+module Succeeded_result = Schemas_messages_3.Succeeded_result
 module System_input_message = Schemas_messages.System_input_message
 
 module System_input_message_content =

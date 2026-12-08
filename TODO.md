@@ -11,9 +11,6 @@ generator and the runners is in
 
 ## Bindings
 
-- **Batch results**, `Messages.batches_results`, come as a string of
-  JSON lines: decode them into results, and stream them with `download`
-  for large batches.
 - **Type names.** A type that several schemas share is named after the
   first that the generator meets: the tools of `Create_message_params`
   are `Count_message_tokens_params_tools_item.t`, and `Model_info`'s
@@ -33,5 +30,5 @@ generator and the runners is in
 
 ## Checks
 
-- **Live checks of files and batches**: an upload, its download, a small
-  batch and its results.
+- **`checks/live/files_batch_check`** (a file, and a billed batch of two
+  short messages) has not been run against the API yet.
