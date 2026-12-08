@@ -44,6 +44,8 @@ val list :
 
 {b Request:} [GET /v1/deployment_runs?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param limit Maximum results per page. Default 20, maximum 1000.
@@ -77,6 +79,8 @@ val get :
 (** Get Deployment Run.
 
 {b Request:} [GET /v1/deployment_runs/{deployment_run_id}?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param deployment_run_id Unique identifier of the deployment run.
 

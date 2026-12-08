@@ -15,6 +15,15 @@ let profile =
     (* Every request names the API version, which has not changed since
        2023: new features come with anthropic-beta headers instead. *)
     client_headers = [ ("anthropic-version", "2023-06-01") ];
+    (* The beta features an operation requires
+       (x-anthropic-beta-required), sent before those the caller gives in
+       ?anthropic_beta, as Anthropic's SDKs do. *)
+    operation_headers =
+      (fun o ->
+        match Profile.member "x-anthropic-beta-required" o.operation with
+        | Some (`List (_ :: _ as l)) ->
+            [ ("anthropic-beta", String.concat "," (List.filter_map (function `String f -> Some f | _ -> None) l)) ]
+        | _ -> []);
     (* The events of streamed messages (stream: true), which the
        specification describes but no operation returns. *)
     extra_schemas =

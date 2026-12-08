@@ -333,6 +333,8 @@ val list :
 
 {b Request:} [GET /v1/agents?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param limit Maximum results per page. Default 20, maximum 100.
@@ -359,6 +361,8 @@ val create :
 
 {b Request:} [POST /v1/agents?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -375,6 +379,8 @@ val get :
 (** Get Agent.
 
 {b Request:} [GET /v1/agents/{agent_id}?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param agent_id Unique identifier of the agent to retrieve.
 
@@ -397,6 +403,8 @@ val update :
 
 {b Request:} [POST /v1/agents/{agent_id}?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param agent_id Unique identifier of the agent to update.
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
@@ -414,6 +422,8 @@ val archive :
 (** Archive Agent.
 
 {b Request:} [POST /v1/agents/{agent_id}/archive?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param agent_id Unique identifier of the agent to archive.
 
@@ -434,6 +444,8 @@ val list_versions :
 (** List Agent Versions.
 
 {b Request:} [GET /v1/agents/{agent_id}/versions?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param agent_id Agent ID to list versions for.
 

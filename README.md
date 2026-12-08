@@ -138,8 +138,10 @@ let models client =
   Lwt.map (List.map (fun (m : A.Model_info.t) -> m.id)) (Anthropic_lwt.all client (A.Models.list ()))
 ```
 
-Beta features have modules of their own, such as `A.Beta_messages`, whose
-operations take the `anthropic-beta` header as `?anthropic_beta`. The
+Beta features have modules of their own, such as `A.Beta_messages`. An
+operation that works only with a beta feature, such as those of managed
+agents in `A.Beta_sessions`, names it in the `anthropic-beta` header
+itself; `?anthropic_beta` adds others. The
 Admin API, in `A.Organizations` and `A.Beta_organizations`, needs an
 admin key, `sk-ant-admin...`, in `ANTHROPIC_API_KEY`.
 
@@ -202,8 +204,9 @@ The checks:
 
 - `checks/stream/run.sh` sends streamed messages through the three
   runners to a local stand-in for the API, with no key and no network.
-- `checks/live/models_check.exe` asks the API for its models, and counts
-  a message's tokens, which is not billed.
+- `checks/live/models_check.exe` asks the API for its models and for
+  the sessions of managed agents, and counts a message's tokens, none of
+  which is billed.
 - `checks/live/stream_check.exe` streams three short messages, which
   costs a few hundred tokens of Claude Haiku.
 

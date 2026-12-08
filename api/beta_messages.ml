@@ -1124,7 +1124,7 @@ let create ?anthropic_beta ?anthropic_user_profile_id ?anthropic_workspace_id
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-user-profile-id" Stdlib.Fun.id
              anthropic_user_profile_id;
@@ -1149,7 +1149,7 @@ let batches_list ?before_id ?after_id ?limit ?anthropic_beta
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -1176,7 +1176,7 @@ let batches_create ?anthropic_beta ?anthropic_user_profile_id
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-user-profile-id" Stdlib.Fun.id
              anthropic_user_profile_id;
@@ -1200,7 +1200,7 @@ let batches_retrieve ~message_batch_id ?anthropic_beta ?anthropic_workspace_id
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -1220,7 +1220,7 @@ let batches_delete ~message_batch_id ?anthropic_beta ?anthropic_workspace_id ()
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -1241,7 +1241,7 @@ let batches_cancel ~message_batch_id ?anthropic_beta ?anthropic_workspace_id ()
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -1262,7 +1262,7 @@ let batches_results ~message_batch_id ?anthropic_beta ?anthropic_workspace_id ()
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -1277,7 +1277,7 @@ let count_tokens ?anthropic_beta ?anthropic_user_profile_id
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-user-profile-id" Stdlib.Fun.id
              anthropic_user_profile_id;

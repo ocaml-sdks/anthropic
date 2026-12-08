@@ -95,6 +95,8 @@ val list_memories :
 
 {b Request:} [GET /v1/memory_stores/{memory_store_id}/memories?beta=true]
 
+{b Sends:} [anthropic-beta: agent-memory-2026-07-22,managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param memory_store_id The ID of the memory store to list memories from ([memstore_...]).
 
 @param anthropic_beta This endpoint is in beta: requests must send [agent-memory-2026-07-22] or [managed-agents-2026-04-01] in this header.
@@ -133,6 +135,8 @@ val create_memory :
 
 {b Request:} [POST /v1/memory_stores/{memory_store_id}/memories?beta=true]
 
+{b Sends:} [anthropic-beta: agent-memory-2026-07-22,managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param memory_store_id The ID of the memory store to create the memory in ([memstore_...]).
 
 @param anthropic_beta This endpoint is in beta: requests must send [agent-memory-2026-07-22] or [managed-agents-2026-04-01] in this header.
@@ -156,6 +160,8 @@ val get_memory :
 (** Retrieve a Memory.
 
 {b Request:} [GET /v1/memory_stores/{memory_store_id}/memories/{memory_id}?beta=true]
+
+{b Sends:} [anthropic-beta: agent-memory-2026-07-22,managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param memory_store_id The ID of the memory store that holds the memory ([memstore_...]).
 
@@ -184,6 +190,8 @@ val update_memory :
 
 {b Request:} [POST /v1/memory_stores/{memory_store_id}/memories/{memory_id}?beta=true]
 
+{b Sends:} [anthropic-beta: agent-memory-2026-07-22,managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param memory_store_id The ID of the memory store that holds the memory ([memstore_...]).
 
 @param memory_id The ID of the memory to update ([mem_...]).
@@ -209,6 +217,8 @@ val delete_memory :
 (** Delete a Memory.
 
 {b Request:} [DELETE /v1/memory_stores/{memory_store_id}/memories/{memory_id}?beta=true]
+
+{b Sends:} [anthropic-beta: agent-memory-2026-07-22,managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param memory_store_id The ID of the memory store that holds the memory ([memstore_...]).
 
@@ -243,6 +253,8 @@ val list_memory_versions :
 (** List Memory Versions.
 
 {b Request:} [GET /v1/memory_stores/{memory_store_id}/memory_versions?beta=true]
+
+{b Sends:} [anthropic-beta: agent-memory-2026-07-22,managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param memory_store_id The ID of the memory store whose version history to list ([memstore_...]).
 
@@ -290,6 +302,8 @@ val get_memory_version :
 
 {b Request:} [GET /v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}?beta=true]
 
+{b Sends:} [anthropic-beta: agent-memory-2026-07-22,managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param memory_store_id The ID of the memory store that holds the version ([memstore_...]).
 
 @param memory_version_id The ID of the memory version to retrieve ([memver_...]).
@@ -315,6 +329,8 @@ val redact_memory_version :
 
 {b Request:} [POST /v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact?beta=true]
 
+{b Sends:} [anthropic-beta: agent-memory-2026-07-22,managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param memory_store_id The ID of the memory store that holds the version ([memstore_...]).
 
 @param memory_version_id The ID of the memory version to redact ([memver_...]).
@@ -338,6 +354,8 @@ val list :
 (** List Memory Stores.
 
 {b Request:} [GET /v1/memory_stores?beta=true]
+
+{b Sends:} [anthropic-beta: agent-memory-2026-07-22,managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [agent-memory-2026-07-22] or [managed-agents-2026-04-01] in this header.
 
@@ -365,6 +383,8 @@ val create :
 
 {b Request:} [POST /v1/memory_stores?beta=true]
 
+{b Sends:} [anthropic-beta: agent-memory-2026-07-22,managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [agent-memory-2026-07-22] or [managed-agents-2026-04-01] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -380,6 +400,8 @@ val get :
 (** Retrieve a Memory Store.
 
 {b Request:} [GET /v1/memory_stores/{memory_store_id}?beta=true]
+
+{b Sends:} [anthropic-beta: agent-memory-2026-07-22,managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param memory_store_id The ID of the memory store to retrieve ([memstore_...]).
 
@@ -399,6 +421,8 @@ val update :
 (** Update a Memory Store.
 
 {b Request:} [POST /v1/memory_stores/{memory_store_id}?beta=true]
+
+{b Sends:} [anthropic-beta: agent-memory-2026-07-22,managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param memory_store_id The ID of the memory store to update ([memstore_...]).
 
@@ -420,6 +444,8 @@ val delete :
 
 {b Request:} [DELETE /v1/memory_stores/{memory_store_id}?beta=true]
 
+{b Sends:} [anthropic-beta: agent-memory-2026-07-22,managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param memory_store_id The ID of the memory store to delete ([memstore_...]).
 
 Deleting a store also deletes all its memories and memory versions. It can't be undone.
@@ -439,6 +465,8 @@ val archive :
 (** Archive a Memory Store.
 
 {b Request:} [POST /v1/memory_stores/{memory_store_id}/archive?beta=true]
+
+{b Sends:} [anthropic-beta: agent-memory-2026-07-22,managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param memory_store_id The ID of the memory store to archive ([memstore_...]).
 

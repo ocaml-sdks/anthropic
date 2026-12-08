@@ -1,6 +1,6 @@
 ; Checks against the Claude API, with a key in ANTHROPIC_API_KEY, run by
-; hand (doc/checks.md). models_check is not billed; stream_check creates
-; two short messages, which are.
+; hand (README.md, "The checks"). models_check is not billed;
+; stream_check creates three short messages, which are.
 (executables
  (names models_check stream_check)
  (libraries anthropic_api anthropic_lwt jsont jsont.bytesrw openapi-lwt-curl openapi-runtime openapi-runtime.runner lwt lwt.unix))

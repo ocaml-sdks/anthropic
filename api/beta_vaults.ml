@@ -143,8 +143,14 @@ let list ?limit ?page ?include_archived ?anthropic_beta ?anthropic_workspace_id
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
          ])
@@ -169,8 +175,14 @@ let create ?anthropic_beta ?anthropic_workspace_id ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
          ])
@@ -190,8 +202,14 @@ let get ~vault_id ?anthropic_beta ?anthropic_workspace_id () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
          ])
@@ -208,8 +226,14 @@ let update ~vault_id ?anthropic_beta ?anthropic_workspace_id ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
          ])
@@ -229,8 +253,14 @@ let delete ~vault_id ?anthropic_beta ?anthropic_workspace_id () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
          ])
@@ -249,8 +279,14 @@ let archive ~vault_id ?anthropic_beta ?anthropic_workspace_id () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
          ])
@@ -278,8 +314,14 @@ let list_credentials ~vault_id ?limit ?page ?include_archived ?anthropic_beta
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
          ])
@@ -311,8 +353,14 @@ let create_credential ~vault_id ?anthropic_beta ?anthropic_workspace_id ~body ()
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
          ])
@@ -336,8 +384,14 @@ let get_credential ~vault_id ~credential_id ?anthropic_beta
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
          ])
@@ -358,8 +412,14 @@ let update_credential ~vault_id ~credential_id ?anthropic_beta
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
          ])
@@ -383,8 +443,14 @@ let delete_credential ~vault_id ~credential_id ?anthropic_beta
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
          ])
@@ -407,8 +473,14 @@ let archive_credential ~vault_id ~credential_id ?anthropic_beta
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
          ])
@@ -430,8 +502,14 @@ let validate_credential ~vault_id ~credential_id ?anthropic_beta
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
          ])

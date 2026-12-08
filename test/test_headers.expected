@@ -1,0 +1,8 @@
+sessions, required: GET https://api.anthropic.com/v1/sessions?beta=true
+  anthropic-beta: managed-agents-2026-04-01
+sessions, and one more: GET https://api.anthropic.com/v1/sessions?beta=true
+  anthropic-beta: managed-agents-2026-04-01,dreaming-2026-04-21
+models, none required: GET https://api.anthropic.com/v1/models?beta=true
+  anthropic-beta: (none)
+models, two given: GET https://api.anthropic.com/v1/models?beta=true
+  anthropic-beta: a-2026,b-2026

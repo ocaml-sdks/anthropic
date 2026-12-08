@@ -86,7 +86,7 @@ let list ?limit ?page ?include_archived ?anthropic_beta ?anthropic_workspace_id
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -112,7 +112,7 @@ let create ?anthropic_beta ?anthropic_workspace_id ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -134,7 +134,7 @@ let get ~environment_id ?anthropic_beta ?anthropic_workspace_id () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -153,7 +153,7 @@ let update ~environment_id ?anthropic_beta ?anthropic_workspace_id ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -175,7 +175,7 @@ let delete ~environment_id ?anthropic_beta ?anthropic_workspace_id () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -195,7 +195,7 @@ let archive ~environment_id ?anthropic_beta ?anthropic_workspace_id () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -216,7 +216,7 @@ let get_stats ~environment_id ?anthropic_beta ?authorization
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "authorization" Stdlib.Fun.id authorization;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
@@ -245,7 +245,7 @@ let poll_work ~environment_id ?block_ms ?reclaim_older_than_ms ?anthropic_beta
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "Anthropic-Worker-ID" Stdlib.Fun.id
              anthropic_worker_id;
@@ -270,7 +270,7 @@ let acknowledge_work ~environment_id ~work_id ?anthropic_beta ?authorization ()
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "authorization" Stdlib.Fun.id authorization;
          ])
@@ -300,7 +300,7 @@ let record_heartbeat ~environment_id ~work_id ?desired_ttl_seconds
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "authorization" Stdlib.Fun.id authorization;
          ])
@@ -323,7 +323,7 @@ let stop_work ~environment_id ~work_id ?anthropic_beta ?authorization
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "authorization" Stdlib.Fun.id authorization;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
@@ -348,7 +348,7 @@ let get_work ~environment_id ~work_id ?anthropic_beta ?anthropic_workspace_id ()
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -370,7 +370,7 @@ let update_work ~environment_id ~work_id ?anthropic_beta ?anthropic_workspace_id
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -399,7 +399,7 @@ let list_work ~environment_id ?limit ?page ?anthropic_beta ?authorization () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "authorization" Stdlib.Fun.id authorization;
          ])

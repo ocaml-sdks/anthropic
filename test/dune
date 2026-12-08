@@ -1,6 +1,14 @@
-; Offline tests: streamed messages rebuilt from their events
-; (anthropic-api.stream), without the network.
+; Offline tests, without the network: streamed messages rebuilt from
+; their events (anthropic-api.stream), and the anthropic-beta header of
+; beta operations.
 (test
  (name test_stream)
+ (modules test_stream)
  (package anthropic-api)
  (libraries anthropic_api anthropic_stream openapi-runtime openapi-runtime.runner jsont jsont.bytesrw))
+
+(test
+ (name test_headers)
+ (modules test_headers)
+ (package anthropic-api)
+ (libraries anthropic_api openapi-runtime openapi-runtime.runner))

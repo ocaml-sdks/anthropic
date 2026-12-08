@@ -37,6 +37,8 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
 {b Request:} [GET /v1/tunnels?beta=true]
 
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-06-22], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [mcp-tunnels-2026-06-22] in this header.
 
 @param limit Maximum number of tunnels to return per page. Defaults to 20, maximum 1000.
@@ -63,6 +65,8 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
 {b Request:} [POST /v1/tunnels?beta=true]
 
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-06-22], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [mcp-tunnels-2026-06-22] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -82,6 +86,8 @@ The Tunnels API is in research preview. It requires the [anthropic-beta: mcp-tun
 Fetches a tunnel by ID.
 
 {b Request:} [GET /v1/tunnels/{tunnel_id}?beta=true]
+
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-06-22], followed by the values of [anthropic_beta].
 
 @param tunnel_id ID of the tunnel ([tnl_...]).
 
@@ -105,6 +111,8 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
 {b Request:} [POST /v1/tunnels/{tunnel_id}/archive?beta=true]
 
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-06-22], followed by the values of [anthropic_beta].
+
 @param tunnel_id ID of the tunnel ([tnl_...]).
 
 @param anthropic_beta This endpoint is in beta: requests must send [mcp-tunnels-2026-06-22] in this header.
@@ -126,6 +134,8 @@ The Tunnels API is in research preview. It requires the [anthropic-beta: mcp-tun
 Reveals a tunnel's connector token. The value is fetched live on each call; Anthropic does not store it. Repeated calls return the same value until the token is rotated. Exposed as POST so the token does not appear in intermediary access logs.
 
 {b Request:} [POST /v1/tunnels/{tunnel_id}/reveal_token?beta=true]
+
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-06-22], followed by the values of [anthropic_beta].
 
 @param tunnel_id ID of the tunnel ([tnl_...]).
 
@@ -149,6 +159,8 @@ The Tunnels API is in research preview. It requires the [anthropic-beta: mcp-tun
 Rotates a tunnel's connector token. Rotation invalidates the current token for new connections and returns a fresh value; established connections are not severed. A connector restarted after rotation must use the new value.
 
 {b Request:} [POST /v1/tunnels/{tunnel_id}/rotate_token?beta=true]
+
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-06-22], followed by the values of [anthropic_beta].
 
 @param tunnel_id ID of the tunnel ([tnl_...]).
 
@@ -174,6 +186,8 @@ The Tunnels API is in research preview. It requires the [anthropic-beta: mcp-tun
 Lists the certificates registered on a tunnel. Archived certificates are excluded unless include_archived is set.
 
 {b Request:} [GET /v1/tunnels/{tunnel_id}/certificates?beta=true]
+
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-06-22], followed by the values of [anthropic_beta].
 
 @param tunnel_id ID of the tunnel ([tnl_...]).
 
@@ -204,6 +218,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
 
 {b Request:} [POST /v1/tunnels/{tunnel_id}/certificates?beta=true]
 
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-06-22], followed by the values of [anthropic_beta].
+
 @param tunnel_id ID of the tunnel ([tnl_...]).
 
 @param anthropic_beta This endpoint is in beta: requests must send [mcp-tunnels-2026-06-22] in this header.
@@ -226,6 +242,8 @@ The Tunnels API is in research preview. It requires the [anthropic-beta: mcp-tun
 Fetches a tunnel certificate by ID.
 
 {b Request:} [GET /v1/tunnels/{tunnel_id}/certificates/{certificate_id}?beta=true]
+
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-06-22], followed by the values of [anthropic_beta].
 
 @param tunnel_id ID of the tunnel ([tnl_...]).
 
@@ -251,6 +269,8 @@ The Tunnels API is in research preview. It requires the [anthropic-beta: mcp-tun
 Archives a tunnel certificate, removing it from the set Anthropic trusts for the tunnel. The certificate record is retained. Archiving the last non-archived certificate is permitted; the tunnel rejects MCP traffic until a new certificate is added.
 
 {b Request:} [POST /v1/tunnels/{tunnel_id}/certificates/{certificate_id}/archive?beta=true]
+
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-06-22], followed by the values of [anthropic_beta].
 
 @param tunnel_id ID of the tunnel ([tnl_...]).
 

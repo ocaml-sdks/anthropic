@@ -7,7 +7,9 @@ First release, with openapi-gen 0.1.0.
   API's `Organizations`, and their beta versions, including those of
   managed agents on Amazon Bedrock), with a type and a jsont codec for
   each of their schemas, generated from the specification that
-  Anthropic's Python SDK ships.
+  Anthropic's Python SDK ships. The 193 operations that need a beta
+  feature, such as those of managed agents, send it in `anthropic-beta`,
+  before the features given in `?anthropic_beta`.
 - `anthropic-api.stream`: a streamed message's events, typed, and the
   message they build, as Anthropic's TypeScript SDK builds it: text and
   thinking piece by piece, a tool's input once its block ends, the

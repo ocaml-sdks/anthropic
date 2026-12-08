@@ -292,6 +292,8 @@ val list :
 
 {b Request:} [GET /v1/agents?beta=true&bedrock=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param limit Maximum results per page. Default 20, maximum 100.
@@ -313,6 +315,8 @@ val create :
 
 {b Request:} [POST /v1/agents?beta=true&bedrock=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header. *)
 
 val get :
@@ -324,6 +328,8 @@ val get :
 (** Get Agent.
 
 {b Request:} [GET /v1/agents/{agent_id}?beta=true&bedrock=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param agent_id Unique identifier of the agent to retrieve.
 
@@ -341,6 +347,8 @@ val update :
 
 {b Request:} [POST /v1/agents/{agent_id}?beta=true&bedrock=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param agent_id Unique identifier of the agent to update.
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header. *)
@@ -353,6 +361,8 @@ val archive :
 (** Archive Agent.
 
 {b Request:} [POST /v1/agents/{agent_id}/archive?beta=true&bedrock=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param agent_id Unique identifier of the agent to archive.
 
@@ -369,6 +379,8 @@ val list_versions :
 (** List Agent Versions.
 
 {b Request:} [GET /v1/agents/{agent_id}/versions?beta=true&bedrock=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param agent_id Agent ID to list versions for.
 

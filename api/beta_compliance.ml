@@ -711,7 +711,7 @@ let list_review_cases ?status ?created_at_gte ?created_at_gt ?created_at_lte
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
          ])
     ~paging:
@@ -740,7 +740,7 @@ let get_review_case ~case_id ?anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
          ])
     ~response:(Openapi_runtime.Json Beta_compliance_review_case.jsont) ()
@@ -770,7 +770,7 @@ let list_review_notices ?case_id ?created_at_gte ?created_at_gt ?created_at_lte
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
          ])
     ~paging:
@@ -800,7 +800,7 @@ let respond_to_review_case ~case_id ?anthropic_beta ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
          ])
     ~body:
@@ -820,7 +820,7 @@ let get_review_item ~item_id ?anthropic_beta ?anthropic_user_profile_id () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-user-profile-id" Stdlib.Fun.id
              anthropic_user_profile_id;

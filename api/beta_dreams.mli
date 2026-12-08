@@ -54,6 +54,8 @@ See the {{:https://platform.claude.com/docs/en/managed-agents/dreams#list-dreams
 
 {b Request:} [GET /v1/dreams?beta=true]
 
+{b Sends:} [anthropic-beta: dreaming-2026-04-21], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [dreaming-2026-04-21] in this header.
 
 @param limit The maximum number of dreams to return, from 1 to 100. Defaults to 20.
@@ -92,6 +94,8 @@ See the {{:https://platform.claude.com/docs/en/managed-agents/dreams#create-a-dr
 
 {b Request:} [POST /v1/dreams?beta=true]
 
+{b Sends:} [anthropic-beta: dreaming-2026-04-21], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [dreaming-2026-04-21] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -113,6 +117,8 @@ Archived dreams are returned too.
 See the {{:https://platform.claude.com/docs/en/managed-agents/dreams#track-progress} Dreams guide} for how to poll a dream and what each status means.
 
 {b Request:} [GET /v1/dreams/{dream_id}?beta=true]
+
+{b Sends:} [anthropic-beta: dreaming-2026-04-21], followed by the values of [anthropic_beta].
 
 @param dream_id The ID of the dream to get ([drm_...]).
 
@@ -138,6 +144,8 @@ See the {{:https://platform.claude.com/docs/en/managed-agents/dreams#cancel-a-dr
 
 {b Request:} [POST /v1/dreams/{dream_id}/cancel?beta=true]
 
+{b Sends:} [anthropic-beta: dreaming-2026-04-21], followed by the values of [anthropic_beta].
+
 @param dream_id The ID of the dream to cancel ([drm_...]).
 
 @param anthropic_beta This endpoint is in beta: requests must send [dreaming-2026-04-21] in this header.
@@ -161,6 +169,8 @@ Archiving a [pending] or [running] dream returns a 400 error, so cancel it first
 See the {{:https://platform.claude.com/docs/en/managed-agents/dreams#archive-a-dream} Dreams guide} to learn more about archiving dreams.
 
 {b Request:} [POST /v1/dreams/{dream_id}/archive?beta=true]
+
+{b Sends:} [anthropic-beta: dreaming-2026-04-21], followed by the values of [anthropic_beta].
 
 @param dream_id The ID of the dream to archive ([drm_...]).
 

@@ -363,6 +363,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
 
 {b Request:} [GET /v1/user_profiles/{user_profile_id}/providers/google/data_controls?beta=true]
 
+{b Sends:} [anthropic-beta: google-managed-data-controls-2026-09-01], followed by the values of [anthropic_beta].
+
 @param user_profile_id The ID of the user profile whose Google-managed data controls to retrieve ([uprof_...]).
 
 @param anthropic_beta This endpoint is in beta: requests must send [google-managed-data-controls-2026-09-01] in this header.
@@ -383,6 +385,8 @@ val update_google_managed_data_controls :
 Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
 
 {b Request:} [POST /v1/user_profiles/{user_profile_id}/providers/google/data_controls?beta=true]
+
+{b Sends:} [anthropic-beta: google-managed-data-controls-2026-09-01], followed by the values of [anthropic_beta].
 
 @param user_profile_id The ID of the user profile whose Google-managed data controls to update ([uprof_...]).
 
@@ -405,6 +409,8 @@ val list_eligibility_lists :
 List the versions of the eligibility list that [policy] names, newest first. To learn whether the newest version has changed from the one you hold, send [limit=1] and compare the [id]. Only platforms that Anthropic has approved for this can call it.
 
 {b Request:} [GET /v1/user_profiles/eligibility_lists?beta=true]
+
+{b Sends:} [anthropic-beta: platform-efs-attestation-2026-11-05], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [platform-efs-attestation-2026-11-05] in this header.
 
@@ -432,6 +438,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
 {b Request:} [GET /v1/user_profiles/eligibility_lists/{eligibility_list_id}?beta=true]
 
+{b Sends:} [anthropic-beta: platform-efs-attestation-2026-11-05], followed by the values of [anthropic_beta].
+
 @param eligibility_list_id The ID of the version to read ([elst_...]).
 
 @param anthropic_beta This endpoint is in beta: requests must send [platform-efs-attestation-2026-11-05] in this header.
@@ -451,6 +459,8 @@ val download_eligibility_list :
 Download the file of one version of an eligibility list. Compare the copy's length and SHA-256 with the version's [file.size_bytes] and [file.sha256], and download again if either differs. Only platforms that Anthropic has approved for this can call it.
 
 {b Request:} [GET /v1/user_profiles/eligibility_lists/{eligibility_list_id}/content?beta=true]
+
+{b Sends:} [anthropic-beta: platform-efs-attestation-2026-11-05], followed by the values of [anthropic_beta].
 
 @param eligibility_list_id The ID of the version whose file to download ([elst_...]).
 

@@ -799,6 +799,8 @@ val list :
 
 {b Request:} [GET /v1/sessions?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param limit Maximum number of results to return.
@@ -841,6 +843,8 @@ val create :
 
 {b Request:} [POST /v1/sessions?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -856,6 +860,8 @@ val get :
 (** Get Session.
 
 {b Request:} [GET /v1/sessions/{session_id}?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
@@ -874,6 +880,8 @@ val update :
 
 {b Request:} [POST /v1/sessions/{session_id}?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -889,6 +897,8 @@ val delete :
 (** Delete Session.
 
 {b Request:} [DELETE /v1/sessions/{session_id}?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
@@ -913,6 +923,8 @@ val list_events :
 (** List Events.
 
 {b Request:} [GET /v1/sessions/{session_id}/events?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
@@ -945,6 +957,8 @@ val send_events :
 
 {b Request:} [POST /v1/sessions/{session_id}/events?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -961,6 +975,8 @@ val stream_events :
 (** Stream Events.
 
 {b Request:} [GET /v1/sessions/{session_id}/events/stream?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
@@ -980,6 +996,8 @@ val archive :
 
 {b Request:} [POST /v1/sessions/{session_id}/archive?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -998,6 +1016,8 @@ val list_threads :
 (** List Session Threads.
 
 {b Request:} [GET /v1/sessions/{session_id}/threads?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
@@ -1024,6 +1044,8 @@ val get_thread :
 
 {b Request:} [GET /v1/sessions/{session_id}/threads/{thread_id}?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -1043,6 +1065,8 @@ val list_thread_events :
 
 {b Request:} [GET /v1/sessions/{session_id}/threads/{thread_id}/events?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -1060,6 +1084,8 @@ val stream_thread_events :
 (** Stream Session Thread Events.
 
 {b Request:} [GET /v1/sessions/{session_id}/threads/{thread_id}/stream?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
@@ -1080,6 +1106,8 @@ val archive_thread :
 
 {b Request:} [POST /v1/sessions/{session_id}/threads/{thread_id}/archive?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -1097,6 +1125,8 @@ val list_resources :
 (** List Session Resources.
 
 {b Request:} [GET /v1/sessions/{session_id}/resources?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
@@ -1119,6 +1149,8 @@ val add_resource :
 
 {b Request:} [POST /v1/sessions/{session_id}/resources?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -1135,6 +1167,8 @@ val get_resource :
 (** Get Session Resource.
 
 {b Request:} [GET /v1/sessions/{session_id}/resources/{resource_id}?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
@@ -1154,6 +1188,8 @@ val update_resource :
 
 {b Request:} [POST /v1/sessions/{session_id}/resources/{resource_id}?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -1170,6 +1206,8 @@ val delete_resource :
 (** Delete Session Resource.
 
 {b Request:} [DELETE /v1/sessions/{session_id}/resources/{resource_id}?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 

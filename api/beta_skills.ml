@@ -53,7 +53,7 @@ let list ?page ?limit ?source ?anthropic_beta ?anthropic_workspace_id () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -79,7 +79,7 @@ let create ?anthropic_beta ?anthropic_workspace_id ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -98,7 +98,7 @@ let get ~skill_id ?anthropic_beta ?anthropic_workspace_id () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -116,7 +116,7 @@ let delete ~skill_id ?anthropic_beta ?anthropic_workspace_id () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -143,7 +143,7 @@ let list_versions ~skill_id ?page ?limit ?anthropic_beta ?anthropic_workspace_id
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -175,7 +175,7 @@ let create_version ~skill_id ?anthropic_beta ?anthropic_workspace_id ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -197,7 +197,7 @@ let get_version ~skill_id ~version ?anthropic_beta ?anthropic_workspace_id () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -219,7 +219,7 @@ let delete_version ~skill_id ~version ?anthropic_beta ?anthropic_workspace_id ()
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;
@@ -242,7 +242,7 @@ let download_version_content ~skill_id ~version ?anthropic_beta
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
              anthropic_beta;
            Openapi_runtime.Query.opt "anthropic-workspace-id" Stdlib.Fun.id
              anthropic_workspace_id;

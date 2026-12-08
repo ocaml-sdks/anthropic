@@ -783,8 +783,14 @@ let list ?limit ?page ?include_archived ?created_at_gte ?created_at_gt
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
          ])
     ~paging:
       {
@@ -807,8 +813,14 @@ let create ?anthropic_beta ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
          ])
     ~body:
       (Openapi_runtime.Json_body
@@ -828,8 +840,14 @@ let get ~session_id ?anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
          ])
     ~response:(Openapi_runtime.Json Beta_managed_agents_bedrock_session.jsont)
     ()
@@ -846,8 +864,14 @@ let update ~session_id ?anthropic_beta ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
          ])
     ~body:
       (Openapi_runtime.Json_body
@@ -867,8 +891,14 @@ let delete ~session_id ?anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
          ])
     ~response:(Openapi_runtime.Json Beta_managed_agents_deleted_session.jsont)
     ()
@@ -905,8 +935,14 @@ let list_events ~session_id ?limit ?page ?order ?types ?created_at_gte
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
          ])
     ~paging:
       {
@@ -935,8 +971,14 @@ let send_events ~session_id ?anthropic_beta ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
          ])
     ~body:
       (Openapi_runtime.Json_body
@@ -965,8 +1007,14 @@ let stream_events ~session_id ?event_deltas ?anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
          ])
     ~response:
       (Openapi_runtime.Json
@@ -986,8 +1034,14 @@ let archive ~session_id ?anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
          ])
     ~response:(Openapi_runtime.Json Beta_managed_agents_bedrock_session.jsont)
     ()
@@ -1011,8 +1065,14 @@ let list_threads ~session_id ?limit ?page ?anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
          ])
     ~paging:
       {
@@ -1042,8 +1102,14 @@ let get_thread ~session_id ~thread_id ?anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
          ])
     ~response:
       (Openapi_runtime.Json Beta_managed_agents_bedrock_session_thread.jsont) ()
@@ -1069,8 +1135,14 @@ let list_thread_events ~session_id ~thread_id ?limit ?page ?anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
          ])
     ~paging:
       {
@@ -1108,8 +1180,14 @@ let stream_thread_events ~session_id ~thread_id ?event_deltas ?anthropic_beta ()
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
          ])
     ~response:
       (Openapi_runtime.Json
@@ -1131,8 +1209,14 @@ let archive_thread ~session_id ~thread_id ?anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt_list "anthropic-beta" Stdlib.Fun.id
-             anthropic_beta;
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("managed-agents-2026-04-01"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
          ])
     ~response:
       (Openapi_runtime.Json Beta_managed_agents_bedrock_session_thread.jsont) ()

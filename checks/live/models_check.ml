@@ -1,7 +1,8 @@
 (* models_check: what the Claude API answers without billing anything:
    the models, two at a time (the pages of after_id), one model, the beta
-   list, an unknown model's error, and the tokens that a message would
-   count. *)
+   list, an unknown model's error, the managed agents' sessions (whose
+   operations send the beta header they require), and the tokens that a
+   message would count. *)
 
 module A = Anthropic_api
 
@@ -48,6 +49,11 @@ let main =
     step "an unknown model" (fun () ->
         let* _ = Anthropic_lwt.run client (A.Models.get ~model_id:"no-such-model" ()) in
         Lwt.return "found?!")
+  in
+  let* () =
+    step "sessions (managed agents)" (fun () ->
+        let* p = Anthropic_lwt.run client (A.Beta_sessions.list ~limit:2 ()) in
+        Lwt.return (Printf.sprintf "%d on the first page" (List.length p.items)))
   in
   step "count_tokens" (fun () ->
       let* all = Anthropic_lwt.all client (A.Models.list ()) in

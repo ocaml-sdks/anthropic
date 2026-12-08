@@ -1832,6 +1832,8 @@ See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api} 
 
 {b Request:} [GET /v1/organizations/telemetry_destinations?beta=true]
 
+{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [telemetry-destinations-2026-08-11] in this header.
 
 @param limit Number of destinations to return per page, between 1 and 1,000. Defaults to 20.
@@ -1857,6 +1859,8 @@ See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#a
 
 {b Request:} [POST /v1/organizations/telemetry_destinations?beta=true]
 
+{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [telemetry-destinations-2026-08-11] in this header. *)
 
 val get_telemetry_destination :
@@ -1871,6 +1875,8 @@ Read a destination's configuration, state, and most recent delivery results.
 See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health} OpenTelemetry export guide} to learn how the API delivers spans and when it disables a destination.
 
 {b Request:} [GET /v1/organizations/telemetry_destinations/{destination_id}?beta=true]
+
+{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
 
 @param destination_id ID of the destination ([tdst_...]).
 
@@ -1894,6 +1900,8 @@ See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#d
 
 {b Request:} [POST /v1/organizations/telemetry_destinations/{destination_id}?beta=true]
 
+{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
+
 @param destination_id ID of the destination ([tdst_...]).
 
 @param anthropic_beta This endpoint is in beta: requests must send [telemetry-destinations-2026-08-11] in this header. *)
@@ -1912,6 +1920,8 @@ The API stops sending spans to the destination. The spans of the workspaces it c
 See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health} OpenTelemetry export guide} to learn more about managing a destination.
 
 {b Request:} [DELETE /v1/organizations/telemetry_destinations/{destination_id}?beta=true]
+
+{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
 
 @param destination_id ID of the destination ([tdst_...]).
 
@@ -1933,6 +1943,8 @@ A destination whose [workspaces.type] is [all] doesn't have a list, so its page 
 See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination} OpenTelemetry export guide} to learn more about choosing the workspaces of a destination.
 
 {b Request:} [GET /v1/organizations/telemetry_destinations/{destination_id}/workspaces?beta=true]
+
+{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
 
 @param destination_id ID of the destination ([tdst_...]).
 
@@ -1960,6 +1972,8 @@ See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#c
 
 {b Request:} [POST /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}?beta=true]
 
+{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
+
 @param destination_id ID of the destination ([tdst_...]).
 
 @param workspace_id ID of the workspace to add ([wrkspc_...]).
@@ -1984,6 +1998,8 @@ See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#c
 
 {b Request:} [DELETE /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}?beta=true]
 
+{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
+
 @param destination_id ID of the destination ([tdst_...]).
 
 @param workspace_id ID of the workspace to remove ([wrkspc_...]).
@@ -2000,6 +2016,8 @@ val test_telemetry_destination :
 Send one test span, named [anthropic.test], to the destination with its registered headers, once and without retries, and report the destination's answer. The response is 200 whether or not the destination answered with a 2xx status: its [result] has the type [success], or the type [failure] and the reason in [error]. The destination's configuration, [state] and [delivery_health] do not change. A disabled destination can be tested too. Wait 10 seconds between tests of one destination; a request that comes sooner may be answered with status 429.
 
 {b Request:} [POST /v1/organizations/telemetry_destinations/{destination_id}/test?beta=true]
+
+{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
 
 @param destination_id ID of the destination to test (starts with [tdst_]).
 
@@ -2019,6 +2037,8 @@ val list_slack_channels :
 List the set-up Slack channels of one Slack workspace, newest first by [created_at]. A channel that is not set up is not listed: Slack holds the full list of a workspace's channels. Pass [slack_channel_id] as well to look one channel up by its Slack identifiers: [data] then holds that channel, or is empty when it is not set up, and [limit] and [page] are ignored. A workspace that the organization owns only through a Slack Enterprise Grid returns 404 until it is set up. With [include_inherited=true] each channel's [settings] holds what applies in it, and the request fails with 503 rather than resolve against a settings level that could not be read. A [page] cursor resumes only a request with the same [include_inherited].
 
 {b Request:} [GET /v1/organizations/claude_tag/slack_channels?beta=true]
+
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [experimental-claude-tag-2026-10-21] in this header.
 
@@ -2043,6 +2063,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
 
 {b Request:} [POST /v1/organizations/claude_tag/slack_channels?beta=true]
 
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [experimental-claude-tag-2026-10-21] in this header. *)
 
 val get_slack_channel :
@@ -2056,6 +2078,8 @@ val get_slack_channel :
 Get one Slack channel and its settings. By default [settings] holds what the channel itself stores: a setting that is null there is not set on the channel and is inherited. With [include_inherited=true], [settings] holds what applies in the channel once the settings levels above it are taken into account, and the request fails with 503 rather than resolve against a settings level that could not be read. Either way [sources] names the settings level each value comes from, so a caller tells the channel's own value from an inherited one by its source, not by whether it is null.
 
 {b Request:} [GET /v1/organizations/claude_tag/slack_channels/{id}?beta=true]
+
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
 
 @param id The channel's identifier, starting with [slch_].
 
@@ -2075,6 +2099,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
 
 {b Request:} [POST /v1/organizations/claude_tag/slack_channels/{id}?beta=true]
 
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
+
 @param id The channel's identifier, starting with [slch_].
 
 @param anthropic_beta This endpoint is in beta: requests must send [experimental-claude-tag-2026-10-21] in this header. *)
@@ -2089,6 +2115,8 @@ val delete_slack_channel :
 Remove a Slack channel from Claude Tag. This deletes the channel's stored settings and its Bundle Targets at once, and then, in the background, the channel's sessions and their transcripts, its memory, its routines and the artifacts published from it. None of it can be restored. The channel in Slack and its messages are unchanged. The request is refused with 400 and [error.details.error_code] [slack_channel_enabled] while [enabled] resolves to [true] for the channel, as a read with [include_inherited=true] returns it: set [enabled] to [false] on the channel first. This guards against removing a channel in use by mistake; it is not a way to keep Claude out, because the removal deletes the channel's own [enabled: false] with its other settings, after which the channel inherits again and Claude's next use of it can set it up anew with a new identifier. The identifier returns 404 as soon as the request returns, so a repeated removal returns 404. A group direct message returns 400, and so does a channel that holds configuration this API does not manage.
 
 {b Request:} [DELETE /v1/organizations/claude_tag/slack_channels/{id}?beta=true]
+
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
 
 @param id The channel's identifier, starting with [slch_].
 
@@ -2107,6 +2135,8 @@ val list_slack_workspaces :
 List the set-up Slack workspaces the organization owns, newest first by [created_at]. Pass [slack_workspace_id] to look one workspace up by its Slack identifier: [data] then holds that workspace, or is empty when it is not set up. A workspace of a Slack Enterprise Grid the organization has connected returns 404 until it is set up. With [include_inherited=true] each workspace's [settings] holds what applies in it, and the request fails with 503 rather than resolve against a settings level that could not be read. A [page] cursor resumes only a request with the same [include_inherited].
 
 {b Request:} [GET /v1/organizations/claude_tag/slack_workspaces?beta=true]
+
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [experimental-claude-tag-2026-10-21] in this header.
 
@@ -2130,6 +2160,8 @@ Get one Slack workspace and its settings. By default [settings] holds what the w
 
 {b Request:} [GET /v1/organizations/claude_tag/slack_workspaces/{id}?beta=true]
 
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
+
 @param id The workspace's identifier, starting with [slws_].
 
 @param anthropic_beta This endpoint is in beta: requests must send [experimental-claude-tag-2026-10-21] in this header.
@@ -2148,6 +2180,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
 
 {b Request:} [POST /v1/organizations/claude_tag/slack_workspaces/{id}?beta=true]
 
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
+
 @param id The workspace's identifier, starting with [slws_].
 
 @param anthropic_beta This endpoint is in beta: requests must send [experimental-claude-tag-2026-10-21] in this header. *)
@@ -2163,6 +2197,8 @@ val list_bundles :
 List the organization's Bundles, newest first by [created_at]. A Bundle that Claude Tag manages for itself is not listed.
 
 {b Request:} [GET /v1/organizations/claude_tag/bundles?beta=true]
+
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [experimental-claude-tag-2026-10-21] in this header.
 
@@ -2181,6 +2217,8 @@ Get one Bundle. What the Bundle grants (connectors, repositories and credentials
 
 {b Request:} [GET /v1/organizations/claude_tag/bundles/{bundle_id}?beta=true]
 
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
+
 @param bundle_id The Bundle's identifier, starting with [capp_].
 
 @param anthropic_beta This endpoint is in beta: requests must send [experimental-claude-tag-2026-10-21] in this header. *)
@@ -2196,6 +2234,8 @@ val update_bundle :
 Change a Bundle's instructions. The update is partial: a field left out is unchanged, and [instructions] sent as null or as an empty string clears them. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
 
 {b Request:} [POST /v1/organizations/claude_tag/bundles/{bundle_id}?beta=true]
+
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
 
 @param bundle_id The Bundle's identifier, starting with [capp_].
 
@@ -2213,6 +2253,8 @@ val list_bundle_targets :
 List the Slack channels and Slack workspaces a Bundle is attached to, newest first by [created_at]. Only channels and workspaces the organization owns are listed; a Bundle that is attached to anything else has no Bundle Target for it.
 
 {b Request:} [GET /v1/organizations/claude_tag/bundles/{bundle_id}/targets?beta=true]
+
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
 
 @param bundle_id The Bundle's identifier, starting with [capp_].
 
@@ -2234,6 +2276,8 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
 
 {b Request:} [POST /v1/organizations/claude_tag/bundles/{bundle_id}/targets?beta=true]
 
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
+
 @param bundle_id The Bundle's identifier, starting with [capp_].
 
 @param anthropic_beta This endpoint is in beta: requests must send [experimental-claude-tag-2026-10-21] in this header. *)
@@ -2249,6 +2293,8 @@ val get_bundle_target :
 Get one Bundle Target. Returns 404 when [target_id] is the identifier of another Bundle's Bundle Target, or the Bundle Target was detached.
 
 {b Request:} [GET /v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}?beta=true]
+
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
 
 @param bundle_id The Bundle's identifier, starting with [capp_].
 
@@ -2267,6 +2313,8 @@ val delete_bundle_target :
 Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach returns 404.
 
 {b Request:} [DELETE /v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}?beta=true]
+
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
 
 @param bundle_id The Bundle's identifier, starting with [capp_].
 
@@ -2413,6 +2461,8 @@ You cannot sign out the organization's primary owner or the person your API key 
 Every request must include the beta header [anthropic-beta: admin-user-sign-out-2026-10-08]. A request without it returns [400]. Sign-out is in beta for Claude Enterprise organizations. In an organization where it is not enabled, a request returns [400] with [error_code] [organization_not_enrolled_in_beta]. In a Claude Enterprise organization, an API key needs the [write:members] scope; a key without it gets [403].
 
 {b Request:} [POST /v1/organizations/users/{user_id}/sign_out?beta=true]
+
+{b Sends:} [anthropic-beta: admin-user-sign-out-2026-10-08], followed by the values of [anthropic_beta].
 
 @param user_id ID of the User.
 
@@ -2827,6 +2877,8 @@ Your organization must have proved that it owns the project.
 
 {b Request:} [GET /v1/organizations/providers/google/projects/{project_number}/data_controls?beta=true]
 
+{b Sends:} [anthropic-beta: google-managed-data-controls-2026-09-01], followed by the values of [anthropic_beta].
+
 @param project_number The Google Cloud project's number, such as [123456789012], not its project ID.
 
 @param anthropic_beta This endpoint is in beta: requests must send [google-managed-data-controls-2026-09-01] in this header. *)
@@ -2846,6 +2898,8 @@ Your organization must have proved that it owns the project. Only one organizati
 {b Requires a credential that identifies a user or a service account}: an OAuth access token with the [org:admin] scope, or an organization-scoped API key that belongs to a user or service account whose organization role can update these controls. The [admin], [owner] and [primary_owner] roles can. An Admin API key gets a [403] error.
 
 {b Request:} [POST /v1/organizations/providers/google/projects/{project_number}/data_controls?beta=true]
+
+{b Sends:} [anthropic-beta: google-managed-data-controls-2026-09-01], followed by the values of [anthropic_beta].
 
 @param project_number The Google Cloud project's number, such as [123456789012], not its project ID.
 
@@ -2895,6 +2949,8 @@ List the organization's External Storage, newest first.
 
 {b Request:} [GET /v1/organizations/external_storage?beta=true]
 
+{b Sends:} [anthropic-beta: efs-2026-10-01], followed by the values of [anthropic_beta].
+
 @param limit Number of results per page.
 
 @param page Opaque cursor from a previous response's [next_page].
@@ -2914,6 +2970,8 @@ Register a bucket in the organization's own cloud account. It is saved as [pendi
 
 {b Request:} [POST /v1/organizations/external_storage?beta=true]
 
+{b Sends:} [anthropic-beta: efs-2026-10-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [efs-2026-10-01] in this header. *)
 
 val get_external_storage :
@@ -2926,6 +2984,8 @@ val get_external_storage :
 Get one External Storage in the organization.
 
 {b Request:} [GET /v1/organizations/external_storage/{external_storage_id}?beta=true]
+
+{b Sends:} [anthropic-beta: efs-2026-10-01], followed by the values of [anthropic_beta].
 
 @param external_storage_id The External Storage ID, which starts with [estrg_]. Through Claude Platform on AWS, storage whose [provider_config.type] is [aws] has its bucket ARN as its ID instead: [arn:<partition>:s3:::<bucket_name>], where [<partition>] is the partition of the bucket's region.
 
@@ -2943,6 +3003,8 @@ Rename External Storage or clear its name, in any status.
 
 {b Request:} [POST /v1/organizations/external_storage/{external_storage_id}?beta=true]
 
+{b Sends:} [anthropic-beta: efs-2026-10-01], followed by the values of [anthropic_beta].
+
 @param external_storage_id The External Storage ID, which starts with [estrg_]. Through Claude Platform on AWS, storage whose [provider_config.type] is [aws] has its bucket ARN as its ID instead: [arn:<partition>:s3:::<bucket_name>], where [<partition>] is the partition of the bucket's region.
 
 @param anthropic_beta This endpoint is in beta: requests must send [efs-2026-10-01] in this header. *)
@@ -2958,6 +3020,8 @@ Delete External Storage. Storage that is pending configuration, available, or ac
 
 {b Request:} [DELETE /v1/organizations/external_storage/{external_storage_id}?beta=true]
 
+{b Sends:} [anthropic-beta: efs-2026-10-01], followed by the values of [anthropic_beta].
+
 @param external_storage_id The External Storage ID, which starts with [estrg_]. Through Claude Platform on AWS, storage whose [provider_config.type] is [aws] has its bucket ARN as its ID instead: [arn:<partition>:s3:::<bucket_name>], where [<partition>] is the partition of the bucket's region.
 
 @param anthropic_beta This endpoint is in beta: requests must send [efs-2026-10-01] in this header. *)
@@ -2972,6 +3036,8 @@ val activate_external_storage :
 Verify pending External Storage and make it available. Storage that is already available, active or draining comes back unchanged, without any check.
 
 {b Request:} [POST /v1/organizations/external_storage/{external_storage_id}/activate?beta=true]
+
+{b Sends:} [anthropic-beta: efs-2026-10-01], followed by the values of [anthropic_beta].
 
 @param external_storage_id The External Storage ID, which starts with [estrg_]. Through Claude Platform on AWS, storage whose [provider_config.type] is [aws] has its bucket ARN as its ID instead: [arn:<partition>:s3:::<bucket_name>], where [<partition>] is the partition of the bucket's region.
 
@@ -3092,6 +3158,8 @@ List the organization's spend limits.
 A Claude Console organization's limits, including any read-only [usage_tier] limit, come newest first. Listing them is in an early access preview. To request access, contact your Anthropic account team. A Claude Enterprise organization's limits are grouped by scope type, in the order [organization], [seat_tier], [rbac_group], [organization_service], [user]; within a type they come in a fixed order that is not creation order.
 
 {b Request:} [GET /v1/organizations/spend_limits?beta=true]
+
+{b Sends:} [anthropic-beta: spend-limit-reads-2026-09-26], followed by the values of [anthropic_beta].
 
 @param scope_type Return only limits with these scope types. Omit for all. A scope type that doesn't apply to the organization gets a 400 error.
 
@@ -3773,6 +3841,8 @@ Results span the caller's organization, ordered by creation time (newest first).
 
 {b Request:} [GET /v1/organizations/tunnels?beta=true]
 
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-05-19], followed by the values of [anthropic_beta].
+
 @deprecated
 
 @param page Opaque pagination cursor from a previous response's [next_page]. Omit to fetch the first page.
@@ -3798,6 +3868,8 @@ Retrieve a single tunnel in the caller's organization by ID.
 
 {b Request:} [GET /v1/organizations/tunnels/{tunnel_id}?beta=true]
 
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-05-19], followed by the values of [anthropic_beta].
+
 @deprecated
 
 @param tunnel_id ID of the Tunnel.
@@ -3818,6 +3890,8 @@ Archive a tunnel. Archival is irreversible.
 Every non-archived certificate on the tunnel is archived in the same operation, the hostname is retired and never re-allocated, and the tunnel token is invalidated. Retrying against an already-archived tunnel returns the existing record unchanged.
 
 {b Request:} [POST /v1/organizations/tunnels/{tunnel_id}/archive?beta=true]
+
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-05-19], followed by the values of [anthropic_beta].
 
 @deprecated
 
@@ -3840,6 +3914,8 @@ The value is fetched live on each call; Anthropic does not store it. Repeated ca
 
 {b Request:} [POST /v1/organizations/tunnels/{tunnel_id}/reveal_token?beta=true]
 
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-05-19], followed by the values of [anthropic_beta].
+
 @deprecated
 
 @param tunnel_id ID of the Tunnel.
@@ -3861,6 +3937,8 @@ Invalidate the tunnel's current token for new connections and return a fresh val
 Established connections are not severed by rotation; a connector restarted after rotation must use the new value. An optional [reason] is captured for operational context.
 
 {b Request:} [POST /v1/organizations/tunnels/{tunnel_id}/rotate_token?beta=true]
+
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-05-19], followed by the values of [anthropic_beta].
 
 @deprecated
 
@@ -3885,6 +3963,8 @@ List the certificates registered on a tunnel.
 Archived certificates are excluded unless [include_archived] is set.
 
 {b Request:} [GET /v1/organizations/tunnels/{tunnel_id}/certificates?beta=true]
+
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-05-19], followed by the values of [anthropic_beta].
 
 @deprecated
 
@@ -3914,6 +3994,8 @@ Anthropic verifies the gateway's server certificate against this CA when it term
 
 {b Request:} [POST /v1/organizations/tunnels/{tunnel_id}/certificates?beta=true]
 
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-05-19], followed by the values of [anthropic_beta].
+
 @deprecated
 
 @param tunnel_id ID of the Tunnel.
@@ -3933,6 +4015,8 @@ val get_certificate :
 Retrieve a single certificate registered on a tunnel by ID.
 
 {b Request:} [GET /v1/organizations/tunnels/{tunnel_id}/certificates/{certificate_id}?beta=true]
+
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-05-19], followed by the values of [anthropic_beta].
 
 @deprecated
 
@@ -3957,6 +4041,8 @@ Archive a certificate, removing it from the set Anthropic trusts for this tunnel
 The certificate record is retained. Archiving the last non-archived certificate is permitted; the tunnel rejects MCP traffic until a new certificate is added.
 
 {b Request:} [POST /v1/organizations/tunnels/{tunnel_id}/certificates/{certificate_id}/archive?beta=true]
+
+{b Sends:} [anthropic-beta: mcp-tunnels-2026-05-19], followed by the values of [anthropic_beta].
 
 @deprecated
 
@@ -4171,6 +4257,8 @@ Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-0
 
 {b Request:} [GET /v1/organizations/plugins?beta=true]
 
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
+
 @param limit Number of items to return per page.
 
 Defaults to [20]. Ranges from [1] to [100].
@@ -4218,6 +4306,8 @@ Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-0
 
 {b Request:} [POST /v1/organizations/plugins?beta=true]
 
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
 
 val get_plugin :
@@ -4235,6 +4325,8 @@ Retrieve a Plugin by ID.
 Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugins/{plugin_id}?beta=true]
+
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
@@ -4266,6 +4358,8 @@ Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-0
 
 {b Request:} [POST /v1/organizations/plugins/{plugin_id}?beta=true]
 
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
+
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
 @param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
@@ -4288,6 +4382,8 @@ To take an organization-owned Plugin out of use reversibly, set its organization
 Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [DELETE /v1/organizations/plugins/{plugin_id}?beta=true]
+
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
@@ -4313,6 +4409,8 @@ The list holds the Plugin's own organization-wide setting (absent while the Plug
 Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugins/{plugin_id}/installation_settings?beta=true]
+
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
@@ -4349,6 +4447,8 @@ Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-0
 
 {b Request:} [GET /v1/organizations/plugins/{plugin_id}/shares?beta=true]
 
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
+
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
 @param limit Number of items to return per page.
@@ -4382,6 +4482,8 @@ The first item of the first page is the version the Plugin's [latest_version_id]
 Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugins/{plugin_id}/versions?beta=true]
+
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
@@ -4417,6 +4519,8 @@ Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-0
 
 {b Request:} [POST /v1/organizations/plugins/{plugin_id}/versions?beta=true]
 
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
+
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
 @param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
@@ -4437,6 +4541,8 @@ Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
 Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugins/{plugin_id}/versions/{version}?beta=true]
+
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
@@ -4466,6 +4572,8 @@ Every read scope above ([read:plugins], [read:org_audit], and [read:compliance_o
 Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugins/{plugin_id}/versions/{version}/content?beta=true]
+
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
@@ -4498,6 +4606,8 @@ Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-0
 
 {b Request:} [POST /v1/organizations/plugin_marketplaces/validate_repository?beta=true]
 
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
 
 val validate_plugin_marketplace_archive :
@@ -4523,6 +4633,8 @@ Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-0
 
 {b Request:} [POST /v1/organizations/plugin_marketplaces/validate_archive?beta=true]
 
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
 
 val set_plugin_installation_setting :
@@ -4547,6 +4659,8 @@ Send a Plugin's installation-setting writes one at a time. If several writes for
 Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [POST /v1/organizations/plugins/{plugin_id}/installation_settings/{target}?beta=true]
+
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
@@ -4576,6 +4690,8 @@ Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-0
 
 {b Request:} [DELETE /v1/organizations/plugins/{plugin_id}/installation_settings/{target}?beta=true]
 
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
+
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
 @param target The target whose own setting is removed: the literal [organization] for the Plugin's organization-wide setting, or an RBAC Group's ID (prefixed [rbac_group_]) for that group's own setting. Removing the [organization] setting returns the Plugin to its marketplace's default.
@@ -4602,6 +4718,8 @@ Plugin marketplaces are created, connected to a repository and deleted in claude
 Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugin_marketplaces?beta=true]
+
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param limit Number of items to return per page.
 
@@ -4633,6 +4751,8 @@ Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-0
 
 {b Request:} [GET /v1/organizations/plugin_marketplaces/{marketplace_id}?beta=true]
 
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
+
 @param marketplace_id ID of the plugin marketplace (prefixed [marketplace_]).
 
 @param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
@@ -4657,6 +4777,8 @@ Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-0
 
 {b Request:} [POST /v1/organizations/plugin_marketplaces/{marketplace_id}?beta=true]
 
+{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
+
 @param marketplace_id ID of the plugin marketplace (prefixed [marketplace_]).
 
 @param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
@@ -4674,6 +4796,8 @@ Retrieve the organization's Claude Code managed settings mode and RBAC Group ord
 Every request must include the beta header [anthropic-beta: ce-claude-code-managed-settings-2026-10-06]. A request without it, or from an organization not enabled for this beta, returns [404]. The Claude Code Managed Settings API is in beta and is available to Claude Enterprise organizations only.
 
 {b Request:} [GET /v1/organizations/claude_code/managed_settings/configuration?beta=true]
+
+{b Sends:} [anthropic-beta: ce-claude-code-managed-settings-2026-10-06], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [ce-claude-code-managed-settings-2026-10-06] in this header. *)
 
@@ -4700,6 +4824,8 @@ A write that returns [503] may have applied. Retrying it is safe.
 
 {b Request:} [POST /v1/organizations/claude_code/managed_settings/configuration?beta=true]
 
+{b Sends:} [anthropic-beta: ce-claude-code-managed-settings-2026-10-06], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [ce-claude-code-managed-settings-2026-10-06] in this header. *)
 
 val list_claude_code_rbac_group_managed_settings :
@@ -4720,6 +4846,8 @@ Each entry gives the group's status and timestamps, not its settings. The list i
 Every request must include the beta header [anthropic-beta: ce-claude-code-managed-settings-2026-10-06]. A request without it, or from an organization not enabled for this beta, returns [404]. The Claude Code Managed Settings API is in beta and is available to Claude Enterprise organizations only.
 
 {b Request:} [GET /v1/organizations/claude_code/managed_settings/rbac_groups?beta=true]
+
+{b Sends:} [anthropic-beta: ce-claude-code-managed-settings-2026-10-06], followed by the values of [anthropic_beta].
 
 @param page Optionally set to the [next_page] token from the previous response.
 
@@ -4743,6 +4871,8 @@ Retrieve an RBAC Group's Claude Code managed settings.
 Every request must include the beta header [anthropic-beta: ce-claude-code-managed-settings-2026-10-06]. A request without it, or from an organization not enabled for this beta, returns [404]. The Claude Code Managed Settings API is in beta and is available to Claude Enterprise organizations only.
 
 {b Request:} [GET /v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}?beta=true]
+
+{b Sends:} [anthropic-beta: ce-claude-code-managed-settings-2026-10-06], followed by the values of [anthropic_beta].
 
 @param rbac_group_id The RBAC Group's ID, prefixed [rbac_group_].
 
@@ -4770,6 +4900,8 @@ A write that returns [503] may have applied. Retrying it is safe.
 
 {b Request:} [POST /v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}?beta=true]
 
+{b Sends:} [anthropic-beta: ce-claude-code-managed-settings-2026-10-06], followed by the values of [anthropic_beta].
+
 @param rbac_group_id The RBAC Group's ID, prefixed [rbac_group_].
 
 @param anthropic_beta This endpoint is in beta: requests must send [ce-claude-code-managed-settings-2026-10-06] in this header. *)
@@ -4793,6 +4925,8 @@ A write that returns [503] may have applied. Retrying it is safe.
 
 {b Request:} [DELETE /v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}?beta=true]
 
+{b Sends:} [anthropic-beta: ce-claude-code-managed-settings-2026-10-06], followed by the values of [anthropic_beta].
+
 @param rbac_group_id The RBAC Group's ID, prefixed [rbac_group_].
 
 @param anthropic_beta This endpoint is in beta: requests must send [ce-claude-code-managed-settings-2026-10-06] in this header. *)
@@ -4810,6 +4944,8 @@ Retrieve the default Claude Code managed settings, which members who belong to n
 Every request must include the beta header [anthropic-beta: ce-claude-code-managed-settings-2026-10-06]. A request without it, or from an organization not enabled for this beta, returns [404]. The Claude Code Managed Settings API is in beta and is available to Claude Enterprise organizations only.
 
 {b Request:} [GET /v1/organizations/claude_code/managed_settings/rbac_group_default?beta=true]
+
+{b Sends:} [anthropic-beta: ce-claude-code-managed-settings-2026-10-06], followed by the values of [anthropic_beta].
 
 @param anthropic_beta This endpoint is in beta: requests must send [ce-claude-code-managed-settings-2026-10-06] in this header. *)
 
@@ -4830,6 +4966,8 @@ A write that returns [503] may have applied. Retrying it is safe.
 
 {b Request:} [POST /v1/organizations/claude_code/managed_settings/rbac_group_default?beta=true]
 
+{b Sends:} [anthropic-beta: ce-claude-code-managed-settings-2026-10-06], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [ce-claude-code-managed-settings-2026-10-06] in this header. *)
 
 val list_webhook_endpoints :
@@ -4849,6 +4987,8 @@ An organization webhook endpoint belongs to the organization rather than to one 
 Every request must include the beta header [anthropic-beta: webhooks-2026-10-07]. A request without it returns [404], exactly as if this API did not exist. Anthropic turns organization webhook endpoints on for each organization; until yours is on, requests also return [404]. Organization webhook endpoints are in beta and are not available to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/webhooks?beta=true]
+
+{b Sends:} [anthropic-beta: webhooks-2026-10-07], followed by the values of [anthropic_beta].
 
 @param limit Number of items to return per page, up to [100]. The default, [0], means [20].
 
@@ -4877,6 +5017,8 @@ Every request must include the beta header [anthropic-beta: webhooks-2026-10-07]
 
 {b Request:} [POST /v1/organizations/webhooks?beta=true]
 
+{b Sends:} [anthropic-beta: webhooks-2026-10-07], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [webhooks-2026-10-07] in this header. *)
 
 val get_webhook_endpoint :
@@ -4891,6 +5033,8 @@ Retrieve an organization webhook endpoint by ID.
 Every request must include the beta header [anthropic-beta: webhooks-2026-10-07]. A request without it returns [404], exactly as if this API did not exist. Anthropic turns organization webhook endpoints on for each organization; until yours is on, requests also return [404]. Organization webhook endpoints are in beta and are not available to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/webhooks/{webhook_endpoint_id}?beta=true]
+
+{b Sends:} [anthropic-beta: webhooks-2026-10-07], followed by the values of [anthropic_beta].
 
 @param webhook_endpoint_id ID of the webhook endpoint.
 
@@ -4910,6 +5054,8 @@ Every request must include the beta header [anthropic-beta: webhooks-2026-10-07]
 
 {b Request:} [POST /v1/organizations/webhooks/{webhook_endpoint_id}?beta=true]
 
+{b Sends:} [anthropic-beta: webhooks-2026-10-07], followed by the values of [anthropic_beta].
+
 @param webhook_endpoint_id ID of the webhook endpoint.
 
 @param anthropic_beta This endpoint is in beta: requests must send [webhooks-2026-10-07] in this header. *)
@@ -4927,6 +5073,8 @@ Every request must include the beta header [anthropic-beta: webhooks-2026-10-07]
 
 {b Request:} [DELETE /v1/organizations/webhooks/{webhook_endpoint_id}?beta=true]
 
+{b Sends:} [anthropic-beta: webhooks-2026-10-07], followed by the values of [anthropic_beta].
+
 @param webhook_endpoint_id ID of the webhook endpoint.
 
 @param anthropic_beta This endpoint is in beta: requests must send [webhooks-2026-10-07] in this header. *)
@@ -4943,6 +5091,8 @@ Replace an organization webhook endpoint's signing secret. The old secret stops 
 Every request must include the beta header [anthropic-beta: webhooks-2026-10-07]. A request without it returns [404], exactly as if this API did not exist. Anthropic turns organization webhook endpoints on for each organization; until yours is on, requests also return [404]. Organization webhook endpoints are in beta and are not available to organizations with HIPAA readiness enabled.
 
 {b Request:} [POST /v1/organizations/webhooks/{webhook_endpoint_id}/regenerate_signing_secret?beta=true]
+
+{b Sends:} [anthropic-beta: webhooks-2026-10-07], followed by the values of [anthropic_beta].
 
 @param webhook_endpoint_id ID of the webhook endpoint.
 
@@ -5253,6 +5403,8 @@ Returns one row per combination of the requested [group_by[]] dimensions (and ti
 
 {b Request:} [GET /v1/organizations/analytics/usage?beta=true]
 
+{b Sends:} [anthropic-beta: analytics-usage-cost-2026-08-24], followed by the values of [anthropic_beta].
+
 @param starting_at Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
 
 @param ending_at End of range, exclusive. Required when [time_bucket_width] is set. Without [time_bucket_width], defaults to the earlier of now and [starting_at] + 31 days. The range may span at most 31 days.
@@ -5353,6 +5505,8 @@ Get cost in USD across a date range, broken out by dimension.
 Returns one row per combination of the requested [group_by[]] dimensions (and time bucket, when [time_bucket_width] is set) that has cost in the range, ranked by spend or ordered by time bucket; every combination is returned across pages. With no [group_by[]] and no [time_bucket_width], a single row aggregates the whole range. Includes all cost, whether or not it is attributable to a seat user. Requires an API key with the [read:analytics] scope, or an Admin API key. This endpoint is in beta and is not available to organizations with HIPAA readiness enabled: their API requests return a 400 error. A parent organization's report across its child organizations leaves out the child organizations that have HIPAA readiness enabled. If the parent has child organizations and all of them have HIPAA readiness enabled, the request returns a 400 error.
 
 {b Request:} [GET /v1/organizations/analytics/cost?beta=true]
+
+{b Sends:} [anthropic-beta: analytics-usage-cost-2026-08-24], followed by the values of [anthropic_beta].
 
 @param starting_at Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
 

@@ -775,6 +775,8 @@ val list :
 
 {b Request:} [GET /v1/sessions?beta=true&bedrock=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param limit Maximum results per page. Default 100, maximum 100.
@@ -814,6 +816,8 @@ Creates a session. In a session that has an [s3_mount] or [s3_object] resource, 
 
 {b Request:} [POST /v1/sessions?beta=true&bedrock=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header. *)
 
 val get :
@@ -824,6 +828,8 @@ val get :
 (** Get Session.
 
 {b Request:} [GET /v1/sessions/{session_id}?beta=true&bedrock=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param session_id Unique identifier of the session to retrieve.
 
@@ -839,6 +845,8 @@ val update :
 
 {b Request:} [POST /v1/sessions/{session_id}?beta=true&bedrock=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param session_id Unique identifier of the session to update.
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header. *)
@@ -851,6 +859,8 @@ val delete :
 (** Delete Session.
 
 {b Request:} [DELETE /v1/sessions/{session_id}?beta=true&bedrock=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param session_id Unique identifier of the session to delete.
 
@@ -873,6 +883,8 @@ val list_events :
 (** List Events.
 
 {b Request:} [GET /v1/sessions/{session_id}/events?beta=true&bedrock=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param session_id Session ID to list events for.
 
@@ -906,6 +918,8 @@ Sends events to the session. Unless it holds only [user.interrupt] events, the r
 
 {b Request:} [POST /v1/sessions/{session_id}/events?beta=true&bedrock=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param session_id Session ID to send events to.
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header. *)
@@ -920,6 +934,8 @@ val stream_events :
 (** Stream Events.
 
 {b Request:} [GET /v1/sessions/{session_id}/events/stream?beta=true&bedrock=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param session_id Session ID to stream events from.
 
@@ -936,6 +952,8 @@ val archive :
 
 {b Request:} [POST /v1/sessions/{session_id}/archive?beta=true&bedrock=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param session_id Unique identifier of the session to archive.
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header. *)
@@ -951,6 +969,8 @@ val list_threads :
 (** List Session Threads.
 
 {b Request:} [GET /v1/sessions/{session_id}/threads?beta=true&bedrock=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param session_id Session ID to list threads for.
 
@@ -970,6 +990,8 @@ val get_thread :
 
 {b Request:} [GET /v1/sessions/{session_id}/threads/{thread_id}?beta=true&bedrock=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param session_id Unique identifier of the session the thread belongs to.
 
 @param thread_id Unique identifier of the thread to retrieve.
@@ -988,6 +1010,8 @@ val list_thread_events :
 (** List Session Thread Events.
 
 {b Request:} [GET /v1/sessions/{session_id}/threads/{thread_id}/events?beta=true&bedrock=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param session_id Unique identifier of the session the thread belongs to.
 
@@ -1011,6 +1035,8 @@ val stream_thread_events :
 
 {b Request:} [GET /v1/sessions/{session_id}/threads/{thread_id}/stream?beta=true&bedrock=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param session_id Unique identifier of the session the thread belongs to.
 
 @param thread_id Thread ID to stream events from.
@@ -1028,6 +1054,8 @@ val archive_thread :
 (** Archive Session Thread.
 
 {b Request:} [POST /v1/sessions/{session_id}/threads/{thread_id}/archive?beta=true&bedrock=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param session_id Unique identifier of the session the thread belongs to.
 

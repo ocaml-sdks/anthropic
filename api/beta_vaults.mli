@@ -145,6 +145,8 @@ val list :
 
 {b Request:} [GET /v1/vaults?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param limit Maximum number of vaults to return per page. Defaults to 20, maximum 100.
@@ -167,6 +169,8 @@ val create :
 
 {b Request:} [POST /v1/vaults?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -182,6 +186,8 @@ val get :
 (** Retrieve a Vault.
 
 {b Request:} [GET /v1/vaults/{vault_id}?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param vault_id Unique identifier of the vault to retrieve.
 
@@ -202,6 +208,8 @@ val update :
 
 {b Request:} [POST /v1/vaults/{vault_id}?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param vault_id Unique identifier of the vault to update.
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
@@ -220,6 +228,8 @@ val delete :
 
 {b Request:} [DELETE /v1/vaults/{vault_id}?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param vault_id Unique identifier of the vault to delete.
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
@@ -237,6 +247,8 @@ val archive :
 (** Archive a Vault.
 
 {b Request:} [POST /v1/vaults/{vault_id}/archive?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param vault_id Unique identifier of the vault to archive.
 
@@ -258,6 +270,8 @@ val list_credentials :
 (** List Credentials.
 
 {b Request:} [GET /v1/vaults/{vault_id}/credentials?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param vault_id Identifier of the vault to list credentials for.
 
@@ -284,6 +298,8 @@ val create_credential :
 
 {b Request:} [POST /v1/vaults/{vault_id}/credentials?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param vault_id Identifier of the vault to create the credential in.
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
@@ -302,6 +318,8 @@ val get_credential :
 (** Retrieve a Credential.
 
 {b Request:} [GET /v1/vaults/{vault_id}/credentials/{credential_id}?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param vault_id Identifier of the vault containing the credential.
 
@@ -325,6 +343,8 @@ val update_credential :
 
 {b Request:} [POST /v1/vaults/{vault_id}/credentials/{credential_id}?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param vault_id Identifier of the vault containing the credential.
 
 @param credential_id Unique identifier of the credential to update.
@@ -345,6 +365,8 @@ val delete_credential :
 (** Delete a Credential.
 
 {b Request:} [DELETE /v1/vaults/{vault_id}/credentials/{credential_id}?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param vault_id Identifier of the vault containing the credential.
 
@@ -367,6 +389,8 @@ val archive_credential :
 
 {b Request:} [POST /v1/vaults/{vault_id}/credentials/{credential_id}/archive?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param vault_id Identifier of the vault containing the credential.
 
 @param credential_id Unique identifier of the credential to archive.
@@ -387,6 +411,8 @@ val validate_credential :
 (** Validate an MCP OAuth Credential.
 
 {b Request:} [POST /v1/vaults/{vault_id}/credentials/{credential_id}/mcp_oauth_validate?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param vault_id Identifier of the vault containing the credential.
 

@@ -11,13 +11,6 @@ generator and the runners is in
 
 ## Bindings
 
-- **The beta headers that operations require.** 193 operations, such as
-  those of managed agents (`managed-agents-2026-04-01`), fail unless the
-  request's `anthropic-beta` names their beta, which the specification
-  gives as `x-anthropic-beta-required`. Anthropic's SDKs add it to the
-  caller's own betas; here the caller must pass it in `?anthropic_beta`.
-  The generator could send it, from a profile hook for an operation's
-  constant headers (which Google's SDK has asked for too).
 - **Batch results**, `Messages.batches_results`, come as a string of
   JSON lines: decode them into results, and stream them with `download`
   for large batches.
@@ -40,7 +33,5 @@ generator and the runners is in
 
 ## Checks
 
-- **`checks/live/stream_check`** (billed, a few hundred tokens) has not
-  been run against the API yet.
 - **Live checks of files and batches**: an upload, its download, a small
   batch and its results.

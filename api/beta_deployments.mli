@@ -197,6 +197,8 @@ val list :
 
 {b Request:} [GET /v1/deployments?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param limit Maximum results per page. Default 20, maximum 100.
@@ -227,6 +229,8 @@ val create :
 
 {b Request:} [POST /v1/deployments?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
 
 @param anthropic_workspace_id Optional header to select the Workspace for this request. The value is a Workspace ID (for example, [wrkspc_011CZkZaBF1tNoB5wlCeusgy]).
@@ -242,6 +246,8 @@ val get :
 (** Get Deployment.
 
 {b Request:} [GET /v1/deployments/{deployment_id}?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param deployment_id Unique identifier of the deployment.
 
@@ -262,6 +268,8 @@ val update :
 
 {b Request:} [POST /v1/deployments/{deployment_id}?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param deployment_id Unique identifier of the deployment to update.
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
@@ -279,6 +287,8 @@ val archive :
 (** Archive Deployment.
 
 {b Request:} [POST /v1/deployments/{deployment_id}/archive?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param deployment_id Unique identifier of the deployment to archive.
 
@@ -298,6 +308,8 @@ val pause :
 
 {b Request:} [POST /v1/deployments/{deployment_id}/pause?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param deployment_id Unique identifier of the deployment to pause.
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
@@ -316,6 +328,8 @@ val unpause :
 
 {b Request:} [POST /v1/deployments/{deployment_id}/unpause?beta=true]
 
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
+
 @param deployment_id Unique identifier of the deployment to unpause.
 
 @param anthropic_beta This endpoint is in beta: requests must send [managed-agents-2026-04-01] in this header.
@@ -333,6 +347,8 @@ val run_now :
 (** Run Deployment Now.
 
 {b Request:} [POST /v1/deployments/{deployment_id}/run?beta=true]
+
+{b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
 
 @param deployment_id Unique identifier of the deployment to run.
 
