@@ -11,8 +11,8 @@ module Beta_deleted_skill_version =
 
 module Beta_skill = Schemas_beta_skills.Beta_skill
 module Beta_skill_source = Schemas_beta_skills.Beta_skill_source
-module Beta_skill_source_type = Schemas_243e3701.Beta_skill_source_type
 module Beta_skill_version = Schemas_beta_skills.Beta_skill_version
+module Skill_source_type = Schemas_243e3701.Skill_source_type
 
 (** Request body of {!val-create}.
 

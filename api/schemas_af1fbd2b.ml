@@ -17,5 +17,5 @@ module Beta_managed_agents_agent_params = struct
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ?version () = { type_; id; version }
+  let make ~id ?version () = { type_ = "agent"; id; version }
 end

@@ -16,7 +16,11 @@ module Beta_browser_read_network_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_browser_read_page_config = struct
@@ -33,7 +37,11 @@ module Beta_browser_read_page_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_browser_right_click_config = struct
@@ -50,7 +58,11 @@ module Beta_browser_right_click_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_browser_screenshot_config = struct
@@ -67,7 +79,11 @@ module Beta_browser_screenshot_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_browser_scroll_config = struct
@@ -84,7 +100,11 @@ module Beta_browser_scroll_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_browser_scroll_to_config = struct
@@ -101,7 +121,11 @@ module Beta_browser_scroll_to_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_browser_switch_tab_config = struct
@@ -118,7 +142,11 @@ module Beta_browser_switch_tab_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_browser_triple_click_config = struct
@@ -135,7 +163,11 @@ module Beta_browser_triple_click_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_browser_type_config = struct
@@ -152,7 +184,11 @@ module Beta_browser_type_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_browser_wait_config = struct
@@ -169,7 +205,11 @@ module Beta_browser_wait_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_browser_zoom_config = struct
@@ -186,7 +226,11 @@ module Beta_browser_zoom_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_browser_toolset_configs = struct
@@ -457,44 +501,43 @@ module Beta_browser_toolset_configs = struct
       ?right_click ?screenshot ?scroll ?scroll_to ?switch_tab ?triple_click
       ?type_ ?wait ?zoom () =
     {
-      close_tab;
-      double_click;
-      file_upload;
-      find;
-      form_input;
-      get_page_text;
-      hold_key;
-      hover;
-      javascript_exec;
-      key;
-      left_click;
-      left_click_drag;
-      left_mouse_down;
-      left_mouse_up;
-      list_tabs;
-      middle_click;
-      mouse_move;
-      navigate;
-      new_tab;
-      read_console;
-      read_network;
-      read_page;
-      right_click;
-      screenshot;
-      scroll;
-      scroll_to;
-      switch_tab;
-      triple_click;
-      type_;
-      wait;
-      zoom;
+      close_tab = Stdlib.Option.map Stdlib.Option.some close_tab;
+      double_click = Stdlib.Option.map Stdlib.Option.some double_click;
+      file_upload = Stdlib.Option.map Stdlib.Option.some file_upload;
+      find = Stdlib.Option.map Stdlib.Option.some find;
+      form_input = Stdlib.Option.map Stdlib.Option.some form_input;
+      get_page_text = Stdlib.Option.map Stdlib.Option.some get_page_text;
+      hold_key = Stdlib.Option.map Stdlib.Option.some hold_key;
+      hover = Stdlib.Option.map Stdlib.Option.some hover;
+      javascript_exec = Stdlib.Option.map Stdlib.Option.some javascript_exec;
+      key = Stdlib.Option.map Stdlib.Option.some key;
+      left_click = Stdlib.Option.map Stdlib.Option.some left_click;
+      left_click_drag = Stdlib.Option.map Stdlib.Option.some left_click_drag;
+      left_mouse_down = Stdlib.Option.map Stdlib.Option.some left_mouse_down;
+      left_mouse_up = Stdlib.Option.map Stdlib.Option.some left_mouse_up;
+      list_tabs = Stdlib.Option.map Stdlib.Option.some list_tabs;
+      middle_click = Stdlib.Option.map Stdlib.Option.some middle_click;
+      mouse_move = Stdlib.Option.map Stdlib.Option.some mouse_move;
+      navigate = Stdlib.Option.map Stdlib.Option.some navigate;
+      new_tab = Stdlib.Option.map Stdlib.Option.some new_tab;
+      read_console = Stdlib.Option.map Stdlib.Option.some read_console;
+      read_network = Stdlib.Option.map Stdlib.Option.some read_network;
+      read_page = Stdlib.Option.map Stdlib.Option.some read_page;
+      right_click = Stdlib.Option.map Stdlib.Option.some right_click;
+      screenshot = Stdlib.Option.map Stdlib.Option.some screenshot;
+      scroll = Stdlib.Option.map Stdlib.Option.some scroll;
+      scroll_to = Stdlib.Option.map Stdlib.Option.some scroll_to;
+      switch_tab = Stdlib.Option.map Stdlib.Option.some switch_tab;
+      triple_click = Stdlib.Option.map Stdlib.Option.some triple_click;
+      type_ = Stdlib.Option.map Stdlib.Option.some type_;
+      wait = Stdlib.Option.map Stdlib.Option.some wait;
+      zoom = Stdlib.Option.map Stdlib.Option.some zoom;
     }
 end
 
 module Beta_browser_toolset_20260801 = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     configs : Beta_browser_toolset_configs.t option option;
     type_ : string;
   }
@@ -504,7 +547,7 @@ module Beta_browser_toolset_20260801 = struct
       (fun cache_control configs type_ -> { cache_control; configs; type_ })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "configs"
@@ -515,14 +558,18 @@ module Beta_browser_toolset_20260801 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cache_control ?configs ~type_ () = { cache_control; configs; type_ }
+  let make ?cache_control ?configs () =
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      configs = Stdlib.Option.map Stdlib.Option.some configs;
+      type_ = "browser_toolset_20260801";
+    }
 end
 
 module Beta_computer_use_tool_20241022 = struct
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     defer_loading : bool option;
     display_height_px : int;
     display_number : int option option;
@@ -565,7 +612,7 @@ module Beta_computer_use_tool_20241022 = struct
          ~enc:(fun (r : t) -> r.allowed_callers)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
@@ -593,27 +640,25 @@ module Beta_computer_use_tool_20241022 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_callers ?cache_control ?defer_loading ~display_height_px
-      ?display_number ~display_width_px ?input_examples ~name ?strict ~type_ ()
-      =
+      ?display_number ~display_width_px ?input_examples ?strict () =
     {
       allowed_callers;
-      cache_control;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
       defer_loading;
       display_height_px;
-      display_number;
+      display_number = Stdlib.Option.map Stdlib.Option.some display_number;
       display_width_px;
       input_examples;
-      name;
+      name = "computer";
       strict;
-      type_;
+      type_ = "computer_20241022";
     }
 end
 
 module Beta_memory_tool_20250818 = struct
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     defer_loading : bool option;
     input_examples : Jsont.json Openapi_runtime.String_map.t list option;
     name : string;
@@ -647,7 +692,7 @@ module Beta_memory_tool_20250818 = struct
          ~enc:(fun (r : t) -> r.allowed_callers)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
@@ -666,24 +711,23 @@ module Beta_memory_tool_20250818 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_callers ?cache_control ?defer_loading ?input_examples ~name
-      ?strict ~type_ () =
+  let make ?allowed_callers ?cache_control ?defer_loading ?input_examples
+      ?strict () =
     {
       allowed_callers;
-      cache_control;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
       defer_loading;
       input_examples;
-      name;
+      name = "memory";
       strict;
-      type_;
+      type_ = "memory_20250818";
     }
 end
 
 module Beta_computer_use_tool_20250124 = struct
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     defer_loading : bool option;
     display_height_px : int;
     display_number : int option option;
@@ -726,7 +770,7 @@ module Beta_computer_use_tool_20250124 = struct
          ~enc:(fun (r : t) -> r.allowed_callers)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
@@ -754,27 +798,25 @@ module Beta_computer_use_tool_20250124 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_callers ?cache_control ?defer_loading ~display_height_px
-      ?display_number ~display_width_px ?input_examples ~name ?strict ~type_ ()
-      =
+      ?display_number ~display_width_px ?input_examples ?strict () =
     {
       allowed_callers;
-      cache_control;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
       defer_loading;
       display_height_px;
-      display_number;
+      display_number = Stdlib.Option.map Stdlib.Option.some display_number;
       display_width_px;
       input_examples;
-      name;
+      name = "computer";
       strict;
-      type_;
+      type_ = "computer_20250124";
     }
 end
 
 module Beta_text_editor_20241022 = struct
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     defer_loading : bool option;
     input_examples : Jsont.json Openapi_runtime.String_map.t list option;
     name : string;
@@ -808,7 +850,7 @@ module Beta_text_editor_20241022 = struct
          ~enc:(fun (r : t) -> r.allowed_callers)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
@@ -827,24 +869,23 @@ module Beta_text_editor_20241022 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_callers ?cache_control ?defer_loading ?input_examples ~name
-      ?strict ~type_ () =
+  let make ?allowed_callers ?cache_control ?defer_loading ?input_examples
+      ?strict () =
     {
       allowed_callers;
-      cache_control;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
       defer_loading;
       input_examples;
-      name;
+      name = "str_replace_editor";
       strict;
-      type_;
+      type_ = "text_editor_20241022";
     }
 end
 
 module Beta_computer_use_tool_20251124 = struct
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     defer_loading : bool option;
     display_height_px : int;
     display_number : int option option;
@@ -890,7 +931,7 @@ module Beta_computer_use_tool_20251124 = struct
          ~enc:(fun (r : t) -> r.allowed_callers)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
@@ -921,20 +962,20 @@ module Beta_computer_use_tool_20251124 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_callers ?cache_control ?defer_loading ~display_height_px
-      ?display_number ~display_width_px ?enable_zoom ?input_examples ~name
-      ?strict ~type_ () =
+      ?display_number ~display_width_px ?enable_zoom ?input_examples ?strict ()
+      =
     {
       allowed_callers;
-      cache_control;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
       defer_loading;
       display_height_px;
-      display_number;
+      display_number = Stdlib.Option.map Stdlib.Option.some display_number;
       display_width_px;
       enable_zoom;
       input_examples;
-      name;
+      name = "computer";
       strict;
-      type_;
+      type_ = "computer_20251124";
     }
 end
 
@@ -952,7 +993,11 @@ module Beta_computer_cursor_position_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_double_click_config = struct
@@ -969,7 +1014,11 @@ module Beta_computer_double_click_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_hold_key_config = struct
@@ -986,7 +1035,11 @@ module Beta_computer_hold_key_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_key_config = struct
@@ -1003,7 +1056,11 @@ module Beta_computer_key_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_left_click_config = struct
@@ -1020,7 +1077,11 @@ module Beta_computer_left_click_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_left_click_drag_config = struct
@@ -1037,7 +1098,11 @@ module Beta_computer_left_click_drag_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_left_mouse_down_config = struct
@@ -1054,7 +1119,11 @@ module Beta_computer_left_mouse_down_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_left_mouse_up_config = struct
@@ -1071,7 +1140,11 @@ module Beta_computer_left_mouse_up_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_middle_click_config = struct
@@ -1088,7 +1161,11 @@ module Beta_computer_middle_click_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_mouse_move_config = struct
@@ -1105,7 +1182,11 @@ module Beta_computer_mouse_move_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_right_click_config = struct
@@ -1122,7 +1203,11 @@ module Beta_computer_right_click_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_screenshot_config = struct
@@ -1139,7 +1224,11 @@ module Beta_computer_screenshot_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_scroll_config = struct
@@ -1156,7 +1245,11 @@ module Beta_computer_scroll_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_triple_click_config = struct
@@ -1173,7 +1266,11 @@ module Beta_computer_triple_click_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_type_config = struct
@@ -1190,7 +1287,11 @@ module Beta_computer_type_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_wait_config = struct
@@ -1207,7 +1308,11 @@ module Beta_computer_wait_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_zoom_config = struct
@@ -1224,7 +1329,11 @@ module Beta_computer_zoom_config = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?defer_loading ?enabled () = { defer_loading; enabled }
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_computer_toolset_configs = struct
@@ -1362,30 +1471,29 @@ module Beta_computer_toolset_configs = struct
       ?left_click_drag ?left_mouse_down ?left_mouse_up ?middle_click ?mouse_move
       ?right_click ?screenshot ?scroll ?triple_click ?type_ ?wait ?zoom () =
     {
-      cursor_position;
-      double_click;
-      hold_key;
-      key;
-      left_click;
-      left_click_drag;
-      left_mouse_down;
-      left_mouse_up;
-      middle_click;
-      mouse_move;
-      right_click;
-      screenshot;
-      scroll;
-      triple_click;
-      type_;
-      wait;
-      zoom;
+      cursor_position = Stdlib.Option.map Stdlib.Option.some cursor_position;
+      double_click = Stdlib.Option.map Stdlib.Option.some double_click;
+      hold_key = Stdlib.Option.map Stdlib.Option.some hold_key;
+      key = Stdlib.Option.map Stdlib.Option.some key;
+      left_click = Stdlib.Option.map Stdlib.Option.some left_click;
+      left_click_drag = Stdlib.Option.map Stdlib.Option.some left_click_drag;
+      left_mouse_down = Stdlib.Option.map Stdlib.Option.some left_mouse_down;
+      left_mouse_up = Stdlib.Option.map Stdlib.Option.some left_mouse_up;
+      middle_click = Stdlib.Option.map Stdlib.Option.some middle_click;
+      mouse_move = Stdlib.Option.map Stdlib.Option.some mouse_move;
+      right_click = Stdlib.Option.map Stdlib.Option.some right_click;
+      screenshot = Stdlib.Option.map Stdlib.Option.some screenshot;
+      scroll = Stdlib.Option.map Stdlib.Option.some scroll;
+      triple_click = Stdlib.Option.map Stdlib.Option.some triple_click;
+      type_ = Stdlib.Option.map Stdlib.Option.some type_;
+      wait = Stdlib.Option.map Stdlib.Option.some wait;
+      zoom = Stdlib.Option.map Stdlib.Option.some zoom;
     }
 end
 
 module Beta_computer_toolset_20260801 = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     configs : Beta_computer_toolset_configs.t option option;
     type_ : string;
   }
@@ -1395,7 +1503,7 @@ module Beta_computer_toolset_20260801 = struct
       (fun cache_control configs type_ -> { cache_control; configs; type_ })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "configs"
@@ -1406,14 +1514,18 @@ module Beta_computer_toolset_20260801 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cache_control ?configs ~type_ () = { cache_control; configs; type_ }
+  let make ?cache_control ?configs () =
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      configs = Stdlib.Option.map Stdlib.Option.some configs;
+      type_ = "computer_toolset_20260801";
+    }
 end
 
 module Beta_text_editor_20250124 = struct
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     defer_loading : bool option;
     input_examples : Jsont.json Openapi_runtime.String_map.t list option;
     name : string;
@@ -1447,7 +1559,7 @@ module Beta_text_editor_20250124 = struct
          ~enc:(fun (r : t) -> r.allowed_callers)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
@@ -1466,24 +1578,23 @@ module Beta_text_editor_20250124 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_callers ?cache_control ?defer_loading ?input_examples ~name
-      ?strict ~type_ () =
+  let make ?allowed_callers ?cache_control ?defer_loading ?input_examples
+      ?strict () =
     {
       allowed_callers;
-      cache_control;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
       defer_loading;
       input_examples;
-      name;
+      name = "str_replace_editor";
       strict;
-      type_;
+      type_ = "text_editor_20250124";
     }
 end
 
 module Beta_text_editor_20250429 = struct
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     defer_loading : bool option;
     input_examples : Jsont.json Openapi_runtime.String_map.t list option;
     name : string;
@@ -1517,7 +1628,7 @@ module Beta_text_editor_20250429 = struct
          ~enc:(fun (r : t) -> r.allowed_callers)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
@@ -1536,24 +1647,23 @@ module Beta_text_editor_20250429 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_callers ?cache_control ?defer_loading ?input_examples ~name
-      ?strict ~type_ () =
+  let make ?allowed_callers ?cache_control ?defer_loading ?input_examples
+      ?strict () =
     {
       allowed_callers;
-      cache_control;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
       defer_loading;
       input_examples;
-      name;
+      name = "str_replace_based_edit_tool";
       strict;
-      type_;
+      type_ = "text_editor_20250429";
     }
 end
 
 module Beta_text_editor_20250728 = struct
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     defer_loading : bool option;
     input_examples : Jsont.json Openapi_runtime.String_map.t list option;
     max_characters : int option option;
@@ -1590,7 +1700,7 @@ module Beta_text_editor_20250728 = struct
          ~enc:(fun (r : t) -> r.allowed_callers)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
@@ -1613,16 +1723,16 @@ module Beta_text_editor_20250728 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_callers ?cache_control ?defer_loading ?input_examples
-      ?max_characters ~name ?strict ~type_ () =
+      ?max_characters ?strict () =
     {
       allowed_callers;
-      cache_control;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
       defer_loading;
       input_examples;
-      max_characters;
-      name;
+      max_characters = Stdlib.Option.map Stdlib.Option.some max_characters;
+      name = "str_replace_based_edit_tool";
       strict;
-      type_;
+      type_ = "text_editor_20250728";
     }
 end
 
@@ -1655,8 +1765,14 @@ module Beta_user_location = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?city ?country ?region ?timezone ~type_ () =
-    { city; country; region; timezone; type_ }
+  let make ?city ?country ?region ?timezone () =
+    {
+      city = Stdlib.Option.map Stdlib.Option.some city;
+      country = Stdlib.Option.map Stdlib.Option.some country;
+      region = Stdlib.Option.map Stdlib.Option.some region;
+      timezone = Stdlib.Option.map Stdlib.Option.some timezone;
+      type_ = "approximate";
+    }
 end
 
 module Beta_web_search_tool_20250305 = struct
@@ -1664,8 +1780,7 @@ module Beta_web_search_tool_20250305 = struct
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
     allowed_domains : string list option option;
     blocked_domains : string list option option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     defer_loading : bool option;
     max_uses : int option option;
     name : string;
@@ -1714,7 +1829,7 @@ module Beta_web_search_tool_20250305 = struct
          ~enc:(fun (r : t) -> r.blocked_domains)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
@@ -1737,18 +1852,18 @@ module Beta_web_search_tool_20250305 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_callers ?allowed_domains ?blocked_domains ?cache_control
-      ?defer_loading ?max_uses ~name ?strict ~type_ ?user_location () =
+      ?defer_loading ?max_uses ?strict ?user_location () =
     {
       allowed_callers;
-      allowed_domains;
-      blocked_domains;
-      cache_control;
+      allowed_domains = Stdlib.Option.map Stdlib.Option.some allowed_domains;
+      blocked_domains = Stdlib.Option.map Stdlib.Option.some blocked_domains;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
       defer_loading;
-      max_uses;
-      name;
+      max_uses = Stdlib.Option.map Stdlib.Option.some max_uses;
+      name = "web_search";
       strict;
-      type_;
-      user_location;
+      type_ = "web_search_20250305";
+      user_location = Stdlib.Option.map Stdlib.Option.some user_location;
     }
 end
 
@@ -1778,7 +1893,7 @@ module Beta_web_fetch_url_source_tool_reference = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name ~type_ () = { name; type_ }
+  let make ~name () = { name; type_ = "tool_reference" }
 end
 
 module Beta_web_fetch_url_source_only = struct
@@ -2030,8 +2145,7 @@ module Beta_web_fetch_tool_20250910 = struct
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
     allowed_domains : string list option option;
     blocked_domains : string list option option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     citations : Beta_request_citations_config.t option option;
     defer_loading : bool option;
     max_content_tokens : int option option;
@@ -2086,7 +2200,7 @@ module Beta_web_fetch_tool_20250910 = struct
          ~enc:(fun (r : t) -> r.blocked_domains)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "citations"
@@ -2117,21 +2231,22 @@ module Beta_web_fetch_tool_20250910 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_callers ?allowed_domains ?blocked_domains ?cache_control
-      ?citations ?defer_loading ?max_content_tokens ?max_uses ~name ?strict
-      ~type_ ?url_sources () =
+      ?citations ?defer_loading ?max_content_tokens ?max_uses ?strict
+      ?url_sources () =
     {
       allowed_callers;
-      allowed_domains;
-      blocked_domains;
-      cache_control;
-      citations;
+      allowed_domains = Stdlib.Option.map Stdlib.Option.some allowed_domains;
+      blocked_domains = Stdlib.Option.map Stdlib.Option.some blocked_domains;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      citations = Stdlib.Option.map Stdlib.Option.some citations;
       defer_loading;
-      max_content_tokens;
-      max_uses;
-      name;
+      max_content_tokens =
+        Stdlib.Option.map Stdlib.Option.some max_content_tokens;
+      max_uses = Stdlib.Option.map Stdlib.Option.some max_uses;
+      name = "web_fetch";
       strict;
-      type_;
-      url_sources;
+      type_ = "web_fetch_20250910";
+      url_sources = Stdlib.Option.map Stdlib.Option.some url_sources;
     }
 end
 
@@ -2140,8 +2255,7 @@ module Beta_web_search_tool_20260209 = struct
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
     allowed_domains : string list option option;
     blocked_domains : string list option option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     defer_loading : bool option;
     max_uses : int option option;
     name : string;
@@ -2190,7 +2304,7 @@ module Beta_web_search_tool_20260209 = struct
          ~enc:(fun (r : t) -> r.blocked_domains)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
@@ -2213,18 +2327,18 @@ module Beta_web_search_tool_20260209 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_callers ?allowed_domains ?blocked_domains ?cache_control
-      ?defer_loading ?max_uses ~name ?strict ~type_ ?user_location () =
+      ?defer_loading ?max_uses ?strict ?user_location () =
     {
       allowed_callers;
-      allowed_domains;
-      blocked_domains;
-      cache_control;
+      allowed_domains = Stdlib.Option.map Stdlib.Option.some allowed_domains;
+      blocked_domains = Stdlib.Option.map Stdlib.Option.some blocked_domains;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
       defer_loading;
-      max_uses;
-      name;
+      max_uses = Stdlib.Option.map Stdlib.Option.some max_uses;
+      name = "web_search";
       strict;
-      type_;
-      user_location;
+      type_ = "web_search_20260209";
+      user_location = Stdlib.Option.map Stdlib.Option.some user_location;
     }
 end
 
@@ -2233,8 +2347,7 @@ module Beta_web_fetch_tool_20260209 = struct
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
     allowed_domains : string list option option;
     blocked_domains : string list option option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     citations : Beta_request_citations_config.t option option;
     defer_loading : bool option;
     max_content_tokens : int option option;
@@ -2289,7 +2402,7 @@ module Beta_web_fetch_tool_20260209 = struct
          ~enc:(fun (r : t) -> r.blocked_domains)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "citations"
@@ -2320,21 +2433,22 @@ module Beta_web_fetch_tool_20260209 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_callers ?allowed_domains ?blocked_domains ?cache_control
-      ?citations ?defer_loading ?max_content_tokens ?max_uses ~name ?strict
-      ~type_ ?url_sources () =
+      ?citations ?defer_loading ?max_content_tokens ?max_uses ?strict
+      ?url_sources () =
     {
       allowed_callers;
-      allowed_domains;
-      blocked_domains;
-      cache_control;
-      citations;
+      allowed_domains = Stdlib.Option.map Stdlib.Option.some allowed_domains;
+      blocked_domains = Stdlib.Option.map Stdlib.Option.some blocked_domains;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      citations = Stdlib.Option.map Stdlib.Option.some citations;
       defer_loading;
-      max_content_tokens;
-      max_uses;
-      name;
+      max_content_tokens =
+        Stdlib.Option.map Stdlib.Option.some max_content_tokens;
+      max_uses = Stdlib.Option.map Stdlib.Option.some max_uses;
+      name = "web_fetch";
       strict;
-      type_;
-      url_sources;
+      type_ = "web_fetch_20260209";
+      url_sources = Stdlib.Option.map Stdlib.Option.some url_sources;
     }
 end
 
@@ -2343,8 +2457,7 @@ module Beta_web_fetch_tool_20260309 = struct
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
     allowed_domains : string list option option;
     blocked_domains : string list option option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     citations : Beta_request_citations_config.t option option;
     defer_loading : bool option;
     max_content_tokens : int option option;
@@ -2402,7 +2515,7 @@ module Beta_web_fetch_tool_20260309 = struct
          ~enc:(fun (r : t) -> r.blocked_domains)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "citations"
@@ -2436,21 +2549,22 @@ module Beta_web_fetch_tool_20260309 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_callers ?allowed_domains ?blocked_domains ?cache_control
-      ?citations ?defer_loading ?max_content_tokens ?max_uses ~name ?strict
-      ~type_ ?url_sources ?use_cache () =
+      ?citations ?defer_loading ?max_content_tokens ?max_uses ?strict
+      ?url_sources ?use_cache () =
     {
       allowed_callers;
-      allowed_domains;
-      blocked_domains;
-      cache_control;
-      citations;
+      allowed_domains = Stdlib.Option.map Stdlib.Option.some allowed_domains;
+      blocked_domains = Stdlib.Option.map Stdlib.Option.some blocked_domains;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      citations = Stdlib.Option.map Stdlib.Option.some citations;
       defer_loading;
-      max_content_tokens;
-      max_uses;
-      name;
+      max_content_tokens =
+        Stdlib.Option.map Stdlib.Option.some max_content_tokens;
+      max_uses = Stdlib.Option.map Stdlib.Option.some max_uses;
+      name = "web_fetch";
       strict;
-      type_;
-      url_sources;
+      type_ = "web_fetch_20260309";
+      url_sources = Stdlib.Option.map Stdlib.Option.some url_sources;
       use_cache;
     }
 end
@@ -2460,13 +2574,12 @@ module Beta_web_search_tool_20260318 = struct
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
     allowed_domains : string list option option;
     blocked_domains : string list option option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     defer_loading : bool option;
     max_uses : int option option;
     name : string;
     response_inclusion :
-      Schemas_6522d5bc.Beta_web_search_tool_20260318_response_inclusion.t option;
+      Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion.t option;
     strict : bool option;
     type_ : string;
     user_location : Beta_user_location.t option option;
@@ -2514,7 +2627,7 @@ module Beta_web_search_tool_20260318 = struct
          ~enc:(fun (r : t) -> r.blocked_domains)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
@@ -2527,8 +2640,7 @@ module Beta_web_search_tool_20260318 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "response_inclusion"
          (Jsont.option
-            Schemas_6522d5bc.Beta_web_search_tool_20260318_response_inclusion
-            .jsont)
+            Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.response_inclusion)
     |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
@@ -2543,20 +2655,19 @@ module Beta_web_search_tool_20260318 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_callers ?allowed_domains ?blocked_domains ?cache_control
-      ?defer_loading ?max_uses ~name ?response_inclusion ?strict ~type_
-      ?user_location () =
+      ?defer_loading ?max_uses ?response_inclusion ?strict ?user_location () =
     {
       allowed_callers;
-      allowed_domains;
-      blocked_domains;
-      cache_control;
+      allowed_domains = Stdlib.Option.map Stdlib.Option.some allowed_domains;
+      blocked_domains = Stdlib.Option.map Stdlib.Option.some blocked_domains;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
       defer_loading;
-      max_uses;
-      name;
+      max_uses = Stdlib.Option.map Stdlib.Option.some max_uses;
+      name = "web_search";
       response_inclusion;
       strict;
-      type_;
-      user_location;
+      type_ = "web_search_20260318";
+      user_location = Stdlib.Option.map Stdlib.Option.some user_location;
     }
 end
 
@@ -2565,15 +2676,14 @@ module Beta_web_fetch_tool_20260318 = struct
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
     allowed_domains : string list option option;
     blocked_domains : string list option option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     citations : Beta_request_citations_config.t option option;
     defer_loading : bool option;
     max_content_tokens : int option option;
     max_uses : int option option;
     name : string;
     response_inclusion :
-      Schemas_6522d5bc.Beta_web_search_tool_20260318_response_inclusion.t option;
+      Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion.t option;
     strict : bool option;
     type_ : string;
     url_sources : Beta_web_fetch_url_sources.t option option;
@@ -2628,7 +2738,7 @@ module Beta_web_fetch_tool_20260318 = struct
          ~enc:(fun (r : t) -> r.blocked_domains)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "citations"
@@ -2649,8 +2759,7 @@ module Beta_web_fetch_tool_20260318 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "response_inclusion"
          (Jsont.option
-            Schemas_6522d5bc.Beta_web_search_tool_20260318_response_inclusion
-            .jsont)
+            Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.response_inclusion)
     |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
@@ -2668,22 +2777,23 @@ module Beta_web_fetch_tool_20260318 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_callers ?allowed_domains ?blocked_domains ?cache_control
-      ?citations ?defer_loading ?max_content_tokens ?max_uses ~name
-      ?response_inclusion ?strict ~type_ ?url_sources ?use_cache () =
+      ?citations ?defer_loading ?max_content_tokens ?max_uses
+      ?response_inclusion ?strict ?url_sources ?use_cache () =
     {
       allowed_callers;
-      allowed_domains;
-      blocked_domains;
-      cache_control;
-      citations;
+      allowed_domains = Stdlib.Option.map Stdlib.Option.some allowed_domains;
+      blocked_domains = Stdlib.Option.map Stdlib.Option.some blocked_domains;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      citations = Stdlib.Option.map Stdlib.Option.some citations;
       defer_loading;
-      max_content_tokens;
-      max_uses;
-      name;
+      max_content_tokens =
+        Stdlib.Option.map Stdlib.Option.some max_content_tokens;
+      max_uses = Stdlib.Option.map Stdlib.Option.some max_uses;
+      name = "web_fetch";
       response_inclusion;
       strict;
-      type_;
-      url_sources;
+      type_ = "web_fetch_20260318";
+      url_sources = Stdlib.Option.map Stdlib.Option.some url_sources;
       use_cache;
     }
 end
@@ -2692,7 +2802,7 @@ module Beta_advisor_tool_20260301_caching = struct
   type case = Ephemeral | Other of Jsont.json
 
   type t = {
-    ttl : Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl.t option;
+    ttl : Schemas_6522d5bc.Request_text_block_cache_control_ttl.t option;
     type_ : case;
   }
 
@@ -2717,7 +2827,7 @@ module Beta_advisor_tool_20260301_caching = struct
       (fun ttl type_ -> { ttl; type_ })
     |> Jsont.Object.mem "ttl"
          (Jsont.option
-            Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl.jsont)
+            Schemas_6522d5bc.Request_text_block_cache_control_ttl.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.case_mem "type"
@@ -2738,8 +2848,7 @@ end
 module Beta_advisor_tool_20260301 = struct
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     caching : Beta_advisor_tool_20260301_caching.t option option;
     defer_loading : bool option;
     max_tokens : int option option;
@@ -2782,7 +2891,7 @@ module Beta_advisor_tool_20260301 = struct
          ~enc:(fun (r : t) -> r.allowed_callers)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "caching"
@@ -2810,30 +2919,29 @@ module Beta_advisor_tool_20260301 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_callers ?cache_control ?caching ?defer_loading ?max_tokens
-      ?max_uses ~model ~name ?strict ~type_ () =
+      ?max_uses ~model ?strict () =
     {
       allowed_callers;
-      cache_control;
-      caching;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      caching = Stdlib.Option.map Stdlib.Option.some caching;
       defer_loading;
-      max_tokens;
-      max_uses;
+      max_tokens = Stdlib.Option.map Stdlib.Option.some max_tokens;
+      max_uses = Stdlib.Option.map Stdlib.Option.some max_uses;
       model;
-      name;
+      name = "advisor";
       strict;
-      type_;
+      type_ = "advisor_20260301";
     }
 end
 
 module Beta_tool_search_tool_bm25_20251119 = struct
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     defer_loading : bool option;
     name : string;
     strict : bool option;
-    type_ : Schemas_6522d5bc.Beta_tool_search_tool_bm25_20251119_type.t;
+    type_ : Schemas_6522d5bc.Tool_search_tool_bm25_20251119_type.t;
   }
 
   let jsont =
@@ -2846,7 +2954,7 @@ module Beta_tool_search_tool_bm25_20251119 = struct
          ~enc:(fun (r : t) -> r.allowed_callers)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
@@ -2858,24 +2966,29 @@ module Beta_tool_search_tool_bm25_20251119 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.strict)
     |> Jsont.Object.mem "type"
-         Schemas_6522d5bc.Beta_tool_search_tool_bm25_20251119_type.jsont
+         Schemas_6522d5bc.Tool_search_tool_bm25_20251119_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_callers ?cache_control ?defer_loading ~name ?strict ~type_
-      () =
-    { allowed_callers; cache_control; defer_loading; name; strict; type_ }
+  let make ?allowed_callers ?cache_control ?defer_loading ?strict ~type_ () =
+    {
+      allowed_callers;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      defer_loading;
+      name = "tool_search_tool_bm25";
+      strict;
+      type_;
+    }
 end
 
 module Beta_tool_search_tool_regex_20251119 = struct
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     defer_loading : bool option;
     name : string;
     strict : bool option;
-    type_ : Schemas_6522d5bc.Beta_tool_search_tool_regex_20251119_type.t;
+    type_ : Schemas_6522d5bc.Tool_search_tool_regex_20251119_type.t;
   }
 
   let jsont =
@@ -2888,7 +3001,7 @@ module Beta_tool_search_tool_regex_20251119 = struct
          ~enc:(fun (r : t) -> r.allowed_callers)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
@@ -2900,13 +3013,19 @@ module Beta_tool_search_tool_regex_20251119 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.strict)
     |> Jsont.Object.mem "type"
-         Schemas_6522d5bc.Beta_tool_search_tool_regex_20251119_type.jsont
+         Schemas_6522d5bc.Tool_search_tool_regex_20251119_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_callers ?cache_control ?defer_loading ~name ?strict ~type_
-      () =
-    { allowed_callers; cache_control; defer_loading; name; strict; type_ }
+  let make ?allowed_callers ?cache_control ?defer_loading ?strict ~type_ () =
+    {
+      allowed_callers;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      defer_loading;
+      name = "tool_search_tool_regex";
+      strict;
+      type_;
+    }
 end
 
 module Beta_mcp_tool_config = struct
@@ -2966,13 +3085,16 @@ module Beta_mcp_tool = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ~input_schema ~name () =
-    { description; input_schema; name }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      input_schema;
+      name;
+    }
 end
 
 module Beta_mcp_toolset = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     configs : Beta_mcp_tool_config.t Openapi_runtime.String_map.t option option;
     default_config : Beta_mcp_tool_default_config.t option;
     mcp_server_name : string;
@@ -2993,7 +3115,7 @@ module Beta_mcp_toolset = struct
         })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "configs"
@@ -3016,9 +3138,15 @@ module Beta_mcp_toolset = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cache_control ?configs ?default_config ~mcp_server_name ?tools
-      ~type_ () =
-    { cache_control; configs; default_config; mcp_server_name; tools; type_ }
+  let make ?cache_control ?configs ?default_config ~mcp_server_name ?tools () =
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      configs = Stdlib.Option.map Stdlib.Option.some configs;
+      default_config;
+      mcp_server_name;
+      tools = Stdlib.Option.map Stdlib.Option.some tools;
+      type_ = "mcp_toolset";
+    }
 end
 
 module Beta_response_tool_union = struct
@@ -3845,7 +3973,7 @@ module Beta_fallback_refusal_trigger = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?category ~type_ () = { category; type_ }
+  let make ?category () = { category; type_ = "refusal" }
 end
 
 module Beta_response_fallback_block = struct
@@ -4531,8 +4659,8 @@ module Beta_iterations_usage_item = struct
            ]
     |> Jsont.Object.finish
 
-  let make ?cache_creation ~cache_creation_input_tokens ~cache_read_input_tokens
-      ~input_tokens ~output_tokens ~type_ () =
+  let make ?cache_creation ?(cache_creation_input_tokens = 0)
+      ?(cache_read_input_tokens = 0) ~input_tokens ~output_tokens ~type_ () =
     {
       cache_creation;
       cache_creation_input_tokens;
@@ -4553,7 +4681,7 @@ module Beta_output_tokens_details = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.thinking_tokens)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~thinking_tokens () = { thinking_tokens }
+  let make ?(thinking_tokens = 0) () = { thinking_tokens }
 end
 
 module Beta_server_tool_usage = struct
@@ -4571,7 +4699,7 @@ module Beta_server_tool_usage = struct
          ~enc:(fun (r : t) -> r.web_search_requests)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~web_fetch_requests ~web_search_requests () =
+  let make ?(web_fetch_requests = 0) ?(web_search_requests = 0) () =
     { web_fetch_requests; web_search_requests }
 end
 
@@ -4587,7 +4715,7 @@ module Beta_usage = struct
     output_tokens : int;
     output_tokens_details : Beta_output_tokens_details.t option;
     server_tool_use : Beta_server_tool_usage.t option;
-    service_tier : Schemas_6522d5bc.Beta_usage_service_tier.t option;
+    service_tier : Schemas_6522d5bc.Usage_service_tier.t option;
     speed : Schemas_b4ba460e.Beta_speed.t option;
   }
 
@@ -4651,7 +4779,7 @@ module Beta_usage = struct
          (Jsont.option Beta_server_tool_usage.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.server_tool_use)
     |> Jsont.Object.mem "service_tier"
-         (Jsont.option Schemas_6522d5bc.Beta_usage_service_tier.jsont)
+         (Jsont.option Schemas_6522d5bc.Usage_service_tier.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.service_tier)
     |> Jsont.Object.mem "speed" (Jsont.option Schemas_b4ba460e.Beta_speed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.speed)

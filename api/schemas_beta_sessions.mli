@@ -62,15 +62,14 @@ Example: [file_011CNha8iCJcU1wXNR6q4V8w]. *)
 
 Example: [/uploads/receipt.pdf].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with mount_path = Some None }]. *)
     type_ : case;  (** The member [type] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    file_id:string -> ?mount_path:string option -> type_:case -> unit -> t
+  val make : file_id:string -> ?mount_path:string -> type_:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -79,7 +78,7 @@ end
 @canonical Anthropic_api.Beta_managed_agents_agent_with_overrides_params *)
 module Beta_managed_agents_agent_with_overrides_params : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["agent_with_overrides"]: [make] sets it. *)
     id : string;  (** The [agent] ID. *)
     version : int option;
         (** The specific [agent] version to use. Omit to use the latest version. *)
@@ -88,7 +87,7 @@ module Beta_managed_agents_agent_with_overrides_params : sig
     system : string option option;
         (** Replacement system prompt. Up to 100,000 characters. Set to null to clear the agent's system prompt; omit to preserve it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with system = Some None }]. *)
     tools :
       Schemas_7399f277.Beta_managed_agents_agent_tool_params.t list option;
         (** Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send an empty array to clear; omit to preserve the agent's tools. *)
@@ -103,11 +102,10 @@ module Beta_managed_agents_agent_with_overrides_params : sig
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     ?version:int ->
     ?model:Schemas_7399f277.Beta_managed_agents_model_params.t ->
-    ?system:string option ->
+    ?system:string ->
     ?tools:Schemas_7399f277.Beta_managed_agents_agent_tool_params.t list ->
     ?mcp_servers:Schemas_7399f277.Beta_managed_agents_mcp_server_params.t list ->
     ?skills:Schemas_7399f277.Beta_managed_agents_skill_params.t list ->
@@ -174,7 +172,7 @@ Example: [env_011CZkZ9X2dpNyB7HsEFoRfW]. *)
 
 Example: [Order #1234 inquiry].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Arbitrary key-value metadata attached to the session. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars. *)
     resources :
@@ -197,7 +195,7 @@ Example: [[{"type":"user.message","content":[{"type":"text","text":"Where is my 
   val make :
     agent:Beta_managed_agents_create_session_agent_union_params.t ->
     environment_id:string ->
-    ?title:string option ->
+    ?title:string ->
     ?metadata:string Openapi_runtime.String_map.t ->
     ?resources:
       Schemas_f8dc708d.Beta_managed_agents_session_resource_params.t list ->
@@ -214,14 +212,17 @@ end
 @canonical Anthropic_api.Beta_managed_agents_delete_session_resource *)
 module Beta_managed_agents_delete_session_resource : sig
   type t = {
-    type_ : string;  (** Example: [session_resource_deleted]. *)
+    type_ : string;
+        (** Example: [session_resource_deleted].
+
+Always ["session_resource_deleted"]: [make] sets it. *)
     id : string;  (** Example: [sesrsc_011CZkZBJq5dWxk9fVLNcPht]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> id:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -614,7 +615,7 @@ module Beta_managed_agents_user_tool_result_event_params : sig
     is_error : bool option option;
         (** Whether the tool execution resulted in an error.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with is_error = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -624,7 +625,7 @@ module Beta_managed_agents_user_tool_result_event_params : sig
     tool_use_id:string ->
     ?content:
       Schemas_2a576fa4.Beta_managed_agents_tool_result_content_block.t list ->
-    ?is_error:bool option ->
+    ?is_error:bool ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -770,7 +771,9 @@ end
 @canonical Anthropic_api.Beta_managed_agents_session_thread_agent_2 *)
 module Beta_managed_agents_session_thread_agent_2 : sig
   type t = {
-    type_ : string;  (** Example: [agent]. *)
+    type_ : string;  (** Example: [agent].
+
+Always ["agent"]: [make] sets it. *)
     id : string;  (** Example: [agent_011CZkYqphY8vELVzwCUpqiQ]. *)
     version : int;  (** Example: [1]. *)
     name : string;  (** Example: [Researcher]. *)
@@ -798,7 +801,6 @@ Example: [{"type":"service_account"}]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     version:int ->
     name:string ->
@@ -952,7 +954,9 @@ end
 @canonical Anthropic_api.Beta_managed_agents_session_agent *)
 module Beta_managed_agents_session_agent : sig
   type t = {
-    type_ : string;  (** Example: [agent]. *)
+    type_ : string;  (** Example: [agent].
+
+Always ["agent"]: [make] sets it. *)
     id : string;  (** Example: [agent_011CZkYpogX7uDKUyvBTophP]. *)
     version : int;  (** Example: [1]. *)
     name : string;  (** Example: [My First Agent]. *)
@@ -982,7 +986,6 @@ Example: [{"type":"service_account"}]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     version:int ->
     name:string ->
@@ -1025,7 +1028,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_session *)
 module Beta_managed_agents_session : sig
   type t = {
-    type_ : string;  (** Example: [session]. *)
+    type_ : string;
+        (** Example: [session].
+
+Always ["session"]: [make] sets it. *)
     id : string;  (** Example: [sesn_011CZkZAtmR3yMPDzynEDxu7]. *)
     status : Schemas_2a576fa4.Beta_managed_agents_session_status.t;
         (** Example: [idle]. *)
@@ -1074,7 +1080,6 @@ Example: [null]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     status:Schemas_2a576fa4.Beta_managed_agents_session_status.t ->
     ?created_at:Ptime.t ->
@@ -2066,7 +2071,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_session_thread *)
 module Beta_managed_agents_session_thread : sig
   type t = {
-    type_ : string;  (** Example: [session_thread]. *)
+    type_ : string;
+        (** Example: [session_thread].
+
+Always ["session_thread"]: [make] sets it. *)
     id : string;
         (** Unique identifier for this thread.
 
@@ -2113,7 +2121,6 @@ Example: [{"duration_seconds":0,"startup_seconds":0,"active_seconds":0}]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     session_id:string ->
     ?workflow_run_id:string ->
@@ -2374,11 +2381,11 @@ module Beta_managed_agents_update_session_params : sig
 
 Example: [Order #1234 inquiry].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
     metadata : string option Openapi_runtime.String_map.t option option;
         (** Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata = Some None }]. *)
     vault_ids : string list option;
         (** Vault IDs ([vlt_*]) to attach to the session. Not yet supported; requests setting this field are rejected. Reserved for future use. *)
     agent : Beta_managed_agents_session_agent_update.t option;
@@ -2386,18 +2393,18 @@ Example: [Order #1234 inquiry].
     budget : Schemas_c529298b.Beta_managed_agents_budget.t option option;
         (** Enforced spend ceiling for the session. Set an object to replace the budget of a session that was created with one, or [null] to remove it; omit to preserve. A budget cannot be added to a session created without one (rejected with reason [budget_create_only]), and a removed budget cannot be re-added. Allowed in any non-terminated status. Lowering [max_list_cost] to at or below the session's consumed list cost is rejected with reason [budget_not_raised], and every model the session can run must have a public list price or the request is rejected with reason [model_not_budgetable].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with budget = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?title:string option ->
-    ?metadata:string option Openapi_runtime.String_map.t option ->
+    ?title:string ->
+    ?metadata:string option Openapi_runtime.String_map.t ->
     ?vault_ids:string list ->
     ?agent:Beta_managed_agents_session_agent_update.t ->
-    ?budget:Schemas_c529298b.Beta_managed_agents_budget.t option ->
+    ?budget:Schemas_c529298b.Beta_managed_agents_budget.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

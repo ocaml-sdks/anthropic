@@ -117,14 +117,8 @@ module Beta_user_profile_cyber_requirements =
 module Beta_user_profile_cyber_tier =
   Schemas_beta_user_profiles.Beta_user_profile_cyber_tier
 
-module Beta_user_profile_cyber_tier_status =
-  Schemas_a211c815.Beta_user_profile_cyber_tier_status
-
 module Beta_user_profile_efs_feature =
   Schemas_beta_user_profiles.Beta_user_profile_efs_feature
-
-module Beta_user_profile_efs_feature_status =
-  Schemas_a211c815.Beta_user_profile_efs_feature_status
 
 module Beta_user_profile_efs_program =
   Schemas_beta_user_profiles.Beta_user_profile_efs_program
@@ -176,6 +170,12 @@ module Beta_user_profile_program_status =
 
 module Beta_user_profile_programs =
   Schemas_beta_user_profiles.Beta_user_profile_programs
+
+module User_profile_cyber_tier_status =
+  Schemas_a211c815.User_profile_cyber_tier_status
+
+module User_profile_efs_feature_status =
+  Schemas_a211c815.User_profile_efs_feature_status
 
 let list ?limit ?page ?order ?order_by ?enforcement_status ?anthropic_beta
     ?anthropic_workspace_id () =

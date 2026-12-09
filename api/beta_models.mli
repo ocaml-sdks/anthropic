@@ -15,7 +15,6 @@ module Beta_context_management_capability =
 module Beta_effort_capability = Schemas_beta_models.Beta_effort_capability
 module Beta_model_capabilities = Schemas_beta_models.Beta_model_capabilities
 module Beta_model_info = Schemas_beta_models.Beta_model_info
-module Beta_model_info_lifecycle = Schemas_986f04d3.Beta_model_info_lifecycle
 module Beta_model_line = Schemas_beta_models.Beta_model_line
 
 module Beta_server_tools_capability =
@@ -23,6 +22,7 @@ module Beta_server_tools_capability =
 
 module Beta_thinking_capability = Schemas_beta_models.Beta_thinking_capability
 module Beta_thinking_types = Schemas_beta_models.Beta_thinking_types
+module Model_info_lifecycle = Schemas_986f04d3.Model_info_lifecycle
 
 (** Type of the [lifecycle[]] parameter of {!val-list}. *)
 module List_lifecycle_item : sig

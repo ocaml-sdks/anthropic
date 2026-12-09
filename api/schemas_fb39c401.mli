@@ -4,8 +4,8 @@
 
 (** Type of the [media_type] member of {!Anthropic_api.Beta_base64_image_source.t}.
 
-@canonical Anthropic_api.Beta_base64_image_source_media_type *)
-module Beta_base64_image_source_media_type : sig
+@canonical Anthropic_api.Base64_image_source_media_type *)
+module Base64_image_source_media_type : sig
   type t =
     | Image_jpeg
     | Image_png
@@ -25,8 +25,8 @@ end
 
 (** What the server does when this image exceeds the model's maximum image size. ["downsize"] (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. ["error"] instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
 
-@canonical Anthropic_api.Beta_request_image_transformations_oversized_image *)
-module Beta_request_image_transformations_oversized_image : sig
+@canonical Anthropic_api.Request_image_transformations_oversized_image *)
+module Request_image_transformations_oversized_image : sig
   type t =
     | Downsize
     | Error
@@ -46,8 +46,8 @@ end
 
 Anthropic offers different levels of service for your API requests. See {{:https://platform.claude.com/docs/en/api/service-tiers} service-tiers} for details.
 
-@canonical Anthropic_api.Beta_create_message_params_service_tier *)
-module Beta_create_message_params_service_tier : sig
+@canonical Anthropic_api.Create_message_params_service_tier *)
+module Create_message_params_service_tier : sig
   type t =
     | Auto
     | Standard_only
@@ -65,8 +65,8 @@ end
 
 (** Processing status of the Message Batch.
 
-@canonical Anthropic_api.Beta_message_batch_processing_status *)
-module Beta_message_batch_processing_status : sig
+@canonical Anthropic_api.Message_batch_processing_status *)
+module Message_batch_processing_status : sig
   type t =
     | In_progress
     | Canceling

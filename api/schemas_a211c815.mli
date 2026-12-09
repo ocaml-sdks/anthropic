@@ -4,8 +4,8 @@
 
 (** [active] when the tier applies to the profile, otherwise [inactive]. The response does not say why a tier is [inactive]: it can be in review, declined, withdrawn, never applied for, or approved but not applied to this profile.
 
-@canonical Anthropic_api.Beta_user_profile_cyber_tier_status *)
-module Beta_user_profile_cyber_tier_status : sig
+@canonical Anthropic_api.User_profile_cyber_tier_status *)
+module User_profile_cyber_tier_status : sig
   type t =
     | Active
     | Inactive
@@ -23,8 +23,8 @@ end
 
 (** [active] when Anthropic has approved the entity the profile represents to use the feature, otherwise [inactive]. [active] does not mean that the feature is set up or switched on, which is a separate step.
 
-@canonical Anthropic_api.Beta_user_profile_efs_feature_status *)
-module Beta_user_profile_efs_feature_status : sig
+@canonical Anthropic_api.User_profile_efs_feature_status *)
+module User_profile_efs_feature_status : sig
   type t =
     | Active
     | Inactive

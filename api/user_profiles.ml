@@ -2,12 +2,6 @@
 
 [@@@warning "-30"]
 
-module Beta_user_profile_cyber_tier_status =
-  Schemas_a211c815.Beta_user_profile_cyber_tier_status
-
-module Beta_user_profile_efs_feature_status =
-  Schemas_a211c815.Beta_user_profile_efs_feature_status
-
 module Create_user_profile_action_url_request_body =
   Schemas_user_profiles.Create_user_profile_action_url_request_body
 
@@ -31,7 +25,15 @@ module User_profile_cyber_requirements =
   Schemas_user_profiles.User_profile_cyber_requirements
 
 module User_profile_cyber_tier = Schemas_user_profiles.User_profile_cyber_tier
+
+module User_profile_cyber_tier_status =
+  Schemas_a211c815.User_profile_cyber_tier_status
+
 module User_profile_efs_feature = Schemas_user_profiles.User_profile_efs_feature
+
+module User_profile_efs_feature_status =
+  Schemas_a211c815.User_profile_efs_feature_status
+
 module User_profile_efs_program = Schemas_user_profiles.User_profile_efs_program
 
 module User_profile_enforcement_action =

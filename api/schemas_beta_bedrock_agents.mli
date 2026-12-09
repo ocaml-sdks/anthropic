@@ -57,7 +57,9 @@ end
 @canonical Anthropic_api.Beta_managed_agents_bedrock_agent *)
 module Beta_managed_agents_bedrock_agent : sig
   type t = {
-    type_ : string;  (** Example: [agent]. *)
+    type_ : string;  (** Example: [agent].
+
+Always ["agent"]: [make] sets it. *)
     id : string;
         (** Unique identifier of the agent.
 
@@ -127,7 +129,6 @@ Example: [{"type":"aws_role","role_arn":"arn:aws:iam::111122223333:role/ExampleA
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     version:int ->
     name:string ->
@@ -176,7 +177,9 @@ end
 @canonical Anthropic_api.Beta_managed_agents_bedrock_agent_list_item *)
 module Beta_managed_agents_bedrock_agent_list_item : sig
   type t = {
-    type_ : string;  (** Example: [agent]. *)
+    type_ : string;  (** Example: [agent].
+
+Always ["agent"]: [make] sets it. *)
     id : string;
         (** Unique identifier of the agent.
 
@@ -215,7 +218,6 @@ Example: [null]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     version:int ->
     name:string ->
@@ -294,11 +296,11 @@ Example: [us.anthropic.claude-sonnet-5-5]. *)
 
 Example: [A general-purpose starter agent.].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     system : string option option;
         (** System prompt for the agent.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with system = Some None }]. *)
     tools :
       Schemas_3f6ab6ce.Beta_managed_agents_bedrock_agent_tool_params.t list
       option
@@ -307,14 +309,14 @@ Example: [A general-purpose starter agent.].
 
 Example: [[{"type":"agent_toolset_20260401"}]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tools = Some None }]. *)
     mcp_servers :
       Schemas_3f6ab6ce.Beta_managed_agents_gateway_mcp_server_params.t list
       option
       option;
         (** MCP servers this agent connects to. Maximum 20. Names must be unique within the array. Every server must be referenced by an [mcp_toolset] in [tools]; unreferenced servers are rejected. Null is treated as an empty array.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with mcp_servers = Some None }]. *)
     skills :
       Schemas_3f6ab6ce.Beta_managed_agents_sandbox_skill_params.t list option
       option;
@@ -322,7 +324,7 @@ Example: [[{"type":"agent_toolset_20260401"}]].
 
 Example: [[{"type":"sandbox_path","path":"/workspace/skills"}]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with skills = Some None }]. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 
@@ -330,7 +332,7 @@ Example: [{"foo":"bar"}]. *)
     multiagent : Beta_managed_agents_bedrock_multiagent_params.t option option;
         (** Multiagent orchestration configuration. Amazon Bedrock supports only the [coordinator] type: a request with any other type fails with a 400 error.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with multiagent = Some None }]. *)
     execution_identity :
       Schemas_3f6ab6ce.Beta_managed_agents_bedrock_execution_identity_params.t;
         (** The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of [execution_identity] on create session), as an object: [{"type": "aws_role", "role_arn": "<role ARN>"}]. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
@@ -344,18 +346,14 @@ Example: [{"type":"aws_role","role_arn":"arn:aws:iam::111122223333:role/ExampleA
   val make :
     name:string ->
     model:Schemas_3f6ab6ce.Beta_managed_agents_bedrock_model_params.t ->
-    ?description:string option ->
-    ?system:string option ->
-    ?tools:
-      Schemas_3f6ab6ce.Beta_managed_agents_bedrock_agent_tool_params.t list
-      option ->
+    ?description:string ->
+    ?system:string ->
+    ?tools:Schemas_3f6ab6ce.Beta_managed_agents_bedrock_agent_tool_params.t list ->
     ?mcp_servers:
-      Schemas_3f6ab6ce.Beta_managed_agents_gateway_mcp_server_params.t list
-      option ->
-    ?skills:
-      Schemas_3f6ab6ce.Beta_managed_agents_sandbox_skill_params.t list option ->
+      Schemas_3f6ab6ce.Beta_managed_agents_gateway_mcp_server_params.t list ->
+    ?skills:Schemas_3f6ab6ce.Beta_managed_agents_sandbox_skill_params.t list ->
     ?metadata:string Openapi_runtime.String_map.t ->
-    ?multiagent:Beta_managed_agents_bedrock_multiagent_params.t option ->
+    ?multiagent:Beta_managed_agents_bedrock_multiagent_params.t ->
     execution_identity:
       Schemas_3f6ab6ce.Beta_managed_agents_bedrock_execution_identity_params.t ->
     unit ->
@@ -373,68 +371,64 @@ module Beta_managed_agents_update_bedrock_agent_params : sig
 
 Example: [1].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with version = Some None }]. *)
     name : string option;
         (** Human-readable name. Must be non-empty. Omit to preserve. Cannot be cleared. *)
     description : string option option;
         (** Description. Omit to preserve; send null to clear.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     model : Schemas_3f6ab6ce.Beta_managed_agents_bedrock_model_params.t option;
         (** Model identifier. Amazon Bedrock takes an inference profile ID, such as [us.anthropic.claude-sonnet-5-5]. The prefix of the ID, such as [us.], [eu.] or [global.], decides where the model runs. Amazon Bedrock refuses these with a 400 error: a Claude model name ([claude-sonnet-5-5]), an ID with no geography prefix ([anthropic.claude-sonnet-5-5]) and an inference profile ARN. Send the inference profile ID as a string, or as [id] in an object. Full replacement. Omit to preserve. Cannot be cleared. *)
     system : string option option;
         (** System prompt. Omit to preserve; send null to clear.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with system = Some None }]. *)
     tools :
       Schemas_3f6ab6ce.Beta_managed_agents_bedrock_agent_tool_params.t list
       option
       option;
         (** Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 128. [web_fetch] and [web_search] are not supported on Amazon Bedrock: a [configs] entry that names either fails with a 400 error.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tools = Some None }]. *)
     mcp_servers :
       Schemas_3f6ab6ce.Beta_managed_agents_gateway_mcp_server_params.t list
       option
       option;
         (** MCP servers. Full replacement. Omit to preserve; send empty array or [null] to clear. Names must be unique. Maximum 20. Every server must be referenced by an [mcp_toolset] in the agent's resulting [tools]; unreferenced servers are rejected.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with mcp_servers = Some None }]. *)
     skills :
       Schemas_3f6ab6ce.Beta_managed_agents_sandbox_skill_params.t list option
       option;
         (** Folders of skills. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 20.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with skills = Some None }]. *)
     metadata : string option Openapi_runtime.String_map.t option option;
         (** Changes to the metadata. Set a key to a string to add or replace it, or to null to delete it. Omit this field to keep the metadata as it is. Do not set the whole field to null. It does not clear the metadata: the service either ignores the null or fails the request with a 400 error and saves nothing. To clear the metadata, set each key to null. The stored metadata is limited to 16 keys (up to 64 characters each) with values up to 512 characters.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata = Some None }]. *)
     multiagent : Beta_managed_agents_bedrock_multiagent_params.t option option;
         (** Multiagent orchestration configuration. Amazon Bedrock supports only the [coordinator] type: a request with any other type fails with a 400 error. Full replacement. Omit to preserve; send null to clear.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with multiagent = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?version:int option ->
+    ?version:int ->
     ?name:string ->
-    ?description:string option ->
+    ?description:string ->
     ?model:Schemas_3f6ab6ce.Beta_managed_agents_bedrock_model_params.t ->
-    ?system:string option ->
-    ?tools:
-      Schemas_3f6ab6ce.Beta_managed_agents_bedrock_agent_tool_params.t list
-      option ->
+    ?system:string ->
+    ?tools:Schemas_3f6ab6ce.Beta_managed_agents_bedrock_agent_tool_params.t list ->
     ?mcp_servers:
-      Schemas_3f6ab6ce.Beta_managed_agents_gateway_mcp_server_params.t list
-      option ->
-    ?skills:
-      Schemas_3f6ab6ce.Beta_managed_agents_sandbox_skill_params.t list option ->
-    ?metadata:string option Openapi_runtime.String_map.t option ->
-    ?multiagent:Beta_managed_agents_bedrock_multiagent_params.t option ->
+      Schemas_3f6ab6ce.Beta_managed_agents_gateway_mcp_server_params.t list ->
+    ?skills:Schemas_3f6ab6ce.Beta_managed_agents_sandbox_skill_params.t list ->
+    ?metadata:string option Openapi_runtime.String_map.t ->
+    ?multiagent:Beta_managed_agents_bedrock_multiagent_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

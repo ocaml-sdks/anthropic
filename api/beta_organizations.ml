@@ -2,11 +2,16 @@
 
 [@@@warning "-30"]
 
+module Analytics_skill_activity_share_status =
+  Schemas_a411d5b3.Analytics_skill_activity_share_status
+
+module Api_key_status = Schemas_a411d5b3.Api_key_status
+
+module Api_key_update_params_status =
+  Schemas_a411d5b3.Api_key_update_params_status
+
 module Beta_access_transparency =
   Schemas_beta_organizations_3.Beta_access_transparency
-
-module Beta_access_transparency_type =
-  Schemas_beta_organizations_2.Beta_access_transparency_type
 
 module Beta_active_external_storage_status =
   Schemas_beta_organizations_3.Beta_active_external_storage_status
@@ -93,9 +98,6 @@ module Beta_analytics_core_code_metrics =
 module Beta_analytics_cost_bucketed_result =
   Schemas_beta_organizations.Beta_analytics_cost_bucketed_result
 
-module Beta_analytics_cost_bucketed_result_speed =
-  Schemas_beta_organizations.Beta_analytics_cost_bucketed_result_speed
-
 module Beta_analytics_cost_group_by =
   Schemas_beta_organizations.Beta_analytics_cost_group_by
 
@@ -110,6 +112,9 @@ module Beta_analytics_cost_users_item =
 
 module Beta_analytics_cost_users_item_actor =
   Schemas_beta_organizations.Beta_analytics_cost_users_item_actor
+
+module Beta_analytics_cost_users_item_speed =
+  Schemas_beta_organizations.Beta_analytics_cost_users_item_speed
 
 module Beta_analytics_cost_users_order_by =
   Schemas_beta_organizations.Beta_analytics_cost_users_order_by
@@ -228,9 +233,6 @@ module Beta_analytics_single_day_activity_summary =
 module Beta_analytics_skill_activity =
   Schemas_beta_organizations_2.Beta_analytics_skill_activity
 
-module Beta_analytics_skill_activity_share_status =
-  Schemas_a411d5b3.Beta_analytics_skill_activity_share_status
-
 module Beta_analytics_skill_chat_cowork_unified_chat_metrics =
   Schemas_beta_organizations_2
   .Beta_analytics_skill_chat_cowork_unified_chat_metrics
@@ -316,13 +318,8 @@ module Beta_api_key_scope = Schemas_beta_organizations_2.Beta_api_key_scope
 module Beta_api_key_service_account_actor =
   Schemas_beta_organizations_2.Beta_api_key_service_account_actor
 
-module Beta_api_key_status = Schemas_a411d5b3.Beta_api_key_status
-
 module Beta_api_key_update_params =
   Schemas_beta_organizations_2.Beta_api_key_update_params
-
-module Beta_api_key_update_params_status =
-  Schemas_a411d5b3.Beta_api_key_update_params_status
 
 module Beta_api_key_user_actor =
   Schemas_beta_organizations_2.Beta_api_key_user_actor
@@ -560,9 +557,6 @@ module Beta_cost_type = Schemas_beta_organizations_3.Beta_cost_type
 module Beta_create_invite_params =
   Schemas_beta_organizations_3.Beta_create_invite_params
 
-module Beta_create_invite_params_role =
-  Schemas_a411d5b3.Beta_create_invite_params_role
-
 module Beta_create_rbac_group_params =
   Schemas_beta_organizations_3.Beta_create_rbac_group_params
 
@@ -576,7 +570,6 @@ module Beta_create_workspace_member_params =
   Schemas_beta_organizations_3.Beta_create_workspace_member_params
 
 module Beta_created_by = Schemas_beta_organizations_2.Beta_created_by
-module Beta_created_by_type = Schemas_a411d5b3.Beta_created_by_type
 module Beta_customer_type = Schemas_beta_organizations_2.Beta_customer_type
 module Beta_data_residency = Schemas_beta_organizations_4.Beta_data_residency
 
@@ -755,6 +748,9 @@ module Beta_human_review_params =
 module Beta_human_review_params_type =
   Schemas_beta_organizations_4.Beta_human_review_params_type
 
+module Beta_human_review_type =
+  Schemas_beta_organizations_2.Beta_human_review_type
+
 module Beta_inference_data_privacy =
   Schemas_beta_organizations_4.Beta_inference_data_privacy
 
@@ -805,10 +801,6 @@ module Beta_model_breakdown = Schemas_beta_organizations_2.Beta_model_breakdown
 module Beta_new_organization_webhook_endpoint =
   Schemas_beta_organizations_4.Beta_new_organization_webhook_endpoint
 
-module Beta_new_organization_webhook_endpoint_enabled_events_item =
-  Schemas_beta_organizations_4
-  .Beta_new_organization_webhook_endpoint_enabled_events_item
-
 module Beta_no_billing_workspace_role_schema =
   Schemas_beta_organizations_3.Beta_no_billing_workspace_role_schema
 
@@ -835,6 +827,10 @@ module Beta_organization_tunnel_token =
 
 module Beta_organization_webhook_endpoint =
   Schemas_beta_organizations_4.Beta_organization_webhook_endpoint
+
+module Beta_organization_webhook_endpoint_enabled_events_item =
+  Schemas_beta_organizations_4
+  .Beta_organization_webhook_endpoint_enabled_events_item
 
 module Beta_organization_webhook_endpoint_signing_secret =
   Schemas_beta_organizations_4.Beta_organization_webhook_endpoint_signing_secret
@@ -962,9 +958,6 @@ module Beta_rbac_group_member =
 module Beta_rbac_group_scope =
   Schemas_beta_organizations_2.Beta_rbac_group_scope
 
-module Beta_rbac_group_source_type =
-  Schemas_a411d5b3.Beta_rbac_group_source_type
-
 module Beta_rbac_role = Schemas_beta_organizations_4.Beta_rbac_role
 
 module Beta_rbac_role_permission =
@@ -997,20 +990,11 @@ module Beta_service_account = Schemas_beta_organizations_4.Beta_service_account
 module Beta_service_account_create_params =
   Schemas_beta_organizations_4.Beta_service_account_create_params
 
-module Beta_service_account_create_params_organization_role =
-  Schemas_a411d5b3.Beta_service_account_create_params_organization_role
-
-module Beta_service_account_organization_role =
-  Schemas_a411d5b3.Beta_service_account_organization_role
-
 module Beta_service_account_target =
   Schemas_beta_organizations_3.Beta_service_account_target
 
 module Beta_service_account_update_params =
   Schemas_beta_organizations_4.Beta_service_account_update_params
-
-module Beta_service_account_update_params_organization_role =
-  Schemas_a411d5b3.Beta_service_account_update_params_organization_role
 
 module Beta_service_account_workspace_member =
   Schemas_beta_organizations_4.Beta_service_account_workspace_member
@@ -1176,9 +1160,6 @@ module Beta_update_telemetry_destination_request_body =
 module Beta_update_user_params =
   Schemas_beta_organizations_4.Beta_update_user_params
 
-module Beta_update_user_params_role =
-  Schemas_a411d5b3.Beta_update_user_params_role
-
 module Beta_update_workspace_member_params =
   Schemas_beta_organizations_4.Beta_update_workspace_member_params
 
@@ -1194,9 +1175,6 @@ module Beta_user_scope = Schemas_beta_organizations_2.Beta_user_scope
 
 module Beta_validate_external_key_response =
   Schemas_beta_organizations_4.Beta_validate_external_key_response
-
-module Beta_validate_external_key_response_status =
-  Schemas_a411d5b3.Beta_validate_external_key_response_status
 
 module Beta_workspace = Schemas_beta_organizations_4.Beta_workspace
 
@@ -1215,9 +1193,6 @@ module Beta_workspace_rate_limit_update_params =
 module Beta_workspace_rate_limit_update_value =
   Schemas_beta_organizations_4.Beta_workspace_rate_limit_update_value
 
-module Beta_workspace_rate_limit_update_value_type =
-  Schemas_a411d5b3.Beta_workspace_rate_limit_update_value_type
-
 module Beta_workspace_rate_limit_value =
   Schemas_beta_organizations_4.Beta_workspace_rate_limit_value
 
@@ -1231,6 +1206,27 @@ module Beta_workspace_scope = Schemas_beta_organizations_2.Beta_workspace_scope
 
 module Beta_workspace_update_params =
   Schemas_beta_organizations_5.Beta_workspace_update_params
+
+module Create_invite_params_role = Schemas_a411d5b3.Create_invite_params_role
+module Created_by_type = Schemas_a411d5b3.Created_by_type
+module Rbac_group_source_type = Schemas_a411d5b3.Rbac_group_source_type
+
+module Service_account_create_params_organization_role =
+  Schemas_a411d5b3.Service_account_create_params_organization_role
+
+module Service_account_organization_role =
+  Schemas_a411d5b3.Service_account_organization_role
+
+module Service_account_update_params_organization_role =
+  Schemas_a411d5b3.Service_account_update_params_organization_role
+
+module Update_user_params_role = Schemas_a411d5b3.Update_user_params_role
+
+module Validate_external_key_response_status =
+  Schemas_a411d5b3.Validate_external_key_response_status
+
+module Workspace_rate_limit_update_value_type =
+  Schemas_a411d5b3.Workspace_rate_limit_update_value_type
 
 module List_invites_statuses_item = struct
   type t = Accepted | Expired | Pending | Other of string
@@ -1426,7 +1422,8 @@ module Validate_plugin_marketplace_repository_body = struct
          ~enc:(fun (r : t) -> r.repository_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ref ~repository_url () = { ref; repository_url }
+  let make ?ref ~repository_url () =
+    { ref = Stdlib.Option.map Stdlib.Option.some ref; repository_url }
 end
 
 module Set_plugin_installation_setting_body_installation_preference = struct
@@ -1703,7 +1700,7 @@ module Update_webhook_endpoint_body = struct
     { description; enabled_events; name; state; url }
 end
 
-module Get_user_usage_report_speeds_item = struct
+module Get_cost_report_speeds_item = struct
   type t = Fast | Standard | Other of string
 
   let of_string = function
@@ -1717,8 +1714,8 @@ module Get_user_usage_report_speeds_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_user_usage_report_speeds_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Get_cost_report_speeds_item" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Get_user_bucket_width = struct
@@ -1741,7 +1738,7 @@ module Get_user_bucket_width = struct
       Jsont.string
 end
 
-module Get_user_usage_report_group_by_item = struct
+module Get_usage_report_group_by_item = struct
   type t =
     | Claude_tag_category
     | Claude_tag_user_id
@@ -1779,11 +1776,11 @@ module Get_user_usage_report_group_by_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_user_usage_report_group_by_item" ~dec:of_string
+    Jsont.map ~kind:"Get_usage_report_group_by_item" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Get_user_cost_report_group_by_item = struct
+module Get_cost_report_group_by_item = struct
   type t =
     | Claude_tag_category
     | Claude_tag_user_id
@@ -1827,7 +1824,7 @@ module Get_user_cost_report_group_by_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_user_cost_report_group_by_item" ~dec:of_string
+    Jsont.map ~kind:"Get_cost_report_group_by_item" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -5729,7 +5726,7 @@ let get_user_usage_report ~starting_at ?ending_at ?products ?models
            Openapi_runtime.Query.opt_list "inference_geos[]"
              Beta_inference_geo_filter.to_string inference_geos;
            Openapi_runtime.Query.opt_list "speeds[]"
-             Get_user_usage_report_speeds_item.to_string speeds;
+             Get_cost_report_speeds_item.to_string speeds;
            Openapi_runtime.Query.opt_list "slack_channel_ids[]" Stdlib.Fun.id
              slack_channel_ids;
            Openapi_runtime.Query.opt_list "claude_tag_categories[]"
@@ -5750,7 +5747,7 @@ let get_user_usage_report ~starting_at ?ending_at ?products ?models
            Openapi_runtime.Query.opt "order_by"
              Beta_analytics_usage_users_order_by.to_string order_by;
            Openapi_runtime.Query.opt_list "group_by[]"
-             Get_user_usage_report_group_by_item.to_string group_by;
+             Get_usage_report_group_by_item.to_string group_by;
          ])
     ~paging:
       {
@@ -5790,7 +5787,7 @@ let get_user_cost_report ~starting_at ?ending_at ?products ?models
            Openapi_runtime.Query.opt_list "inference_geos[]"
              Beta_inference_geo_filter.to_string inference_geos;
            Openapi_runtime.Query.opt_list "speeds[]"
-             Get_user_usage_report_speeds_item.to_string speeds;
+             Get_cost_report_speeds_item.to_string speeds;
            Openapi_runtime.Query.opt_list "slack_channel_ids[]" Stdlib.Fun.id
              slack_channel_ids;
            Openapi_runtime.Query.opt_list "claude_tag_categories[]"
@@ -5811,7 +5808,7 @@ let get_user_cost_report ~starting_at ?ending_at ?products ?models
            Openapi_runtime.Query.opt "order_by"
              Beta_analytics_cost_users_order_by.to_string order_by;
            Openapi_runtime.Query.opt_list "group_by[]"
-             Get_user_cost_report_group_by_item.to_string group_by;
+             Get_cost_report_group_by_item.to_string group_by;
          ])
     ~paging:
       {
@@ -5851,7 +5848,7 @@ let get_usage_report ~starting_at ?ending_at ?bucket_width ?products ?models
            Openapi_runtime.Query.opt_list "inference_geos[]"
              Beta_inference_geo_filter.to_string inference_geos;
            Openapi_runtime.Query.opt_list "speeds[]"
-             Get_user_usage_report_speeds_item.to_string speeds;
+             Get_cost_report_speeds_item.to_string speeds;
            Openapi_runtime.Query.opt_list "slack_channel_ids[]" Stdlib.Fun.id
              slack_channel_ids;
            Openapi_runtime.Query.opt_list "claude_tag_categories[]"
@@ -5864,7 +5861,7 @@ let get_usage_report ~starting_at ?ending_at ?bucket_width ?products ?models
            Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
            Openapi_runtime.Query.opt_list "group_by[]"
-             Get_user_usage_report_group_by_item.to_string group_by;
+             Get_usage_report_group_by_item.to_string group_by;
          ])
     ~paging:
       {
@@ -5904,7 +5901,7 @@ let get_cost_report_analytics ~starting_at ?ending_at ?bucket_width ?products
            Openapi_runtime.Query.opt_list "inference_geos[]"
              Beta_inference_geo_filter.to_string inference_geos;
            Openapi_runtime.Query.opt_list "speeds[]"
-             Get_user_usage_report_speeds_item.to_string speeds;
+             Get_cost_report_speeds_item.to_string speeds;
            Openapi_runtime.Query.opt_list "slack_channel_ids[]" Stdlib.Fun.id
              slack_channel_ids;
            Openapi_runtime.Query.opt_list "claude_tag_categories[]"
@@ -5917,7 +5914,7 @@ let get_cost_report_analytics ~starting_at ?ending_at ?bucket_width ?products
            Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
            Openapi_runtime.Query.opt_list "group_by[]"
-             Get_user_cost_report_group_by_item.to_string group_by;
+             Get_cost_report_group_by_item.to_string group_by;
          ])
     ~paging:
       {

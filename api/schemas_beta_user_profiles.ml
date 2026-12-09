@@ -237,13 +237,13 @@ module Beta_user_profile_external_user_details_params = struct
   let make ?reference_id ?onboarded_at ?account_status ?entity_type ?country
       ?name_hash ?email_hash () =
     {
-      reference_id;
+      reference_id = Stdlib.Option.map Stdlib.Option.some reference_id;
       onboarded_at;
-      account_status;
-      entity_type;
-      country;
-      name_hash;
-      email_hash;
+      account_status = Stdlib.Option.map Stdlib.Option.some account_status;
+      entity_type = Stdlib.Option.map Stdlib.Option.some entity_type;
+      country = Stdlib.Option.map Stdlib.Option.some country;
+      name_hash = Stdlib.Option.map Stdlib.Option.some name_hash;
+      email_hash = Stdlib.Option.map Stdlib.Option.some email_hash;
     }
 end
 
@@ -296,7 +296,13 @@ module Beta_create_user_profile_request = struct
 
   let make ?name ?access_type ?policy_attestations ?external_user_details
       ?metadata () =
-    { name; access_type; policy_attestations; external_user_details; metadata }
+    {
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      access_type;
+      policy_attestations;
+      external_user_details;
+      metadata;
+    }
 end
 
 module Beta_deleted_user_profile = struct
@@ -311,7 +317,7 @@ module Beta_deleted_user_profile = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ~type_ () = { id; type_ }
+  let make ~id () = { id; type_ = "user_profile_deleted" }
 end
 
 module Beta_eligibility_list_file = struct
@@ -356,8 +362,8 @@ module Beta_eligibility_list = struct
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~policy ~file ?created_at () =
-    { type_; id; policy; file; created_at }
+  let make ~id ~policy ~file ?created_at () =
+    { type_ = "eligibility_list"; id; policy; file; created_at }
 end
 
 module Beta_enrollment_url = struct
@@ -376,7 +382,7 @@ module Beta_enrollment_url = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~url ?expires_at ~type_ () = { url; expires_at; type_ }
+  let make ~url ?expires_at () = { url; expires_at; type_ = "enrollment_url" }
 end
 
 module Beta_google_managed_retired_key = struct
@@ -1058,9 +1064,15 @@ module Beta_google_managed_data_controls = struct
          ~enc:(fun (r : t) -> r.bucket_label_value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~user_profile_id ~cmek ?updated_at ~storage
-      ~bucket_label_value () =
-    { type_; user_profile_id; cmek; updated_at; storage; bucket_label_value }
+  let make ~user_profile_id ~cmek ?updated_at ~storage ~bucket_label_value () =
+    {
+      type_ = "google_managed_data_controls";
+      user_profile_id;
+      cmek;
+      updated_at;
+      storage;
+      bucket_label_value;
+    }
 end
 
 module Beta_google_managed_cmek_enabled_params = struct
@@ -1078,7 +1090,8 @@ module Beta_google_managed_cmek_enabled_params = struct
          ~enc:(fun (r : t) -> r.external_key_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?external_key_ids () = { external_key_ids }
+  let make ?external_key_ids () =
+    { external_key_ids = Stdlib.Option.map Stdlib.Option.some external_key_ids }
 end
 
 module Beta_google_managed_cmek_control_params = struct
@@ -1271,7 +1284,13 @@ module Beta_update_user_profile_request_body = struct
 
   let make ?metadata ?name ?access_type ?policy_attestations
       ?external_user_details () =
-    { metadata; name; access_type; policy_attestations; external_user_details }
+    {
+      metadata;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      access_type = Stdlib.Option.map Stdlib.Option.some access_type;
+      policy_attestations;
+      external_user_details;
+    }
 end
 
 module Beta_user_profile_policy_attestation = struct
@@ -1577,13 +1596,13 @@ module Beta_user_profile_program_status = struct
 end
 
 module Beta_user_profile_cyber_tier = struct
-  type t = { status : Schemas_a211c815.Beta_user_profile_cyber_tier_status.t }
+  type t = { status : Schemas_a211c815.User_profile_cyber_tier_status.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_user_profile_cyber_tier" (fun status ->
         { status })
     |> Jsont.Object.mem "status"
-         Schemas_a211c815.Beta_user_profile_cyber_tier_status.jsont
+         Schemas_a211c815.User_profile_cyber_tier_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -1633,13 +1652,13 @@ module Beta_user_profile_cyber_program = struct
 end
 
 module Beta_user_profile_efs_feature = struct
-  type t = { status : Schemas_a211c815.Beta_user_profile_efs_feature_status.t }
+  type t = { status : Schemas_a211c815.User_profile_efs_feature_status.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_user_profile_efs_feature" (fun status ->
         { status })
     |> Jsont.Object.mem "status"
-         Schemas_a211c815.Beta_user_profile_efs_feature_status.jsont
+         Schemas_a211c815.User_profile_efs_feature_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -1775,12 +1794,12 @@ module Beta_user_profile = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ~type_ ?name ~access_type ~policy_attestations
-      ~external_user_details ~enforcement_status ~enforcement_actions ~programs
-      ?created_at ~metadata ?updated_at () =
+  let make ~id ?name ~access_type ~policy_attestations ~external_user_details
+      ~enforcement_status ~enforcement_actions ~programs ?created_at ~metadata
+      ?updated_at () =
     {
       id;
-      type_;
+      type_ = "user_profile";
       name;
       access_type;
       policy_attestations;
@@ -1810,7 +1829,8 @@ module Beta_user_profile_action_url = struct
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~url ?expires_at () = { type_; url; expires_at }
+  let make ~url ?expires_at () =
+    { type_ = "user_profile_action_url"; url; expires_at }
 end
 
 module Beta_user_profile_list_order = struct

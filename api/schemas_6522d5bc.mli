@@ -4,8 +4,8 @@
 
 (** Type of the [file_type] member of {!Anthropic_api.Beta_response_text_editor_code_execution_view_result_block.t}.
 
-@canonical Anthropic_api.Beta_response_text_editor_code_execution_view_result_block_file_type *)
-module Beta_response_text_editor_code_execution_view_result_block_file_type : sig
+@canonical Anthropic_api.Request_text_editor_code_execution_view_result_block_file_type *)
+module Request_text_editor_code_execution_view_result_block_file_type : sig
   type t =
     | Text
     | Image
@@ -32,8 +32,8 @@ This may be one the following values:
 
 Defaults to [5m]. See {{:https://platform.claude.com/docs/en/build-with-claude/prompt-caching} prompt caching pricing} for details.
 
-@canonical Anthropic_api.Beta_bash_tool_20241022_cache_control_ttl *)
-module Beta_bash_tool_20241022_cache_control_ttl : sig
+@canonical Anthropic_api.Request_text_block_cache_control_ttl *)
+module Request_text_block_cache_control_ttl : sig
   type t =
     | M5m
     | M1h
@@ -51,8 +51,8 @@ end
 
 (** How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn.
 
-@canonical Anthropic_api.Beta_web_search_tool_20260318_response_inclusion *)
-module Beta_web_search_tool_20260318_response_inclusion : sig
+@canonical Anthropic_api.Web_fetch_tool_20260318_response_inclusion *)
+module Web_fetch_tool_20260318_response_inclusion : sig
   type t =
     | Full
     | Excluded
@@ -70,8 +70,8 @@ end
 
 (** Type of the [type] member of {!Anthropic_api.Beta_tool_search_tool_bm25_20251119.t}.
 
-@canonical Anthropic_api.Beta_tool_search_tool_bm25_20251119_type *)
-module Beta_tool_search_tool_bm25_20251119_type : sig
+@canonical Anthropic_api.Tool_search_tool_bm25_20251119_type *)
+module Tool_search_tool_bm25_20251119_type : sig
   type t =
     | Tool_search_tool_bm25_20251119
     | Tool_search_tool_bm25
@@ -89,8 +89,8 @@ end
 
 (** Type of the [type] member of {!Anthropic_api.Beta_tool_search_tool_regex_20251119.t}.
 
-@canonical Anthropic_api.Beta_tool_search_tool_regex_20251119_type *)
-module Beta_tool_search_tool_regex_20251119_type : sig
+@canonical Anthropic_api.Tool_search_tool_regex_20251119_type *)
+module Tool_search_tool_regex_20251119_type : sig
   type t =
     | Tool_search_tool_regex_20251119
     | Tool_search_tool_regex
@@ -108,8 +108,8 @@ end
 
 (** If the request used the priority, standard, or batch tier.
 
-@canonical Anthropic_api.Beta_usage_service_tier *)
-module Beta_usage_service_tier : sig
+@canonical Anthropic_api.Usage_service_tier *)
+module Usage_service_tier : sig
   type t =
     | Standard
     | Priority

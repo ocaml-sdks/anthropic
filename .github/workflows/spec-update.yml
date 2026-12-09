@@ -19,7 +19,7 @@ permissions:
 
 # The same commit as in ci.yml.
 env:
-  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#53961a1cdf575911fb1dd2a3a5cb3d9c06858087
+  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#471937011b88d9624ec56640a99c57ade01e38b2
 
 jobs:
   update:

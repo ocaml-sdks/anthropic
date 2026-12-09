@@ -6,11 +6,15 @@
 
 @canonical Anthropic_api.Beta_managed_agents_multiagent_self_params *)
 module Beta_managed_agents_multiagent_self_params : sig
-  type t = { type_ : string  (** Example: [self]. *) }
+  type t = {
+    type_ : string;  (** Example: [self].
+
+Always ["self"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end

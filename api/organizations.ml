@@ -105,6 +105,9 @@ module Analytics_single_day_activity_summary =
 
 module Analytics_skill_activity = Schemas_organizations.Analytics_skill_activity
 
+module Analytics_skill_activity_share_status =
+  Schemas_a411d5b3.Analytics_skill_activity_share_status
+
 module Analytics_skill_chat_cowork_unified_chat_metrics =
   Schemas_organizations.Analytics_skill_chat_cowork_unified_chat_metrics
 
@@ -144,7 +147,12 @@ module Api_key_scope = Schemas_organizations.Api_key_scope
 module Api_key_service_account_actor =
   Schemas_organizations.Api_key_service_account_actor
 
+module Api_key_status = Schemas_a411d5b3.Api_key_status
 module Api_key_update_params = Schemas_organizations.Api_key_update_params
+
+module Api_key_update_params_status =
+  Schemas_a411d5b3.Api_key_update_params_status
+
 module Api_key_user_actor = Schemas_organizations.Api_key_user_actor
 module Api_key_workspace_scope = Schemas_organizations.Api_key_workspace_scope
 
@@ -161,40 +169,6 @@ module Azure_external_key_config =
 
 module Azure_external_key_config_params =
   Schemas_organizations.Azure_external_key_config_params
-
-module Beta_analytics_skill_activity_share_status =
-  Schemas_a411d5b3.Beta_analytics_skill_activity_share_status
-
-module Beta_api_key_status = Schemas_a411d5b3.Beta_api_key_status
-
-module Beta_api_key_update_params_status =
-  Schemas_a411d5b3.Beta_api_key_update_params_status
-
-module Beta_create_invite_params_role =
-  Schemas_a411d5b3.Beta_create_invite_params_role
-
-module Beta_created_by_type = Schemas_a411d5b3.Beta_created_by_type
-
-module Beta_rbac_group_source_type =
-  Schemas_a411d5b3.Beta_rbac_group_source_type
-
-module Beta_service_account_create_params_organization_role =
-  Schemas_a411d5b3.Beta_service_account_create_params_organization_role
-
-module Beta_service_account_organization_role =
-  Schemas_a411d5b3.Beta_service_account_organization_role
-
-module Beta_service_account_update_params_organization_role =
-  Schemas_a411d5b3.Beta_service_account_update_params_organization_role
-
-module Beta_update_user_params_role =
-  Schemas_a411d5b3.Beta_update_user_params_role
-
-module Beta_validate_external_key_response_status =
-  Schemas_a411d5b3.Beta_validate_external_key_response_status
-
-module Beta_workspace_rate_limit_update_value_type =
-  Schemas_a411d5b3.Beta_workspace_rate_limit_update_value_type
 
 module Compliance_settings = Schemas_organizations.Compliance_settings
 
@@ -217,12 +191,14 @@ module Connector_tool_permission_resource =
   Schemas_organizations_2.Connector_tool_permission_resource
 
 module Create_invite_params = Schemas_organizations.Create_invite_params
+module Create_invite_params_role = Schemas_a411d5b3.Create_invite_params_role
 module Create_rbac_group_params = Schemas_organizations.Create_rbac_group_params
 
 module Create_workspace_member_params =
   Schemas_organizations.Create_workspace_member_params
 
 module Created_by = Schemas_organizations.Created_by
+module Created_by_type = Schemas_a411d5b3.Created_by_type
 module Data_residency = Schemas_organizations_2.Data_residency
 
 module Data_residency_allowed_inference_geos =
@@ -334,6 +310,7 @@ module Rate_limit_value = Schemas_organizations_2.Rate_limit_value
 module Rbac_group = Schemas_organizations_2.Rbac_group
 module Rbac_group_member = Schemas_organizations_2.Rbac_group_member
 module Rbac_group_scope = Schemas_organizations.Rbac_group_scope
+module Rbac_group_source_type = Schemas_a411d5b3.Rbac_group_source_type
 module Rbac_role = Schemas_organizations_2.Rbac_role
 module Rbac_role_permission = Schemas_organizations_2.Rbac_role_permission
 
@@ -356,10 +333,19 @@ module Service_account = Schemas_organizations_2.Service_account
 module Service_account_create_params =
   Schemas_organizations_2.Service_account_create_params
 
+module Service_account_create_params_organization_role =
+  Schemas_a411d5b3.Service_account_create_params_organization_role
+
+module Service_account_organization_role =
+  Schemas_a411d5b3.Service_account_organization_role
+
 module Service_account_target = Schemas_organizations_2.Service_account_target
 
 module Service_account_update_params =
   Schemas_organizations_2.Service_account_update_params
+
+module Service_account_update_params_organization_role =
+  Schemas_a411d5b3.Service_account_update_params_organization_role
 
 module Service_account_workspace_member =
   Schemas_organizations_2.Service_account_workspace_member
@@ -401,6 +387,7 @@ module Update_rbac_group_params =
   Schemas_organizations_2.Update_rbac_group_params
 
 module Update_user_params = Schemas_organizations_2.Update_user_params
+module Update_user_params_role = Schemas_a411d5b3.Update_user_params_role
 
 module Update_workspace_member_params =
   Schemas_organizations_2.Update_workspace_member_params
@@ -412,6 +399,9 @@ module User_scope = Schemas_organizations.User_scope
 module Validate_external_key_response =
   Schemas_organizations_2.Validate_external_key_response
 
+module Validate_external_key_response_status =
+  Schemas_a411d5b3.Validate_external_key_response_status
+
 module Workspace = Schemas_organizations_2.Workspace
 module Workspace_create_params = Schemas_organizations_2.Workspace_create_params
 module Workspace_member_schema = Schemas_organizations_2.Workspace_member_schema
@@ -422,6 +412,9 @@ module Workspace_rate_limit_update_params =
 
 module Workspace_rate_limit_update_value =
   Schemas_organizations_2.Workspace_rate_limit_update_value
+
+module Workspace_rate_limit_update_value_type =
+  Schemas_a411d5b3.Workspace_rate_limit_update_value_type
 
 module Workspace_rate_limit_value =
   Schemas_organizations_2.Workspace_rate_limit_value

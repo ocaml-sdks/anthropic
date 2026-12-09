@@ -13,7 +13,7 @@ module Beta_deleted_skill = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ~type_ () = { id; type_ }
+  let make ~id () = { id; type_ = "skill_deleted" }
 end
 
 module Beta_deleted_skill_version = struct
@@ -28,15 +28,15 @@ module Beta_deleted_skill_version = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ~type_ () = { id; type_ }
+  let make ~id () = { id; type_ = "skill_version_deleted" }
 end
 
 module Beta_skill_source = struct
-  type t = { type_ : Schemas_243e3701.Beta_skill_source_type.t }
+  type t = { type_ : Schemas_243e3701.Skill_source_type.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_skill_source" (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" Schemas_243e3701.Beta_skill_source_type.jsont
+    |> Jsont.Object.mem "type" Schemas_243e3701.Skill_source_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -88,15 +88,15 @@ module Beta_skill = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ~display_name ~id ~latest_version_id ~source ~type_
-      ?updated_at () =
+  let make ?created_at ~display_name ~id ~latest_version_id ~source ?updated_at
+      () =
     {
       created_at;
       display_name;
       id;
       latest_version_id;
       source;
-      type_;
+      type_ = "skill";
       updated_at;
     }
 end
@@ -131,6 +131,6 @@ module Beta_skill_version = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ~description ~id ~name ~skill_id ~type_ () =
-    { created_at; description; id; name; skill_id; type_ }
+  let make ?created_at ~description ~id ~name ~skill_id () =
+    { created_at; description; id; name; skill_id; type_ = "skill_version" }
 end

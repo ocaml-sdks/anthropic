@@ -157,13 +157,16 @@ module Beta_analytics_user : sig
   type t = {
     email_address : string;  (** Email address of the user *)
     id : string;  (** Tagged user identifier (e.g. [user_...]) *)
-    type_ : string;  (** Object type. Always [user]. *)
+    type_ : string;
+        (** Object type. Always [user].
+
+Always ["user"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : email_address:string -> id:string -> type_:string -> unit -> t
+  val make : email_address:string -> id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -237,14 +240,17 @@ end
 module Beta_analytics_project_creator_actor : sig
   type t = {
     email_address : string;  (** Email address of the user *)
-    type_ : string;  (** Actor type. Always [user_actor]. *)
+    type_ : string;
+        (** Actor type. Always [user_actor].
+
+Always ["user_actor"]: [make] sets it. *)
     user_id : string;  (** Tagged user identifier (e.g. [user_...]) *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : email_address:string -> type_:string -> user_id:string -> unit -> t
+  val make : email_address:string -> user_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -651,7 +657,7 @@ module Beta_analytics_skill_activity : sig
     rbac_group_name : string option;
         (** Resolved RBAC group display name, alongside [rbac_group_id] when name resolution is available. Null if the group has been deleted or its name could not be resolved; [rbac_group_id] remains the stable key. *)
     share_status :
-      Schemas_a411d5b3.Beta_analytics_skill_activity_share_status.t option;
+      Schemas_a411d5b3.Analytics_skill_activity_share_status.t option;
         (** Skill share status (claude.ai only): one of [private], [organization], or [public]. Null for skills used only in Claude Code or Office (no per-skill share-status concept) and when share-status reporting is not yet available for the organization. Filterable via [filter[]=share_status:{value}]. *)
     skill_display_name : string option;
         (** Human-readable display name for rows whose [skill_name] is an opaque skill id (user/organization skill types and plugin-delivered skills, whose user-defined names usage reports generally withhold). Organization-shared skills and skills delivered by the organization's own plugins (its plugin marketplaces and its library) resolve; plugin skill names are shown without their 'plugin:' prefix. The literal 'unknown' bucket row gets a fixed 'Unknown skill' label. For a member's own skill (private or personal-plugin) it is null, except when the skill's owner used it from Claude Code or Cowork in the requested period: then it shows the name that client reported at the time. Apart from that, the names of members' own skills are not disclosed to analytics-key holders. Also null for Anthropic-provided plugin skills (not resolved), for an organization skill or plugin whose name can no longer be found (for example, one since deleted), when [skill_name] is already a display name, or when display-name resolution is not enabled for this organization. *)
@@ -680,7 +686,7 @@ module Beta_analytics_skill_activity : sig
     ?product:string ->
     ?rbac_group_id:string ->
     ?rbac_group_name:string ->
-    ?share_status:Schemas_a411d5b3.Beta_analytics_skill_activity_share_status.t ->
+    ?share_status:Schemas_a411d5b3.Analytics_skill_activity_share_status.t ->
     ?skill_display_name:string ->
     skill_name:string ->
     ?user_id:string ->
@@ -875,8 +881,7 @@ Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
 
 Example: [C0123ABCDEF]. *)
     speed :
-      Schemas_beta_organizations.Beta_analytics_cost_bucketed_result_speed.t
-      option;
+      Schemas_beta_organizations.Beta_analytics_cost_users_item_speed.t option;
         (** Inference speed mode of the usage or cost: [fast] or [standard]. Null unless [speed] is in [group_by[]].
 
 Example: [fast]. *)
@@ -903,8 +908,7 @@ Example: [fast]. *)
     ?requests:int ->
     server_tool_use:Schemas_beta_organizations.Beta_server_tool_use.t ->
     ?slack_channel_id:string ->
-    ?speed:
-      Schemas_beta_organizations.Beta_analytics_cost_bucketed_result_speed.t ->
+    ?speed:Schemas_beta_organizations.Beta_analytics_cost_users_item_speed.t ->
     uncached_input_tokens:int ->
     unit ->
     t
@@ -993,8 +997,7 @@ Example: [128]. *)
 
 Example: [C0123ABCDEF]. *)
     speed :
-      Schemas_beta_organizations.Beta_analytics_cost_bucketed_result_speed.t
-      option;
+      Schemas_beta_organizations.Beta_analytics_cost_users_item_speed.t option;
         (** Inference speed mode of the usage or cost: [fast] or [standard]. Null unless [speed] is in [group_by[]].
 
 Example: [fast]. *)
@@ -1031,8 +1034,7 @@ Example: [1284500]. *)
     ?requests:int ->
     server_tool_use:Schemas_beta_organizations.Beta_server_tool_use.t ->
     ?slack_channel_id:string ->
-    ?speed:
-      Schemas_beta_organizations.Beta_analytics_cost_bucketed_result_speed.t ->
+    ?speed:Schemas_beta_organizations.Beta_analytics_cost_users_item_speed.t ->
     ?starting_at:Ptime.t ->
     total_tokens:int ->
     uncached_input_tokens:int ->
@@ -1632,7 +1634,7 @@ module Beta_created_by : sig
         (** ID of the actor that created the object.
 
 Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
-    type_ : Schemas_a411d5b3.Beta_created_by_type.t;
+    type_ : Schemas_a411d5b3.Created_by_type.t;
         (** Type of the actor that created the object.
 
 Example: [user]. *)
@@ -1641,8 +1643,7 @@ Example: [user]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    id:string -> type_:Schemas_a411d5b3.Beta_created_by_type.t -> unit -> t
+  val make : id:string -> type_:Schemas_a411d5b3.Created_by_type.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1774,14 +1775,16 @@ Example: [{"type":"user_actor","user_id":"user_01WxYzAbCdEfGhJkMnPqRsTu"}]. *)
         (** Where the API key belongs: its Workspace ([{"type": "workspace", "workspace_id": "wrkspc_..."}], with the Workspace's real ID even when it is the organization's default Workspace), or the organization ([{"type": "organization"}]) for a principal-bound API key that has no Workspace.
 
 Example: [{"type":"workspace","workspace_id":"wrkspc_01AbCdEfGhJkLmNpQrStUvWx"}]. *)
-    status : Schemas_a411d5b3.Beta_api_key_status.t;
+    status : Schemas_a411d5b3.Api_key_status.t;
         (** Status of the API key.
 
 Example: [active]. *)
     type_ : string;
         (** Object type.
 
-For API Keys, this is always ["api_key"]. *)
+For API Keys, this is always ["api_key"].
+
+Always ["api_key"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1796,8 +1799,7 @@ For API Keys, this is always ["api_key"]. *)
     ?partial_key_hint:string ->
     ?principal:Beta_api_key_principal.t ->
     scope:Beta_api_key_scope.t ->
-    status:Schemas_a411d5b3.Beta_api_key_status.t ->
-    type_:string ->
+    status:Schemas_a411d5b3.Api_key_status.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1809,19 +1811,19 @@ module Beta_api_key_update_params : sig
     name : string option option;
         (** Name of the API key.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    status : Schemas_a411d5b3.Beta_api_key_update_params_status.t option option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
+    status : Schemas_a411d5b3.Api_key_update_params_status.t option option;
         (** Status of the API key.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with status = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?name:string option ->
-    ?status:Schemas_a411d5b3.Beta_api_key_update_params_status.t option ->
+    ?name:string ->
+    ?status:Schemas_a411d5b3.Api_key_update_params_status.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1857,7 +1859,7 @@ Example: [50000]. *)
     period : Beta_spend_limit_period.t option option;
         (** Example: [monthly].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with period = Some None }]. *)
     suppress_notification : bool option;
   }
 
@@ -1866,7 +1868,7 @@ Example: [50000]. *)
 
   val make :
     amount:string ->
-    ?period:Beta_spend_limit_period.t option ->
+    ?period:Beta_spend_limit_period.t ->
     ?suppress_notification:bool ->
     unit ->
     t
@@ -1879,7 +1881,9 @@ end
 module Beta_user_actor_schema : sig
   type t = {
     deleted : bool;
-        (** True only when the underlying account has been deleted. *)
+        (** True only when the underlying account has been deleted.
+
+Default: [false]. *)
     email_address : string option;
         (** The user's email address. Null when the account is unavailable or has been deleted. *)
     name : string option;
@@ -1894,7 +1898,7 @@ Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
   (** JSON codec. *)
 
   val make :
-    deleted:bool ->
+    ?deleted:bool ->
     ?email_address:string ->
     ?name:string ->
     user_id:string ->
@@ -2080,7 +2084,10 @@ Example: [USD]. *)
 Example: [monthly]. *)
     scope : Beta_spend_limit_scope.t;
         (** What the limit applies to. A tagged union on [type]; each variant carries the identifier for its scope. *)
-    type_ : string;  (** Object type. Always [spend_limit]. *)
+    type_ : string;
+        (** Object type. Always [spend_limit].
+
+Always ["spend_limit"]: [make] sets it. *)
     updated_at : Ptime.t option;
         (** RFC 3339 datetime at which the spend limit was last modified. *)
   }
@@ -2096,7 +2103,6 @@ Example: [monthly]. *)
     is_enabled:bool ->
     period:Beta_spend_limit_period.t ->
     scope:Beta_spend_limit_scope.t ->
-    type_:string ->
     ?updated_at:Ptime.t ->
     unit ->
     t
@@ -2255,6 +2261,7 @@ module Beta_approve_spend_limit_increase_request_response : sig
     status : Beta_spend_limit_increase_request_status.t;
         (** Example: [approved]. *)
     type_ : string;
+        (** Always ["spend_limit_increase_request"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -2270,7 +2277,6 @@ module Beta_approve_spend_limit_increase_request_response : sig
     ?spend_limit:Beta_spend_limit.t ->
     ?spend_summary:Beta_spend_summary.t ->
     status:Beta_spend_limit_increase_request_status.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2309,7 +2315,10 @@ module Beta_claude_code_managed_settings_configuration : sig
 Example: [["rbac_group_012rppKaSVsmTo6NqRDXQXNF"]]. *)
     rbac_group_order_version : string;
         (** An opaque version of [rbac_group_order], which changes whenever the order does. Send it back with a new order. *)
-    type_ : string;  (** Always [claude_code_managed_settings_configuration]. *)
+    type_ : string;
+        (** Always [claude_code_managed_settings_configuration].
+
+Always ["claude_code_managed_settings_configuration"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -2320,7 +2329,6 @@ Example: [["rbac_group_012rppKaSVsmTo6NqRDXQXNF"]]. *)
     ?mode_updated_at:Ptime.t ->
     rbac_group_order:string list ->
     rbac_group_order_version:string ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2375,7 +2383,9 @@ module Beta_claude_code_rbac_group_default_managed_settings : sig
     settings : Jsont.json option;
         (** The default settings document, or [null] if none are set or the document can no longer be read. To tell these apart, [updated_at] is [null] only when none are set. An unreadable document stays [null] until it is replaced. *)
     type_ : string;
-        (** Always [claude_code_rbac_group_default_managed_settings]. *)
+        (** Always [claude_code_rbac_group_default_managed_settings].
+
+Always ["claude_code_rbac_group_default_managed_settings"]: [make] sets it. *)
     updated_at : Ptime.t option;
         (** When the default settings last changed, in RFC 3339 format, or [null] if none are set. *)
   }
@@ -2383,8 +2393,7 @@ module Beta_claude_code_rbac_group_default_managed_settings : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?settings:Jsont.json -> type_:string -> ?updated_at:Ptime.t -> unit -> t
+  val make : ?settings:Jsont.json -> ?updated_at:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2436,7 +2445,10 @@ Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
         (** Whether the group is still one of the organization's RBAC Groups. Its [type] is [active] if it is, [deleted] if it is not, and [unknown] if that cannot be checked right now. A deleted group's settings stay in [rbac_group_order] but match no member. *)
     settings : Jsont.json option;
         (** The group's settings document, or [null] if it can no longer be read. Replacing it fixes this. *)
-    type_ : string;  (** Always [claude_code_rbac_group_managed_settings]. *)
+    type_ : string;
+        (** Always [claude_code_rbac_group_managed_settings].
+
+Always ["claude_code_rbac_group_managed_settings"]: [make] sets it. *)
     updated_at : Ptime.t option;
         (** When this group's settings or its position in the order last changed, in RFC 3339 format. Its position changes whenever the number of groups ahead of it changes. *)
   }
@@ -2449,7 +2461,6 @@ Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
     rbac_group_id:string ->
     rbac_group_status:Beta_claude_code_rbac_group_status.t ->
     ?settings:Jsont.json ->
-    type_:string ->
     ?updated_at:Ptime.t ->
     unit ->
     t
@@ -2464,13 +2475,15 @@ module Beta_claude_code_rbac_group_managed_settings_deleted : sig
 
 Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
     type_ : string;
-        (** Always [claude_code_rbac_group_managed_settings_deleted]. *)
+        (** Always [claude_code_rbac_group_managed_settings_deleted].
+
+Always ["claude_code_rbac_group_managed_settings_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : rbac_group_id:string -> type_:string -> unit -> t
+  val make : rbac_group_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2500,7 +2513,9 @@ Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
     rbac_group_status : Beta_claude_code_rbac_group_status.t;
         (** Whether the group is still one of the organization's RBAC Groups. Its [type] is [active] if it is, [deleted] if it is not, and [unknown] if that cannot be checked right now. A deleted group's settings stay in [rbac_group_order] but match no member. *)
     type_ : string;
-        (** Always [claude_code_rbac_group_managed_settings_summary]. *)
+        (** Always [claude_code_rbac_group_managed_settings_summary].
+
+Always ["claude_code_rbac_group_managed_settings_summary"]: [make] sets it. *)
     updated_at : Ptime.t option;
         (** When this group's settings or its position in the order last changed, in RFC 3339 format. Its position changes whenever the number of groups ahead of it changes. *)
   }
@@ -2512,7 +2527,6 @@ Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
     ?created_at:Ptime.t ->
     rbac_group_id:string ->
     rbac_group_status:Beta_claude_code_rbac_group_status.t ->
-    type_:string ->
     ?updated_at:Ptime.t ->
     unit ->
     t
@@ -2804,8 +2818,8 @@ end
 
 (** Type of the [type] member of {!Anthropic_api.Beta_access_transparency.t}.
 
-@canonical Anthropic_api.Beta_access_transparency_type *)
-module Beta_access_transparency_type : sig
+@canonical Anthropic_api.Beta_human_review_type *)
+module Beta_human_review_type : sig
   type t =
     | Disabled
     | Enabled

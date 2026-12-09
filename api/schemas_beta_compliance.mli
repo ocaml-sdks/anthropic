@@ -148,7 +148,10 @@ end
 @canonical Anthropic_api.Beta_compliance_review_case *)
 module Beta_compliance_review_case : sig
   type t = {
-    type_ : string;  (** The object type, always [compliance_review_case]. *)
+    type_ : string;
+        (** The object type, always [compliance_review_case].
+
+Always ["compliance_review_case"]: [make] sets it. *)
     id : string;  (** The unique ID of the case ([rvc_...]). *)
     organization_id : string;
         (** The UUID of the organization that sent the flagged messages, which the case belongs to. *)
@@ -172,7 +175,6 @@ module Beta_compliance_review_case : sig
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     organization_id:string ->
     status:Beta_compliance_review_case_status.t ->
@@ -401,7 +403,10 @@ end
 @canonical Anthropic_api.Beta_compliance_review_item *)
 module Beta_compliance_review_item : sig
   type t = {
-    type_ : string;  (** The object type, always [compliance_review_item]. *)
+    type_ : string;
+        (** The object type, always [compliance_review_item].
+
+Always ["compliance_review_item"]: [make] sets it. *)
     id : string;
         (** The ID of the item. For a message, its own ID, such as [msg_...]. *)
     organization_id : string;
@@ -426,7 +431,6 @@ module Beta_compliance_review_item : sig
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     organization_id:string ->
     ?created_at:Ptime.t ->
@@ -482,7 +486,10 @@ end
 @canonical Anthropic_api.Beta_compliance_review_notice *)
 module Beta_compliance_review_notice : sig
   type t = {
-    type_ : string;  (** The object type, always [compliance_review_notice]. *)
+    type_ : string;
+        (** The object type, always [compliance_review_notice].
+
+Always ["compliance_review_notice"]: [make] sets it. *)
     id : string;  (** The unique ID of the notice ([rvn_...]). *)
     organization_id : string;
         (** The UUID of the organization that the notice is for. *)
@@ -500,7 +507,6 @@ module Beta_compliance_review_notice : sig
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     organization_id:string ->
     case_ids:string list ->
@@ -597,7 +603,7 @@ module Beta_compliance_review_verdict : sig
       Beta_compliance_review_violated_policy_category.t option option;
         (** The policy category that this message violated, from the values that the request's [policy_categories] accepts. Optional with [violation]. Leave it out with [no_violation].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with policy_category = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -606,7 +612,7 @@ module Beta_compliance_review_verdict : sig
   val make :
     item_id:string ->
     determination:Beta_compliance_review_determination.t ->
-    ?policy_category:Beta_compliance_review_violated_policy_category.t option ->
+    ?policy_category:Beta_compliance_review_violated_policy_category.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -217,7 +217,7 @@ module Beta_response_context_management = struct
   let make ~applied_edits () = { applied_edits }
 end
 
-module Beta_container_skill_type = struct
+module Beta_skill_params_type = struct
   type t = Anthropic | Custom | Other of string
 
   let of_string = function
@@ -231,14 +231,14 @@ module Beta_container_skill_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_container_skill_type" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Beta_skill_params_type" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
 module Beta_container_skill = struct
   type t = {
     skill_id : string;
-    type_ : Beta_container_skill_type.t;
+    type_ : Beta_skill_params_type.t;
     version : string;
   }
 
@@ -247,8 +247,8 @@ module Beta_container_skill = struct
         { skill_id; type_; version })
     |> Jsont.Object.mem "skill_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
-    |> Jsont.Object.mem "type" Beta_container_skill_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Beta_skill_params_type.jsont ~enc:(fun (r : t) ->
+        r.type_)
     |> Jsont.Object.mem "version" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -369,13 +369,12 @@ module Beta_message = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.container)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ~type_ ~role ~content ~model ?stop_reason ?stop_sequence
-      ?stop_details ~usage ?input_transformations ?diagnostics
-      ?context_management ?container () =
+  let make ~id ~content ~model ?stop_reason ?stop_sequence ?stop_details ~usage
+      ?input_transformations ?diagnostics ?context_management ?container () =
     {
       id;
-      type_;
-      role;
+      type_ = "message";
+      role = "assistant";
       content;
       model;
       stop_reason;

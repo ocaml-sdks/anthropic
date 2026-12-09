@@ -254,13 +254,15 @@ Example: [Claude Opus 5.5]. *)
     id : string;  (** Unique model identifier.
 
 Example: [claude-opus-5-5]. *)
-    lifecycle : Schemas_986f04d3.Beta_model_info_lifecycle.t;
+    lifecycle : Schemas_986f04d3.Model_info_lifecycle.t;
         (** The model's current lifecycle stage.
 
 {ul
 {- [active]: The model is available for use, open to new adopters, and not scheduled for retirement.}
 {- [deprecated]: The model remains callable for organizations with existing access, but is headed for retirement and closed to new adopters.}
-{- [retired]: The model is no longer available for use; inference requests naming it fail. It remains in the catalogue as the historical record of its retirement.}} *)
+{- [retired]: The model is no longer available for use; inference requests naming it fail. It remains in the catalogue as the historical record of its retirement.}}
+
+Default: ["active"]. *)
     line : Beta_model_line.t option;
         (** The model line this model belongs to, such as [opus] for both Claude Opus 4.5 and Claude Opus 4.6. More lines may be added. [null] when the model belongs to no line; do not infer a line from the [id].
 
@@ -271,9 +273,12 @@ Example: [opus]. *)
         (** Maximum value for the [max_tokens] parameter when using this model. *)
     retires_at : Ptime.t option;
         (** RFC 3339 datetime string representing the model's currently scheduled retirement date. The schedule can be revised until retirement occurs; [null] while the model is [active] or while no retirement is scheduled. A past date on a [deprecated] model means retirement is overdue, not that it has occurred: [lifecycle] is the retirement signal. *)
-    type_ : string;  (** Object type.
+    type_ : string;
+        (** Object type.
 
-For Models, this is always ["model"]. *)
+For Models, this is always ["model"].
+
+Always ["model"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -286,12 +291,11 @@ For Models, this is always ["model"]. *)
     ?deprecated_at:Ptime.t ->
     display_name:string ->
     id:string ->
-    lifecycle:Schemas_986f04d3.Beta_model_info_lifecycle.t ->
+    ?lifecycle:Schemas_986f04d3.Model_info_lifecycle.t ->
     ?line:Beta_model_line.t ->
     ?max_input_tokens:int ->
     ?max_tokens:int ->
     ?retires_at:Ptime.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

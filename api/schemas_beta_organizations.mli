@@ -7,7 +7,7 @@
 @canonical Anthropic_api.Beta_claude_tag_bundle *)
 module Beta_claude_tag_bundle : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["bundle"]: [make] sets it. *)
     id : string;  (** The Bundle's identifier. Starts with [capp_]. *)
     display_name : string;  (** The Bundle's name. Always set. Read-only. *)
     description : string option;
@@ -22,7 +22,6 @@ module Beta_claude_tag_bundle : sig
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     display_name:string ->
     ?description:string ->
@@ -216,39 +215,39 @@ module Beta_claude_tag_settings_create : sig
     enabled : bool option option;
         (** Whether Claude is on. [true] on a channel turns Claude on in it even when its workspace stores [false]. Null clears it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
     instructions : string option option;
         (** Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with instructions = Some None }]. *)
     model : string option option;
         (** The model Claude uses: the identifier of a model, or the name of a model line, that the organization is entitled to for Claude Tag. Null clears it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with model = Some None }]. *)
     environment_id : string option option;
         (** The environment Claude's sessions run in: the identifier of an active environment of the organization, starting with [env_], or of a self-hosted runner pool of the organization that every member may use, starting with [ccpool_]. Null clears it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with environment_id = Some None }]. *)
     guest_policy : Beta_claude_tag_guest_policy.t option option;
         (** What Claude does in a channel while a Slack guest is in it. Null clears it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with guest_policy = Some None }]. *)
     reply_mode : Beta_claude_tag_reply_mode.t option option;
         (** How Claude takes part in the channel: [automatic], [mention_only], [always_awake] or [thread]. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends [automatic].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with reply_mode = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?enabled:bool option ->
-    ?instructions:string option ->
-    ?model:string option ->
-    ?environment_id:string option ->
-    ?guest_policy:Beta_claude_tag_guest_policy.t option ->
-    ?reply_mode:Beta_claude_tag_reply_mode.t option ->
+    ?enabled:bool ->
+    ?instructions:string ->
+    ?model:string ->
+    ?environment_id:string ->
+    ?guest_policy:Beta_claude_tag_guest_policy.t ->
+    ?reply_mode:Beta_claude_tag_reply_mode.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -281,14 +280,14 @@ end
 @canonical Anthropic_api.Beta_claude_tag_deleted_bundle_target *)
 module Beta_claude_tag_deleted_bundle_target : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["bundle_target_deleted"]: [make] sets it. *)
     id : string;  (** The identifier the Bundle Target had. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> id:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -297,14 +296,14 @@ end
 @canonical Anthropic_api.Beta_claude_tag_deleted_slack_channel *)
 module Beta_claude_tag_deleted_slack_channel : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["slack_channel_deleted"]: [make] sets it. *)
     id : string;  (** The removed channel's identifier. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> id:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -472,7 +471,7 @@ end
 @canonical Anthropic_api.Beta_claude_tag_slack_channel *)
 module Beta_claude_tag_slack_channel : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["slack_channel"]: [make] sets it. *)
     id : string;
         (** The channel's identifier. Starts with [slch_]. It does not change for as long as the channel is set up, with one exception: a channel that is not configured can get a new one. A channel that is removed and set up again also has a new one. The old one keeps returning 404; look the channel up by its Slack identifiers for the new one. *)
     slack : Beta_claude_tag_slack_channel_identifiers.t;
@@ -493,7 +492,6 @@ Example: [{"workspace_id":"T0123ABCD","channel_id":"C0456EFGH"}]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     slack:Beta_claude_tag_slack_channel_identifiers.t ->
     settings:Beta_claude_tag_settings.t ->
@@ -526,7 +524,7 @@ end
 @canonical Anthropic_api.Beta_claude_tag_slack_workspace *)
 module Beta_claude_tag_slack_workspace : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["slack_workspace"]: [make] sets it. *)
     id : string;
         (** The workspace's identifier. Starts with [slws_]. It does not change for as long as the workspace is set up. A workspace that is removed and set up again has a new one, and the old one keeps returning 404; look the workspace up by its Slack identifier for the new one. *)
     slack : Beta_claude_tag_slack_workspace_identifiers.t;
@@ -545,7 +543,6 @@ module Beta_claude_tag_slack_workspace : sig
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     slack:Beta_claude_tag_slack_workspace_identifiers.t ->
     settings:Beta_claude_tag_settings.t ->
@@ -563,13 +560,13 @@ module Beta_claude_tag_update_bundle_request_body : sig
     instructions : string option option;
         (** Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions of every session that can use the Bundle. Null or an empty string clears them.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with instructions = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?instructions:string option -> unit -> t
+  val make : ?instructions:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -581,39 +578,39 @@ module Beta_claude_tag_settings_update : sig
     enabled : bool option option;
         (** Whether Claude is on. [true] on a channel turns Claude on in it even when its workspace stores [false]. Null clears it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
     instructions : string option option;
         (** Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with instructions = Some None }]. *)
     model : string option option;
         (** The model Claude uses: the identifier of a model, or the name of a model line, that the organization is entitled to for Claude Tag. Null clears it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with model = Some None }]. *)
     environment_id : string option option;
         (** The environment Claude's sessions run in: the identifier of an active environment of the organization, starting with [env_], or of a self-hosted runner pool of the organization that every member may use, starting with [ccpool_]. Null clears it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with environment_id = Some None }]. *)
     guest_policy : Beta_claude_tag_guest_policy.t option option;
         (** What Claude does in a channel while a Slack guest is in it. Null clears it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with guest_policy = Some None }]. *)
     reply_mode : Beta_claude_tag_reply_mode.t option option;
         (** How Claude takes part in the channel: [automatic], [mention_only], [always_awake] or [thread]. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends [automatic].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with reply_mode = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?enabled:bool option ->
-    ?instructions:string option ->
-    ?model:string option ->
-    ?environment_id:string option ->
-    ?guest_policy:Beta_claude_tag_guest_policy.t option ->
-    ?reply_mode:Beta_claude_tag_reply_mode.t option ->
+    ?enabled:bool ->
+    ?instructions:string ->
+    ?model:string ->
+    ?environment_id:string ->
+    ?guest_policy:Beta_claude_tag_guest_policy.t ->
+    ?reply_mode:Beta_claude_tag_reply_mode.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -684,19 +681,19 @@ The same rules as for the destination's [endpoint_url] apply, except that any pa
 
 On create, [null] is the same as leaving it out. On update, [null] removes it. The API then posts traces to the destination's [endpoint_url] with [/v1/traces] appended. A change of this URL alone keeps the registered headers.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with endpoint_url = Some None }]. *)
     content_mode : Beta_telemetry_destination_content_mode.t option option;
         (** What the exported spans contain. Defaults to [metadata_only] on create.
 
 On update, [null] sets [metadata_only].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with content_mode = Some None }]. *)
     max_content_bytes : int option option;
         (** The most bytes of content that one exported span can contain, from 1 up to the API's maximum. [null] sets no bound, so only the API's maximum applies.
 
 On create, leaving it out is the same as [null]. The error for a value above the maximum states the maximum.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_content_bytes = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -704,9 +701,9 @@ On create, leaving it out is the same as [null]. The error for a value above the
 
   val make :
     ?enabled:bool ->
-    ?endpoint_url:string option ->
-    ?content_mode:Beta_telemetry_destination_content_mode.t option ->
-    ?max_content_bytes:int option ->
+    ?endpoint_url:string ->
+    ?content_mode:Beta_telemetry_destination_content_mode.t ->
+    ?max_content_bytes:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -785,7 +782,7 @@ module Beta_create_telemetry_destination_request : sig
     display_name : string option option;
         (** Human-readable name for the destination. Optional. 1 to 255 characters.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_name = Some None }]. *)
     endpoint_url : string;
         (** The base URL of your collector's OTLP/HTTP endpoint, for example [https://gateway.example.com].
 
@@ -814,7 +811,7 @@ Example: [{"type":"all"}]. *)
   (** JSON codec. *)
 
   val make :
-    ?display_name:string option ->
+    ?display_name:string ->
     endpoint_url:string ->
     ?headers:string Openapi_runtime.String_map.t ->
     ?traces:Beta_telemetry_destination_traces_params.t ->
@@ -830,13 +827,14 @@ end
 module Beta_deleted_telemetry_destination : sig
   type t = {
     type_ : string;
+        (** Always ["telemetry_destination_deleted"]: [make] sets it. *)
     id : string;  (** ID of the deleted destination ([tdst_...]). *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> id:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -846,6 +844,7 @@ end
 module Beta_deleted_telemetry_destination_workspace : sig
   type t = {
     type_ : string;
+        (** Always ["telemetry_destination_workspace_deleted"]: [make] sets it. *)
     telemetry_destination_id : string;
         (** ID of the telemetry destination ([tdst_...]). *)
     workspace_id : string;
@@ -855,12 +854,7 @@ module Beta_deleted_telemetry_destination_workspace : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    type_:string ->
-    telemetry_destination_id:string ->
-    workspace_id:string ->
-    unit ->
-    t
+  val make : telemetry_destination_id:string -> workspace_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1025,7 +1019,7 @@ end
 @canonical Anthropic_api.Beta_telemetry_destination *)
 module Beta_telemetry_destination : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["telemetry_destination"]: [make] sets it. *)
     id : string;  (** The unique ID of the destination ([tdst_...]). *)
     display_name : string option;
         (** Human-readable name for the destination. Null when none was set. *)
@@ -1054,7 +1048,6 @@ An update that sets a header value always changes it, even when the value is the
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     ?display_name:string ->
     endpoint_url:string ->
@@ -1114,6 +1107,7 @@ end
 module Beta_telemetry_destination_test : sig
   type t = {
     type_ : string;
+        (** Always ["telemetry_destination_test"]: [make] sets it. *)
     result : Beta_telemetry_destination_test_result.t;
         (** How the test went: [success] when the destination answered with a 2xx status, else [failure] with the reason. *)
   }
@@ -1121,8 +1115,7 @@ module Beta_telemetry_destination_test : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    type_:string -> result:Beta_telemetry_destination_test_result.t -> unit -> t
+  val make : result:Beta_telemetry_destination_test_result.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1134,6 +1127,7 @@ Under [include], the destination covers the workspace. Under [exclude], the dest
 module Beta_telemetry_destination_workspace : sig
   type t = {
     type_ : string;
+        (** Always ["telemetry_destination_workspace"]: [make] sets it. *)
     telemetry_destination_id : string;
         (** ID of the telemetry destination ([tdst_...]). *)
     workspace_id : string;  (** ID of the workspace ([wrkspc_...]). *)
@@ -1145,7 +1139,6 @@ module Beta_telemetry_destination_workspace : sig
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     telemetry_destination_id:string ->
     workspace_id:string ->
     ?created_at:Ptime.t ->
@@ -1182,7 +1175,7 @@ module Beta_update_telemetry_destination_request_body : sig
     display_name : string option option;
         (** New human-readable name, 1 to 255 characters. Null clears it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_name = Some None }]. *)
     endpoint_url : string option;
         (** The new base URL of the destination's OTLP/HTTP endpoint. The same rules as on create apply.
 
@@ -1196,13 +1189,13 @@ A request that sets a header value must also include [endpoint_url]. The current
 
 The resulting set must stay within the same limits as on create. When the request sets a value, each stored value that it doesn't set counts as 4,096 bytes toward the 16,384-byte limit, because you can't read its real length. So to change one header of a destination that has four or more other headers, send the values of the others again in the same request.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with headers = Some None }]. *)
     traces : Beta_telemetry_destination_traces_params.t option option;
         (** The traces settings to change. Omitted settings keep their stored values.
 
 [null] sets every traces setting to its create default.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with traces = Some None }]. *)
     state : Beta_telemetry_destination_state_params.t option;
         (** Whether the destination receives deliveries after the update. The field can't be [null]. *)
     workspaces : Beta_telemetry_destination_workspaces_params.t option;
@@ -1215,10 +1208,10 @@ The API refuses an update that changes the type or sends [workspace_ids] while t
   (** JSON codec. *)
 
   val make :
-    ?display_name:string option ->
+    ?display_name:string ->
     ?endpoint_url:string ->
-    ?headers:string option Openapi_runtime.String_map.t option ->
-    ?traces:Beta_telemetry_destination_traces_params.t option ->
+    ?headers:string option Openapi_runtime.String_map.t ->
+    ?traces:Beta_telemetry_destination_traces_params.t ->
     ?state:Beta_telemetry_destination_state_params.t ->
     ?workspaces:Beta_telemetry_destination_workspaces_params.t ->
     unit ->
@@ -1698,8 +1691,8 @@ end
 
 (** Inference speed mode of the usage or cost: [fast] or [standard]. Null unless [speed] is in [group_by[]].
 
-@canonical Anthropic_api.Beta_analytics_cost_bucketed_result_speed *)
-module Beta_analytics_cost_bucketed_result_speed : sig
+@canonical Anthropic_api.Beta_analytics_cost_users_item_speed *)
+module Beta_analytics_cost_users_item_speed : sig
   type t =
     | Fast
     | Standard
@@ -1761,7 +1754,9 @@ Example: [0-200k]. *)
     currency : string;
         (** Currency code for the cost amount. Currently always ["USD"].
 
-Example: [USD]. *)
+Example: [USD].
+
+Default: ["USD"]. *)
     inference_geo : Beta_inference_geo.t option;
         (** Inference region of the usage or cost. Null unless [inference_geo] is in [group_by[]]; it can also be null on grouped rows where the region is not set (the rows that [inference_geos[]=not_available] matches).
 
@@ -1786,7 +1781,7 @@ Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
         (** Slack channel the usage originated from. Populated only when [slack_channel_id] is in [group_by[]]; null for usage outside Slack, for some Claude Tag usage that has no channel recorded, and for usage recorded before channel attribution was enabled.
 
 Example: [C0123ABCDEF]. *)
-    speed : Beta_analytics_cost_bucketed_result_speed.t option;
+    speed : Beta_analytics_cost_users_item_speed.t option;
         (** Inference speed mode of the usage or cost: [fast] or [standard]. Null unless [speed] is in [group_by[]].
 
 Example: [fast]. *)
@@ -1803,7 +1798,7 @@ Example: [fast]. *)
     ?claude_tag_user_id:string ->
     ?context_window:Beta_messages_usage_report_context_window.t ->
     ?cost_type:Beta_analytics_cost_type.t ->
-    currency:string ->
+    ?currency:string ->
     ?inference_geo:Beta_inference_geo.t ->
     list_amount:string ->
     ?model:string ->
@@ -1811,7 +1806,7 @@ Example: [fast]. *)
     ?rbac_group_id:string ->
     ?requests:int ->
     ?slack_channel_id:string ->
-    ?speed:Beta_analytics_cost_bucketed_result_speed.t ->
+    ?speed:Beta_analytics_cost_users_item_speed.t ->
     ?token_type:Beta_cost_report_token_type.t ->
     unit ->
     t
@@ -1909,7 +1904,9 @@ Example: [0-200k]. *)
     currency : string;
         (** Currency code for the cost amount. Currently always ["USD"].
 
-Example: [USD]. *)
+Example: [USD].
+
+Default: ["USD"]. *)
     ending_at : Ptime.t option;
         (** End of the row's UTC time bucket (exclusive), as an RFC 3339 timestamp; equal to [starting_at] plus one [bucket_width]. Null unless [bucket_width] is set. *)
     inference_geo : Beta_inference_geo.t option;
@@ -1940,7 +1937,7 @@ Example: [128]. *)
         (** Slack channel the usage originated from. Populated only when [slack_channel_id] is in [group_by[]]; null for usage outside Slack, for some Claude Tag usage that has no channel recorded, and for usage recorded before channel attribution was enabled.
 
 Example: [C0123ABCDEF]. *)
-    speed : Beta_analytics_cost_bucketed_result_speed.t option;
+    speed : Beta_analytics_cost_users_item_speed.t option;
         (** Inference speed mode of the usage or cost: [fast] or [standard]. Null unless [speed] is in [group_by[]].
 
 Example: [fast]. *)
@@ -1960,7 +1957,7 @@ Example: [fast]. *)
     ?claude_tag_user_id:string ->
     ?context_window:Beta_messages_usage_report_context_window.t ->
     ?cost_type:Beta_analytics_cost_type.t ->
-    currency:string ->
+    ?currency:string ->
     ?ending_at:Ptime.t ->
     ?inference_geo:Beta_inference_geo.t ->
     list_amount:string ->
@@ -1969,7 +1966,7 @@ Example: [fast]. *)
     ?rbac_group_id:string ->
     ?requests:int ->
     ?slack_channel_id:string ->
-    ?speed:Beta_analytics_cost_bucketed_result_speed.t ->
+    ?speed:Beta_analytics_cost_users_item_speed.t ->
     ?starting_at:Ptime.t ->
     ?token_type:Beta_cost_report_token_type.t ->
     unit ->
@@ -2006,7 +2003,9 @@ Example: [41280.000000]. *)
     currency : string;
         (** Currency code for the cost amount. Currently always ["USD"].
 
-Example: [USD]. *)
+Example: [USD].
+
+Default: ["USD"]. *)
     list_amount : string;
         (** List-price amount (pre-discount) in fractional cents.
 
@@ -2022,7 +2021,7 @@ Example: [128]. *)
 
   val make :
     amount:string ->
-    currency:string ->
+    ?currency:string ->
     list_amount:string ->
     ?requests:int ->
     unit ->

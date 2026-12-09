@@ -399,10 +399,10 @@ module Beta_managed_agents_memory_store = struct
          ~enc:(fun (r : t) -> r.archived_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~name ~description ?created_at ?updated_at ~metadata
-      ?archived_at () =
+  let make ~id ~name ~description ?created_at ?updated_at ~metadata ?archived_at
+      () =
     {
-      type_;
+      type_ = "memory_store";
       id;
       name;
       description;
@@ -624,11 +624,11 @@ module Beta_managed_agents_memory_version = struct
          ~enc:(fun (r : t) -> r.redacted_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~memory_store_id ~memory_id ?path ~operation ?content
+  let make ~id ~memory_store_id ~memory_id ?path ~operation ?content
       ?content_size_bytes ?content_sha256 ?created_by ?created_at ?redacted_at
       ?redacted_by () =
     {
-      type_;
+      type_ = "memory_version";
       id;
       memory_store_id;
       memory_id;
@@ -668,7 +668,12 @@ module Beta_managed_agents_update_memory_store_request_body = struct
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?name ?description ?metadata () = { name; description; metadata }
+  let make ?name ?description ?metadata () =
+    {
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      metadata = Stdlib.Option.map Stdlib.Option.some metadata;
+    }
 end
 
 module Beta_managed_agents_update_memory_store_response = struct

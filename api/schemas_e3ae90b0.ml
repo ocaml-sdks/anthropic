@@ -344,10 +344,10 @@ module Beta_managed_agents_deployment_run = struct
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~deployment_id ~trigger_context ?session_id ?error ~agent
+  let make ~id ~deployment_id ~trigger_context ?session_id ?error ~agent
       ?created_at () =
     {
-      type_;
+      type_ = "deployment_run";
       id;
       deployment_id;
       trigger_context;

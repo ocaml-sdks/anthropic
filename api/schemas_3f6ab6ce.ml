@@ -344,7 +344,8 @@ module Beta_managed_agents_bedrock_model_config_params = struct
          ~enc:(fun (r : t) -> r.effort)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ?effort () = { id; effort }
+  let make ~id ?effort () =
+    { id; effort = Stdlib.Option.map Stdlib.Option.some effort }
 end
 
 module Beta_managed_agents_bedrock_model_params = struct
@@ -408,7 +409,12 @@ module Beta_managed_agents_memory_tool_config_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~name ?type_ ?enabled ?permission_policy () =
-    { name; type_; enabled; permission_policy }
+    {
+      name;
+      type_;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+      permission_policy = Stdlib.Option.map Stdlib.Option.some permission_policy;
+    }
 end
 
 module Beta_managed_agents_memory_toolset20261030_params = struct
@@ -437,7 +443,11 @@ module Beta_managed_agents_memory_toolset20261030_params = struct
          ~enc:(fun (r : t) -> r.configs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?default_config ?configs () = { default_config; configs }
+  let make ?default_config ?configs () =
+    {
+      default_config = Stdlib.Option.map Stdlib.Option.some default_config;
+      configs = Stdlib.Option.map Stdlib.Option.some configs;
+    }
 end
 
 module Beta_managed_agents_bedrock_agent_tool_params = struct

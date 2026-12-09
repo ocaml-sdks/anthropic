@@ -482,13 +482,16 @@ module Analytics_user : sig
   type t = {
     email_address : string;  (** Email address of the user *)
     id : string;  (** Tagged user identifier (e.g. [user_...]) *)
-    type_ : string;  (** Object type. Always [user]. *)
+    type_ : string;
+        (** Object type. Always [user].
+
+Always ["user"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : email_address:string -> id:string -> type_:string -> unit -> t
+  val make : email_address:string -> id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -860,7 +863,7 @@ module Analytics_skill_activity : sig
     rbac_group_name : string option;
         (** Resolved RBAC group display name, alongside [rbac_group_id] when name resolution is available. Null if the group has been deleted or its name could not be resolved; [rbac_group_id] remains the stable key. *)
     share_status :
-      Schemas_a411d5b3.Beta_analytics_skill_activity_share_status.t option;
+      Schemas_a411d5b3.Analytics_skill_activity_share_status.t option;
         (** Skill share status (claude.ai only): one of [private], [organization], or [public]. Null for skills used only in Claude Code or Office (no per-skill share-status concept) and when share-status reporting is not yet available for the organization. Filterable via [filter[]=share_status:{value}]. *)
     skill_display_name : string option;
         (** Human-readable display name for rows whose [skill_name] is an opaque skill id (user/organization skill types and plugin-delivered skills, whose user-defined names usage reports generally withhold). Organization-shared skills and skills delivered by the organization's own plugins (its plugin marketplaces and its library) resolve; plugin skill names are shown without their 'plugin:' prefix. The literal 'unknown' bucket row gets a fixed 'Unknown skill' label. For a member's own skill (private or personal-plugin) it is null, except when the skill's owner used it from Claude Code or Cowork in the requested period: then it shows the name that client reported at the time. Apart from that, the names of members' own skills are not disclosed to analytics-key holders. Also null for Anthropic-provided plugin skills (not resolved), for an organization skill or plugin whose name can no longer be found (for example, one since deleted), when [skill_name] is already a display name, or when display-name resolution is not enabled for this organization. *)
@@ -888,7 +891,7 @@ module Analytics_skill_activity : sig
     ?product:string ->
     ?rbac_group_id:string ->
     ?rbac_group_name:string ->
-    ?share_status:Schemas_a411d5b3.Beta_analytics_skill_activity_share_status.t ->
+    ?share_status:Schemas_a411d5b3.Analytics_skill_activity_share_status.t ->
     ?skill_display_name:string ->
     skill_name:string ->
     ?user_id:string ->
@@ -1489,7 +1492,7 @@ module Created_by : sig
         (** ID of the actor that created the object.
 
 Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
-    type_ : Schemas_a411d5b3.Beta_created_by_type.t;
+    type_ : Schemas_a411d5b3.Created_by_type.t;
         (** Type of the actor that created the object.
 
 Example: [user]. *)
@@ -1498,8 +1501,7 @@ Example: [user]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    id:string -> type_:Schemas_a411d5b3.Beta_created_by_type.t -> unit -> t
+  val make : id:string -> type_:Schemas_a411d5b3.Created_by_type.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1631,14 +1633,16 @@ Example: [{"type":"user_actor","user_id":"user_01WxYzAbCdEfGhJkMnPqRsTu"}]. *)
         (** Where the API key belongs: its Workspace ([{"type": "workspace", "workspace_id": "wrkspc_..."}], with the Workspace's real ID even when it is the organization's default Workspace), or the organization ([{"type": "organization"}]) for a principal-bound API key that has no Workspace.
 
 Example: [{"type":"workspace","workspace_id":"wrkspc_01AbCdEfGhJkLmNpQrStUvWx"}]. *)
-    status : Schemas_a411d5b3.Beta_api_key_status.t;
+    status : Schemas_a411d5b3.Api_key_status.t;
         (** Status of the API key.
 
 Example: [active]. *)
     type_ : string;
         (** Object type.
 
-For API Keys, this is always ["api_key"]. *)
+For API Keys, this is always ["api_key"].
+
+Always ["api_key"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1653,8 +1657,7 @@ For API Keys, this is always ["api_key"]. *)
     ?partial_key_hint:string ->
     ?principal:Api_key_principal.t ->
     scope:Api_key_scope.t ->
-    status:Schemas_a411d5b3.Beta_api_key_status.t ->
-    type_:string ->
+    status:Schemas_a411d5b3.Api_key_status.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1666,19 +1669,19 @@ module Api_key_update_params : sig
     name : string option option;
         (** Name of the API key.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    status : Schemas_a411d5b3.Beta_api_key_update_params_status.t option option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
+    status : Schemas_a411d5b3.Api_key_update_params_status.t option option;
         (** Status of the API key.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with status = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?name:string option ->
-    ?status:Schemas_a411d5b3.Beta_api_key_update_params_status.t option ->
+    ?name:string ->
+    ?status:Schemas_a411d5b3.Api_key_update_params_status.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1714,7 +1717,7 @@ Example: [50000]. *)
     period : Spend_limit_period.t option option;
         (** Example: [monthly].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with period = Some None }]. *)
     suppress_notification : bool option;
   }
 
@@ -1723,7 +1726,7 @@ Example: [50000]. *)
 
   val make :
     amount:string ->
-    ?period:Spend_limit_period.t option ->
+    ?period:Spend_limit_period.t ->
     ?suppress_notification:bool ->
     unit ->
     t
@@ -1736,7 +1739,9 @@ end
 module User_actor_schema : sig
   type t = {
     deleted : bool;
-        (** True only when the underlying account has been deleted. *)
+        (** True only when the underlying account has been deleted.
+
+Default: [false]. *)
     email_address : string option;
         (** The user's email address. Null when the account is unavailable or has been deleted. *)
     name : string option;
@@ -1751,7 +1756,7 @@ Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
   (** JSON codec. *)
 
   val make :
-    deleted:bool ->
+    ?deleted:bool ->
     ?email_address:string ->
     ?name:string ->
     user_id:string ->
@@ -1937,7 +1942,10 @@ Example: [USD]. *)
 Example: [monthly]. *)
     scope : Spend_limit_scope.t;
         (** What the limit applies to. A tagged union on [type]; each variant carries the identifier for its scope. *)
-    type_ : string;  (** Object type. Always [spend_limit]. *)
+    type_ : string;
+        (** Object type. Always [spend_limit].
+
+Always ["spend_limit"]: [make] sets it. *)
     updated_at : Ptime.t option;
         (** RFC 3339 datetime at which the spend limit was last modified. *)
   }
@@ -1953,7 +1961,6 @@ Example: [monthly]. *)
     is_enabled:bool ->
     period:Spend_limit_period.t ->
     scope:Spend_limit_scope.t ->
-    type_:string ->
     ?updated_at:Ptime.t ->
     unit ->
     t
@@ -2111,6 +2118,7 @@ module Approve_spend_limit_increase_request_response : sig
         (** Per-member effective-limit report row ([GET /spend_limits/effective]). *)
     status : Spend_limit_increase_request_status.t;  (** Example: [approved]. *)
     type_ : string;
+        (** Always ["spend_limit_increase_request"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -2126,7 +2134,6 @@ module Approve_spend_limit_increase_request_response : sig
     ?spend_limit:Spend_limit.t ->
     ?spend_summary:Spend_summary.t ->
     status:Spend_limit_increase_request_status.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2159,13 +2166,13 @@ module Compliance_settings : sig
         (** Whether the Compliance API is enabled for this organization.
 
 Example: [{"type":"enabled"}]. *)
-    type_ : string;
+    type_ : string;  (** Always ["compliance_settings"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : state:Compliance_settings_state.t -> type_:string -> unit -> t
+  val make : state:Compliance_settings_state.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2213,7 +2220,7 @@ module Create_invite_params : sig
 Example: [user@example.com]. *)
     rbac_group_ids : string list option;
         (** RBAC group IDs to assign to the User when the Invite is accepted. A non-empty array is accepted only for a Claude Enterprise organization with RBAC groups, and requires the key to carry the [write:rbac_groups] scope. *)
-    role : Schemas_a411d5b3.Beta_create_invite_params_role.t;
+    role : Schemas_a411d5b3.Create_invite_params_role.t;
         (** Role for the invited User.
 
 The accepted values depend on the organization type. Console and API organizations accept [user], [developer], [billing], and [claude_code_user]; [admin] cannot be assigned through the API. Claude Enterprise organizations accept [user] and [managed]; inviting with the [managed] role requires the [write:rbac_groups] scope in addition to [write:members].
@@ -2227,7 +2234,7 @@ Example: [user]. *)
   val make :
     email:string ->
     ?rbac_group_ids:string list ->
-    role:Schemas_a411d5b3.Beta_create_invite_params_role.t ->
+    role:Schemas_a411d5b3.Create_invite_params_role.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2299,13 +2306,13 @@ module Delete_external_key_response : sig
         (** ID of the deleted External Key.
 
 Example: [ekey_01AbCdEfGhIjKlMnOpQrStUv]. *)
-    type_ : string;
+    type_ : string;  (** Always ["external_key_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2319,13 +2326,15 @@ Example: [invite_015gWxCN9Hfg2QhZwTK7Mdeu]. *)
     type_ : string;
         (** Deleted object type.
 
-For Invites, this is always ["invite_deleted"]. *)
+For Invites, this is always ["invite_deleted"].
+
+Always ["invite_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2337,7 +2346,9 @@ module Delete_rbac_group_member_response : sig
 
 Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
     type_ : string;
-        (** Deleted object type. For RBAC Group Members, this is always ["rbac_group_member_deleted"]. *)
+        (** Deleted object type. For RBAC Group Members, this is always ["rbac_group_member_deleted"].
+
+Always ["rbac_group_member_deleted"]: [make] sets it. *)
     user_id : string;
         (** ID of the User.
 
@@ -2347,7 +2358,7 @@ Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : rbac_group_id:string -> type_:string -> user_id:string -> unit -> t
+  val make : rbac_group_id:string -> user_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2361,13 +2372,15 @@ Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
     type_ : string;
         (** Deleted object type.
 
-For RBAC Groups, this is always ["rbac_group_deleted"]. *)
+For RBAC Groups, this is always ["rbac_group_deleted"].
+
+Always ["rbac_group_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2381,13 +2394,15 @@ Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
     type_ : string;
         (** Deleted object type.
 
-For Users, this is always ["user_deleted"]. *)
+For Users, this is always ["user_deleted"].
+
+Always ["user_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2397,7 +2412,9 @@ module Delete_workspace_member_response : sig
     type_ : string;
         (** Deleted object type.
 
-For Workspace Members, this is always ["workspace_member_deleted"]. *)
+For Workspace Members, this is always ["workspace_member_deleted"].
+
+Always ["workspace_member_deleted"]: [make] sets it. *)
     user_id : string;
         (** ID of the User.
 
@@ -2411,7 +2428,7 @@ Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> user_id:string -> workspace_id:string -> unit -> t
+  val make : user_id:string -> workspace_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2460,13 +2477,13 @@ Example: [arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-0000111
 
 Example: [us-east-1].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with region = Some None }]. *)
     role_arn : string option option;
         (** IAM role ARN. Deprecated; this field is ignored.
 
 Example: [arn:aws:iam::111122223333:role/anthropic-cmek].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with role_arn = Some None }].
 
 {b Deprecated.} *)
   }
@@ -2474,12 +2491,7 @@ Example: [arn:aws:iam::111122223333:role/anthropic-cmek].
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    kms_arn:string ->
-    ?region:string option ->
-    ?role_arn:string option ->
-    unit ->
-    t
+  val make : kms_arn:string -> ?region:string -> ?role_arn:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2576,7 +2588,7 @@ Example: [us]. *)
 Example: [ekey_01SDCCSbTxrXDpWc1phhtcfK]. *)
     provider_config : External_key_provider_config.t;
         (** KMS provider identity and auth coordinates. *)
-    type_ : string;
+    type_ : string;  (** Always ["external_key"]: [make] sets it. *)
     updated_at : Ptime.t option;  (** Example: [2024-10-30T23:58:27.427722Z]. *)
     user_profile_id : string option;
         (** ID of the user profile the key is bound to, or null if the key is not bound to one. A key bound to a user profile can only be attached to a Workspace that has the same user profile. A key that isn't bound can only be attached to a Workspace that has no user profile.
@@ -2594,7 +2606,6 @@ Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK]. *)
     geo:string ->
     id:string ->
     provider_config:External_key_provider_config.t ->
-    type_:string ->
     ?updated_at:Ptime.t ->
     ?user_profile_id:string ->
     unit ->
@@ -2610,7 +2621,7 @@ module Azure_external_key_config_params : sig
     client_id : string option option;
         (** Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with client_id = Some None }]. *)
     key_name : string;  (** Name of the key within the vault. *)
     tenant_id : string;  (** Azure AD tenant ID. *)
     vault_uri : string;
@@ -2623,7 +2634,7 @@ Example: [https://my-vault.vault.azure.net/]. *)
   (** JSON codec. *)
 
   val make :
-    ?client_id:string option ->
+    ?client_id:string ->
     key_name:string ->
     tenant_id:string ->
     vault_uri:string ->

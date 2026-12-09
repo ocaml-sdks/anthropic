@@ -62,14 +62,14 @@ See the {{:https://platform.claude.com/docs/en/managed-agents/memory#audit-memor
 @canonical Anthropic_api.Beta_managed_agents_deleted_memory *)
 module Beta_managed_agents_deleted_memory : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["memory_deleted"]: [make] sets it. *)
     id : string;  (** ID of the deleted memory (a [mem_...] value). *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> id:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -82,7 +82,7 @@ See the {{:https://platform.claude.com/docs/en/managed-agents/memory#view-and-ed
 @canonical Anthropic_api.Beta_managed_agents_memory *)
 module Beta_managed_agents_memory : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["memory"]: [make] sets it. *)
     id : string;
         (** The unique ID of the memory ([mem_...]). It stays the same when the memory's path changes.
 
@@ -117,7 +117,6 @@ To find out who made the change, look at [created_by] on the memory version that
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     memory_store_id:string ->
     path:string ->
@@ -287,13 +286,13 @@ module Beta_managed_agents_update_memory_params : sig
     content : string option option;
         (** New UTF-8 text content for the memory. Maximum 100 kB (102,400 bytes). Omit to leave the content unchanged (e.g., for a rename-only update).
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with content = Some None }]. *)
     path : string option option;
         (** The new path of the memory, which renames it. Omit it to keep the current path.
 
 The memory keeps its [id]. A path starts with [/] and has 1 to 20 segments. A segment can't be empty and can't be [.] or [..]. A path can't contain control characters, format characters, or the line and paragraph separators U+2028 and U+2029. It must be in Unicode Normalization Form C and at most 1,024 bytes long. Paths are case-sensitive.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with path = Some None }]. *)
     precondition : Beta_managed_agents_precondition.t option;
         (** The condition that the memory must meet for the update to apply. Omit it to update unconditionally.
 
@@ -304,8 +303,8 @@ If the condition fails, the request fails with HTTP status 409. *)
   (** JSON codec. *)
 
   val make :
-    ?content:string option ->
-    ?path:string option ->
+    ?content:string ->
+    ?path:string ->
     ?precondition:Beta_managed_agents_precondition.t ->
     unit ->
     t

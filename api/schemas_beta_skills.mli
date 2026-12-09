@@ -14,13 +14,15 @@ Example: [skill_01JAbcdefghijklmnopqrstuvw]. *)
     type_ : string;
         (** Deleted object type.
 
-For Skills, this is always ["skill_deleted"]. *)
+For Skills, this is always ["skill_deleted"].
+
+Always ["skill_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -32,13 +34,15 @@ module Beta_deleted_skill_version : sig
     type_ : string;
         (** Deleted object type.
 
-For Skill Versions, this is always ["skill_version_deleted"]. *)
+For Skill Versions, this is always ["skill_version_deleted"].
+
+Always ["skill_version_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -47,7 +51,7 @@ end
 @canonical Anthropic_api.Beta_skill_source *)
 module Beta_skill_source : sig
   type t = {
-    type_ : Schemas_243e3701.Beta_skill_source_type.t;
+    type_ : Schemas_243e3701.Skill_source_type.t;
         (** Where the Skill comes from.
 
 Possible values:
@@ -62,7 +66,7 @@ Possible values:
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:Schemas_243e3701.Beta_skill_source_type.t -> unit -> t
+  val make : type_:Schemas_243e3701.Skill_source_type.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -93,9 +97,12 @@ Possible values:
 {- ["anthropic"]: published by Anthropic; shared and read-only}
 {- ["anthropic_example"]: Anthropic-published sample Skill}
 {- ["plugin"]: resolved from an installed plugin}} *)
-    type_ : string;  (** Object type.
+    type_ : string;
+        (** Object type.
 
-For Skills, this is always ["skill"]. *)
+For Skills, this is always ["skill"].
+
+Always ["skill"]: [make] sets it. *)
     updated_at : Ptime.t option;
         (** ISO 8601 timestamp of when the skill was last updated.
 
@@ -111,7 +118,6 @@ Example: [2024-10-30T23:58:27.427722Z]. *)
     id:string ->
     latest_version_id:string ->
     source:Beta_skill_source.t ->
-    type_:string ->
     ?updated_at:Ptime.t ->
     unit ->
     t
@@ -142,7 +148,9 @@ Example: [skill_01JAbcdefghijklmnopqrstuvw]. *)
     type_ : string;
         (** Object type.
 
-For Skill Versions, this is always ["skill_version"]. *)
+For Skill Versions, this is always ["skill_version"].
+
+Always ["skill_version"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -154,7 +162,6 @@ For Skill Versions, this is always ["skill_version"]. *)
     id:string ->
     name:string ->
     skill_id:string ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

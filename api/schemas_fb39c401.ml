@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Beta_base64_image_source_media_type = struct
+module Base64_image_source_media_type = struct
   type t = Image_jpeg | Image_png | Image_gif | Image_webp | Other of string
 
   let of_string = function
@@ -20,11 +20,11 @@ module Beta_base64_image_source_media_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_base64_image_source_media_type" ~dec:of_string
+    Jsont.map ~kind:"Base64_image_source_media_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Beta_request_image_transformations_oversized_image = struct
+module Request_image_transformations_oversized_image = struct
   type t = Downsize | Error | Other of string
 
   let of_string = function
@@ -38,11 +38,11 @@ module Beta_request_image_transformations_oversized_image = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_request_image_transformations_oversized_image"
+    Jsont.map ~kind:"Request_image_transformations_oversized_image"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Beta_create_message_params_service_tier = struct
+module Create_message_params_service_tier = struct
   type t = Auto | Standard_only | Other of string
 
   let of_string = function
@@ -56,11 +56,11 @@ module Beta_create_message_params_service_tier = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_create_message_params_service_tier" ~dec:of_string
+    Jsont.map ~kind:"Create_message_params_service_tier" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Beta_message_batch_processing_status = struct
+module Message_batch_processing_status = struct
   type t = In_progress | Canceling | Ended | Other of string
 
   let of_string = function
@@ -76,6 +76,6 @@ module Beta_message_batch_processing_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_message_batch_processing_status" ~dec:of_string
+    Jsont.map ~kind:"Message_batch_processing_status" ~dec:of_string
       ~enc:to_string Jsont.string
 end

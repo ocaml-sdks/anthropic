@@ -201,14 +201,14 @@ module Beta_server_tool_caller = Schemas_dc2badf7.Beta_server_tool_caller
 module Beta_server_tool_caller_20260120 =
   Schemas_dc2badf7.Beta_server_tool_caller_20260120
 
-module Beta_response_tool_use_block_caller =
-  Schemas_dc2badf7.Beta_response_tool_use_block_caller
+module Beta_request_tool_use_block_caller =
+  Schemas_dc2badf7.Beta_request_tool_use_block_caller
 
 module Beta_response_tool_use_block =
   Schemas_dc2badf7.Beta_response_tool_use_block
 
-module Beta_response_server_tool_use_block_name =
-  Schemas_dc2badf7.Beta_response_server_tool_use_block_name
+module Beta_request_server_tool_use_block_name =
+  Schemas_dc2badf7.Beta_request_server_tool_use_block_name
 
 module Beta_response_server_tool_use_block =
   Schemas_dc2badf7.Beta_response_server_tool_use_block
@@ -318,9 +318,9 @@ module Beta_text_editor_code_execution_tool_result_error_code =
 module Beta_response_text_editor_code_execution_tool_result_error =
   Schemas_dc2badf7.Beta_response_text_editor_code_execution_tool_result_error
 
-module Beta_response_text_editor_code_execution_view_result_block_file_type =
+module Request_text_editor_code_execution_view_result_block_file_type =
   Schemas_6522d5bc
-  .Beta_response_text_editor_code_execution_view_result_block_file_type
+  .Request_text_editor_code_execution_view_result_block_file_type
 
 module Beta_response_text_editor_code_execution_view_result_block =
   Schemas_dc2badf7.Beta_response_text_editor_code_execution_view_result_block
@@ -386,12 +386,10 @@ module Beta_response_tool_input_schema =
 module Beta_allowed_caller = Schemas_dc2badf7.Beta_allowed_caller
 module Beta_response_tool = Schemas_dc2badf7.Beta_response_tool
 
-module Beta_bash_tool_20241022_cache_control_ttl =
-  Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl
+module Request_text_block_cache_control_ttl =
+  Schemas_6522d5bc.Request_text_block_cache_control_ttl
 
-module Beta_bash_tool_20241022_cache_control =
-  Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control
-
+module Beta_tool_cache_control = Schemas_dc2badf7.Beta_tool_cache_control
 module Beta_bash_tool_20241022 = Schemas_dc2badf7.Beta_bash_tool_20241022
 module Beta_bash_tool_20250124 = Schemas_dc2badf7.Beta_bash_tool_20250124
 
@@ -606,8 +604,8 @@ module Beta_web_fetch_tool_20260209 =
 module Beta_web_fetch_tool_20260309 =
   Schemas_dc2badf7_2.Beta_web_fetch_tool_20260309
 
-module Beta_web_search_tool_20260318_response_inclusion =
-  Schemas_6522d5bc.Beta_web_search_tool_20260318_response_inclusion
+module Web_fetch_tool_20260318_response_inclusion =
+  Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion
 
 module Beta_web_search_tool_20260318 =
   Schemas_dc2badf7_2.Beta_web_search_tool_20260318
@@ -621,14 +619,14 @@ module Beta_advisor_tool_20260301_caching =
 module Beta_advisor_tool_20260301 =
   Schemas_dc2badf7_2.Beta_advisor_tool_20260301
 
-module Beta_tool_search_tool_bm25_20251119_type =
-  Schemas_6522d5bc.Beta_tool_search_tool_bm25_20251119_type
+module Tool_search_tool_bm25_20251119_type =
+  Schemas_6522d5bc.Tool_search_tool_bm25_20251119_type
 
 module Beta_tool_search_tool_bm25_20251119 =
   Schemas_dc2badf7_2.Beta_tool_search_tool_bm25_20251119
 
-module Beta_tool_search_tool_regex_20251119_type =
-  Schemas_6522d5bc.Beta_tool_search_tool_regex_20251119_type
+module Tool_search_tool_regex_20251119_type =
+  Schemas_6522d5bc.Tool_search_tool_regex_20251119_type
 
 module Beta_tool_search_tool_regex_20251119 =
   Schemas_dc2badf7_2.Beta_tool_search_tool_regex_20251119
@@ -710,7 +708,7 @@ module Beta_output_tokens_details =
   Schemas_dc2badf7_2.Beta_output_tokens_details
 
 module Beta_server_tool_usage = Schemas_dc2badf7_2.Beta_server_tool_usage
-module Beta_usage_service_tier = Schemas_6522d5bc.Beta_usage_service_tier
+module Usage_service_tier = Schemas_6522d5bc.Usage_service_tier
 module Beta_speed = Schemas_b4ba460e.Beta_speed
 module Beta_usage = Schemas_dc2badf7_2.Beta_usage
 
@@ -755,7 +753,7 @@ module Beta_response_context_management_applied_edits_item =
 module Beta_response_context_management =
   Schemas_dc2badf7_3.Beta_response_context_management
 
-module Beta_container_skill_type = Schemas_dc2badf7_3.Beta_container_skill_type
+module Beta_skill_params_type = Schemas_dc2badf7_3.Beta_skill_params_type
 module Beta_container_skill = Schemas_dc2badf7_3.Beta_container_skill
 module Beta_container = Schemas_dc2badf7_3.Beta_container
 module Beta_message = Schemas_dc2badf7_3.Beta_message
@@ -787,8 +785,8 @@ module Beta_compliance_review_order =
 module Beta_bill_to = Schemas_beta_messages.Beta_bill_to
 module Beta_billing_policy = Schemas_beta_messages.Beta_billing_policy
 
-module Beta_count_message_tokens_params_cache_control =
-  Schemas_beta_messages.Beta_count_message_tokens_params_cache_control
+module Beta_create_message_params_cache_control =
+  Schemas_beta_messages.Beta_create_message_params_cache_control
 
 module Beta_compaction_config = Schemas_beta_messages.Beta_compaction_config
 
@@ -853,8 +851,8 @@ module Beta_request_text_block_citations_item =
 
 module Beta_request_text_block = Schemas_beta_messages.Beta_request_text_block
 
-module Beta_base64_image_source_media_type =
-  Schemas_fb39c401.Beta_base64_image_source_media_type
+module Base64_image_source_media_type =
+  Schemas_fb39c401.Base64_image_source_media_type
 
 module Beta_base64_image_source = Schemas_beta_messages.Beta_base64_image_source
 module Beta_url_image_source = Schemas_beta_messages.Beta_url_image_source
@@ -863,8 +861,8 @@ module Beta_file_image_source = Schemas_beta_messages.Beta_file_image_source
 module Beta_request_image_block_source =
   Schemas_beta_messages.Beta_request_image_block_source
 
-module Beta_request_image_transformations_oversized_image =
-  Schemas_fb39c401.Beta_request_image_transformations_oversized_image
+module Request_image_transformations_oversized_image =
+  Schemas_fb39c401.Request_image_transformations_oversized_image
 
 module Beta_request_image_transformations =
   Schemas_beta_messages.Beta_request_image_transformations
@@ -1249,8 +1247,8 @@ module Beta_create_message_params_fallbacks =
 
 module Beta_metadata = Schemas_beta_messages_2.Beta_metadata
 
-module Beta_create_message_params_service_tier =
-  Schemas_fb39c401.Beta_create_message_params_service_tier
+module Create_message_params_service_tier =
+  Schemas_fb39c401.Create_message_params_service_tier
 
 module Beta_create_message_params_system =
   Schemas_beta_messages_2.Beta_create_message_params_system
@@ -2898,8 +2896,8 @@ module Beta_managed_agents_update_vault_request_body =
 
 module Beta_managed_agents_vault = Schemas_beta_vaults.Beta_managed_agents_vault
 
-module Beta_message_batch_processing_status =
-  Schemas_fb39c401.Beta_message_batch_processing_status
+module Message_batch_processing_status =
+  Schemas_fb39c401.Message_batch_processing_status
 
 module Beta_request_counts = Schemas_beta_messages_2.Beta_request_counts
 module Beta_message_batch = Schemas_beta_messages_2.Beta_message_batch
@@ -2999,7 +2997,7 @@ module Beta_server_tools_capability =
 module Beta_thinking_types = Schemas_beta_models.Beta_thinking_types
 module Beta_thinking_capability = Schemas_beta_models.Beta_thinking_capability
 module Beta_model_capabilities = Schemas_beta_models.Beta_model_capabilities
-module Beta_model_info_lifecycle = Schemas_986f04d3.Beta_model_info_lifecycle
+module Model_info_lifecycle = Schemas_986f04d3.Model_info_lifecycle
 module Beta_model_line = Schemas_beta_models.Beta_model_line
 module Beta_model_info = Schemas_beta_models.Beta_model_info
 
@@ -3069,7 +3067,7 @@ module Beta_self_hosted_work_stop_request =
 module Beta_self_hosted_work_update_request =
   Schemas_beta_environments.Beta_self_hosted_work_update_request
 
-module Beta_skill_source_type = Schemas_243e3701.Beta_skill_source_type
+module Skill_source_type = Schemas_243e3701.Skill_source_type
 module Beta_skill_source = Schemas_beta_skills.Beta_skill_source
 module Beta_skill = Schemas_beta_skills.Beta_skill
 module Beta_skill_version = Schemas_beta_skills.Beta_skill_version
@@ -3160,8 +3158,8 @@ module Beta_user_profile_enforcement_action =
 module Beta_user_profile_program_status =
   Schemas_beta_user_profiles.Beta_user_profile_program_status
 
-module Beta_user_profile_cyber_tier_status =
-  Schemas_a211c815.Beta_user_profile_cyber_tier_status
+module User_profile_cyber_tier_status =
+  Schemas_a211c815.User_profile_cyber_tier_status
 
 module Beta_user_profile_cyber_tier =
   Schemas_beta_user_profiles.Beta_user_profile_cyber_tier
@@ -3172,8 +3170,8 @@ module Beta_user_profile_cyber_requirements =
 module Beta_user_profile_cyber_program =
   Schemas_beta_user_profiles.Beta_user_profile_cyber_program
 
-module Beta_user_profile_efs_feature_status =
-  Schemas_a211c815.Beta_user_profile_efs_feature_status
+module User_profile_efs_feature_status =
+  Schemas_a211c815.User_profile_efs_feature_status
 
 module Beta_user_profile_efs_feature =
   Schemas_beta_user_profiles.Beta_user_profile_efs_feature
@@ -3195,11 +3193,10 @@ module Beta_user_profile_list_order =
 module Beta_user_profile_list_order_by =
   Schemas_beta_user_profiles.Beta_user_profile_list_order_by
 
-module Count_message_tokens_params_cache_control =
-  Schemas_messages.Count_message_tokens_params_cache_control
+module Create_message_params_cache_control =
+  Schemas_messages.Create_message_params_cache_control
 
-module Request_text_block_cache_control =
-  Schemas_messages.Request_text_block_cache_control
+module Tool_cache_control = Schemas_messages.Tool_cache_control
 
 module Request_char_location_citation =
   Schemas_messages.Request_char_location_citation
@@ -3618,8 +3615,8 @@ module Tool_search_tool_bm25_20251119 =
 module Tool_search_tool_regex_20251119 =
   Schemas_messages_2.Tool_search_tool_regex_20251119
 
-module Count_message_tokens_params_tools_item =
-  Schemas_messages_2.Count_message_tokens_params_tools_item
+module Create_message_params_tools_item =
+  Schemas_messages_2.Create_message_params_tools_item
 
 module Count_message_tokens_params =
   Schemas_messages_2.Count_message_tokens_params
@@ -4009,8 +4006,8 @@ module Beta_analytics_cost_type =
 
 module Beta_inference_geo = Schemas_beta_organizations.Beta_inference_geo
 
-module Beta_analytics_cost_bucketed_result_speed =
-  Schemas_beta_organizations.Beta_analytics_cost_bucketed_result_speed
+module Beta_analytics_cost_users_item_speed =
+  Schemas_beta_organizations.Beta_analytics_cost_users_item_speed
 
 module Beta_cost_report_token_type =
   Schemas_beta_organizations.Beta_cost_report_token_type
@@ -4167,8 +4164,8 @@ module Beta_analytics_skill_office_product_metrics =
 module Beta_analytics_skill_office_metrics =
   Schemas_beta_organizations_2.Beta_analytics_skill_office_metrics
 
-module Beta_analytics_skill_activity_share_status =
-  Schemas_a411d5b3.Beta_analytics_skill_activity_share_status
+module Analytics_skill_activity_share_status =
+  Schemas_a411d5b3.Analytics_skill_activity_share_status
 
 module Beta_analytics_skill_activity =
   Schemas_beta_organizations_2.Beta_analytics_skill_activity
@@ -4252,7 +4249,7 @@ module Beta_analytics_science_metrics =
 module Beta_analytics_user_activity =
   Schemas_beta_organizations_2.Beta_analytics_user_activity
 
-module Beta_created_by_type = Schemas_a411d5b3.Beta_created_by_type
+module Created_by_type = Schemas_a411d5b3.Created_by_type
 module Beta_created_by = Schemas_beta_organizations_2.Beta_created_by
 
 module Beta_api_key_user_actor =
@@ -4268,11 +4265,11 @@ module Beta_api_key_workspace_scope =
   Schemas_beta_organizations_2.Beta_api_key_workspace_scope
 
 module Beta_api_key_scope = Schemas_beta_organizations_2.Beta_api_key_scope
-module Beta_api_key_status = Schemas_a411d5b3.Beta_api_key_status
+module Api_key_status = Schemas_a411d5b3.Api_key_status
 module Beta_api_key = Schemas_beta_organizations_2.Beta_api_key
 
-module Beta_api_key_update_params_status =
-  Schemas_a411d5b3.Beta_api_key_update_params_status
+module Api_key_update_params_status =
+  Schemas_a411d5b3.Api_key_update_params_status
 
 module Beta_api_key_update_params =
   Schemas_beta_organizations_2.Beta_api_key_update_params
@@ -4393,8 +4390,8 @@ module Beta_approval_metrics =
 module Beta_claude_code_usage_report_item =
   Schemas_beta_organizations_2.Beta_claude_code_usage_report_item
 
-module Beta_access_transparency_type =
-  Schemas_beta_organizations_2.Beta_access_transparency_type
+module Beta_human_review_type =
+  Schemas_beta_organizations_2.Beta_human_review_type
 
 module Beta_access_transparency =
   Schemas_beta_organizations_3.Beta_access_transparency
@@ -4428,8 +4425,7 @@ module Beta_cost_report_item =
 module Beta_cost_report_time_bucket =
   Schemas_beta_organizations_3.Beta_cost_report_time_bucket
 
-module Beta_create_invite_params_role =
-  Schemas_a411d5b3.Beta_create_invite_params_role
+module Create_invite_params_role = Schemas_a411d5b3.Create_invite_params_role
 
 module Beta_create_invite_params =
   Schemas_beta_organizations_3.Beta_create_invite_params
@@ -4698,9 +4694,9 @@ module Beta_messages_usage_report_time_bucket =
 module Beta_messages_usage_report_time_bucket_width =
   Schemas_beta_organizations_4.Beta_messages_usage_report_time_bucket_width
 
-module Beta_new_organization_webhook_endpoint_enabled_events_item =
+module Beta_organization_webhook_endpoint_enabled_events_item =
   Schemas_beta_organizations_4
-  .Beta_new_organization_webhook_endpoint_enabled_events_item
+  .Beta_organization_webhook_endpoint_enabled_events_item
 
 module Beta_organization_webhook_endpoint_state =
   Schemas_beta_organizations_4.Beta_organization_webhook_endpoint_state
@@ -4835,10 +4831,7 @@ module Beta_rate_limit_value =
   Schemas_beta_organizations_4.Beta_rate_limit_value
 
 module Beta_rate_limit = Schemas_beta_organizations_4.Beta_rate_limit
-
-module Beta_rbac_group_source_type =
-  Schemas_a411d5b3.Beta_rbac_group_source_type
-
+module Rbac_group_source_type = Schemas_a411d5b3.Rbac_group_source_type
 module Beta_rbac_group = Schemas_beta_organizations_4.Beta_rbac_group
 
 module Beta_rbac_group_member =
@@ -4873,19 +4866,19 @@ module Beta_remove_federation_rule_workspace_response =
 module Beta_rotate_tunnel_token_params =
   Schemas_beta_organizations_4.Beta_rotate_tunnel_token_params
 
-module Beta_service_account_organization_role =
-  Schemas_a411d5b3.Beta_service_account_organization_role
+module Service_account_organization_role =
+  Schemas_a411d5b3.Service_account_organization_role
 
 module Beta_service_account = Schemas_beta_organizations_4.Beta_service_account
 
-module Beta_service_account_create_params_organization_role =
-  Schemas_a411d5b3.Beta_service_account_create_params_organization_role
+module Service_account_create_params_organization_role =
+  Schemas_a411d5b3.Service_account_create_params_organization_role
 
 module Beta_service_account_create_params =
   Schemas_beta_organizations_4.Beta_service_account_create_params
 
-module Beta_service_account_update_params_organization_role =
-  Schemas_a411d5b3.Beta_service_account_update_params_organization_role
+module Service_account_update_params_organization_role =
+  Schemas_a411d5b3.Service_account_update_params_organization_role
 
 module Beta_service_account_update_params =
   Schemas_beta_organizations_4.Beta_service_account_update_params
@@ -4924,8 +4917,7 @@ module Beta_spend_limit_increase_request_schema =
 module Beta_update_rbac_group_params =
   Schemas_beta_organizations_4.Beta_update_rbac_group_params
 
-module Beta_update_user_params_role =
-  Schemas_a411d5b3.Beta_update_user_params_role
+module Update_user_params_role = Schemas_a411d5b3.Update_user_params_role
 
 module Beta_update_user_params =
   Schemas_beta_organizations_4.Beta_update_user_params
@@ -4935,8 +4927,8 @@ module Beta_update_workspace_member_params =
 
 module Beta_user = Schemas_beta_organizations_4.Beta_user
 
-module Beta_validate_external_key_response_status =
-  Schemas_a411d5b3.Beta_validate_external_key_response_status
+module Validate_external_key_response_status =
+  Schemas_a411d5b3.Validate_external_key_response_status
 
 module Beta_validate_external_key_response =
   Schemas_beta_organizations_4.Beta_validate_external_key_response
@@ -4997,8 +4989,8 @@ module Beta_workspace_rate_limit_value =
 module Beta_workspace_rate_limit =
   Schemas_beta_organizations_4.Beta_workspace_rate_limit
 
-module Beta_workspace_rate_limit_update_value_type =
-  Schemas_a411d5b3.Beta_workspace_rate_limit_update_value_type
+module Workspace_rate_limit_update_value_type =
+  Schemas_a411d5b3.Workspace_rate_limit_update_value_type
 
 module Beta_workspace_rate_limit_update_value =
   Schemas_beta_organizations_4.Beta_workspace_rate_limit_update_value

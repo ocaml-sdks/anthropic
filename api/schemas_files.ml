@@ -76,7 +76,7 @@ module File_metadata_schema = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?created_at ?downloadable ?expires_at ~filename ~id ~mime_type
-      ~size_bytes ~type_ () =
+      ~size_bytes () =
     {
       created_at;
       downloadable;
@@ -85,6 +85,6 @@ module File_metadata_schema = struct
       id;
       mime_type;
       size_bytes;
-      type_;
+      type_ = "file";
     }
 end

@@ -4,8 +4,8 @@
 
 (** Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
 
-@canonical Anthropic_api.Count_message_tokens_params_cache_control *)
-module Count_message_tokens_params_cache_control : sig
+@canonical Anthropic_api.Create_message_params_cache_control *)
+module Create_message_params_cache_control : sig
   type case =
     | Ephemeral
     | Other of Jsont.json
@@ -13,7 +13,7 @@ module Count_message_tokens_params_cache_control : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    ttl : Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl.t option;
+    ttl : Schemas_6522d5bc.Request_text_block_cache_control_ttl.t option;
         (** The time-to-live for the cache control breakpoint.
 
 This may be one the following values:
@@ -30,7 +30,7 @@ Defaults to [5m]. See {{:https://platform.claude.com/docs/en/build-with-claude/p
   (** JSON codec. *)
 
   val make :
-    ?ttl:Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl.t ->
+    ?ttl:Schemas_6522d5bc.Request_text_block_cache_control_ttl.t ->
     type_:case ->
     unit ->
     t
@@ -39,8 +39,8 @@ end
 
 (** Create a cache control breakpoint at this content block.
 
-@canonical Anthropic_api.Request_text_block_cache_control *)
-module Request_text_block_cache_control : sig
+@canonical Anthropic_api.Tool_cache_control *)
+module Tool_cache_control : sig
   type case =
     | Ephemeral
     | Other of Jsont.json
@@ -48,7 +48,7 @@ module Request_text_block_cache_control : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    ttl : Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl.t option;
+    ttl : Schemas_6522d5bc.Request_text_block_cache_control_ttl.t option;
         (** The time-to-live for the cache control breakpoint.
 
 This may be one the following values:
@@ -65,7 +65,7 @@ Defaults to [5m]. See {{:https://platform.claude.com/docs/en/build-with-claude/p
   (** JSON codec. *)
 
   val make :
-    ?ttl:Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl.t ->
+    ?ttl:Schemas_6522d5bc.Request_text_block_cache_control_ttl.t ->
     type_:case ->
     unit ->
     t
@@ -255,12 +255,12 @@ end
 @canonical Anthropic_api.Request_text_block *)
 module Request_text_block : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations : Request_text_block_citations_item.t list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     text : string;
   }
 
@@ -268,8 +268,8 @@ module Request_text_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
-    ?citations:Request_text_block_citations_item.t list option ->
+    ?cache_control:Tool_cache_control.t ->
+    ?citations:Request_text_block_citations_item.t list ->
     text:string ->
     unit ->
     t
@@ -282,7 +282,7 @@ end
 module Base64_image_source : sig
   type t = {
     data : string;
-    media_type : Schemas_fb39c401.Beta_base64_image_source_media_type.t;
+    media_type : Schemas_fb39c401.Base64_image_source_media_type.t;
   }
 
   val jsont : t Jsont.t
@@ -290,7 +290,7 @@ module Base64_image_source : sig
 
   val make :
     data:string ->
-    media_type:Schemas_fb39c401.Beta_base64_image_source_media_type.t ->
+    media_type:Schemas_fb39c401.Base64_image_source_media_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -349,8 +349,7 @@ end
 module Request_image_transformations : sig
   type t = {
     oversized_image :
-      Schemas_fb39c401.Beta_request_image_transformations_oversized_image.t
-      option;
+      Schemas_fb39c401.Request_image_transformations_oversized_image.t option;
         (** What the server does when this image exceeds the model's maximum image size. ["downsize"] (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. ["error"] instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down. *)
   }
 
@@ -359,7 +358,7 @@ module Request_image_transformations : sig
 
   val make :
     ?oversized_image:
-      Schemas_fb39c401.Beta_request_image_transformations_oversized_image.t ->
+      Schemas_fb39c401.Request_image_transformations_oversized_image.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -370,24 +369,24 @@ end
 @canonical Anthropic_api.Request_image_block *)
 module Request_image_block : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     source : Request_image_block_source.t;
     transformations : Request_image_transformations.t option option;
         (** Configures the transformations the server applies to this image before the model observes it. Each key names a condition the server transforms images for; its value selects the transformation applied. Omitted keys keep their default behavior, and an empty object is equivalent to omitting the field.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with transformations = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
+    ?cache_control:Tool_cache_control.t ->
     source:Request_image_block_source.t ->
-    ?transformations:Request_image_transformations.t option ->
+    ?transformations:Request_image_transformations.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -410,12 +409,15 @@ end
 
 @canonical Anthropic_api.Base64_pdf_source *)
 module Base64_pdf_source : sig
-  type t = { data : string; media_type : string }
+  type t = {
+    data : string;
+    media_type : string;  (** Always ["application/pdf"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : data:string -> media_type:string -> unit -> t
+  val make : data:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -423,12 +425,15 @@ end
 
 @canonical Anthropic_api.Plain_text_source *)
 module Plain_text_source : sig
-  type t = { data : string; media_type : string }
+  type t = {
+    data : string;
+    media_type : string;  (** Always ["text/plain"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : data:string -> media_type:string -> unit -> t
+  val make : data:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -438,7 +443,7 @@ end
 module Request_text_block_2 : sig
   type t = {
     citations : Request_text_block_citations_item.t list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     text : string;
   }
 
@@ -446,7 +451,7 @@ module Request_text_block_2 : sig
   (** JSON codec. *)
 
   val make :
-    ?citations:Request_text_block_citations_item.t list option ->
+    ?citations:Request_text_block_citations_item.t list ->
     text:string ->
     unit ->
     t
@@ -462,7 +467,7 @@ module Request_image_block_2 : sig
     transformations : Request_image_transformations.t option option;
         (** Configures the transformations the server applies to this image before the model observes it. Each key names a condition the server transforms images for; its value selects the transformation applied. Omitted keys keep their default behavior, and an empty object is equivalent to omitting the field.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with transformations = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -470,7 +475,7 @@ module Request_image_block_2 : sig
 
   val make :
     source:Request_image_block_source.t ->
-    ?transformations:Request_image_transformations.t option ->
+    ?transformations:Request_image_transformations.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -488,21 +493,17 @@ module Content_block_source_content_content_block_source_content_item : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     type_ : case;  (** The member [type] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
-    type_:case ->
-    unit ->
-    t
+  val make : ?cache_control:Tool_cache_control.t -> type_:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -588,28 +589,28 @@ end
 @canonical Anthropic_api.Request_document_block *)
 module Request_document_block : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations : Request_citations_config.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     context : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with context = Some None }]. *)
     source : Request_document_block_source.t;
     title : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
-    ?citations:Request_citations_config.t option ->
-    ?context:string option ->
+    ?cache_control:Tool_cache_control.t ->
+    ?citations:Request_citations_config.t ->
+    ?context:string ->
     source:Request_document_block_source.t ->
-    ?title:string option ->
+    ?title:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -620,24 +621,23 @@ end
 @canonical Anthropic_api.Request_text_block_3 *)
 module Request_text_block_3 : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations : Request_text_block_citations_item.t list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     text : string;
-    type_ : string;
+    type_ : string;  (** Always ["text"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
-    ?citations:Request_text_block_citations_item.t list option ->
+    ?cache_control:Tool_cache_control.t ->
+    ?citations:Request_text_block_citations_item.t list ->
     text:string ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -648,10 +648,10 @@ end
 @canonical Anthropic_api.Request_search_result_block *)
 module Request_search_result_block : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations : Request_citations_config.t option;
     content : Request_text_block_3.t list;
     source : string;
@@ -662,7 +662,7 @@ module Request_search_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
+    ?cache_control:Tool_cache_control.t ->
     ?citations:Request_citations_config.t ->
     content:Request_text_block_3.t list ->
     source:string ->
@@ -760,10 +760,10 @@ end
 @canonical Anthropic_api.Request_tool_use_block *)
 module Request_tool_use_block : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     caller : Request_tool_use_block_caller.t option;
     id : string;
     input : Jsont.json;
@@ -771,19 +771,19 @@ module Request_tool_use_block : sig
     toolset_name : string option option;
         (** For a toolset member tool_use, the toolset family this member belongs to.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with toolset_name = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
+    ?cache_control:Tool_cache_control.t ->
     ?caller:Request_tool_use_block_caller.t ->
     id:string ->
     input:Jsont.json ->
     name:string ->
-    ?toolset_name:string option ->
+    ?toolset_name:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -819,22 +819,22 @@ end
 module Request_document_block_2 : sig
   type t = {
     citations : Request_citations_config.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     context : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with context = Some None }]. *)
     source : Request_document_block_source.t;
     title : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?citations:Request_citations_config.t option ->
-    ?context:string option ->
+    ?citations:Request_citations_config.t ->
+    ?context:string ->
     source:Request_document_block_source.t ->
-    ?title:string option ->
+    ?title:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -898,11 +898,11 @@ module Browser_state_change_download_completed : sig
     path : string option option;
         (** Where the executor saved the file, on the executor's filesystem. Only included when another tool in the same environment can read the file at that path.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with path = Some None }]. *)
     size_bytes : int option option;
         (** The completed download's size.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with size_bytes = Some None }]. *)
     url : string;
         (** The final post-redirect URL the download was served from. *)
   }
@@ -912,8 +912,8 @@ module Browser_state_change_download_completed : sig
 
   val make :
     download_id:string ->
-    ?path:string option ->
-    ?size_bytes:int option ->
+    ?path:string ->
+    ?size_bytes:int ->
     url:string ->
     unit ->
     t
@@ -930,7 +930,7 @@ module Browser_state_change_download_failed : sig
     error : string option option;
         (** The failure or cancellation detail, when known.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with error = Some None }]. *)
     url : string;
         (** The final post-redirect URL the download was served from. *)
   }
@@ -938,8 +938,7 @@ module Browser_state_change_download_failed : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    download_id:string -> ?error:string option -> url:string -> unit -> t
+  val make : download_id:string -> ?error:string -> url:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1000,7 +999,7 @@ module Request_browser_state_block : sig
       Request_browser_state_block_state_changes_item.t list option option;
         (** Tabs opened and download state changes during this call. "Nothing to report" is expressed by omitting the field, never by an empty list.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with state_changes = Some None }]. *)
     tabs : Browser_state_tab_entry.t list;
         (** All tabs open in the browser after this call — the full inventory, not a delta. May be empty. Whenever non-empty, exactly one entry carries [active: true]. *)
   }
@@ -1009,7 +1008,7 @@ module Request_browser_state_block : sig
   (** JSON codec. *)
 
   val make :
-    ?state_changes:Request_browser_state_block_state_changes_item.t list option ->
+    ?state_changes:Request_browser_state_block_state_changes_item.t list ->
     tabs:Browser_state_tab_entry.t list ->
     unit ->
     t
@@ -1032,21 +1031,17 @@ module Request_tool_result_block_content_2_item : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     type_ : case;  (** The member [type] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
-    type_:case ->
-    unit ->
-    t
+  val make : ?cache_control:Tool_cache_control.t -> type_:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1068,28 +1063,28 @@ end
 @canonical Anthropic_api.Request_tool_result_block *)
 module Request_tool_result_block : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     content : Request_tool_result_block_content.t option;
     is_error : bool option;
     tool_use_id : string;
     toolset_name : string option option;
         (** For a toolset member tool_result, the toolset family of the paired tool_use.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with toolset_name = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
+    ?cache_control:Tool_cache_control.t ->
     ?content:Request_tool_result_block_content.t ->
     ?is_error:bool ->
     tool_use_id:string ->
-    ?toolset_name:string option ->
+    ?toolset_name:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1124,10 +1119,10 @@ end
 @canonical Anthropic_api.Request_server_tool_use_block *)
 module Request_server_tool_use_block : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     caller : Request_tool_use_block_caller.t option;
     id : string;
     input : Jsont.json;
@@ -1138,7 +1133,7 @@ module Request_server_tool_use_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
+    ?cache_control:Tool_cache_control.t ->
     ?caller:Request_tool_use_block_caller.t ->
     id:string ->
     input:Jsont.json ->
@@ -1155,9 +1150,9 @@ module Request_web_search_result_block : sig
   type t = {
     encrypted_content : string;
     page_age : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with page_age = Some None }]. *)
     title : string;
-    type_ : string;
+    type_ : string;  (** Always ["web_search_result"]: [make] sets it. *)
     url : string;
   }
 
@@ -1166,9 +1161,8 @@ module Request_web_search_result_block : sig
 
   val make :
     encrypted_content:string ->
-    ?page_age:string option ->
+    ?page_age:string ->
     title:string ->
-    type_:string ->
     url:string ->
     unit ->
     t
@@ -1202,13 +1196,16 @@ end
 
 @canonical Anthropic_api.Request_web_search_tool_result_error *)
 module Request_web_search_tool_result_error : sig
-  type t = { error_code : Web_search_tool_result_error_code.t; type_ : string }
+  type t = {
+    error_code : Web_search_tool_result_error_code.t;
+    type_ : string;
+        (** Always ["web_search_tool_result_error"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    error_code:Web_search_tool_result_error_code.t -> type_:string -> unit -> t
+  val make : error_code:Web_search_tool_result_error_code.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1234,10 +1231,10 @@ end
 @canonical Anthropic_api.Request_web_search_tool_result_block *)
 module Request_web_search_tool_result_block : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     caller : Request_tool_use_block_caller.t option;
     content : Request_web_search_tool_result_block_content.t;
     tool_use_id : string;
@@ -1247,7 +1244,7 @@ module Request_web_search_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
+    ?cache_control:Tool_cache_control.t ->
     ?caller:Request_tool_use_block_caller.t ->
     content:Request_web_search_tool_result_block_content.t ->
     tool_use_id:string ->
@@ -1301,30 +1298,29 @@ end
 @canonical Anthropic_api.Request_document_block_3 *)
 module Request_document_block_3 : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations : Request_citations_config.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     context : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with context = Some None }]. *)
     source : Request_document_block_source.t;
     title : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    type_ : string;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
+    type_ : string;  (** Always ["document"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
-    ?citations:Request_citations_config.t option ->
-    ?context:string option ->
+    ?cache_control:Tool_cache_control.t ->
+    ?citations:Request_citations_config.t ->
+    ?context:string ->
     source:Request_document_block_source.t ->
-    ?title:string option ->
-    type_:string ->
+    ?title:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1339,7 +1335,7 @@ module Request_web_fetch_result_block : sig
     retrieved_at : string option option;
         (** ISO 8601 timestamp when the content was retrieved
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with retrieved_at = Some None }]. *)
     url : string;  (** Fetched content URL *)
   }
 
@@ -1348,7 +1344,7 @@ module Request_web_fetch_result_block : sig
 
   val make :
     content:Request_document_block_3.t ->
-    ?retrieved_at:string option ->
+    ?retrieved_at:string ->
     url:string ->
     unit ->
     t
@@ -1380,10 +1376,10 @@ end
 @canonical Anthropic_api.Request_web_fetch_tool_result_block *)
 module Request_web_fetch_tool_result_block : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     caller : Request_tool_use_block_caller.t option;
     content : Request_web_fetch_tool_result_block_content.t;
     tool_use_id : string;
@@ -1393,7 +1389,7 @@ module Request_web_fetch_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
+    ?cache_control:Tool_cache_control.t ->
     ?caller:Request_tool_use_block_caller.t ->
     content:Request_web_fetch_tool_result_block_content.t ->
     tool_use_id:string ->
@@ -1440,12 +1436,15 @@ end
 
 @canonical Anthropic_api.Request_code_execution_output_block *)
 module Request_code_execution_output_block : sig
-  type t = { file_id : string; type_ : string }
+  type t = {
+    file_id : string;
+    type_ : string;  (** Always ["code_execution_output"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : file_id:string -> type_:string -> unit -> t
+  val make : file_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1525,10 +1524,10 @@ end
 @canonical Anthropic_api.Request_code_execution_tool_result_block *)
 module Request_code_execution_tool_result_block : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     content : Request_code_execution_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -1537,7 +1536,7 @@ module Request_code_execution_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
+    ?cache_control:Tool_cache_control.t ->
     content:Request_code_execution_tool_result_block_content.t ->
     tool_use_id:string ->
     unit ->
@@ -1585,12 +1584,16 @@ end
 
 @canonical Anthropic_api.Request_bash_code_execution_output_block *)
 module Request_bash_code_execution_output_block : sig
-  type t = { file_id : string; type_ : string }
+  type t = {
+    file_id : string;
+    type_ : string;
+        (** Always ["bash_code_execution_output"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : file_id:string -> type_:string -> unit -> t
+  val make : file_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1644,10 +1647,10 @@ end
 @canonical Anthropic_api.Request_bash_code_execution_tool_result_block *)
 module Request_bash_code_execution_tool_result_block : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     content : Request_bash_code_execution_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -1656,7 +1659,7 @@ module Request_bash_code_execution_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
+    ?cache_control:Tool_cache_control.t ->
     content:Request_bash_code_execution_tool_result_block_content.t ->
     tool_use_id:string ->
     unit ->
@@ -1693,7 +1696,7 @@ module Request_text_editor_code_execution_tool_result_error : sig
   type t = {
     error_code : Text_editor_code_execution_tool_result_error_code.t;
     error_message : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with error_message = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1701,7 +1704,7 @@ module Request_text_editor_code_execution_tool_result_error : sig
 
   val make :
     error_code:Text_editor_code_execution_tool_result_error_code.t ->
-    ?error_message:string option ->
+    ?error_message:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1715,14 +1718,14 @@ module Request_text_editor_code_execution_view_result_block : sig
     content : string;
     file_type :
       Schemas_6522d5bc
-      .Beta_response_text_editor_code_execution_view_result_block_file_type
+      .Request_text_editor_code_execution_view_result_block_file_type
       .t;
     num_lines : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with num_lines = Some None }]. *)
     start_line : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with start_line = Some None }]. *)
     total_lines : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with total_lines = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1732,11 +1735,11 @@ module Request_text_editor_code_execution_view_result_block : sig
     content:string ->
     file_type:
       Schemas_6522d5bc
-      .Beta_response_text_editor_code_execution_view_result_block_file_type
+      .Request_text_editor_code_execution_view_result_block_file_type
       .t ->
-    ?num_lines:int option ->
-    ?start_line:int option ->
-    ?total_lines:int option ->
+    ?num_lines:int ->
+    ?start_line:int ->
+    ?total_lines:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1761,26 +1764,26 @@ end
 module Request_text_editor_code_execution_str_replace_result_block : sig
   type t = {
     lines : string list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with lines = Some None }]. *)
     new_lines : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with new_lines = Some None }]. *)
     new_start : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with new_start = Some None }]. *)
     old_lines : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with old_lines = Some None }]. *)
     old_start : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with old_start = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?lines:string list option ->
-    ?new_lines:int option ->
-    ?new_start:int option ->
-    ?old_lines:int option ->
-    ?old_start:int option ->
+    ?lines:string list ->
+    ?new_lines:int ->
+    ?new_start:int ->
+    ?old_lines:int ->
+    ?old_start:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1817,10 +1820,10 @@ end
 @canonical Anthropic_api.Request_text_editor_code_execution_tool_result_block *)
 module Request_text_editor_code_execution_tool_result_block : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     content : Request_text_editor_code_execution_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -1829,7 +1832,7 @@ module Request_text_editor_code_execution_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
+    ?cache_control:Tool_cache_control.t ->
     content:Request_text_editor_code_execution_tool_result_block_content.t ->
     tool_use_id:string ->
     unit ->
@@ -1865,7 +1868,7 @@ module Request_tool_search_tool_result_error : sig
   type t = {
     error_code : Tool_search_tool_result_error_code.t;
     error_message : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with error_message = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1873,7 +1876,7 @@ module Request_tool_search_tool_result_error : sig
 
   val make :
     error_code:Tool_search_tool_result_error_code.t ->
-    ?error_message:string option ->
+    ?error_message:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1884,23 +1887,19 @@ end
 @canonical Anthropic_api.Request_tool_reference_block_2 *)
 module Request_tool_reference_block_2 : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     tool_name : string;
-    type_ : string;
+    type_ : string;  (** Always ["tool_reference"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
-    tool_name:string ->
-    type_:string ->
-    unit ->
-    t
+    ?cache_control:Tool_cache_control.t -> tool_name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1943,10 +1942,10 @@ end
 @canonical Anthropic_api.Request_tool_search_tool_result_block *)
 module Request_tool_search_tool_result_block : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     content : Request_tool_search_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -1955,7 +1954,7 @@ module Request_tool_search_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
+    ?cache_control:Tool_cache_control.t ->
     content:Request_tool_search_tool_result_block_content.t ->
     tool_use_id:string ->
     unit ->
@@ -1968,21 +1967,17 @@ end
 @canonical Anthropic_api.Request_container_upload_block *)
 module Request_container_upload_block : sig
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     file_id : string;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
-    file_id:string ->
-    unit ->
-    t
+  val make : ?cache_control:Tool_cache_control.t -> file_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2072,12 +2067,12 @@ module System_input_message_content_blocks_item : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    cache_control : Request_text_block_cache_control.t option option;
+    cache_control : Tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations : Request_text_block_citations_item.t list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     text : string;
     type_ : case;  (** The member [type] selects the case. *)
   }
@@ -2086,8 +2081,8 @@ module System_input_message_content_blocks_item : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:Request_text_block_cache_control.t option ->
-    ?citations:Request_text_block_citations_item.t list option ->
+    ?cache_control:Tool_cache_control.t ->
+    ?citations:Request_text_block_citations_item.t list ->
     text:string ->
     type_:case ->
     unit ->
@@ -2170,13 +2165,13 @@ end
 module Json_output_format : sig
   type t = {
     schema : Jsont.json;  (** The JSON schema of the format *)
-    type_ : string;
+    type_ : string;  (** Always ["json_schema"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : schema:Jsont.json -> type_:string -> unit -> t
+  val make : schema:Jsont.json -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2190,21 +2185,17 @@ module Output_config : sig
 
 Valid values are [low], [medium], [high], [xhigh], or [max].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with effort = Some None }]. *)
     format : Json_output_format.t option option;
         (** A schema to specify Claude's output format in responses. See {{:https://platform.claude.com/docs/en/build-with-claude/structured-outputs} structured outputs}
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with format = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?effort:Effort_level.t option ->
-    ?format:Json_output_format.t option ->
-    unit ->
-    t
+  val make : ?effort:Effort_level.t -> ?format:Json_output_format.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

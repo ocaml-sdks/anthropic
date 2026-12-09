@@ -226,7 +226,7 @@ Example: [us.anthropic.claude-sonnet-5-5]. *)
     effort : Schemas_3b44b98c.Beta_managed_agents_effort_params.t option option;
         (** How hard Claude works on each inference call. Accepts a bare level string (["high"]) or [{"type": "high"}]. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with effort = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -234,7 +234,7 @@ Example: [us.anthropic.claude-sonnet-5-5]. *)
 
   val make :
     id:string ->
-    ?effort:Schemas_3b44b98c.Beta_managed_agents_effort_params.t option ->
+    ?effort:Schemas_3b44b98c.Beta_managed_agents_effort_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -267,12 +267,12 @@ module Beta_managed_agents_memory_tool_config_params : sig
     enabled : bool option option;
         (** Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
     permission_policy :
       Schemas_3b44b98c.Beta_managed_agents_permission_policy.t option option;
         (** Permission policy for this tool. Overrides the default_config setting.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with permission_policy = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -281,9 +281,8 @@ module Beta_managed_agents_memory_tool_config_params : sig
   val make :
     name:Beta_managed_agents_memory_tool_name.t ->
     ?type_:Beta_managed_agents_memory_tool_name.t ->
-    ?enabled:bool option ->
-    ?permission_policy:
-      Schemas_3b44b98c.Beta_managed_agents_permission_policy.t option ->
+    ?enabled:bool ->
+    ?permission_policy:Schemas_3b44b98c.Beta_managed_agents_permission_policy.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -302,11 +301,11 @@ module Beta_managed_agents_memory_toolset20261030_params : sig
       option;
         (** Default configuration applied to all tools in this set. Defaults: [enabled] true, [permission_policy] [always_allow].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_config = Some None }]. *)
     configs : Beta_managed_agents_memory_tool_config_params.t list option option;
         (** Per-tool configuration overrides. Null is treated as an empty array.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with configs = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -314,9 +313,8 @@ module Beta_managed_agents_memory_toolset20261030_params : sig
 
   val make :
     ?default_config:
-      Schemas_3b44b98c.Beta_managed_agents_agent_toolset_default_config_params.t
-      option ->
-    ?configs:Beta_managed_agents_memory_tool_config_params.t list option ->
+      Schemas_3b44b98c.Beta_managed_agents_agent_toolset_default_config_params.t ->
+    ?configs:Beta_managed_agents_memory_tool_config_params.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

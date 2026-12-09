@@ -83,7 +83,12 @@ module Beta_data_residency_update_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_inference_geos ?default_inference_geo () =
-    { allowed_inference_geos; default_inference_geo }
+    {
+      allowed_inference_geos =
+        Stdlib.Option.map Stdlib.Option.some allowed_inference_geos;
+      default_inference_geo =
+        Stdlib.Option.map Stdlib.Option.some default_inference_geo;
+    }
 end
 
 module Beta_inference_data_privacy_update_params = struct
@@ -184,12 +189,13 @@ module Beta_workspace_update_params = struct
   let make ?data_residency ?display_color ?external_key_id
       ?inference_data_privacy ?name ?tags ?user_profile_id () =
     {
-      data_residency;
+      data_residency = Stdlib.Option.map Stdlib.Option.some data_residency;
       display_color;
       external_key_id;
-      inference_data_privacy;
+      inference_data_privacy =
+        Stdlib.Option.map Stdlib.Option.some inference_data_privacy;
       name;
-      tags;
+      tags = Stdlib.Option.map Stdlib.Option.some tags;
       user_profile_id;
     }
 end

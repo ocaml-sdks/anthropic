@@ -27,7 +27,8 @@ module Beta_create_tunnel_request = struct
          ~enc:(fun (r : t) -> r.display_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?display_name () = { display_name }
+  let make ?display_name () =
+    { display_name = Stdlib.Option.map Stdlib.Option.some display_name }
 end
 
 module Beta_rotate_tunnel_token_request_body = struct
@@ -41,7 +42,7 @@ module Beta_rotate_tunnel_token_request_body = struct
          ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?reason () = { reason }
+  let make ?reason () = { reason = Stdlib.Option.map Stdlib.Option.some reason }
 end
 
 module Beta_tunnel = struct
@@ -76,8 +77,8 @@ module Beta_tunnel = struct
          ~enc:(fun (r : t) -> r.archived_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~domain ?display_name ?created_at ?archived_at () =
-    { type_; id; domain; display_name; created_at; archived_at }
+  let make ~id ~domain ?display_name ?created_at ?archived_at () =
+    { type_ = "tunnel"; id; domain; display_name; created_at; archived_at }
 end
 
 module Beta_tunnel_certificate = struct
@@ -125,9 +126,16 @@ module Beta_tunnel_certificate = struct
          ~enc:(fun (r : t) -> r.archived_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~tunnel_id ~fingerprint ?expires_at ?created_at
-      ?archived_at () =
-    { type_; id; tunnel_id; fingerprint; expires_at; created_at; archived_at }
+  let make ~id ~tunnel_id ~fingerprint ?expires_at ?created_at ?archived_at () =
+    {
+      type_ = "tunnel_certificate";
+      id;
+      tunnel_id;
+      fingerprint;
+      expires_at;
+      created_at;
+      archived_at;
+    }
 end
 
 module Beta_tunnel_token = struct
@@ -144,5 +152,5 @@ module Beta_tunnel_token = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tunnel_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~tunnel_token () = { type_; id; tunnel_token }
+  let make ~id ~tunnel_token () = { type_ = "tunnel_token"; id; tunnel_token }
 end

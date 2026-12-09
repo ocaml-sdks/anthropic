@@ -227,15 +227,15 @@ module Beta_managed_agents_create_deployment_params = struct
       ?resources ?metadata ?schedule ?budget () =
     {
       name;
-      description;
+      description = Stdlib.Option.map Stdlib.Option.some description;
       agent;
       environment_id;
       vault_ids;
       initial_events;
       resources;
       metadata;
-      schedule;
-      budget;
+      schedule = Stdlib.Option.map Stdlib.Option.some schedule;
+      budget = Stdlib.Option.map Stdlib.Option.some budget;
     }
 end
 
@@ -950,11 +950,11 @@ module Beta_managed_agents_deployment = struct
          ~enc:(fun (r : t) -> r.archived_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~name ?description ~agent ~environment_id ~vault_ids
+  let make ~id ~name ?description ~agent ~environment_id ~vault_ids
       ~initial_events ~resources ~metadata ?schedule ~status ?paused_reason
       ?budget ?created_at ?updated_at ?archived_at () =
     {
-      type_;
+      type_ = "deployment";
       id;
       name;
       description;
@@ -1067,14 +1067,14 @@ module Beta_managed_agents_update_deployment_params = struct
       ?resources ?metadata ?schedule ?budget () =
     {
       name;
-      description;
+      description = Stdlib.Option.map Stdlib.Option.some description;
       agent;
       environment_id;
-      vault_ids;
+      vault_ids = Stdlib.Option.map Stdlib.Option.some vault_ids;
       initial_events;
-      resources;
-      metadata;
-      schedule;
-      budget;
+      resources = Stdlib.Option.map Stdlib.Option.some resources;
+      metadata = Stdlib.Option.map Stdlib.Option.some metadata;
+      schedule = Stdlib.Option.map Stdlib.Option.some schedule;
+      budget = Stdlib.Option.map Stdlib.Option.some budget;
     }
 end

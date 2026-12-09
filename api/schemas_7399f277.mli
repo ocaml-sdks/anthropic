@@ -217,15 +217,15 @@ Example: [claude-opus-5-5]. *)
     speed : Schemas_3b44b98c.Beta_managed_agents_speed.t option option;
         (** Inference speed mode. [fast] provides significantly faster output token generation at premium pricing. Defaults to [standard]. Not all models support [fast]; invalid combinations are rejected at create time.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with speed = Some None }]. *)
     effort : Schemas_3b44b98c.Beta_managed_agents_effort_params.t option option;
         (** How hard Claude works on each inference call. Accepts a bare level string (["high"]) or [{"type": "high"}]. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with effort = Some None }]. *)
     inference_geo : string option option;
         (** Geographic region for model inference. When unset, requests fall through to the workspace's default_inference_geo. On update, [model] is whole-object replacement — omitting inference_geo clears it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with inference_geo = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -233,9 +233,9 @@ Example: [claude-opus-5-5]. *)
 
   val make :
     id:string ->
-    ?speed:Schemas_3b44b98c.Beta_managed_agents_speed.t option ->
-    ?effort:Schemas_3b44b98c.Beta_managed_agents_effort_params.t option ->
-    ?inference_geo:string option ->
+    ?speed:Schemas_3b44b98c.Beta_managed_agents_speed.t ->
+    ?effort:Schemas_3b44b98c.Beta_managed_agents_effort_params.t ->
+    ?inference_geo:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -347,13 +347,13 @@ Example: [xlsx]. *)
 
 Example: [1].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with version = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : skill_id:string -> ?version:string option -> unit -> t
+  val make : skill_id:string -> ?version:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -371,13 +371,13 @@ Example: [skill_011CZkZFNu9hAbo3jZPRgTmx]. *)
 
 Example: [2].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with version = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : skill_id:string -> ?version:string option -> unit -> t
+  val make : skill_id:string -> ?version:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

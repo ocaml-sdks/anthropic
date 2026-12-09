@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Beta_user_profile_cyber_tier_status = struct
+module User_profile_cyber_tier_status = struct
   type t = Active | Inactive | Other of string
 
   let of_string = function
@@ -16,11 +16,11 @@ module Beta_user_profile_cyber_tier_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_user_profile_cyber_tier_status" ~dec:of_string
+    Jsont.map ~kind:"User_profile_cyber_tier_status" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Beta_user_profile_efs_feature_status = struct
+module User_profile_efs_feature_status = struct
   type t = Active | Inactive | Other of string
 
   let of_string = function
@@ -34,6 +34,6 @@ module Beta_user_profile_efs_feature_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_user_profile_efs_feature_status" ~dec:of_string
+    Jsont.map ~kind:"User_profile_efs_feature_status" ~dec:of_string
       ~enc:to_string Jsont.string
 end

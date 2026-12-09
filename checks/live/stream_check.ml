@@ -50,9 +50,9 @@ let weather =
     | Ok j -> j
     | Error e -> failwith e
   in
-  A.Count_message_tokens_params_tools_item.Tool
+  A.Create_message_params_tools_item.Tool
     (A.Tool.make ~name:"get_weather" ~description:"The weather in a city"
-       ~input_schema:(A.Input_schema.make ~type_:"object" ~properties:(Some properties) ~required:(Some [ "city" ]) ())
+       ~input_schema:(A.Input_schema.make ~properties ~required:[ "city" ] ())
        ())
 
 let main =

@@ -271,7 +271,7 @@ module Beta_environment = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?archived_at ~config ~created_at ?description ~id ~metadata ~name
-      ?scope ~type_ ~updated_at () =
+      ?scope ~updated_at () =
     {
       archived_at;
       config;
@@ -281,7 +281,7 @@ module Beta_environment = struct
       metadata;
       name;
       scope;
-      type_;
+      type_ = "environment";
       updated_at;
     }
 end
@@ -298,7 +298,7 @@ module Beta_environment_delete_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ~type_ () = { id; type_ }
+  let make ~id () = { id; type_ = "environment_deleted" }
 end
 
 module Beta_limited_network_params = struct
@@ -327,7 +327,12 @@ module Beta_limited_network_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allow_mcp_servers ?allow_package_managers ?allowed_hosts () =
-    { allow_mcp_servers; allow_package_managers; allowed_hosts }
+    {
+      allow_mcp_servers = Stdlib.Option.map Stdlib.Option.some allow_mcp_servers;
+      allow_package_managers =
+        Stdlib.Option.map Stdlib.Option.some allow_package_managers;
+      allowed_hosts = Stdlib.Option.map Stdlib.Option.some allowed_hosts;
+    }
 end
 
 module Beta_cloud_config_params_networking = struct
@@ -423,7 +428,15 @@ module Beta_packages_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?apt ?cargo ?gem ?go ?npm ?pip ?type_ () =
-    { apt; cargo; gem; go; npm; pip; type_ }
+    {
+      apt = Stdlib.Option.map Stdlib.Option.some apt;
+      cargo = Stdlib.Option.map Stdlib.Option.some cargo;
+      gem = Stdlib.Option.map Stdlib.Option.some gem;
+      go = Stdlib.Option.map Stdlib.Option.some go;
+      npm = Stdlib.Option.map Stdlib.Option.some npm;
+      pip = Stdlib.Option.map Stdlib.Option.some pip;
+      type_;
+    }
 end
 
 module Beta_cloud_config_params = struct
@@ -445,7 +458,11 @@ module Beta_cloud_config_params = struct
          ~enc:(fun (r : t) -> r.packages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?networking ?packages () = { networking; packages }
+  let make ?networking ?packages () =
+    {
+      networking = Stdlib.Option.map Stdlib.Option.some networking;
+      packages = Stdlib.Option.map Stdlib.Option.some packages;
+    }
 end
 
 module Beta_public_environment_create_request_config = struct
@@ -549,7 +566,13 @@ module Beta_public_environment_create_request = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?config ?description ?metadata ~name ?scope () =
-    { config; description; metadata; name; scope }
+    {
+      config = Stdlib.Option.map Stdlib.Option.some config;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      metadata;
+      name;
+      scope = Stdlib.Option.map Stdlib.Option.some scope;
+    }
 end
 
 module Beta_public_environment_update_request_config = struct
@@ -654,7 +677,13 @@ module Beta_public_environment_update_request = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?config ?description ?metadata ?name ?scope () =
-    { config; description; metadata; name; scope }
+    {
+      config = Stdlib.Option.map Stdlib.Option.some config;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      metadata;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      scope = Stdlib.Option.map Stdlib.Option.some scope;
+    }
 end
 
 module Beta_session_work_data = struct
@@ -669,7 +698,7 @@ module Beta_session_work_data = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ~type_ () = { id; type_ }
+  let make ~id () = { id; type_ = "session" }
 end
 
 module Beta_self_hosted_work_state = struct
@@ -781,7 +810,7 @@ module Beta_self_hosted_work = struct
 
   let make ?acknowledged_at ~created_at ~data ~environment_id ~id
       ?latest_heartbeat_at ~metadata ?secret ?started_at ~state
-      ?stop_requested_at ?stopped_at ~type_ () =
+      ?stop_requested_at ?stopped_at () =
     {
       acknowledged_at;
       created_at;
@@ -795,7 +824,7 @@ module Beta_self_hosted_work = struct
       state;
       stop_requested_at;
       stopped_at;
-      type_;
+      type_ = "work";
     }
 end
 
@@ -851,8 +880,14 @@ module Beta_self_hosted_work_heartbeat_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~last_heartbeat ~lease_extended ~state ~ttl_seconds ~type_ () =
-    { last_heartbeat; lease_extended; state; ttl_seconds; type_ }
+  let make ~last_heartbeat ~lease_extended ~state ~ttl_seconds () =
+    {
+      last_heartbeat;
+      lease_extended;
+      state;
+      ttl_seconds;
+      type_ = "work_heartbeat";
+    }
 end
 
 module Beta_self_hosted_work_queue_stats = struct
@@ -880,8 +915,14 @@ module Beta_self_hosted_work_queue_stats = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workers_polling)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~depth ?oldest_queued_at ~pending ~type_ ?workers_polling () =
-    { depth; oldest_queued_at; pending; type_; workers_polling }
+  let make ~depth ?oldest_queued_at ?(pending = 0) ?workers_polling () =
+    {
+      depth;
+      oldest_queued_at;
+      pending;
+      type_ = "work_queue_stats";
+      workers_polling;
+    }
 end
 
 module Beta_self_hosted_work_stop_request = struct

@@ -82,7 +82,7 @@ Example: [Daily order report]. *)
     description : string option option;
         (** Description of what the deployment does.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     agent : Beta_managed_agents_agent_union_params.t;
         (** Agent to deploy. Accepts the [agent] ID string, which pins the latest version, or an [agent] object with both id and version specified. The agent must exist and not be archived.
 
@@ -105,11 +105,11 @@ Example: [[{"type":"user.message","content":[{"type":"text","text":"Compile yest
     schedule : Beta_managed_agents_schedule_params.t option option;
         (** Optional recurring cron schedule. When present, the deployment fires automatically. Both expression and timezone are required when schedule is set.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with schedule = Some None }]. *)
     budget : Schemas_c529298b.Beta_managed_agents_budget.t option option;
         (** Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with budget = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -117,7 +117,7 @@ Example: [[{"type":"user.message","content":[{"type":"text","text":"Compile yest
 
   val make :
     name:string ->
-    ?description:string option ->
+    ?description:string ->
     agent:Beta_managed_agents_agent_union_params.t ->
     environment_id:string ->
     ?vault_ids:string list ->
@@ -125,8 +125,8 @@ Example: [[{"type":"user.message","content":[{"type":"text","text":"Compile yest
     ?resources:
       Schemas_f8dc708d.Beta_managed_agents_session_resource_params.t list ->
     ?metadata:string Openapi_runtime.String_map.t ->
-    ?schedule:Beta_managed_agents_schedule_params.t option ->
-    ?budget:Schemas_c529298b.Beta_managed_agents_budget.t option ->
+    ?schedule:Beta_managed_agents_schedule_params.t ->
+    ?budget:Schemas_c529298b.Beta_managed_agents_budget.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -444,7 +444,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_deployment *)
 module Beta_managed_agents_deployment : sig
   type t = {
-    type_ : string;  (** Example: [deployment]. *)
+    type_ : string;
+        (** Example: [deployment].
+
+Always ["deployment"]: [make] sets it. *)
     id : string;
         (** Unique identifier for this deployment.
 
@@ -510,7 +513,6 @@ Example: [null]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     name:string ->
     ?description:string ->
@@ -542,7 +544,7 @@ module Beta_managed_agents_update_deployment_params : sig
     description : string option option;
         (** Description. Omit to preserve; send empty string or null to clear.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     agent : Beta_managed_agents_agent_union_params.t option;
         (** Agent to deploy. Accepts the [agent] ID string, which re-pins to the latest version, or an [agent] object with both id and version specified. Omit to preserve. Cannot be cleared. *)
     environment_id : string option;
@@ -550,7 +552,7 @@ module Beta_managed_agents_update_deployment_params : sig
     vault_ids : string list option option;
         (** Vault IDs. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 50.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with vault_ids = Some None }]. *)
     initial_events :
       Beta_managed_agents_deployment_initial_event_params.t list option;
         (** Initial events. Full replacement. Omit to preserve. Cannot be cleared. At least 1, maximum 50. *)
@@ -559,19 +561,19 @@ module Beta_managed_agents_update_deployment_params : sig
       option;
         (** Session resources. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 500.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with resources = Some None }]. *)
     metadata : string option Openapi_runtime.String_map.t option option;
         (** Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve. The stored bag is limited to 16 keys (up to 64 chars each) with values up to 512 chars.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata = Some None }]. *)
     schedule : Beta_managed_agents_schedule_params.t option option;
         (** Cron schedule. Full replacement. Omit to preserve; send null to clear (revert to manual-only).
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with schedule = Some None }]. *)
     budget : Schemas_c529298b.Beta_managed_agents_budget.t option option;
         (** Spend ceiling for future sessions. Full replacement. Omit to preserve; send null to clear (sessions created afterwards are uncapped). The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with budget = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -579,16 +581,16 @@ module Beta_managed_agents_update_deployment_params : sig
 
   val make :
     ?name:string ->
-    ?description:string option ->
+    ?description:string ->
     ?agent:Beta_managed_agents_agent_union_params.t ->
     ?environment_id:string ->
-    ?vault_ids:string list option ->
+    ?vault_ids:string list ->
     ?initial_events:Beta_managed_agents_deployment_initial_event_params.t list ->
     ?resources:
-      Schemas_f8dc708d.Beta_managed_agents_session_resource_params.t list option ->
-    ?metadata:string option Openapi_runtime.String_map.t option ->
-    ?schedule:Beta_managed_agents_schedule_params.t option ->
-    ?budget:Schemas_c529298b.Beta_managed_agents_budget.t option ->
+      Schemas_f8dc708d.Beta_managed_agents_session_resource_params.t list ->
+    ?metadata:string option Openapi_runtime.String_map.t ->
+    ?schedule:Beta_managed_agents_schedule_params.t ->
+    ?budget:Schemas_c529298b.Beta_managed_agents_budget.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

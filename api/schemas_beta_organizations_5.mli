@@ -43,12 +43,12 @@ module Beta_data_residency_update_params : sig
       Beta_data_residency_update_params_allowed_inference_geos.t option option;
         (** Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list of specific geos.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_inference_geos = Some None }]. *)
     default_inference_geo :
       Schemas_beta_organizations.Beta_inference_geo.t option option;
         (** Default inference geo applied when requests omit the parameter. Must be a member of [allowed_inference_geos] unless [allowed_inference_geos] is ["unrestricted"].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_inference_geo = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -56,9 +56,8 @@ module Beta_data_residency_update_params : sig
 
   val make :
     ?allowed_inference_geos:
-      Beta_data_residency_update_params_allowed_inference_geos.t option ->
-    ?default_inference_geo:
-      Schemas_beta_organizations.Beta_inference_geo.t option ->
+      Beta_data_residency_update_params_allowed_inference_geos.t ->
+    ?default_inference_geo:Schemas_beta_organizations.Beta_inference_geo.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -102,7 +101,7 @@ module Beta_workspace_update_params : sig
     data_residency : Beta_data_residency_update_params.t option option;
         (** Data residency configuration for the workspace.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with data_residency = Some None }]. *)
     display_color : string option;
         (** Hex color code representing the Workspace in the Anthropic Console.
 
@@ -115,7 +114,7 @@ Example: [ekey_01SDCCSbTxrXDpWc1phhtcfK]. *)
       Beta_inference_data_privacy_update_params.t option option;
         (** Changes to where the Workspace's retained inference data and transcript copies go, and to whether Anthropic's human review applies. Requires the [efs-2026-10-01] [anthropic-beta] value. An omitted member is unchanged. Cannot be null. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with inference_data_privacy = Some None }]. *)
     name : string option;
         (** Name of the Workspace.
 
@@ -125,7 +124,7 @@ Example: [Workspace Name]. *)
 
 Example: [{"env":"prod","team":"platform"}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tags = Some None }]. *)
     user_profile_id : string option;
         (** ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. Once set, it can't be replaced or removed (sending the same ID again changes nothing), and the user profile can't be deleted until every Workspace that has it is archived. It can't be set on a Workspace whose External Key isn't bound to this user profile. The default Workspace can't have a user profile.
 
@@ -136,12 +135,12 @@ Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK]. *)
   (** JSON codec. *)
 
   val make :
-    ?data_residency:Beta_data_residency_update_params.t option ->
+    ?data_residency:Beta_data_residency_update_params.t ->
     ?display_color:string ->
     ?external_key_id:string ->
-    ?inference_data_privacy:Beta_inference_data_privacy_update_params.t option ->
+    ?inference_data_privacy:Beta_inference_data_privacy_update_params.t ->
     ?name:string ->
-    ?tags:string option Openapi_runtime.String_map.t option ->
+    ?tags:string option Openapi_runtime.String_map.t ->
     ?user_profile_id:string ->
     unit ->
     t

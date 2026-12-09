@@ -423,11 +423,11 @@ module Beta_managed_agents_agent = struct
          ~enc:(fun (r : t) -> r.execution_identity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~version ~name ?description ~model ?system ~tools
-      ~mcp_servers ~skills ~metadata ?created_at ?updated_at ?archived_at
-      ?multiagent ~execution_identity () =
+  let make ~id ~version ~name ?description ~model ?system ~tools ~mcp_servers
+      ~skills ~metadata ?created_at ?updated_at ?archived_at ?multiagent
+      ~execution_identity () =
     {
-      type_;
+      type_ = "agent";
       id;
       version;
       name;
@@ -458,7 +458,7 @@ module Beta_managed_agents_advisor_params = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~model () = { type_; model }
+  let make ~model () = { type_ = "advisor"; model }
 end
 
 module Beta_managed_agents_multiagent_roster_entry_params = struct
@@ -644,7 +644,10 @@ module Beta_managed_agents_multiagent_workflows_enabled_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?inline_agents ?predefined_agents () =
-    { inline_agents; predefined_agents }
+    {
+      inline_agents = Stdlib.Option.map Stdlib.Option.some inline_agents;
+      predefined_agents = Stdlib.Option.map Stdlib.Option.some predefined_agents;
+    }
 end
 
 module Beta_managed_agents_multiagent_workflows_params = struct
@@ -724,7 +727,10 @@ module Beta_managed_agents_multiagent_subagents_enabled_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?inline_agents ?predefined_agents () =
-    { inline_agents; predefined_agents }
+    {
+      inline_agents = Stdlib.Option.map Stdlib.Option.some inline_agents;
+      predefined_agents = Stdlib.Option.map Stdlib.Option.some predefined_agents;
+    }
 end
 
 module Beta_managed_agents_multiagent_subagents_params = struct
@@ -866,7 +872,12 @@ module Beta_managed_agents_multiagent20261001_params = struct
          ~enc:(fun (r : t) -> r.advisor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?workflows ?subagents ?advisor () = { workflows; subagents; advisor }
+  let make ?workflows ?subagents ?advisor () =
+    {
+      workflows = Stdlib.Option.map Stdlib.Option.some workflows;
+      subagents = Stdlib.Option.map Stdlib.Option.some subagents;
+      advisor = Stdlib.Option.map Stdlib.Option.some advisor;
+    }
 end
 
 module Beta_managed_agents_multiagent_params = struct
@@ -1076,14 +1087,15 @@ module Beta_managed_agents_create_agent_params = struct
     {
       name;
       model;
-      description;
-      system;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      system = Stdlib.Option.map Stdlib.Option.some system;
       tools;
       mcp_servers;
       skills;
       metadata;
-      multiagent;
-      execution_identity;
+      multiagent = Stdlib.Option.map Stdlib.Option.some multiagent;
+      execution_identity =
+        Stdlib.Option.map Stdlib.Option.some execution_identity;
     }
 end
 
@@ -1190,14 +1202,15 @@ module Beta_managed_agents_update_agent_params = struct
     {
       version;
       name;
-      description;
+      description = Stdlib.Option.map Stdlib.Option.some description;
       model;
-      system;
-      tools;
-      mcp_servers;
-      skills;
-      metadata;
-      multiagent;
-      execution_identity;
+      system = Stdlib.Option.map Stdlib.Option.some system;
+      tools = Stdlib.Option.map Stdlib.Option.some tools;
+      mcp_servers = Stdlib.Option.map Stdlib.Option.some mcp_servers;
+      skills = Stdlib.Option.map Stdlib.Option.some skills;
+      metadata = Stdlib.Option.map Stdlib.Option.some metadata;
+      multiagent = Stdlib.Option.map Stdlib.Option.some multiagent;
+      execution_identity =
+        Stdlib.Option.map Stdlib.Option.some execution_identity;
     }
 end

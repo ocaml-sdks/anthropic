@@ -12,8 +12,8 @@ Possible values:
 {- ["anthropic_example"]: Anthropic-published sample Skill}
 {- ["plugin"]: resolved from an installed plugin}}
 
-@canonical Anthropic_api.Beta_skill_source_type *)
-module Beta_skill_source_type : sig
+@canonical Anthropic_api.Skill_source_type *)
+module Skill_source_type : sig
   type t =
     | Custom
     | Anthropic

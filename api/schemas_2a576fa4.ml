@@ -73,10 +73,10 @@ module Beta_managed_agents_outcome_evaluation_resource = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.explanation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~outcome_id ~description ~result ~iteration ?completed_at
+  let make ~outcome_id ~description ~result ~iteration ?completed_at
       ?explanation () =
     {
-      type_;
+      type_ = "outcome_evaluation";
       outcome_id;
       description;
       result;
@@ -242,7 +242,7 @@ module Beta_managed_agents_search_result_content = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~text () = { type_; text }
+  let make ~text () = { type_ = "text"; text }
 end
 
 module Beta_managed_agents_search_result_citations = struct
@@ -2160,7 +2160,7 @@ module Beta_managed_agents_deleted_session = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id () = { type_; id }
+  let make ~id () = { type_ = "session_deleted"; id }
 end
 
 module Beta_managed_agents_list_order = struct
@@ -2186,7 +2186,10 @@ module Beta_managed_agents_user_interrupt_event_params = struct
          ~enc:(fun (r : t) -> r.session_thread_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?session_thread_id () = { session_thread_id }
+  let make ?session_thread_id () =
+    {
+      session_thread_id = Stdlib.Option.map Stdlib.Option.some session_thread_id;
+    }
 end
 
 module Beta_managed_agents_user_tool_confirmation_event_params = struct
@@ -2212,7 +2215,11 @@ module Beta_managed_agents_user_tool_confirmation_event_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~tool_use_id ~result ?deny_message () =
-    { tool_use_id; result; deny_message }
+    {
+      tool_use_id;
+      result;
+      deny_message = Stdlib.Option.map Stdlib.Option.some deny_message;
+    }
 end
 
 module Beta_managed_agents_user_custom_tool_result_event_params = struct
@@ -2241,7 +2248,11 @@ module Beta_managed_agents_user_custom_tool_result_event_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~custom_tool_use_id ?content ?is_error () =
-    { custom_tool_use_id; content; is_error }
+    {
+      custom_tool_use_id;
+      content;
+      is_error = Stdlib.Option.map Stdlib.Option.some is_error;
+    }
 end
 
 module Beta_managed_agents_event_start_event_agent_message_preview = struct
@@ -2350,7 +2361,7 @@ module Beta_managed_agents_text_block_2 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~text () = { type_; text }
+  let make ~text () = { type_ = "text"; text }
 end
 
 module Beta_managed_agents_event_delta_event_delta = struct

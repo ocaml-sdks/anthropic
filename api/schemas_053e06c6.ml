@@ -12,5 +12,5 @@ module Beta_managed_agents_multiagent_self_params = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ () = { type_ }
+  let make () = { type_ = "self" }
 end

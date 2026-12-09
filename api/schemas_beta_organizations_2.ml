@@ -225,7 +225,7 @@ module Beta_analytics_user = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~email_address ~id ~type_ () = { email_address; id; type_ }
+  let make ~email_address ~id () = { email_address; id; type_ = "user" }
 end
 
 module Beta_analytics_project_activity = struct
@@ -347,7 +347,8 @@ module Beta_analytics_project_creator_actor = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~email_address ~type_ ~user_id () = { email_address; type_; user_id }
+  let make ~email_address ~user_id () =
+    { email_address; type_ = "user_actor"; user_id }
 end
 
 module Beta_analytics_session_project_activity_project_status = struct
@@ -979,7 +980,7 @@ module Beta_analytics_skill_activity = struct
     rbac_group_id : string option;
     rbac_group_name : string option;
     share_status :
-      Schemas_a411d5b3.Beta_analytics_skill_activity_share_status.t option;
+      Schemas_a411d5b3.Analytics_skill_activity_share_status.t option;
     skill_display_name : string option;
     skill_name : string;
     user_id : string option;
@@ -1072,7 +1073,7 @@ module Beta_analytics_skill_activity = struct
          ~enc:(fun (r : t) -> r.rbac_group_name)
     |> Jsont.Object.mem "share_status"
          (Jsont.option
-            Schemas_a411d5b3.Beta_analytics_skill_activity_share_status.jsont)
+            Schemas_a411d5b3.Analytics_skill_activity_share_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.share_status)
     |> Jsont.Object.mem "skill_display_name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
@@ -1319,8 +1320,7 @@ module Beta_analytics_usage_bucketed_result = struct
     server_tool_use : Schemas_beta_organizations.Beta_server_tool_use.t;
     slack_channel_id : string option;
     speed :
-      Schemas_beta_organizations.Beta_analytics_cost_bucketed_result_speed.t
-      option;
+      Schemas_beta_organizations.Beta_analytics_cost_users_item_speed.t option;
     uncached_input_tokens : int;
   }
 
@@ -1399,7 +1399,7 @@ module Beta_analytics_usage_bucketed_result = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.slack_channel_id)
     |> Jsont.Object.mem "speed"
          (Jsont.option
-            Schemas_beta_organizations.Beta_analytics_cost_bucketed_result_speed
+            Schemas_beta_organizations.Beta_analytics_cost_users_item_speed
             .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.speed)
     |> Jsont.Object.mem "uncached_input_tokens"
          (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
@@ -1479,8 +1479,7 @@ module Beta_analytics_usage_users_item = struct
     server_tool_use : Schemas_beta_organizations.Beta_server_tool_use.t;
     slack_channel_id : string option;
     speed :
-      Schemas_beta_organizations.Beta_analytics_cost_bucketed_result_speed.t
-      option;
+      Schemas_beta_organizations.Beta_analytics_cost_users_item_speed.t option;
     starting_at : Ptime.t option;
     total_tokens : int;
     uncached_input_tokens : int;
@@ -1576,7 +1575,7 @@ module Beta_analytics_usage_users_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.slack_channel_id)
     |> Jsont.Object.mem "speed"
          (Jsont.option
-            Schemas_beta_organizations.Beta_analytics_cost_bucketed_result_speed
+            Schemas_beta_organizations.Beta_analytics_cost_users_item_speed
             .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.speed)
     |> Jsont.Object.mem "starting_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
@@ -2592,13 +2591,13 @@ module Beta_analytics_user_activity = struct
 end
 
 module Beta_created_by = struct
-  type t = { id : string; type_ : Schemas_a411d5b3.Beta_created_by_type.t }
+  type t = { id : string; type_ : Schemas_a411d5b3.Created_by_type.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_created_by" (fun id type_ -> { id; type_ })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" Schemas_a411d5b3.Beta_created_by_type.jsont
+    |> Jsont.Object.mem "type" Schemas_a411d5b3.Created_by_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -2753,7 +2752,7 @@ module Beta_api_key = struct
     partial_key_hint : string option;
     principal : Beta_api_key_principal.t option;
     scope : Beta_api_key_scope.t;
-    status : Schemas_a411d5b3.Beta_api_key_status.t;
+    status : Schemas_a411d5b3.Api_key_status.t;
     type_ : string;
   }
 
@@ -2803,14 +2802,14 @@ module Beta_api_key = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.principal)
     |> Jsont.Object.mem "scope" Beta_api_key_scope.jsont ~enc:(fun (r : t) ->
         r.scope)
-    |> Jsont.Object.mem "status" Schemas_a411d5b3.Beta_api_key_status.jsont
+    |> Jsont.Object.mem "status" Schemas_a411d5b3.Api_key_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?created_at ?created_by ?expires_at ~id ~name ?partial_key_hint
-      ?principal ~scope ~status ~type_ () =
+      ?principal ~scope ~status () =
     {
       created_at;
       created_by;
@@ -2821,14 +2820,14 @@ module Beta_api_key = struct
       principal;
       scope;
       status;
-      type_;
+      type_ = "api_key";
     }
 end
 
 module Beta_api_key_update_params = struct
   type t = {
     name : string option option;
-    status : Schemas_a411d5b3.Beta_api_key_update_params_status.t option option;
+    status : Schemas_a411d5b3.Api_key_update_params_status.t option option;
   }
 
   let jsont =
@@ -2839,12 +2838,16 @@ module Beta_api_key_update_params = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "status"
          (Openapi_runtime.nullable
-            Schemas_a411d5b3.Beta_api_key_update_params_status.jsont)
+            Schemas_a411d5b3.Api_key_update_params_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?name ?status () = { name; status }
+  let make ?name ?status () =
+    {
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      status = Stdlib.Option.map Stdlib.Option.some status;
+    }
 end
 
 module Beta_spend_limit_period = struct
@@ -2890,7 +2893,11 @@ module Beta_approve_spend_limit_increase_request_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~amount ?period ?suppress_notification () =
-    { amount; period; suppress_notification }
+    {
+      amount;
+      period = Stdlib.Option.map Stdlib.Option.some period;
+      suppress_notification;
+    }
 end
 
 module Beta_user_actor_schema = struct
@@ -2915,7 +2922,7 @@ module Beta_user_actor_schema = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~deleted ?email_address ?name ~user_id () =
+  let make ?(deleted = false) ?email_address ?name ~user_id () =
     { deleted; email_address; name; user_id }
 end
 
@@ -3261,7 +3268,7 @@ module Beta_spend_limit = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?amount ?created_at ~currency ~id ~is_enabled ~period ~scope ~type_
+  let make ?amount ?created_at ~currency ~id ~is_enabled ~period ~scope
       ?updated_at () =
     {
       amount;
@@ -3271,7 +3278,7 @@ module Beta_spend_limit = struct
       is_enabled;
       period;
       scope;
-      type_;
+      type_ = "spend_limit";
       updated_at;
     }
 end
@@ -3681,7 +3688,7 @@ module Beta_approve_spend_limit_increase_request_response = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~actor ?created_at ~id ~period ?resolved_at ?resolved_by ?spend_limit
-      ?spend_summary ~status ~type_ () =
+      ?spend_summary ~status () =
     {
       actor;
       created_at;
@@ -3692,7 +3699,7 @@ module Beta_approve_spend_limit_increase_request_response = struct
       spend_limit;
       spend_summary;
       status;
-      type_;
+      type_ = "spend_limit_increase_request";
     }
 end
 
@@ -3779,9 +3786,15 @@ module Beta_claude_code_managed_settings_configuration = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode ?mode_updated_at ~rbac_group_order ~rbac_group_order_version
-      ~type_ () =
-    { mode; mode_updated_at; rbac_group_order; rbac_group_order_version; type_ }
+  let make ~mode ?mode_updated_at ~rbac_group_order ~rbac_group_order_version ()
+      =
+    {
+      mode;
+      mode_updated_at;
+      rbac_group_order;
+      rbac_group_order_version;
+      type_ = "claude_code_managed_settings_configuration";
+    }
 end
 
 module Beta_claude_code_managed_settings_mode_params = struct
@@ -3880,7 +3893,12 @@ module Beta_claude_code_rbac_group_default_managed_settings = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?settings ~type_ ?updated_at () = { settings; type_; updated_at }
+  let make ?settings ?updated_at () =
+    {
+      settings;
+      type_ = "claude_code_rbac_group_default_managed_settings";
+      updated_at;
+    }
 end
 
 module Beta_claude_code_rbac_group_default_managed_settings_update_params =
@@ -3998,14 +4016,14 @@ module Beta_claude_code_rbac_group_managed_settings = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ~rbac_group_id ~rbac_group_status ?settings ~type_
-      ?updated_at () =
+  let make ?created_at ~rbac_group_id ~rbac_group_status ?settings ?updated_at
+      () =
     {
       created_at;
       rbac_group_id;
       rbac_group_status;
       settings;
-      type_;
+      type_ = "claude_code_rbac_group_managed_settings";
       updated_at;
     }
 end
@@ -4024,7 +4042,8 @@ module Beta_claude_code_rbac_group_managed_settings_deleted = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~rbac_group_id ~type_ () = { rbac_group_id; type_ }
+  let make ~rbac_group_id () =
+    { rbac_group_id; type_ = "claude_code_rbac_group_managed_settings_deleted" }
 end
 
 module Beta_claude_code_rbac_group_managed_settings_set_params = struct
@@ -4072,8 +4091,14 @@ module Beta_claude_code_rbac_group_managed_settings_summary = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ~rbac_group_id ~rbac_group_status ~type_ ?updated_at () =
-    { created_at; rbac_group_id; rbac_group_status; type_; updated_at }
+  let make ?created_at ~rbac_group_id ~rbac_group_status ?updated_at () =
+    {
+      created_at;
+      rbac_group_id;
+      rbac_group_status;
+      type_ = "claude_code_rbac_group_managed_settings_summary";
+      updated_at;
+    }
 end
 
 module Beta_claude_code_user_actor = struct
@@ -4405,7 +4430,7 @@ module Beta_claude_code_usage_report_item = struct
     }
 end
 
-module Beta_access_transparency_type = struct
+module Beta_human_review_type = struct
   type t = Disabled | Enabled | Other of string
 
   let of_string = function
@@ -4419,6 +4444,6 @@ module Beta_access_transparency_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_access_transparency_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Beta_human_review_type" ~dec:of_string ~enc:to_string
+      Jsont.string
 end

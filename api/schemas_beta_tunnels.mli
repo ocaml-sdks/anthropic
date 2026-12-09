@@ -24,13 +24,13 @@ module Beta_create_tunnel_request : sig
     display_name : string option option;
         (** Optional human-readable name for the tunnel (1-255 characters).
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_name = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?display_name:string option -> unit -> t
+  val make : ?display_name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -40,13 +40,13 @@ module Beta_rotate_tunnel_token_request_body : sig
     reason : string option option;
         (** Optional free-text reason for the rotation, recorded for audit.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with reason = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?reason:string option -> unit -> t
+  val make : ?reason:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -55,7 +55,7 @@ end
 @canonical Anthropic_api.Beta_tunnel *)
 module Beta_tunnel : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["tunnel"]: [make] sets it. *)
     id : string;  (** Unique identifier for the tunnel, prefixed with [tnl_]. *)
     domain : string;
         (** Anthropic-assigned hostname for the tunnel. MCP server URLs whose host is a subdomain of this value are routed through the tunnel. Globally unique and never reused, even after the tunnel is archived. *)
@@ -71,7 +71,6 @@ module Beta_tunnel : sig
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     domain:string ->
     ?display_name:string ->
@@ -87,7 +86,7 @@ end
 @canonical Anthropic_api.Beta_tunnel_certificate *)
 module Beta_tunnel_certificate : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["tunnel_certificate"]: [make] sets it. *)
     id : string;
         (** Unique identifier for the certificate, prefixed with [tcrt_]. *)
     tunnel_id : string;
@@ -106,7 +105,6 @@ module Beta_tunnel_certificate : sig
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     tunnel_id:string ->
     fingerprint:string ->
@@ -123,7 +121,7 @@ end
 @canonical Anthropic_api.Beta_tunnel_token *)
 module Beta_tunnel_token : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["tunnel_token"]: [make] sets it. *)
     id : string;
         (** Stable identifier for the current token value. Changes when the token is rotated. *)
     tunnel_token : string;
@@ -133,6 +131,6 @@ module Beta_tunnel_token : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> id:string -> tunnel_token:string -> unit -> t
+  val make : id:string -> tunnel_token:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

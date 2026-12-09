@@ -2,7 +2,6 @@
 
 [@@@warning "-30"]
 
-module Beta_model_info_lifecycle = Schemas_986f04d3.Beta_model_info_lifecycle
 module Capability_support = Schemas_models.Capability_support
 
 module Context_management_capability =
@@ -11,6 +10,7 @@ module Context_management_capability =
 module Effort_capability = Schemas_models.Effort_capability
 module Model_capabilities = Schemas_models.Model_capabilities
 module Model_info = Schemas_models.Model_info
+module Model_info_lifecycle = Schemas_986f04d3.Model_info_lifecycle
 module Model_line = Schemas_models.Model_line
 module Server_tools_capability = Schemas_models.Server_tools_capability
 module Thinking_capability = Schemas_models.Thinking_capability

@@ -7,6 +7,10 @@ module Api_error = Schemas_messages_3.Api_error
 module Assistant_input_message = Schemas_messages.Assistant_input_message
 module Authentication_error = Schemas_messages_3.Authentication_error
 module Base64_image_source = Schemas_messages.Base64_image_source
+
+module Base64_image_source_media_type =
+  Schemas_fb39c401.Base64_image_source_media_type
+
 module Base64_pdf_source = Schemas_messages.Base64_pdf_source
 module Base64_pdf_source_2 = Schemas_messages_3.Base64_pdf_source_2
 
@@ -14,37 +18,6 @@ module Bash_code_execution_tool_result_error_code =
   Schemas_messages.Bash_code_execution_tool_result_error_code
 
 module Bash_tool_20250124 = Schemas_messages_2.Bash_tool_20250124
-
-module Beta_base64_image_source_media_type =
-  Schemas_fb39c401.Beta_base64_image_source_media_type
-
-module Beta_bash_tool_20241022_cache_control_ttl =
-  Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl
-
-module Beta_create_message_params_service_tier =
-  Schemas_fb39c401.Beta_create_message_params_service_tier
-
-module Beta_message_batch_processing_status =
-  Schemas_fb39c401.Beta_message_batch_processing_status
-
-module Beta_request_image_transformations_oversized_image =
-  Schemas_fb39c401.Beta_request_image_transformations_oversized_image
-
-module Beta_response_text_editor_code_execution_view_result_block_file_type =
-  Schemas_6522d5bc
-  .Beta_response_text_editor_code_execution_view_result_block_file_type
-
-module Beta_tool_search_tool_bm25_20251119_type =
-  Schemas_6522d5bc.Beta_tool_search_tool_bm25_20251119_type
-
-module Beta_tool_search_tool_regex_20251119_type =
-  Schemas_6522d5bc.Beta_tool_search_tool_regex_20251119_type
-
-module Beta_usage_service_tier = Schemas_6522d5bc.Beta_usage_service_tier
-
-module Beta_web_search_tool_20260318_response_inclusion =
-  Schemas_6522d5bc.Beta_web_search_tool_20260318_response_inclusion
-
 module Billing_error = Schemas_messages_3.Billing_error
 module Browser_close_tab_config = Schemas_messages_2.Browser_close_tab_config
 
@@ -224,14 +197,8 @@ module Content_block_stop_event = Schemas_messages_4.Content_block_stop_event
 module Count_message_tokens_params =
   Schemas_messages_2.Count_message_tokens_params
 
-module Count_message_tokens_params_cache_control =
-  Schemas_messages.Count_message_tokens_params_cache_control
-
 module Count_message_tokens_params_system =
   Schemas_messages_2.Count_message_tokens_params_system
-
-module Count_message_tokens_params_tools_item =
-  Schemas_messages_2.Count_message_tokens_params_tools_item
 
 module Count_message_tokens_response =
   Schemas_messages_2.Count_message_tokens_response
@@ -241,11 +208,20 @@ module Create_message_batch_params =
 
 module Create_message_params = Schemas_messages_3.Create_message_params
 
+module Create_message_params_cache_control =
+  Schemas_messages.Create_message_params_cache_control
+
 module Create_message_params_container =
   Schemas_messages_2.Create_message_params_container
 
+module Create_message_params_service_tier =
+  Schemas_fb39c401.Create_message_params_service_tier
+
 module Create_message_params_system =
   Schemas_messages_2.Create_message_params_system
+
+module Create_message_params_tools_item =
+  Schemas_messages_2.Create_message_params_tools_item
 
 module Delete_message_batch_response =
   Schemas_messages_3.Delete_message_batch_response
@@ -281,6 +257,9 @@ module Message_batch_individual_response =
 
 module Message_batch_individual_response_result =
   Schemas_messages_3.Message_batch_individual_response_result
+
+module Message_batch_processing_status =
+  Schemas_fb39c401.Message_batch_processing_status
 
 module Message_delta = Schemas_messages_3.Message_delta
 module Message_delta_event = Schemas_messages_3.Message_delta_event
@@ -362,6 +341,9 @@ module Request_image_block_source = Schemas_messages.Request_image_block_source
 module Request_image_transformations =
   Schemas_messages.Request_image_transformations
 
+module Request_image_transformations_oversized_image =
+  Schemas_fb39c401.Request_image_transformations_oversized_image
+
 module Request_page_location_citation =
   Schemas_messages.Request_page_location_citation
 
@@ -387,8 +369,8 @@ module Request_text_block = Schemas_messages.Request_text_block
 module Request_text_block_2 = Schemas_messages.Request_text_block_2
 module Request_text_block_3 = Schemas_messages.Request_text_block_3
 
-module Request_text_block_cache_control =
-  Schemas_messages.Request_text_block_cache_control
+module Request_text_block_cache_control_ttl =
+  Schemas_6522d5bc.Request_text_block_cache_control_ttl
 
 module Request_text_block_citations_item =
   Schemas_messages.Request_text_block_citations_item
@@ -410,6 +392,10 @@ module Request_text_editor_code_execution_tool_result_error =
 
 module Request_text_editor_code_execution_view_result_block =
   Schemas_messages.Request_text_editor_code_execution_view_result_block
+
+module Request_text_editor_code_execution_view_result_block_file_type =
+  Schemas_6522d5bc
+  .Request_text_editor_code_execution_view_result_block_file_type
 
 module Request_thinking_block = Schemas_messages.Request_thinking_block
 
@@ -647,6 +633,7 @@ module Thinking_content_block_delta =
 
 module Thinking_display_mode = Schemas_messages_2.Thinking_display_mode
 module Tool = Schemas_messages_2.Tool
+module Tool_cache_control = Schemas_messages.Tool_cache_control
 module Tool_choice = Schemas_messages_2.Tool_choice
 module Tool_choice_any = Schemas_messages_2.Tool_choice_any
 module Tool_choice_auto = Schemas_messages_2.Tool_choice_auto
@@ -655,8 +642,14 @@ module Tool_choice_tool = Schemas_messages_2.Tool_choice_tool
 module Tool_search_tool_bm25_20251119 =
   Schemas_messages_2.Tool_search_tool_bm25_20251119
 
+module Tool_search_tool_bm25_20251119_type =
+  Schemas_6522d5bc.Tool_search_tool_bm25_20251119_type
+
 module Tool_search_tool_regex_20251119 =
   Schemas_messages_2.Tool_search_tool_regex_20251119
+
+module Tool_search_tool_regex_20251119_type =
+  Schemas_6522d5bc.Tool_search_tool_regex_20251119_type
 
 module Tool_search_tool_result_error_code =
   Schemas_messages.Tool_search_tool_result_error_code
@@ -664,12 +657,16 @@ module Tool_search_tool_result_error_code =
 module Url_image_source = Schemas_messages.Url_image_source
 module Urlpdf_source = Schemas_messages.Urlpdf_source
 module Usage = Schemas_messages_3.Usage
+module Usage_service_tier = Schemas_6522d5bc.Usage_service_tier
 module User_input_message = Schemas_messages.User_input_message
 module User_location = Schemas_messages_2.User_location
 module Web_fetch_tool_20250910 = Schemas_messages_2.Web_fetch_tool_20250910
 module Web_fetch_tool_20260209 = Schemas_messages_2.Web_fetch_tool_20260209
 module Web_fetch_tool_20260309 = Schemas_messages_2.Web_fetch_tool_20260309
 module Web_fetch_tool_20260318 = Schemas_messages_2.Web_fetch_tool_20260318
+
+module Web_fetch_tool_20260318_response_inclusion =
+  Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion
 
 module Web_fetch_tool_result_error_code =
   Schemas_messages.Web_fetch_tool_result_error_code

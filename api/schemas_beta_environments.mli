@@ -178,7 +178,9 @@ Example: [python-data-analysis]. *)
     type_ : string;
         (** The type of object (always 'environment')
 
-Example: [environment]. *)
+Example: [environment].
+
+Always ["environment"]: [make] sets it. *)
     updated_at : string;
         (** RFC 3339 timestamp when environment was last updated
 
@@ -197,7 +199,6 @@ Example: [2026-03-15T10:00:00Z]. *)
     metadata:string Openapi_runtime.String_map.t ->
     name:string ->
     ?scope:Beta_environment_scope.t ->
-    type_:string ->
     updated_at:string ->
     unit ->
     t
@@ -213,15 +214,18 @@ module Beta_environment_delete_response : sig
         (** Environment identifier
 
 Example: [env_011CZkZ9X2dpNyB7HsEFoRfW]. *)
-    type_ : string;  (** The type of response
+    type_ : string;
+        (** The type of response
 
-Example: [environment_deleted]. *)
+Example: [environment_deleted].
+
+Always ["environment_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -235,24 +239,24 @@ module Beta_limited_network_params : sig
     allow_mcp_servers : bool option option;
         (** Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the [allowed_hosts] array. Defaults to [false].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allow_mcp_servers = Some None }]. *)
     allow_package_managers : bool option option;
         (** Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the [allowed_hosts] array. Defaults to [false] on creation. Must be [true] when [packages] are specified.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allow_package_managers = Some None }]. *)
     allowed_hosts : string list option option;
         (** Specifies domains the container can reach.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_hosts = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?allow_mcp_servers:bool option ->
-    ?allow_package_managers:bool option ->
-    ?allowed_hosts:string list option ->
+    ?allow_mcp_servers:bool ->
+    ?allow_package_managers:bool ->
+    ?allowed_hosts:string list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -290,27 +294,27 @@ module Beta_packages_params : sig
     apt : string list option option;
         (** Ubuntu/Debian packages to install
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with apt = Some None }]. *)
     cargo : string list option option;
         (** Rust packages to install
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cargo = Some None }]. *)
     gem : string list option option;
         (** Ruby packages to install
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with gem = Some None }]. *)
     go : string list option option;
         (** Go packages to install
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with go = Some None }]. *)
     npm : string list option option;
         (** Node.js packages to install
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with npm = Some None }]. *)
     pip : string list option option;
         (** Python packages to install
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with pip = Some None }]. *)
     type_ : string option;  (** Package configuration type *)
   }
 
@@ -318,12 +322,12 @@ module Beta_packages_params : sig
   (** JSON codec. *)
 
   val make :
-    ?apt:string list option ->
-    ?cargo:string list option ->
-    ?gem:string list option ->
-    ?go:string list option ->
-    ?npm:string list option ->
-    ?pip:string list option ->
+    ?apt:string list ->
+    ?cargo:string list ->
+    ?gem:string list ->
+    ?go:string list ->
+    ?npm:string list ->
+    ?pip:string list ->
     ?type_:string ->
     unit ->
     t
@@ -342,21 +346,21 @@ module Beta_cloud_config_params : sig
 
 Example: [{"type":"limited","allowed_hosts":["api.example.com"],"allow_package_managers":true}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with networking = Some None }]. *)
     packages : Beta_packages_params.t option option;
         (** Package manager configuration. Under [limited] networking, requires [networking.allow_package_managers] to be [true]. Omit on update to preserve the existing value.
 
 Example: [{"pip":["pandas","numpy"]}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with packages = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?networking:Beta_cloud_config_params_networking.t option ->
-    ?packages:Beta_packages_params.t option ->
+    ?networking:Beta_cloud_config_params_networking.t ->
+    ?packages:Beta_packages_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -409,13 +413,13 @@ module Beta_public_environment_create_request : sig
     config : Beta_public_environment_create_request_config.t option option;
         (** Environment configuration
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with config = Some None }]. *)
     description : string option option;
         (** Optional description of the environment
 
 Example: [Python environment with data-analysis packages.].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** User-provided metadata key-value pairs *)
     name : string;
@@ -425,18 +429,18 @@ Example: [python-data-analysis]. *)
     scope : Beta_public_environment_create_request_scope.t option option;
         (** The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. API organizations support only 'organization'; 'account' is rejected. If not specified, defaults based on organization type.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with scope = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?config:Beta_public_environment_create_request_config.t option ->
-    ?description:string option ->
+    ?config:Beta_public_environment_create_request_config.t ->
+    ?description:string ->
     ?metadata:string Openapi_runtime.String_map.t ->
     name:string ->
-    ?scope:Beta_public_environment_create_request_scope.t option ->
+    ?scope:Beta_public_environment_create_request_scope.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -489,34 +493,34 @@ module Beta_public_environment_update_request : sig
     config : Beta_public_environment_update_request_config.t option option;
         (** Updated environment configuration
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with config = Some None }]. *)
     description : string option option;
         (** Updated description of the environment. Omit to preserve; null clears to null; an empty string is stored as an empty string.
 
 Example: [Python environment with data-analysis packages.].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     metadata : string option Openapi_runtime.String_map.t option;
         (** User-provided metadata key-value pairs. Set a value to null or empty string to delete the key. *)
     name : string option option;
         (** Updated name for the environment
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
     scope : Beta_public_environment_update_request_scope.t option option;
         (** The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with scope = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?config:Beta_public_environment_update_request_config.t option ->
-    ?description:string option ->
+    ?config:Beta_public_environment_update_request_config.t ->
+    ?description:string ->
     ?metadata:string option Openapi_runtime.String_map.t ->
-    ?name:string option ->
-    ?scope:Beta_public_environment_update_request_scope.t option ->
+    ?name:string ->
+    ?scope:Beta_public_environment_update_request_scope.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -530,13 +534,16 @@ This resource type is used when work represents a session that needs to be execu
 module Beta_session_work_data : sig
   type t = {
     id : string;  (** Session identifier (e.g., 'session_...') *)
-    type_ : string;  (** Type of work data *)
+    type_ : string;
+        (** Type of work data
+
+Always ["session"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -590,7 +597,10 @@ module Beta_self_hosted_work : sig
         (** RFC 3339 timestamp when stop was requested *)
     stopped_at : string option;
         (** RFC 3339 timestamp when work execution stopped *)
-    type_ : string;  (** The type of object (always 'work') *)
+    type_ : string;
+        (** The type of object (always 'work')
+
+Always ["work"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -609,7 +619,6 @@ module Beta_self_hosted_work : sig
     state:Beta_self_hosted_work_state.t ->
     ?stop_requested_at:string ->
     ?stopped_at:string ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -649,7 +658,10 @@ module Beta_self_hosted_work_heartbeat_response : sig
     state : Beta_self_hosted_work_heartbeat_response_state.t;
         (** Current state of the work item (active/stopping/stopped) *)
     ttl_seconds : int;  (** Effective TTL applied to the lease *)
-    type_ : string;  (** The type of response *)
+    type_ : string;
+        (** The type of response
+
+Always ["work_heartbeat"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -660,7 +672,6 @@ module Beta_self_hosted_work_heartbeat_response : sig
     lease_extended:bool ->
     state:Beta_self_hosted_work_heartbeat_response_state.t ->
     ttl_seconds:int ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -675,8 +686,13 @@ module Beta_self_hosted_work_queue_stats : sig
     oldest_queued_at : string option;
         (** RFC 3339 timestamp of oldest item in the work stream (includes both queued and pending items), null if stream empty *)
     pending : int;
-        (** Number of work items being processed (polled but not acknowledged) *)
-    type_ : string;  (** The type of object *)
+        (** Number of work items being processed (polled but not acknowledged)
+
+Default: [0]. *)
+    type_ : string;
+        (** The type of object
+
+Always ["work_queue_stats"]: [make] sets it. *)
     workers_polling : int option;
         (** Number of workers that have polled for work in the last 30 seconds. Requires worker_id to be sent with poll requests. *)
   }
@@ -687,8 +703,7 @@ module Beta_self_hosted_work_queue_stats : sig
   val make :
     depth:int ->
     ?oldest_queued_at:string ->
-    pending:int ->
-    type_:string ->
+    ?pending:int ->
     ?workers_polling:int ->
     unit ->
     t

@@ -144,43 +144,43 @@ module Beta_user_profile_external_user_details_params : sig
     reference_id : string option option;
         (** The platform's own reference for the entity, for example the key of the end-user's row in the platform's database. Not interpreted by Anthropic and not enforced unique. 1 to 255 characters.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with reference_id = Some None }]. *)
     onboarded_at : Ptime.t option;
         (** When the entity opened its account with the platform, in RFC 3339 format: for an [application] profile, when the end-user signed up; for a [passthrough] profile, when the company became the platform's customer. Must be a complete timestamp no more than 1 minute in the future. *)
     account_status :
       Beta_user_profile_external_user_account_status.t option option;
         (** The status of the entity's account on the platform: [active], [suspended] or [blocked].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with account_status = Some None }]. *)
     entity_type : Beta_user_profile_external_user_entity_type.t option option;
         (** What kind of entity the profile represents: [individual], [business], [non_profit] or [government].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with entity_type = Some None }]. *)
     country : string option option;
         (** The country of the entity (not of the platform), as the platform determines it: an ISO 3166-1 alpha-2 code in upper case, for example [US]. Only the form, two uppercase ASCII letters, is checked.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with country = Some None }]. *)
     name_hash : string option option;
         (** A hash of the entity's name, computed by the platform. Anthropic treats it as an opaque string and does not prescribe the hash function. 1 to 255 characters.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name_hash = Some None }]. *)
     email_hash : string option option;
         (** A hash of the entity's email address, computed by the platform. Anthropic treats it as an opaque string and does not prescribe the hash function. 1 to 255 characters.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with email_hash = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?reference_id:string option ->
+    ?reference_id:string ->
     ?onboarded_at:Ptime.t ->
-    ?account_status:Beta_user_profile_external_user_account_status.t option ->
-    ?entity_type:Beta_user_profile_external_user_entity_type.t option ->
-    ?country:string option ->
-    ?name_hash:string option ->
-    ?email_hash:string option ->
+    ?account_status:Beta_user_profile_external_user_account_status.t ->
+    ?entity_type:Beta_user_profile_external_user_entity_type.t ->
+    ?country:string ->
+    ?name_hash:string ->
+    ?email_hash:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -198,7 +198,7 @@ module Beta_create_user_profile_request : sig
 
 Example: [Example User].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
     access_type : Beta_user_profile_access_type.t option;
         (** How the platform uses the API for this entity. [application] (default): the profile represents an individual end-user of the platform's product. [passthrough]: the profile identifies a company the platform resells Claude access to. *)
     policy_attestations :
@@ -219,7 +219,7 @@ Example: [{}]. *)
   (** JSON codec. *)
 
   val make :
-    ?name:string option ->
+    ?name:string ->
     ?access_type:Beta_user_profile_access_type.t ->
     ?policy_attestations:
       Beta_user_profile_policy_attestation_params.t option
@@ -241,13 +241,15 @@ Example: [uprof_011CZkZCu8hGbp5mYRQgUmz9]. *)
     type_ : string;
         (** Object type. Always [user_profile_deleted].
 
-Example: [user_profile_deleted]. *)
+Example: [user_profile_deleted].
+
+Always ["user_profile_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -276,7 +278,9 @@ module Beta_eligibility_list : sig
     type_ : string;
         (** Object type. Always [eligibility_list].
 
-Example: [eligibility_list]. *)
+Example: [eligibility_list].
+
+Always ["eligibility_list"]: [make] sets it. *)
     id : string;
         (** Unique identifier for this version, prefixed [elst_]. Each version of a list has a new one.
 
@@ -299,7 +303,6 @@ Example: [2026-11-20T17:00:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     policy:string ->
     file:Beta_eligibility_list_file.t ->
@@ -325,13 +328,15 @@ Example: [2026-03-15T10:15:00Z]. *)
     type_ : string;
         (** Object type. Always [enrollment_url].
 
-Example: [enrollment_url]. *)
+Example: [enrollment_url].
+
+Always ["enrollment_url"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : url:string -> ?expires_at:Ptime.t -> type_:string -> unit -> t
+  val make : url:string -> ?expires_at:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -784,7 +789,9 @@ module Beta_google_managed_data_controls : sig
     type_ : string;
         (** Object type. Always [google_managed_data_controls].
 
-Example: [google_managed_data_controls]. *)
+Example: [google_managed_data_controls].
+
+Always ["google_managed_data_controls"]: [make] sets it. *)
     user_profile_id : string;
         (** The ID of the user profile that these controls belong to ([uprof_...]).
 
@@ -809,7 +816,6 @@ Example: [2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     user_profile_id:string ->
     cmek:Beta_google_managed_cmek_control.t ->
     ?updated_at:Ptime.t ->
@@ -828,16 +834,14 @@ module Beta_google_managed_cmek_enabled_params : sig
     external_key_ids : string option Openapi_runtime.String_map.t option option;
         (** The External Key to use in each region, keyed by region code, such as [us] or [eu]. An External Key ID ([ekey_...]) sets that region's key, [null] removes it, and a region you leave out keeps its key. While the control is on, at least one region must have a key.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with external_key_ids = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?external_key_ids:string option Openapi_runtime.String_map.t option ->
-    unit ->
-    t
+    ?external_key_ids:string option Openapi_runtime.String_map.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -933,11 +937,11 @@ module Beta_update_user_profile_request_body : sig
     name : string option option;
         (** If present, replaces the stored name. Omit to leave unchanged. Maximum 255 characters.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
     access_type : Beta_user_profile_access_type.t option option;
         (** If present, replaces the stored access type. Omit to leave unchanged.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with access_type = Some None }]. *)
     policy_attestations :
       Beta_user_profile_policy_attestation_params.t option
       Openapi_runtime.String_map.t
@@ -955,8 +959,8 @@ Example: [{"account_status":"suspended"}]. *)
 
   val make :
     ?metadata:string Openapi_runtime.String_map.t ->
-    ?name:string option ->
-    ?access_type:Beta_user_profile_access_type.t option ->
+    ?name:string ->
+    ?access_type:Beta_user_profile_access_type.t ->
     ?policy_attestations:
       Beta_user_profile_policy_attestation_params.t option
       Openapi_runtime.String_map.t ->
@@ -1080,7 +1084,9 @@ Example: [fraud_or_abuse]. *)
     action : string option;
         (** The next step on the action: [verify] or [null]. [verify]: the end user can clear it now by passing an identity check. [null]: there is nothing the end user can do now to clear it, including while Anthropic reviews an identity check the end user submitted.
 
-Example: [verify]. *)
+Example: [verify].
+
+Always ["verify"]: [make] sets it. *)
     expires_at : Ptime.t option;
         (** When the action ends on its own, in RFC 3339 format; it stops showing once this time has passed. [null] when it has no end date, and always [null] when [reason] is [account_compromise].
 
@@ -1111,7 +1117,9 @@ Example: [usage_policy_violation]. *)
     action : string option;
         (** Always [null]: the end user cannot clear a ban.
 
-Example: [null]. *)
+Example: [null].
+
+Always ["verify"]: [make] sets it. *)
     expires_at : Ptime.t option;
         (** Always [null]: a ban has no end date.
 
@@ -1187,7 +1195,7 @@ end
 @canonical Anthropic_api.Beta_user_profile_cyber_tier *)
 module Beta_user_profile_cyber_tier : sig
   type t = {
-    status : Schemas_a211c815.Beta_user_profile_cyber_tier_status.t;
+    status : Schemas_a211c815.User_profile_cyber_tier_status.t;
         (** [active] when the tier applies to the profile, otherwise [inactive]. The response does not say why a tier is [inactive]: it can be in review, declined, withdrawn, never applied for, or approved but not applied to this profile.
 
 Example: [active]. *)
@@ -1197,7 +1205,7 @@ Example: [active]. *)
   (** JSON codec. *)
 
   val make :
-    status:Schemas_a211c815.Beta_user_profile_cyber_tier_status.t -> unit -> t
+    status:Schemas_a211c815.User_profile_cyber_tier_status.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1259,7 +1267,7 @@ end
 @canonical Anthropic_api.Beta_user_profile_efs_feature *)
 module Beta_user_profile_efs_feature : sig
   type t = {
-    status : Schemas_a211c815.Beta_user_profile_efs_feature_status.t;
+    status : Schemas_a211c815.User_profile_efs_feature_status.t;
         (** [active] when Anthropic has approved the entity the profile represents to use the feature, otherwise [inactive]. [active] does not mean that the feature is set up or switched on, which is a separate step.
 
 Example: [active]. *)
@@ -1269,7 +1277,7 @@ Example: [active]. *)
   (** JSON codec. *)
 
   val make :
-    status:Schemas_a211c815.Beta_user_profile_efs_feature_status.t -> unit -> t
+    status:Schemas_a211c815.User_profile_efs_feature_status.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1335,7 +1343,9 @@ Example: [uprof_011CZkZCu8hGbp5mYRQgUmz9]. *)
     type_ : string;
         (** Object type. Always [user_profile].
 
-Example: [user_profile]. *)
+Example: [user_profile].
+
+Always ["user_profile"]: [make] sets it. *)
     name : string option;
         (** Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to ([access_type] [passthrough]) this is that company's name. [null] until the platform supplies one.
 
@@ -1380,7 +1390,6 @@ Example: [2026-03-15T10:00:00Z]. *)
 
   val make :
     id:string ->
-    type_:string ->
     ?name:string ->
     access_type:Beta_user_profile_access_type.t ->
     policy_attestations:
@@ -1405,7 +1414,9 @@ module Beta_user_profile_action_url : sig
     type_ : string;
         (** Object type. Always [user_profile_action_url].
 
-Example: [user_profile_action_url]. *)
+Example: [user_profile_action_url].
+
+Always ["user_profile_action_url"]: [make] sets it. *)
     url : string;
         (** The URL to give to the person who takes the action. Anyone who holds it can open it until [expires_at].
 
@@ -1419,7 +1430,7 @@ Example: [2026-03-15T10:15:00Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> url:string -> ?expires_at:Ptime.t -> unit -> t
+  val make : url:string -> ?expires_at:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

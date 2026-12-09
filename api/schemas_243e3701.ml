@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Beta_skill_source_type = struct
+module Skill_source_type = struct
   type t = Custom | Anthropic | Anthropic_example | Plugin | Other of string
 
   let of_string = function
@@ -20,6 +20,6 @@ module Beta_skill_source_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_skill_source_type" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Skill_source_type" ~dec:of_string ~enc:to_string
       Jsont.string
 end

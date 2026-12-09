@@ -29,7 +29,9 @@ module Beta_monetary_amount : sig
     currency : string;
         (** Uppercase ISO-4217 currency code. [USD] is the only currency currently supported; the accepted set is closed and grows only when a new currency is priced.
 
-Example: [USD]. *)
+Example: [USD].
+
+Always ["USD"]: [make] sets it. *)
     amount : string;
         (** Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is $25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
 
@@ -39,7 +41,7 @@ Example: [2500]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : currency:string -> amount:string -> unit -> t
+  val make : amount:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -189,14 +191,16 @@ end
 module Beta_managed_agents_plain_text_document_source : sig
   type t = {
     media_type : string;
-        (** MIME type of the text content. Must be "text/plain". *)
+        (** MIME type of the text content. Must be "text/plain".
+
+Always ["text/plain"]: [make] sets it. *)
     data : string;  (** The plain text content. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : media_type:string -> data:string -> unit -> t
+  val make : data:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -258,11 +262,11 @@ module Beta_managed_agents_document_block : sig
     title : string option option;
         (** The title of the document.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
     context : string option option;
         (** Additional context about the document for the model.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with context = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -270,8 +274,8 @@ module Beta_managed_agents_document_block : sig
 
   val make :
     source:Beta_managed_agents_document_source.t ->
-    ?title:string option ->
-    ?context:string option ->
+    ?title:string ->
+    ?context:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -383,11 +387,11 @@ module Beta_managed_agents_memory_store_resource_param : sig
     access : Beta_managed_agents_mount_mode.t option option;
         (** Access mode for the mounted store. Defaults to read_write. read_only mounts the store as a read-only filesystem.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with access = Some None }]. *)
     instructions : string option option;
         (** Per-attachment guidance for the agent on how to use this store. Rendered into the memory section of the system prompt. Max 4096 chars.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with instructions = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -395,8 +399,8 @@ module Beta_managed_agents_memory_store_resource_param : sig
 
   val make :
     memory_store_id:string ->
-    ?access:Beta_managed_agents_mount_mode.t option ->
-    ?instructions:string option ->
+    ?access:Beta_managed_agents_mount_mode.t ->
+    ?instructions:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -70,11 +70,11 @@ module Beta_managed_agents_mcp_oauth_refresh_params : sig
     scope : string option option;
         (** OAuth scope for the refresh request.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with scope = Some None }]. *)
     resource : string option option;
         (** OAuth resource indicator.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with resource = Some None }]. *)
     token_endpoint_auth :
       Beta_managed_agents_mcp_oauth_refresh_params_token_endpoint_auth.t;
   }
@@ -86,8 +86,8 @@ module Beta_managed_agents_mcp_oauth_refresh_params : sig
     refresh_token:string ->
     token_endpoint:string ->
     client_id:string ->
-    ?scope:string option ->
-    ?resource:string option ->
+    ?scope:string ->
+    ?resource:string ->
     token_endpoint_auth:
       Beta_managed_agents_mcp_oauth_refresh_params_token_endpoint_auth.t ->
     unit ->
@@ -109,11 +109,11 @@ module Beta_managed_agents_mcp_oauth_create_params : sig
 
 Must be in the future.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     refresh : Beta_managed_agents_mcp_oauth_refresh_params.t option option;
         (** Refresh token configuration, if the credential supports token refresh.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with refresh = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -122,8 +122,8 @@ Must be in the future.
   val make :
     mcp_server_url:string ->
     access_token:string ->
-    ?expires_at:Ptime.t option ->
-    ?refresh:Beta_managed_agents_mcp_oauth_refresh_params.t option ->
+    ?expires_at:Ptime.t ->
+    ?refresh:Beta_managed_agents_mcp_oauth_refresh_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -267,7 +267,7 @@ module Beta_managed_agents_create_credential_request_body : sig
 
 Example: [Example credential].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_name = Some None }]. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Arbitrary key-value metadata to attach to the credential. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 
@@ -279,7 +279,7 @@ Example: [{"environment":"production"}]. *)
 
   val make :
     auth:Beta_managed_agents_credential_create_auth.t ->
-    ?display_name:string option ->
+    ?display_name:string ->
     ?metadata:string Openapi_runtime.String_map.t ->
     unit ->
     t
@@ -513,7 +513,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_credential *)
 module Beta_managed_agents_credential : sig
   type t = {
-    type_ : string;  (** Example: [vault_credential]. *)
+    type_ : string;
+        (** Example: [vault_credential].
+
+Always ["vault_credential"]: [make] sets it. *)
     id : string;
         (** The unique ID of the credential ([vcrd_...]).
 
@@ -552,7 +555,6 @@ Example: [{"type":"static_bearer","mcp_server_url":"https://example-server.model
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     vault_id:string ->
     ?display_name:string ->
@@ -687,7 +689,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_credential_validation *)
 module Beta_managed_agents_credential_validation : sig
   type t = {
-    type_ : string;  (** Example: [vault_credential_validation]. *)
+    type_ : string;
+        (** Example: [vault_credential_validation].
+
+Always ["vault_credential_validation"]: [make] sets it. *)
     credential_id : string;
         (** Unique identifier of the credential that was validated.
 
@@ -722,7 +727,6 @@ Example: [null]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     credential_id:string ->
     vault_id:string ->
     status:Beta_managed_agents_credential_validation_status.t ->
@@ -740,7 +744,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_deleted_credential *)
 module Beta_managed_agents_deleted_credential : sig
   type t = {
-    type_ : string;  (** Example: [vault_credential_deleted]. *)
+    type_ : string;
+        (** Example: [vault_credential_deleted].
+
+Always ["vault_credential_deleted"]: [make] sets it. *)
     id : string;
         (** The unique ID of the deleted credential ([vcrd_...]).
 
@@ -750,7 +757,7 @@ Example: [vcrd_011CZkZEMt8gZan2iYPQfSkw]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> id:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -759,7 +766,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_deleted_vault *)
 module Beta_managed_agents_deleted_vault : sig
   type t = {
-    type_ : string;  (** Example: [vault_deleted]. *)
+    type_ : string;
+        (** Example: [vault_deleted].
+
+Always ["vault_deleted"]: [make] sets it. *)
     id : string;
         (** The unique ID of the deleted vault ([vlt_...]).
 
@@ -769,7 +779,7 @@ Example: [vlt_011CZkZDLs7fYzm1hXNPeRjv]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> id:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -790,14 +800,14 @@ module Beta_managed_agents_mcp_oauth_refresh_update_params_token_endpoint_auth :
 
 The credential must already use [client_secret_basic] or [client_secret_post]. It keeps its current [token_endpoint_auth] type, even if the [type] sent with this secret is the other one.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with client_secret = Some None }]. *)
     type_ : case;  (** The member [type] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?client_secret:string option -> type_:case -> unit -> t
+  val make : ?client_secret:string -> type_:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -809,11 +819,11 @@ module Beta_managed_agents_mcp_oauth_refresh_update_params : sig
     refresh_token : string option option;
         (** The new OAuth refresh token to replace the stored one.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with refresh_token = Some None }]. *)
     scope : string option option;
         (** The new OAuth scope for refresh requests. Send an empty string to clear the stored scope.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with scope = Some None }]. *)
     token_endpoint_auth :
       Beta_managed_agents_mcp_oauth_refresh_update_params_token_endpoint_auth.t
       option;
@@ -823,8 +833,8 @@ module Beta_managed_agents_mcp_oauth_refresh_update_params : sig
   (** JSON codec. *)
 
   val make :
-    ?refresh_token:string option ->
-    ?scope:string option ->
+    ?refresh_token:string ->
+    ?scope:string ->
     ?token_endpoint_auth:
       Beta_managed_agents_mcp_oauth_refresh_update_params_token_endpoint_auth.t ->
     unit ->
@@ -840,7 +850,7 @@ module Beta_managed_agents_mcp_oauth_update_params : sig
     access_token : string option option;
         (** The new OAuth access token to replace the stored one.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with access_token = Some None }]. *)
     expires_at : Ptime.t option option;
         (** When the credential's access token expires, in RFC 3339. Leave it out to keep the stored expiry.
 
@@ -848,21 +858,21 @@ If you send a new [access_token], send its [expires_at] too, or the new token ke
 
 Must be in the future.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     refresh :
       Beta_managed_agents_mcp_oauth_refresh_update_params.t option option;
         (** Updated refresh token configuration.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with refresh = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?access_token:string option ->
-    ?expires_at:Ptime.t option ->
-    ?refresh:Beta_managed_agents_mcp_oauth_refresh_update_params.t option ->
+    ?access_token:string ->
+    ?expires_at:Ptime.t ->
+    ?refresh:Beta_managed_agents_mcp_oauth_refresh_update_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -876,13 +886,13 @@ module Beta_managed_agents_static_bearer_update_params : sig
     token : string option option;
         (** The new static bearer token to replace the stored one.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with token = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?token:string option -> unit -> t
+  val make : ?token:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -916,12 +926,12 @@ module Beta_managed_agents_environment_variable_update_params : sig
     secret_value : string option option;
         (** The new secret value to replace the stored one.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with secret_value = Some None }]. *)
     networking :
       Beta_managed_agents_credential_networking_params.t option option;
         (** The new networking scope, which replaces the stored one as a whole.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with networking = Some None }]. *)
     injection_location :
       Beta_managed_agents_injection_location_update_params.t option;
         (** Updated injection location. *)
@@ -931,8 +941,8 @@ module Beta_managed_agents_environment_variable_update_params : sig
   (** JSON codec. *)
 
   val make :
-    ?secret_value:string option ->
-    ?networking:Beta_managed_agents_credential_networking_params.t option ->
+    ?secret_value:string ->
+    ?networking:Beta_managed_agents_credential_networking_params.t ->
     ?injection_location:Beta_managed_agents_injection_location_update_params.t ->
     unit ->
     t
@@ -969,13 +979,13 @@ module Beta_managed_agents_update_credential_request_body : sig
 
 Example: [Example credential].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_name = Some None }]. *)
     metadata : string option Openapi_runtime.String_map.t option option;
         (** Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omitted keys are preserved.
 
 Example: [{"environment":"production"}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata = Some None }]. *)
     auth : Beta_managed_agents_credential_update_auth.t option;
         (** New authentication settings for the credential. The [type] must match the credential's current type, which can't be changed. *)
   }
@@ -984,8 +994,8 @@ Example: [{"environment":"production"}].
   (** JSON codec. *)
 
   val make :
-    ?display_name:string option ->
-    ?metadata:string option Openapi_runtime.String_map.t option ->
+    ?display_name:string ->
+    ?metadata:string option Openapi_runtime.String_map.t ->
     ?auth:Beta_managed_agents_credential_update_auth.t ->
     unit ->
     t
@@ -1000,21 +1010,21 @@ module Beta_managed_agents_update_vault_request_body : sig
 
 Example: [Example vault].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_name = Some None }]. *)
     metadata : string option Openapi_runtime.String_map.t option option;
         (** Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omitted keys are preserved.
 
 Example: [{"environment":"production"}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?display_name:string option ->
-    ?metadata:string option Openapi_runtime.String_map.t option ->
+    ?display_name:string ->
+    ?metadata:string option Openapi_runtime.String_map.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1025,7 +1035,9 @@ end
 @canonical Anthropic_api.Beta_managed_agents_vault *)
 module Beta_managed_agents_vault : sig
   type t = {
-    type_ : string;  (** Example: [vault]. *)
+    type_ : string;  (** Example: [vault].
+
+Always ["vault"]: [make] sets it. *)
     id : string;
         (** The unique ID of the vault ([vlt_...]).
 
@@ -1056,7 +1068,6 @@ Example: [null]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     display_name:string ->
     metadata:string Openapi_runtime.String_map.t ->

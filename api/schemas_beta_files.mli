@@ -28,13 +28,16 @@ end
 module Beta_file_scope : sig
   type t = {
     id : string;  (** The ID of the scoping resource (e.g., the session ID). *)
-    type_ : string;  (** The type of scope (e.g., ["session"]). *)
+    type_ : string;
+        (** The type of scope (e.g., ["session"]).
+
+Always ["session"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -72,9 +75,12 @@ Example: [application/pdf]. *)
     size_bytes : int;  (** Size of the file in bytes.
 
 Example: [102400]. *)
-    type_ : string;  (** Object type.
+    type_ : string;
+        (** Object type.
 
-For files, this is always ["file"]. *)
+For files, this is always ["file"].
+
+Always ["file"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -89,7 +95,6 @@ For files, this is always ["file"]. *)
     mime_type:string ->
     ?scope:Beta_file_scope.t ->
     size_bytes:int ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -6,17 +6,13 @@
 
 @canonical Anthropic_api.Beta_access_transparency *)
 module Beta_access_transparency : sig
-  type t = {
-    type_ : Schemas_beta_organizations_2.Beta_access_transparency_type.t;
-  }
+  type t = { type_ : Schemas_beta_organizations_2.Beta_human_review_type.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    type_:Schemas_beta_organizations_2.Beta_access_transparency_type.t ->
-    unit ->
-    t
+    type_:Schemas_beta_organizations_2.Beta_human_review_type.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -49,7 +45,7 @@ module Beta_compliance_settings : sig
         (** Whether the Compliance API is enabled for this organization.
 
 Example: [{"type":"enabled"}]. *)
-    type_ : string;
+    type_ : string;  (** Always ["compliance_settings"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -58,7 +54,6 @@ Example: [{"type":"enabled"}]. *)
   val make :
     ?access_transparency:Beta_access_transparency.t ->
     state:Beta_compliance_settings_state.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -287,7 +282,7 @@ module Beta_create_invite_params : sig
 Example: [user@example.com]. *)
     rbac_group_ids : string list option;
         (** RBAC group IDs to assign to the User when the Invite is accepted. A non-empty array is accepted only for a Claude Enterprise organization with RBAC groups, and requires the key to carry the [write:rbac_groups] scope. *)
-    role : Schemas_a411d5b3.Beta_create_invite_params_role.t;
+    role : Schemas_a411d5b3.Create_invite_params_role.t;
         (** Role for the invited User.
 
 The accepted values depend on the organization type. Console and API organizations accept [user], [developer], [billing], and [claude_code_user]; [admin] cannot be assigned through the API. Claude Enterprise organizations accept [user] and [managed]; inviting with the [managed] role requires the [write:rbac_groups] scope in addition to [write:members].
@@ -301,7 +296,7 @@ Example: [user]. *)
   val make :
     email:string ->
     ?rbac_group_ids:string list ->
-    role:Schemas_a411d5b3.Beta_create_invite_params_role.t ->
+    role:Schemas_a411d5b3.Create_invite_params_role.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -387,13 +382,13 @@ module Beta_delete_external_key_response : sig
         (** ID of the deleted External Key.
 
 Example: [ekey_01AbCdEfGhIjKlMnOpQrStUv]. *)
-    type_ : string;
+    type_ : string;  (** Always ["external_key_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -407,13 +402,15 @@ Example: [invite_015gWxCN9Hfg2QhZwTK7Mdeu]. *)
     type_ : string;
         (** Deleted object type.
 
-For Invites, this is always ["invite_deleted"]. *)
+For Invites, this is always ["invite_deleted"].
+
+Always ["invite_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -425,7 +422,9 @@ module Beta_delete_rbac_group_member_response : sig
 
 Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
     type_ : string;
-        (** Deleted object type. For RBAC Group Members, this is always ["rbac_group_member_deleted"]. *)
+        (** Deleted object type. For RBAC Group Members, this is always ["rbac_group_member_deleted"].
+
+Always ["rbac_group_member_deleted"]: [make] sets it. *)
     user_id : string;
         (** ID of the User.
 
@@ -435,7 +434,7 @@ Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : rbac_group_id:string -> type_:string -> user_id:string -> unit -> t
+  val make : rbac_group_id:string -> user_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -449,24 +448,29 @@ Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
     type_ : string;
         (** Deleted object type.
 
-For RBAC Groups, this is always ["rbac_group_deleted"]. *)
+For RBAC Groups, this is always ["rbac_group_deleted"].
+
+Always ["rbac_group_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** @canonical Anthropic_api.Beta_delete_spend_limit_response *)
 module Beta_delete_spend_limit_response : sig
-  type t = { id : string; type_ : string }
+  type t = {
+    id : string;
+    type_ : string;  (** Always ["spend_limit_deleted"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -480,13 +484,15 @@ Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
     type_ : string;
         (** Deleted object type.
 
-For Users, this is always ["user_deleted"]. *)
+For Users, this is always ["user_deleted"].
+
+Always ["user_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -496,7 +502,9 @@ module Beta_delete_workspace_member_response : sig
     type_ : string;
         (** Deleted object type.
 
-For Workspace Members, this is always ["workspace_member_deleted"]. *)
+For Workspace Members, this is always ["workspace_member_deleted"].
+
+Always ["workspace_member_deleted"]: [make] sets it. *)
     user_id : string;
         (** ID of the User.
 
@@ -510,7 +518,7 @@ Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> user_id:string -> workspace_id:string -> unit -> t
+  val make : user_id:string -> workspace_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -520,13 +528,16 @@ end
 module Beta_deleted_organization_webhook_endpoint : sig
   type t = {
     id : string;  (** ID of the deleted webhook endpoint. *)
-    type_ : string;  (** Always [webhook_endpoint_deleted]. *)
+    type_ : string;
+        (** Always [webhook_endpoint_deleted].
+
+Always ["webhook_endpoint_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -575,13 +586,13 @@ Example: [arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-0000111
 
 Example: [us-east-1].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with region = Some None }]. *)
     role_arn : string option option;
         (** IAM role ARN. Deprecated; this field is ignored.
 
 Example: [arn:aws:iam::111122223333:role/anthropic-cmek].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with role_arn = Some None }].
 
 {b Deprecated.} *)
   }
@@ -589,12 +600,7 @@ Example: [arn:aws:iam::111122223333:role/anthropic-cmek].
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    kms_arn:string ->
-    ?region:string option ->
-    ?role_arn:string option ->
-    unit ->
-    t
+  val make : kms_arn:string -> ?region:string -> ?role_arn:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -691,7 +697,7 @@ Example: [us]. *)
 Example: [ekey_01SDCCSbTxrXDpWc1phhtcfK]. *)
     provider_config : Beta_external_key_provider_config.t;
         (** KMS provider identity and auth coordinates. *)
-    type_ : string;
+    type_ : string;  (** Always ["external_key"]: [make] sets it. *)
     updated_at : Ptime.t option;  (** Example: [2024-10-30T23:58:27.427722Z]. *)
     user_profile_id : string option;
         (** ID of the user profile the key is bound to, or null if the key is not bound to one. A key bound to a user profile can only be attached to a Workspace that has the same user profile. A key that isn't bound can only be attached to a Workspace that has no user profile.
@@ -709,7 +715,6 @@ Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK]. *)
     geo:string ->
     id:string ->
     provider_config:Beta_external_key_provider_config.t ->
-    type_:string ->
     ?updated_at:Ptime.t ->
     ?user_profile_id:string ->
     unit ->
@@ -725,7 +730,7 @@ module Beta_azure_external_key_config_params : sig
     client_id : string option option;
         (** Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with client_id = Some None }]. *)
     key_name : string;  (** Name of the key within the vault. *)
     tenant_id : string;  (** Azure AD tenant ID. *)
     vault_uri : string;
@@ -738,7 +743,7 @@ Example: [https://my-vault.vault.azure.net/]. *)
   (** JSON codec. *)
 
   val make :
-    ?client_id:string option ->
+    ?client_id:string ->
     key_name:string ->
     tenant_id:string ->
     vault_uri:string ->
@@ -774,7 +779,7 @@ module Beta_external_key_create_params : sig
     display_name : string option option;
         (** Human-friendly display name.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_name = Some None }]. *)
     geo : string option;  (** Data residency geo. Only [us] is supported. *)
     provider_config : Beta_external_key_create_params_provider_config.t;
         (** KMS provider identity and auth coordinates. *)
@@ -783,17 +788,17 @@ module Beta_external_key_create_params : sig
 
 Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with user_profile_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?display_name:string option ->
+    ?display_name:string ->
     ?geo:string ->
     provider_config:Beta_external_key_create_params_provider_config.t ->
-    ?user_profile_id:string option ->
+    ?user_profile_id:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -830,25 +835,25 @@ module Beta_external_key_update_params : sig
     display_name : string option option;
         (** Human-friendly display name.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_name = Some None }]. *)
     geo : string option option;
         (** Data residency geo. Only [us] is supported.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with geo = Some None }]. *)
     provider_config :
       Beta_external_key_update_params_provider_config.t option option;
         (** KMS provider identity and auth coordinates.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with provider_config = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?display_name:string option ->
-    ?geo:string option ->
-    ?provider_config:Beta_external_key_update_params_provider_config.t option ->
+    ?display_name:string ->
+    ?geo:string ->
+    ?provider_config:Beta_external_key_update_params_provider_config.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -979,7 +984,9 @@ module Beta_draining_external_storage_status : sig
 
 Example: [2024-10-30T23:58:27.427722Z]. *)
     removal_started : bool;
-        (** True once a delete has started removing this storage, which can't be undone. It then can't be attached, and another delete finishes the removal. *)
+        (** True once a delete has started removing this storage, which can't be undone. It then can't be attached, and another delete finishes the removal.
+
+Default: [false]. *)
   }
 
   val jsont : t Jsont.t
@@ -988,7 +995,7 @@ Example: [2024-10-30T23:58:27.427722Z]. *)
   val make :
     healthy:bool ->
     ?last_checked_at:Ptime.t ->
-    removal_started:bool ->
+    ?removal_started:bool ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1034,7 +1041,7 @@ Example: [estrg_01SDCCSbTxrXDpWc1phhtcfK]. *)
 
 Example: [2]. *)
     status : Beta_external_storage_status.t;
-    type_ : string;
+    type_ : string;  (** Always ["external_storage"]: [make] sets it. *)
     updated_at : Ptime.t option;  (** Example: [2024-10-30T23:58:27.427722Z]. *)
     user_profile_id : string option;
         (** The user profile the storage is bound to, or null.
@@ -1052,7 +1059,6 @@ Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK]. *)
     provider_config:Beta_external_storage_provider_config.t ->
     ?setup_template_version:string ->
     status:Beta_external_storage_status.t ->
-    type_:string ->
     ?updated_at:Ptime.t ->
     ?user_profile_id:string ->
     unit ->
@@ -1140,23 +1146,23 @@ module Beta_external_storage_create_params : sig
     display_name : string option option;
         (** Human-friendly display name.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_name = Some None }]. *)
     provider_config : Beta_external_storage_create_params_provider_config.t;
     user_profile_id : string option option;
         (** The user profile to bind the storage to. It can't be changed later. The storage can be attached only to Workspaces with this profile, and the bucket's setup must name the same ID.
 
 Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with user_profile_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?display_name:string option ->
+    ?display_name:string ->
     provider_config:Beta_external_storage_create_params_provider_config.t ->
-    ?user_profile_id:string option ->
+    ?user_profile_id:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1169,13 +1175,13 @@ module Beta_external_storage_deleted_response : sig
         (** The External Storage ID, which starts with [estrg_]. Through Claude Platform on AWS, storage whose [provider_config.type] is [aws] has its bucket ARN as its ID instead: [arn:<partition>:s3:::<bucket_name>], where [<partition>] is the partition of the bucket's region.
 
 Example: [estrg_01SDCCSbTxrXDpWc1phhtcfK]. *)
-    type_ : string;
+    type_ : string;  (** Always ["external_storage_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1201,18 +1207,17 @@ module Beta_jwks_discovery : sig
     ca_cert_pem : string option option;
         (** Optional custom CA (PEM) for TLS verification of the JWKS fetch.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with ca_cert_pem = Some None }]. *)
     discovery_base : string option option;
         (** Set when the discovery URL differs from [issuer_url].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with discovery_base = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?ca_cert_pem:string option -> ?discovery_base:string option -> unit -> t
+  val make : ?ca_cert_pem:string -> ?discovery_base:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1224,14 +1229,14 @@ module Beta_jwks_explicit_url : sig
     ca_cert_pem : string option option;
         (** Optional custom CA (PEM) for TLS verification of the JWKS fetch.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with ca_cert_pem = Some None }]. *)
     url : string;  (** JWKS endpoint. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?ca_cert_pem:string option -> url:string -> unit -> t
+  val make : ?ca_cert_pem:string -> url:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1335,7 +1340,7 @@ Example: [https://token.actions.githubusercontent.com]. *)
 Example: [github-actions]. *)
     poll_status : Beta_issuer_poll_status.t option;
         (** Live state of Anthropic's JWKS polling for this issuer. Populated on both single-issuer retrieval and list responses, including archived issuers. Typically null for inline-key issuers (no polling), or when poll status is temporarily unavailable or polling has not started yet. *)
-    type_ : string;
+    type_ : string;  (** Always ["federation_issuer"]: [make] sets it. *)
     updated_at : Ptime.t option;
         (** When this issuer was last updated.
 
@@ -1360,7 +1365,6 @@ Example: [2024-10-30T23:58:27.427722Z]. *)
     max_jwt_lifetime_seconds:int ->
     name:string ->
     ?poll_status:Beta_issuer_poll_status.t ->
-    type_:string ->
     ?updated_at:Ptime.t ->
     ?updated_by_actor_id:string ->
     unit ->
@@ -1395,7 +1399,7 @@ module Beta_federation_issuer_create_params : sig
     check_jti : bool option option;
         (** Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a [jti] claim; tokens without one are accepted without single-use enforcement.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with check_jti = Some None }]. *)
     issuer_url : string;
         (** The [iss] claim value to match against.
 
@@ -1405,7 +1409,7 @@ Example: [https://token.actions.githubusercontent.com]. *)
     max_jwt_lifetime_seconds : int option option;
         (** Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both [iat] and [exp]; a missing [iat] is rejected.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_jwt_lifetime_seconds = Some None }]. *)
     name : string;
         (** Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
 
@@ -1416,10 +1420,10 @@ Example: [github-actions]. *)
   (** JSON codec. *)
 
   val make :
-    ?check_jti:bool option ->
+    ?check_jti:bool ->
     issuer_url:string ->
     ?jwks:Beta_federation_issuer_create_params_jwks.t ->
-    ?max_jwt_lifetime_seconds:int option ->
+    ?max_jwt_lifetime_seconds:int ->
     name:string ->
     unit ->
     t
@@ -1457,39 +1461,39 @@ module Beta_federation_issuer_update_params : sig
     check_jti : bool option option;
         (** Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Applies only to assertions carrying a [jti] claim; tokens without one are accepted without single-use enforcement.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with check_jti = Some None }]. *)
     issuer_url : string option option;
         (** Replaces the [iss] claim value to match against. For discovery-mode issuers without a [discovery_base], this is also the URL Anthropic fetches the OIDC discovery document and signing keys from, so changing it repoints the JWKS source. Changing the issuer URL to a well-known shared platform is rejected while any live rule under this issuer would not constrain tenant identity.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with issuer_url = Some None }]. *)
     jwks : Beta_federation_issuer_update_params_jwks.t option option;
         (** Replaces the entire JWKS configuration.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with jwks = Some None }]. *)
     jwks_polling_disabled : bool option option;
         (** Only [false] is accepted, to re-enable polling after the system pauses it. Polling is paused automatically; sending [true] is rejected.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with jwks_polling_disabled = Some None }]. *)
     max_jwt_lifetime_seconds : int option option;
         (** Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Assertions must carry both [iat] and [exp]; a missing [iat] is rejected.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_jwt_lifetime_seconds = Some None }]. *)
     name : string option option;
         (** Replaces the slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?check_jti:bool option ->
-    ?issuer_url:string option ->
-    ?jwks:Beta_federation_issuer_update_params_jwks.t option ->
-    ?jwks_polling_disabled:bool option ->
-    ?max_jwt_lifetime_seconds:int option ->
-    ?name:string option ->
+    ?check_jti:bool ->
+    ?issuer_url:string ->
+    ?jwks:Beta_federation_issuer_update_params_jwks.t ->
+    ?jwks_polling_disabled:bool ->
+    ?max_jwt_lifetime_seconds:int ->
+    ?name:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1505,29 +1509,29 @@ module Beta_rule_match : sig
     audience : string option option;
         (** Exact match against the [aud] claim (any element if array). When omitted, the JWT's [aud] must still equal Anthropic's expected audience for the issuer; setting this field overrides that default.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with audience = Some None }]. *)
     claims : string Openapi_runtime.String_map.t option option;
         (** Exact-match [{claim: value}] pairs against top-level claims. Only string-valued claims can be matched; use [condition] for non-string claims.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with claims = Some None }]. *)
     condition : string option option;
         (** CEL expression over claims for logic the structural fields can't express. Must evaluate to a boolean and may reference only the [claims] variable; a constant-true expression (such as [true]) is rejected with 400.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with condition = Some None }]. *)
     subject_prefix : string option option;
         (** Match the verified JWT [sub] claim. Exact match unless the value ends with [*], in which case it is a prefix match. Example: [repo:my-org/my-repo:ref:refs/heads/main].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with subject_prefix = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?audience:string option ->
-    ?claims:string Openapi_runtime.String_map.t option ->
-    ?condition:string option ->
-    ?subject_prefix:string option ->
+    ?audience:string ->
+    ?claims:string Openapi_runtime.String_map.t ->
+    ?condition:string ->
+    ?subject_prefix:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1551,7 +1555,7 @@ Example: [svac_01SDCCSbTxrXDpWc1phhtcfK]. *)
     service_account_name : string option option;
         (** Service account's display name at read time. Ignored on writes.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with service_account_name = Some None }]. *)
     type_ : case;  (** The member [type] selects the case. *)
   }
 
@@ -1560,7 +1564,7 @@ Example: [svac_01SDCCSbTxrXDpWc1phhtcfK]. *)
 
   val make :
     service_account_id:string ->
-    ?service_account_name:string option ->
+    ?service_account_name:string ->
     type_:case ->
     unit ->
     t
@@ -1608,7 +1612,7 @@ Example: [prod-deploy-pipeline]. *)
         (** What this rule targets. Check [type] before reading the other fields. Tokens minted via a rule whose target [type] is [service_account] act as that service account. *)
     token_lifetime_seconds : int;
         (** Lifetime in seconds of access tokens minted via this rule. Minted tokens are capped at [max(60, min(this value, 2 × remaining assertion validity))] seconds. *)
-    type_ : string;
+    type_ : string;  (** Always ["federation_rule"]: [make] sets it. *)
     updated_at : Ptime.t option;
         (** When this rule was last updated.
 
@@ -1640,7 +1644,6 @@ Example: [2024-10-30T23:58:27.427722Z]. *)
     oauth_scope:string ->
     target:Beta_federation_rule_target.t ->
     token_lifetime_seconds:int ->
-    type_:string ->
     ?updated_at:Ptime.t ->
     ?updated_by_actor_id:string ->
     ?workspace_id:string ->
@@ -1658,11 +1661,11 @@ module Beta_federation_rule_create_params : sig
     attributes : string Openapi_runtime.String_map.t option option;
         (** CEL expressions [{name: expr}] extracting named values from claims. Not yet supported; any non-empty value is rejected with 400.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with attributes = Some None }]. *)
     description : string option option;
         (** Optional free-text description.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     issuer_id : string;
         (** Tagged ID of the federation issuer.
 
@@ -1688,7 +1691,7 @@ Example: [workspace:developer]. *)
 
 Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with workspace_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1696,15 +1699,15 @@ Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx].
 
   val make :
     ?applies_to_all_workspaces:bool ->
-    ?attributes:string Openapi_runtime.String_map.t option ->
-    ?description:string option ->
+    ?attributes:string Openapi_runtime.String_map.t ->
+    ?description:string ->
     issuer_id:string ->
     match_:Beta_rule_match.t ->
     name:string ->
     oauth_scope:string ->
     target:Beta_federation_rule_target.t ->
     ?token_lifetime_seconds:int ->
-    ?workspace_id:string option ->
+    ?workspace_id:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1722,19 +1725,15 @@ Example: [svac_01SDCCSbTxrXDpWc1phhtcfK]. *)
     service_account_name : string option option;
         (** Service account's display name at read time. Ignored on writes.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    type_ : string;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with service_account_name = Some None }]. *)
+    type_ : string;  (** Always ["service_account"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    service_account_id:string ->
-    ?service_account_name:string option ->
-    type_:string ->
-    unit ->
-    t
+    service_account_id:string -> ?service_account_name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1748,54 +1747,54 @@ module Beta_federation_rule_update_params : sig
     applies_to_all_workspaces : bool option option;
         (** When true, enables this rule for every workspace in the org (including workspaces created later). Setting [false] is rejected with 400 if no workspace would remain enabled; a rule with only a legacy [workspace_id] binding continues to mint.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with applies_to_all_workspaces = Some None }]. *)
     attributes : string Openapi_runtime.String_map.t option option;
         (** Replaces the CEL expressions [{name: expr}] extracting named values from claims. Send null to clear them. Not yet supported; any non-empty value is rejected with 400.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with attributes = Some None }]. *)
     description : string option option;
         (** Replaces the description. Omit to leave unchanged; send [null] to clear (the field is stored as an empty string).
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     match_ : Beta_rule_match.t option option;
         (** Replaces the entire match object. All populated matcher fields must pass.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with match_ = Some None }]. *)
     name : string option option;
         (** Replaces the slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
     oauth_scope : string option option;
         (** Replaces the space-separated OAuth scopes granted on minted tokens. OAuth callers may only set [workspace:developer] or [workspace:inference]; other scopes (such as [org:admin]) require a Console session.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with oauth_scope = Some None }]. *)
     target : Beta_service_account_target.t option option;
         (** Replaces the entire target object. Currently always a [service_account] target.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with target = Some None }]. *)
     token_lifetime_seconds : int option option;
         (** Replaces the lifetime in seconds for access tokens minted via this rule (60-86400). Minted tokens are capped at [max(60, min(this value, 2 × remaining assertion validity))] seconds.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with token_lifetime_seconds = Some None }]. *)
     workspace_id : string option option;
         (** Replaces the existing single workspace enablement (the previous one is removed). Rejected with 400 if the rule is enabled for more than one workspace; use the [/federation_rules/{federation_rule_id}/workspaces] sub-resource instead.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with workspace_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?applies_to_all_workspaces:bool option ->
-    ?attributes:string Openapi_runtime.String_map.t option ->
-    ?description:string option ->
-    ?match_:Beta_rule_match.t option ->
-    ?name:string option ->
-    ?oauth_scope:string option ->
-    ?target:Beta_service_account_target.t option ->
-    ?token_lifetime_seconds:int option ->
-    ?workspace_id:string option ->
+    ?applies_to_all_workspaces:bool ->
+    ?attributes:string Openapi_runtime.String_map.t ->
+    ?description:string ->
+    ?match_:Beta_rule_match.t ->
+    ?name:string ->
+    ?oauth_scope:string ->
+    ?target:Beta_service_account_target.t ->
+    ?token_lifetime_seconds:int ->
+    ?workspace_id:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1812,6 +1811,7 @@ Example: [2024-10-30T23:58:27.427722Z]. *)
         (** Tagged ID ([user_...] or [svac_...]) of the actor that enabled this workspace for the rule, if known. *)
     federation_rule_id : string;  (** Tagged ID of the federation rule. *)
     type_ : string;
+        (** Always ["federation_rule_workspace"]: [make] sets it. *)
     workspace_id : string;
         (** Tagged ID of the workspace this rule is enabled for. *)
     workspace_name : string option;
@@ -1825,7 +1825,6 @@ Example: [2024-10-30T23:58:27.427722Z]. *)
     ?created_at:Ptime.t ->
     ?created_by_actor_id:string ->
     federation_rule_id:string ->
-    type_:string ->
     workspace_id:string ->
     ?workspace_name:string ->
     unit ->
@@ -2328,7 +2327,9 @@ Example: [123456789012]. *)
     storage : Beta_google_managed_project_data_controls_storage.t;
         (** The customer-owned storage control: your Cloud Storage bucket that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no bucket of its own for the project. *)
     type_ : string;
-        (** Object type. Always [google_managed_project_data_controls]. *)
+        (** Object type. Always [google_managed_project_data_controls].
+
+Always ["google_managed_project_data_controls"]: [make] sets it. *)
     updated_at : Ptime.t option;
         (** When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading [suspended], a change to [last_checked_at] alone, and the removal of a retired entry do not count. *)
   }
@@ -2340,7 +2341,6 @@ Example: [123456789012]. *)
     cmek:Beta_google_managed_project_data_controls_cmek.t ->
     project_number:string ->
     storage:Beta_google_managed_project_data_controls_storage.t ->
-    type_:string ->
     ?updated_at:Ptime.t ->
     unit ->
     t
@@ -2542,9 +2542,12 @@ Example: [user]. *)
         (** Status of the Invite.
 
 Example: [pending]. *)
-    type_ : string;  (** Object type.
+    type_ : string;
+        (** Object type.
 
-For Invites, this is always ["invite"]. *)
+For Invites, this is always ["invite"].
+
+Always ["invite"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -2559,7 +2562,6 @@ For Invites, this is always ["invite"]. *)
     rbac_group_ids:string list ->
     role:Beta_organization_role_schema.t ->
     status:Beta_invite_status_schema.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

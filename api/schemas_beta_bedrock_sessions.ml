@@ -265,10 +265,10 @@ module Beta_managed_agents_bedrock_session_agent = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.multiagent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~version ~name ?description ~model ?system ~tools
-      ~mcp_servers ~skills ?multiagent () =
+  let make ~id ~version ~name ?description ~model ?system ~tools ~mcp_servers
+      ~skills ?multiagent () =
     {
-      type_;
+      type_ = "agent";
       id;
       version;
       name;
@@ -678,12 +678,12 @@ module Beta_managed_agents_bedrock_session = struct
          ~enc:(fun (r : t) -> r.execution_identity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~status ?created_at ?updated_at ~environment_id ?title
-      ~metadata ~agent ~resources ~outcome_evaluations ~usage ~stats
-      ?archived_at ?resource_arn ?created_by ~working_directory ?budget
-      ?execution_identity () =
+  let make ~id ~status ?created_at ?updated_at ~environment_id ?title ~metadata
+      ~agent ~resources ~outcome_evaluations ~usage ~stats ?archived_at
+      ?resource_arn ?created_by ~working_directory ?budget ?execution_identity
+      () =
     {
-      type_;
+      type_ = "session";
       id;
       status;
       created_at;
@@ -2300,10 +2300,10 @@ module Beta_managed_agents_bedrock_session_list_item = struct
          ~enc:(fun (r : t) -> r.resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~status ?title ~agent ~created_by_me ?created_at
-      ?updated_at ?archived_at ?resource_arn ?usage ~resources () =
+  let make ~id ~status ?title ~agent ~created_by_me ?created_at ?updated_at
+      ?archived_at ?resource_arn ?usage ~resources () =
     {
-      type_;
+      type_ = "session";
       id;
       status;
       title;
@@ -2515,10 +2515,10 @@ module Beta_managed_agents_bedrock_session_thread = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.stats)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~session_id ~status ~agent ?parent_thread_id ?created_at
+  let make ~id ~session_id ~status ~agent ?parent_thread_id ?created_at
       ?updated_at ?archived_at ?usage ?stats () =
     {
-      type_;
+      type_ = "session_thread";
       id;
       session_id;
       status;
@@ -2594,8 +2594,17 @@ module Beta_managed_agents_bedrock_agent_with_overrides_params = struct
          ~enc:(fun (r : t) -> r.skills)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ?version ?model ?system ?tools ?mcp_servers ?skills () =
-    { type_; id; version; model; system; tools; mcp_servers; skills }
+  let make ~id ?version ?model ?system ?tools ?mcp_servers ?skills () =
+    {
+      type_ = "agent_with_overrides";
+      id;
+      version = Stdlib.Option.map Stdlib.Option.some version;
+      model;
+      system = Stdlib.Option.map Stdlib.Option.some system;
+      tools = Stdlib.Option.map Stdlib.Option.some tools;
+      mcp_servers = Stdlib.Option.map Stdlib.Option.some mcp_servers;
+      skills = Stdlib.Option.map Stdlib.Option.some skills;
+    }
 end
 
 module Beta_managed_agents_create_bedrock_session_agent_union_params = struct
@@ -2720,9 +2729,9 @@ module Beta_managed_agents_s3_mount_resource_params = struct
       region;
       mount_path;
       mount_as;
-      is_output;
-      description;
-      instructions;
+      is_output = Stdlib.Option.map Stdlib.Option.some is_output;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      instructions = Stdlib.Option.map Stdlib.Option.some instructions;
     }
 end
 
@@ -2754,7 +2763,13 @@ module Beta_managed_agents_s3_object_resource_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~s3_uri ~region ~mount_path ?description ?instructions () =
-    { s3_uri; region; mount_path; description; instructions }
+    {
+      s3_uri;
+      region;
+      mount_path;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      instructions = Stdlib.Option.map Stdlib.Option.some instructions;
+    }
 end
 
 module Beta_managed_agents_sandbox_path_resource_params = struct
@@ -2783,7 +2798,12 @@ module Beta_managed_agents_sandbox_path_resource_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~path ?is_output ?description ?instructions () =
-    { path; is_output; description; instructions }
+    {
+      path;
+      is_output = Stdlib.Option.map Stdlib.Option.some is_output;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      instructions = Stdlib.Option.map Stdlib.Option.some instructions;
+    }
 end
 
 module Beta_managed_agents_bedrock_session_resource_params = struct
@@ -2978,7 +2998,12 @@ module Beta_managed_agents_bedrock_document_block = struct
          ~enc:(fun (r : t) -> r.context)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~source ?title ?context () = { source; title; context }
+  let make ~source ?title ?context () =
+    {
+      source;
+      title = Stdlib.Option.map Stdlib.Option.some title;
+      context = Stdlib.Option.map Stdlib.Option.some context;
+    }
 end
 
 module Beta_managed_agents_bedrock_user_content_block = struct
@@ -3184,11 +3209,11 @@ module Beta_managed_agents_create_bedrock_session_params = struct
       agent;
       environment_id;
       role_arn;
-      working_directory;
-      title;
+      working_directory = Stdlib.Option.map Stdlib.Option.some working_directory;
+      title = Stdlib.Option.map Stdlib.Option.some title;
       metadata;
-      resources;
-      initial_events;
+      resources = Stdlib.Option.map Stdlib.Option.some resources;
+      initial_events = Stdlib.Option.map Stdlib.Option.some initial_events;
       budget;
       execution_identity;
     }
@@ -4440,7 +4465,11 @@ module Beta_managed_agents_bedrock_session_agent_update = struct
          ~enc:(fun (r : t) -> r.mcp_servers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?tools ?mcp_servers () = { tools; mcp_servers }
+  let make ?tools ?mcp_servers () =
+    {
+      tools = Stdlib.Option.map Stdlib.Option.some tools;
+      mcp_servers = Stdlib.Option.map Stdlib.Option.some mcp_servers;
+    }
 end
 
 module Beta_managed_agents_update_bedrock_session_params = struct
@@ -4475,7 +4504,12 @@ module Beta_managed_agents_update_bedrock_session_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?title ?metadata ?agent ?budget () =
-    { title; metadata; agent; budget }
+    {
+      title = Stdlib.Option.map Stdlib.Option.some title;
+      metadata = Stdlib.Option.map Stdlib.Option.some metadata;
+      agent = Stdlib.Option.map Stdlib.Option.some agent;
+      budget = Stdlib.Option.map Stdlib.Option.some budget;
+    }
 end
 
 module Beta_managed_agents_bedrock_session_event_type = struct

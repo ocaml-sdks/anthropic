@@ -29,7 +29,7 @@ module Beta_file_scope = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ~type_ () = { id; type_ }
+  let make ~id () = { id; type_ = "session" }
 end
 
 module Beta_file_metadata_schema = struct
@@ -96,7 +96,7 @@ module Beta_file_metadata_schema = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?created_at ?downloadable ?expires_at ~filename ~id ~mime_type ?scope
-      ~size_bytes ~type_ () =
+      ~size_bytes () =
     {
       created_at;
       downloadable;
@@ -106,6 +106,6 @@ module Beta_file_metadata_schema = struct
       mime_type;
       scope;
       size_bytes;
-      type_;
+      type_ = "file";
     }
 end

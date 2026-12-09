@@ -49,7 +49,7 @@ module Beta_managed_agents_deleted_memory = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id () = { type_; id }
+  let make ~id () = { type_ = "memory_deleted"; id }
 end
 
 module Beta_managed_agents_memory = struct
@@ -123,10 +123,10 @@ module Beta_managed_agents_memory = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~memory_store_id ~path ?content ~content_size_bytes
+  let make ~id ~memory_store_id ~path ?content ~content_size_bytes
       ~content_sha256 ~memory_version_id ?created_at ?updated_at () =
     {
-      type_;
+      type_ = "memory";
       id;
       memory_store_id;
       path;
@@ -353,5 +353,10 @@ module Beta_managed_agents_update_memory_params = struct
          ~enc:(fun (r : t) -> r.precondition)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?content ?path ?precondition () = { content; path; precondition }
+  let make ?content ?path ?precondition () =
+    {
+      content = Stdlib.Option.map Stdlib.Option.some content;
+      path = Stdlib.Option.map Stdlib.Option.some path;
+      precondition;
+    }
 end

@@ -263,7 +263,7 @@ module Model_info = struct
     deprecated_at : Ptime.t option;
     display_name : string;
     id : string;
-    lifecycle : Schemas_986f04d3.Beta_model_info_lifecycle.t;
+    lifecycle : Schemas_986f04d3.Model_info_lifecycle.t;
     line : Model_line.t option;
     max_input_tokens : int option;
     max_tokens : int option;
@@ -313,9 +313,9 @@ module Model_info = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.display_name)
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "lifecycle"
-         Schemas_986f04d3.Beta_model_info_lifecycle.jsont ~enc:(fun (r : t) ->
-           r.lifecycle)
+    |> Jsont.Object.mem "lifecycle" Schemas_986f04d3.Model_info_lifecycle.jsont
+         ~dec_absent:Schemas_986f04d3.Model_info_lifecycle.Active
+         ~enc:(fun (r : t) -> r.lifecycle)
     |> Jsont.Object.mem "line" (Jsont.option Model_line.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.line)
     |> Jsont.Object.mem "max_input_tokens" (Jsont.option Jsont.int)
@@ -330,8 +330,9 @@ module Model_info = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?capabilities ?created_at ?deprecated_at ~display_name ~id ~lifecycle
-      ?line ?max_input_tokens ?max_tokens ?retires_at ~type_ () =
+  let make ?capabilities ?created_at ?deprecated_at ~display_name ~id
+      ?(lifecycle = Schemas_986f04d3.Model_info_lifecycle.Active) ?line
+      ?max_input_tokens ?max_tokens ?retires_at () =
     {
       capabilities;
       created_at;
@@ -343,6 +344,6 @@ module Model_info = struct
       max_input_tokens;
       max_tokens;
       retires_at;
-      type_;
+      type_ = "model";
     }
 end

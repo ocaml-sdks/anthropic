@@ -2,8 +2,7 @@
 
 [@@@warning "-30"]
 
-module Beta_response_text_editor_code_execution_view_result_block_file_type =
-struct
+module Request_text_editor_code_execution_view_result_block_file_type = struct
   type t = Text | Image | Pdf | Other of string
 
   let of_string = function
@@ -20,23 +19,22 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:
-        "Beta_response_text_editor_code_execution_view_result_block_file_type"
+      ~kind:"Request_text_editor_code_execution_view_result_block_file_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Beta_bash_tool_20241022_cache_control_ttl = struct
+module Request_text_block_cache_control_ttl = struct
   type t = M5m | M1h | Other of string
 
   let of_string = function "5m" -> M5m | "1h" -> M1h | s -> Other s
   let to_string = function M5m -> "5m" | M1h -> "1h" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_bash_tool_20241022_cache_control_ttl" ~dec:of_string
+    Jsont.map ~kind:"Request_text_block_cache_control_ttl" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Beta_web_search_tool_20260318_response_inclusion = struct
+module Web_fetch_tool_20260318_response_inclusion = struct
   type t = Full | Excluded | Other of string
 
   let of_string = function
@@ -50,11 +48,11 @@ module Beta_web_search_tool_20260318_response_inclusion = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_web_search_tool_20260318_response_inclusion"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Web_fetch_tool_20260318_response_inclusion" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Beta_tool_search_tool_bm25_20251119_type = struct
+module Tool_search_tool_bm25_20251119_type = struct
   type t =
     | Tool_search_tool_bm25_20251119
     | Tool_search_tool_bm25
@@ -71,11 +69,11 @@ module Beta_tool_search_tool_bm25_20251119_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_tool_search_tool_bm25_20251119_type" ~dec:of_string
+    Jsont.map ~kind:"Tool_search_tool_bm25_20251119_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Beta_tool_search_tool_regex_20251119_type = struct
+module Tool_search_tool_regex_20251119_type = struct
   type t =
     | Tool_search_tool_regex_20251119
     | Tool_search_tool_regex
@@ -92,11 +90,11 @@ module Beta_tool_search_tool_regex_20251119_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_tool_search_tool_regex_20251119_type" ~dec:of_string
+    Jsont.map ~kind:"Tool_search_tool_regex_20251119_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Beta_usage_service_tier = struct
+module Usage_service_tier = struct
   type t = Standard | Priority | Batch | Other of string
 
   let of_string = function
@@ -112,6 +110,6 @@ module Beta_usage_service_tier = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_usage_service_tier" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Usage_service_tier" ~dec:of_string ~enc:to_string
       Jsont.string
 end

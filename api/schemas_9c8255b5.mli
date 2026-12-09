@@ -7,7 +7,9 @@
 @canonical Anthropic_api.Beta_managed_agents_agent_reference_2 *)
 module Beta_managed_agents_agent_reference_2 : sig
   type t = {
-    type_ : string;  (** Example: [agent]. *)
+    type_ : string;  (** Example: [agent].
+
+Always ["agent"]: [make] sets it. *)
     id : string;  (** Example: [agent_011CZkYqphY8vELVzwCUpqiQ]. *)
     version : int;  (** Example: [1]. *)
   }
@@ -15,6 +17,6 @@ module Beta_managed_agents_agent_reference_2 : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> id:string -> version:int -> unit -> t
+  val make : id:string -> version:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

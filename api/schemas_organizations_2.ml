@@ -31,7 +31,12 @@ module External_key_create_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?display_name ?geo ~provider_config ?user_profile_id () =
-    { display_name; geo; provider_config; user_profile_id }
+    {
+      display_name = Stdlib.Option.map Stdlib.Option.some display_name;
+      geo;
+      provider_config;
+      user_profile_id = Stdlib.Option.map Stdlib.Option.some user_profile_id;
+    }
 end
 
 module External_key_update_params_provider_config = struct
@@ -114,7 +119,11 @@ module External_key_update_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?display_name ?geo ?provider_config () =
-    { display_name; geo; provider_config }
+    {
+      display_name = Stdlib.Option.map Stdlib.Option.some display_name;
+      geo = Stdlib.Option.map Stdlib.Option.some geo;
+      provider_config = Stdlib.Option.map Stdlib.Option.some provider_config;
+    }
 end
 
 module Jwks_discovery = struct
@@ -134,7 +143,11 @@ module Jwks_discovery = struct
          ~enc:(fun (r : t) -> r.discovery_base)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ca_cert_pem ?discovery_base () = { ca_cert_pem; discovery_base }
+  let make ?ca_cert_pem ?discovery_base () =
+    {
+      ca_cert_pem = Stdlib.Option.map Stdlib.Option.some ca_cert_pem;
+      discovery_base = Stdlib.Option.map Stdlib.Option.some discovery_base;
+    }
 end
 
 module Jwks_explicit_url = struct
@@ -150,7 +163,8 @@ module Jwks_explicit_url = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ca_cert_pem ~url () = { ca_cert_pem; url }
+  let make ?ca_cert_pem ~url () =
+    { ca_cert_pem = Stdlib.Option.map Stdlib.Option.some ca_cert_pem; url }
 end
 
 module Jwks_inline = struct
@@ -352,7 +366,7 @@ module Federation_issuer = struct
 
   let make ?archived_at ?archived_by_actor_id ~check_jti ?created_at
       ?created_by_actor_id ~id ~issuer_url ~jwks ?jwks_polling_disabled_at
-      ~max_jwt_lifetime_seconds ~name ?poll_status ~type_ ?updated_at
+      ~max_jwt_lifetime_seconds ~name ?poll_status ?updated_at
       ?updated_by_actor_id () =
     {
       archived_at;
@@ -367,7 +381,7 @@ module Federation_issuer = struct
       max_jwt_lifetime_seconds;
       name;
       poll_status;
-      type_;
+      type_ = "federation_issuer";
       updated_at;
       updated_by_actor_id;
     }
@@ -461,7 +475,14 @@ module Federation_issuer_create_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?check_jti ~issuer_url ?jwks ?max_jwt_lifetime_seconds ~name () =
-    { check_jti; issuer_url; jwks; max_jwt_lifetime_seconds; name }
+    {
+      check_jti = Stdlib.Option.map Stdlib.Option.some check_jti;
+      issuer_url;
+      jwks;
+      max_jwt_lifetime_seconds =
+        Stdlib.Option.map Stdlib.Option.some max_jwt_lifetime_seconds;
+      name;
+    }
 end
 
 module Federation_issuer_update_params_jwks = struct
@@ -575,12 +596,14 @@ module Federation_issuer_update_params = struct
   let make ?check_jti ?issuer_url ?jwks ?jwks_polling_disabled
       ?max_jwt_lifetime_seconds ?name () =
     {
-      check_jti;
-      issuer_url;
-      jwks;
-      jwks_polling_disabled;
-      max_jwt_lifetime_seconds;
-      name;
+      check_jti = Stdlib.Option.map Stdlib.Option.some check_jti;
+      issuer_url = Stdlib.Option.map Stdlib.Option.some issuer_url;
+      jwks = Stdlib.Option.map Stdlib.Option.some jwks;
+      jwks_polling_disabled =
+        Stdlib.Option.map Stdlib.Option.some jwks_polling_disabled;
+      max_jwt_lifetime_seconds =
+        Stdlib.Option.map Stdlib.Option.some max_jwt_lifetime_seconds;
+      name = Stdlib.Option.map Stdlib.Option.some name;
     }
 end
 
@@ -612,7 +635,12 @@ module Rule_match = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?audience ?claims ?condition ?subject_prefix () =
-    { audience; claims; condition; subject_prefix }
+    {
+      audience = Stdlib.Option.map Stdlib.Option.some audience;
+      claims = Stdlib.Option.map Stdlib.Option.some claims;
+      condition = Stdlib.Option.map Stdlib.Option.some condition;
+      subject_prefix = Stdlib.Option.map Stdlib.Option.some subject_prefix;
+    }
 end
 
 module Federation_rule_target = struct
@@ -664,7 +692,12 @@ module Federation_rule_target = struct
     |> Jsont.Object.finish
 
   let make ~service_account_id ?service_account_name ~type_ () =
-    { service_account_id; service_account_name; type_ }
+    {
+      service_account_id;
+      service_account_name =
+        Stdlib.Option.map Stdlib.Option.some service_account_name;
+      type_;
+    }
 end
 
 module Federation_rule = struct
@@ -796,7 +829,7 @@ module Federation_rule = struct
   let make ~applies_to_all_workspaces ?archived_at ?archived_by_actor_id
       ?attributes ?created_at ?created_by_actor_id ?description ~id ~issuer_id
       ?issuer_name ~match_ ~name ~oauth_scope ~target ~token_lifetime_seconds
-      ~type_ ?updated_at ?updated_by_actor_id ?workspace_id ~workspace_ids () =
+      ?updated_at ?updated_by_actor_id ?workspace_id ~workspace_ids () =
     {
       applies_to_all_workspaces;
       archived_at;
@@ -813,7 +846,7 @@ module Federation_rule = struct
       oauth_scope;
       target;
       token_lifetime_seconds;
-      type_;
+      type_ = "federation_rule";
       updated_at;
       updated_by_actor_id;
       workspace_id;
@@ -893,15 +926,15 @@ module Federation_rule_create_params = struct
       () =
     {
       applies_to_all_workspaces;
-      attributes;
-      description;
+      attributes = Stdlib.Option.map Stdlib.Option.some attributes;
+      description = Stdlib.Option.map Stdlib.Option.some description;
       issuer_id;
       match_;
       name;
       oauth_scope;
       target;
       token_lifetime_seconds;
-      workspace_id;
+      workspace_id = Stdlib.Option.map Stdlib.Option.some workspace_id;
     }
 end
 
@@ -927,8 +960,13 @@ module Service_account_target = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~service_account_id ?service_account_name ~type_ () =
-    { service_account_id; service_account_name; type_ }
+  let make ~service_account_id ?service_account_name () =
+    {
+      service_account_id;
+      service_account_name =
+        Stdlib.Option.map Stdlib.Option.some service_account_name;
+      type_ = "service_account";
+    }
 end
 
 module Federation_rule_update_params = struct
@@ -1004,15 +1042,17 @@ module Federation_rule_update_params = struct
   let make ?applies_to_all_workspaces ?attributes ?description ?match_ ?name
       ?oauth_scope ?target ?token_lifetime_seconds ?workspace_id () =
     {
-      applies_to_all_workspaces;
-      attributes;
-      description;
-      match_;
-      name;
-      oauth_scope;
-      target;
-      token_lifetime_seconds;
-      workspace_id;
+      applies_to_all_workspaces =
+        Stdlib.Option.map Stdlib.Option.some applies_to_all_workspaces;
+      attributes = Stdlib.Option.map Stdlib.Option.some attributes;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      match_ = Stdlib.Option.map Stdlib.Option.some match_;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      oauth_scope = Stdlib.Option.map Stdlib.Option.some oauth_scope;
+      target = Stdlib.Option.map Stdlib.Option.some target;
+      token_lifetime_seconds =
+        Stdlib.Option.map Stdlib.Option.some token_lifetime_seconds;
+      workspace_id = Stdlib.Option.map Stdlib.Option.some workspace_id;
     }
 end
 
@@ -1062,13 +1102,13 @@ module Federation_rule_workspace = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workspace_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ?created_by_actor_id ~federation_rule_id ~type_
-      ~workspace_id ?workspace_name () =
+  let make ?created_at ?created_by_actor_id ~federation_rule_id ~workspace_id
+      ?workspace_name () =
     {
       created_at;
       created_by_actor_id;
       federation_rule_id;
-      type_;
+      type_ = "federation_rule_workspace";
       workspace_id;
       workspace_name;
     }
@@ -1204,7 +1244,7 @@ module Invite_schema = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?accepted_at ~email ?expires_at ~id ?invited_at ~rbac_group_ids ~role
-      ~status ~type_ () =
+      ~status () =
     {
       accepted_at;
       email;
@@ -1214,7 +1254,7 @@ module Invite_schema = struct
       rbac_group_ids;
       role;
       status;
-      type_;
+      type_ = "invite";
     }
 end
 
@@ -1232,7 +1272,7 @@ module Organization_schema = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ~name ~type_ () = { id; name; type_ }
+  let make ~id ~name () = { id; name; type_ = "organization" }
 end
 
 module Rate_limit_model_group = struct
@@ -1382,8 +1422,8 @@ module Rate_limit = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~group ~id ~limits ?models ~type_ () =
-    { group; id; limits; models; type_ }
+  let make ~group ~id ~limits ?models () =
+    { group; id; limits; models; type_ = "rate_limit" }
 end
 
 module Rbac_group = struct
@@ -1392,7 +1432,7 @@ module Rbac_group = struct
     id : string;
     name : string;
     role_ids : string list option;
-    source_type : Schemas_a411d5b3.Beta_rbac_group_source_type.t;
+    source_type : Schemas_a411d5b3.Rbac_group_source_type.t;
     type_ : string;
     updated_at : Ptime.t option;
   }
@@ -1414,7 +1454,7 @@ module Rbac_group = struct
          ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.role_ids)
     |> Jsont.Object.mem "source_type"
-         Schemas_a411d5b3.Beta_rbac_group_source_type.jsont ~enc:(fun (r : t) ->
+         Schemas_a411d5b3.Rbac_group_source_type.jsont ~enc:(fun (r : t) ->
            r.source_type)
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -1424,8 +1464,16 @@ module Rbac_group = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ~id ~name ?role_ids ~source_type ~type_ ?updated_at () =
-    { created_at; id; name; role_ids; source_type; type_; updated_at }
+  let make ?created_at ~id ~name ?role_ids ~source_type ?updated_at () =
+    {
+      created_at;
+      id;
+      name;
+      role_ids;
+      source_type;
+      type_ = "rbac_group";
+      updated_at;
+    }
 end
 
 module Rbac_group_member = struct
@@ -1456,8 +1504,8 @@ module Rbac_group_member = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ~email ~rbac_group_id ~type_ ~user_id () =
-    { created_at; email; rbac_group_id; type_; user_id }
+  let make ?created_at ~email ~rbac_group_id ~user_id () =
+    { created_at; email; rbac_group_id; type_ = "rbac_group_member"; user_id }
 end
 
 module Rbac_role_source = struct
@@ -1537,8 +1585,8 @@ module Rbac_role = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ~display_name ~id ~source ~type_ ?updated_at () =
-    { created_at; display_name; id; source; type_; updated_at }
+  let make ?created_at ~display_name ~id ~source ?updated_at () =
+    { created_at; display_name; id; source; type_ = "rbac_role"; updated_at }
 end
 
 module Organization_permission_resource = struct
@@ -1699,7 +1747,8 @@ module Rbac_role_permission = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ~resource ~type_ () = { action; resource; type_ }
+  let make ~action ~resource () =
+    { action; resource; type_ = "rbac_role_permission" }
 end
 
 module Remove_federation_rule_workspace_response = struct
@@ -1722,8 +1771,12 @@ module Remove_federation_rule_workspace_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.workspace_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~federation_rule_id ~type_ ~workspace_id () =
-    { federation_rule_id; type_; workspace_id }
+  let make ~federation_rule_id ~workspace_id () =
+    {
+      federation_rule_id;
+      type_ = "federation_rule_workspace_deleted";
+      workspace_id;
+    }
 end
 
 module Service_account = struct
@@ -1735,8 +1788,7 @@ module Service_account = struct
     description : string option;
     id : string;
     name : string;
-    organization_role :
-      Schemas_a411d5b3.Beta_service_account_organization_role.t;
+    organization_role : Schemas_a411d5b3.Service_account_organization_role.t;
     type_ : string;
     updated_at : Ptime.t option;
     updated_by_actor_id : string option;
@@ -1791,7 +1843,7 @@ module Service_account = struct
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "organization_role"
-         Schemas_a411d5b3.Beta_service_account_organization_role.jsont
+         Schemas_a411d5b3.Service_account_organization_role.jsont
          ~enc:(fun (r : t) -> r.organization_role)
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -1805,8 +1857,8 @@ module Service_account = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?archived_at ?archived_by_actor_id ?created_at ?created_by_actor_id
-      ?description ~id ~name ~organization_role ~type_ ?updated_at
-      ?updated_by_actor_id () =
+      ?description ~id ~name ~organization_role ?updated_at ?updated_by_actor_id
+      () =
     {
       archived_at;
       archived_by_actor_id;
@@ -1816,7 +1868,7 @@ module Service_account = struct
       id;
       name;
       organization_role;
-      type_;
+      type_ = "service_account";
       updated_at;
       updated_by_actor_id;
     }
@@ -1827,8 +1879,7 @@ module Service_account_create_params = struct
     description : string option option;
     name : string;
     organization_role :
-      Schemas_a411d5b3.Beta_service_account_create_params_organization_role.t
-      option;
+      Schemas_a411d5b3.Service_account_create_params_organization_role.t option;
   }
 
   let jsont =
@@ -1842,23 +1893,25 @@ module Service_account_create_params = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "organization_role"
          (Jsont.option
-            Schemas_a411d5b3
-            .Beta_service_account_create_params_organization_role
+            Schemas_a411d5b3.Service_account_create_params_organization_role
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.organization_role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ~name ?organization_role () =
-    { description; name; organization_role }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      name;
+      organization_role;
+    }
 end
 
 module Service_account_update_params = struct
   type t = {
     description : string option option;
     organization_role :
-      Schemas_a411d5b3.Beta_service_account_update_params_organization_role.t
-      option
+      Schemas_a411d5b3.Service_account_update_params_organization_role.t option
       option;
   }
 
@@ -1870,15 +1923,17 @@ module Service_account_update_params = struct
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "organization_role"
          (Openapi_runtime.nullable
-            Schemas_a411d5b3
-            .Beta_service_account_update_params_organization_role
+            Schemas_a411d5b3.Service_account_update_params_organization_role
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.organization_role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ?organization_role () =
-    { description; organization_role }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      organization_role = Stdlib.Option.map Stdlib.Option.some organization_role;
+    }
 end
 
 module Workspace_role_schema = struct
@@ -1955,13 +2010,13 @@ module Service_account_workspace_member = struct
          ~enc:(fun (r : t) -> r.workspace_role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_by_actor_id ?implicit ~service_account_id ~type_
-      ~workspace_id ~workspace_role () =
+  let make ?created_by_actor_id ?implicit ~service_account_id ~workspace_id
+      ~workspace_role () =
     {
       created_by_actor_id;
       implicit;
       service_account_id;
-      type_;
+      type_ = "service_account_workspace_member";
       workspace_id;
       workspace_role;
     }
@@ -2029,8 +2084,12 @@ module Service_account_workspace_member_delete_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.workspace_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~service_account_id ~type_ ~workspace_id () =
-    { service_account_id; type_; workspace_id }
+  let make ~service_account_id ~workspace_id () =
+    {
+      service_account_id;
+      type_ = "service_account_workspace_member_deleted";
+      workspace_id;
+    }
 end
 
 module Service_account_workspace_member_update_params = struct
@@ -2117,7 +2176,7 @@ module Spend_limit_increase_request_schema = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~actor ?created_at ~id ~period ?resolved_at ?resolved_by
-      ?spend_summary ~status ~type_ () =
+      ?spend_summary ~status () =
     {
       actor;
       created_at;
@@ -2127,7 +2186,7 @@ module Spend_limit_increase_request_schema = struct
       resolved_by;
       spend_summary;
       status;
-      type_;
+      type_ = "spend_limit_increase_request";
     }
 end
 
@@ -2141,16 +2200,15 @@ module Update_rbac_group_params = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?name () = { name }
+  let make ?name () = { name = Stdlib.Option.map Stdlib.Option.some name }
 end
 
 module Update_user_params = struct
-  type t = { role : Schemas_a411d5b3.Beta_update_user_params_role.t }
+  type t = { role : Schemas_a411d5b3.Update_user_params_role.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_user_params" (fun role -> { role })
-    |> Jsont.Object.mem "role"
-         Schemas_a411d5b3.Beta_update_user_params_role.jsont
+    |> Jsont.Object.mem "role" Schemas_a411d5b3.Update_user_params_role.jsont
          ~enc:(fun (r : t) -> r.role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -2199,14 +2257,14 @@ module User = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?added_at ~email ~id ~name ~role ~type_ () =
-    { added_at; email; id; name; role; type_ }
+  let make ?added_at ~email ~id ~name ~role () =
+    { added_at; email; id; name; role; type_ = "user" }
 end
 
 module Validate_external_key_response = struct
   type t = {
     error : string option;
-    status : Schemas_a411d5b3.Beta_validate_external_key_response_status.t;
+    status : Schemas_a411d5b3.Validate_external_key_response_status.t;
     type_ : string;
   }
 
@@ -2216,13 +2274,14 @@ module Validate_external_key_response = struct
     |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "status"
-         Schemas_a411d5b3.Beta_validate_external_key_response_status.jsont
+         Schemas_a411d5b3.Validate_external_key_response_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?error ~status ~type_ () = { error; status; type_ }
+  let make ?error ~status () =
+    { error; status; type_ = "external_key_validation" }
 end
 
 module Allowed_inference_geo = struct
@@ -2297,8 +2356,8 @@ module Data_residency = struct
          ~enc:(fun (r : t) -> r.workspace_geo)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~allowed_inference_geos ~default_inference_geo ~workspace_geo () =
-    { allowed_inference_geos; default_inference_geo; workspace_geo }
+  let make ~allowed_inference_geos ~default_inference_geo () =
+    { allowed_inference_geos; default_inference_geo; workspace_geo = "us" }
 end
 
 module Workspace = struct
@@ -2378,8 +2437,7 @@ module Workspace = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?archived_at ~compartment_id ?created_at ~data_residency
-      ~display_color ?external_key_id ~id ~name ~tags ~type_ ?user_profile_id ()
-      =
+      ~display_color ?external_key_id ~id ~name ~tags ?user_profile_id () =
     {
       archived_at;
       compartment_id;
@@ -2390,7 +2448,7 @@ module Workspace = struct
       id;
       name;
       tags;
-      type_;
+      type_ = "workspace";
       user_profile_id;
     }
 end
@@ -2453,7 +2511,13 @@ module Data_residency_create_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_inference_geos ?default_inference_geo ?workspace_geo () =
-    { allowed_inference_geos; default_inference_geo; workspace_geo }
+    {
+      allowed_inference_geos =
+        Stdlib.Option.map Stdlib.Option.some allowed_inference_geos;
+      default_inference_geo =
+        Stdlib.Option.map Stdlib.Option.some default_inference_geo;
+      workspace_geo = Stdlib.Option.map Stdlib.Option.some workspace_geo;
+    }
 end
 
 module Workspace_create_params = struct
@@ -2510,12 +2574,12 @@ module Workspace_create_params = struct
   let make ?data_residency ?display_color ?external_key_id ~name ?tags
       ?user_profile_id () =
     {
-      data_residency;
-      display_color;
-      external_key_id;
+      data_residency = Stdlib.Option.map Stdlib.Option.some data_residency;
+      display_color = Stdlib.Option.map Stdlib.Option.some display_color;
+      external_key_id = Stdlib.Option.map Stdlib.Option.some external_key_id;
       name;
-      tags;
-      user_profile_id;
+      tags = Stdlib.Option.map Stdlib.Option.some tags;
+      user_profile_id = Stdlib.Option.map Stdlib.Option.some user_profile_id;
     }
 end
 
@@ -2541,8 +2605,8 @@ module Workspace_member_schema = struct
          ~enc:(fun (r : t) -> r.workspace_role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~user_id ~workspace_id ~workspace_role () =
-    { type_; user_id; workspace_id; workspace_role }
+  let make ~user_id ~workspace_id ~workspace_role () =
+    { type_ = "workspace_member"; user_id; workspace_id; workspace_role }
 end
 
 module Workspace_rate_limit_value_source = struct
@@ -2650,13 +2714,20 @@ module Workspace_rate_limit = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.workspace_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~group ~limits ?models ~rate_limit_id ~type_ ~workspace_id () =
-    { group; limits; models; rate_limit_id; type_; workspace_id }
+  let make ~group ~limits ?models ~rate_limit_id ~workspace_id () =
+    {
+      group;
+      limits;
+      models;
+      rate_limit_id;
+      type_ = "workspace_rate_limit";
+      workspace_id;
+    }
 end
 
 module Workspace_rate_limit_update_value = struct
   type t = {
-    type_ : Schemas_a411d5b3.Beta_workspace_rate_limit_update_value_type.t;
+    type_ : Schemas_a411d5b3.Workspace_rate_limit_update_value_type.t;
     value : int64 option;
   }
 
@@ -2664,7 +2735,7 @@ module Workspace_rate_limit_update_value = struct
     Jsont.Object.map ~kind:"Workspace_rate_limit_update_value"
       (fun type_ value -> { type_; value })
     |> Jsont.Object.mem "type"
-         Schemas_a411d5b3.Beta_workspace_rate_limit_update_value_type.jsont
+         Schemas_a411d5b3.Workspace_rate_limit_update_value_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "value" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
@@ -2743,7 +2814,12 @@ module Data_residency_update_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_inference_geos ?default_inference_geo () =
-    { allowed_inference_geos; default_inference_geo }
+    {
+      allowed_inference_geos =
+        Stdlib.Option.map Stdlib.Option.some allowed_inference_geos;
+      default_inference_geo =
+        Stdlib.Option.map Stdlib.Option.some default_inference_geo;
+    }
 end
 
 module Workspace_update_params = struct
@@ -2800,11 +2876,11 @@ module Workspace_update_params = struct
   let make ?data_residency ?display_color ?external_key_id ?name ?tags
       ?user_profile_id () =
     {
-      data_residency;
+      data_residency = Stdlib.Option.map Stdlib.Option.some data_residency;
       display_color;
       external_key_id;
       name;
-      tags;
+      tags = Stdlib.Option.map Stdlib.Option.some tags;
       user_profile_id;
     }
 end

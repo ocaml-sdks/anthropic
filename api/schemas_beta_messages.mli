@@ -28,20 +28,20 @@ module Beta_billing_policy : sig
   type t = {
     bill_to : Beta_bill_to.t option;
         (** Who is billed. [self], the default, bills your organization, as if [billing_policy] were omitted. [user_profile] bills the customer behind the user profile the request names; if that customer has not linked an Anthropic organization to the profile, or has not allowed your organization to bill it, the request is rejected rather than billed to you. *)
-    type_ : string;
+    type_ : string;  (** Always ["billing_policy"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?bill_to:Beta_bill_to.t -> type_:string -> unit -> t
+  val make : ?bill_to:Beta_bill_to.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
 
-@canonical Anthropic_api.Beta_count_message_tokens_params_cache_control *)
-module Beta_count_message_tokens_params_cache_control : sig
+@canonical Anthropic_api.Beta_create_message_params_cache_control *)
+module Beta_create_message_params_cache_control : sig
   type case =
     | Ephemeral
     | Other of Jsont.json
@@ -49,7 +49,7 @@ module Beta_count_message_tokens_params_cache_control : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    ttl : Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl.t option;
+    ttl : Schemas_6522d5bc.Request_text_block_cache_control_ttl.t option;
         (** The time-to-live for the cache control breakpoint.
 
 This may be one the following values:
@@ -66,7 +66,7 @@ Defaults to [5m]. See {{:https://platform.claude.com/docs/en/build-with-claude/p
   (** JSON codec. *)
 
   val make :
-    ?ttl:Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl.t ->
+    ?ttl:Schemas_6522d5bc.Request_text_block_cache_control_ttl.t ->
     type_:case ->
     unit ->
     t
@@ -87,14 +87,14 @@ module Beta_compaction_config : sig
     instructions : string option option;
         (** Replaces the server's default summarization prompt for this request. An empty or whitespace-only value counts as absent.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with instructions = Some None }]. *)
     type_ : case;  (** The member [type] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?instructions:string option -> type_:case -> unit -> t
+  val make : ?instructions:string -> type_:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -102,12 +102,15 @@ end
 
 @canonical Anthropic_api.Beta_input_tokens_clear_at_least *)
 module Beta_input_tokens_clear_at_least : sig
-  type t = { type_ : string; value : int }
+  type t = {
+    type_ : string;  (** Always ["input_tokens"]: [make] sets it. *)
+    value : int;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> value:int -> unit -> t
+  val make : value:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -177,16 +180,16 @@ module Beta_clear_tool_uses20250919 : sig
     clear_at_least : Beta_input_tokens_clear_at_least.t option option;
         (** Minimum number of tokens that must be cleared when triggered. Context will only be modified if at least this many tokens can be removed.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with clear_at_least = Some None }]. *)
     clear_tool_inputs :
       Beta_clear_tool_uses20250919_clear_tool_inputs.t option option;
         (** Whether to clear all tool inputs (bool) or specific tool inputs to clear (list)
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with clear_tool_inputs = Some None }]. *)
     exclude_tools : string list option option;
         (** Tool names whose uses are preserved from clearing
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with exclude_tools = Some None }]. *)
     keep : Beta_clear_tool_uses20250919_keep.t option;
         (** Number of tool uses to retain in the conversation *)
     trigger : Beta_clear_tool_uses20250919_trigger.t option;
@@ -197,9 +200,9 @@ module Beta_clear_tool_uses20250919 : sig
   (** JSON codec. *)
 
   val make :
-    ?clear_at_least:Beta_input_tokens_clear_at_least.t option ->
-    ?clear_tool_inputs:Beta_clear_tool_uses20250919_clear_tool_inputs.t option ->
-    ?exclude_tools:string list option ->
+    ?clear_at_least:Beta_input_tokens_clear_at_least.t ->
+    ?clear_tool_inputs:Beta_clear_tool_uses20250919_clear_tool_inputs.t ->
+    ?exclude_tools:string list ->
     ?keep:Beta_clear_tool_uses20250919_keep.t ->
     ?trigger:Beta_clear_tool_uses20250919_trigger.t ->
     unit ->
@@ -211,12 +214,15 @@ end
 
 @canonical Anthropic_api.Beta_thinking_turns *)
 module Beta_thinking_turns : sig
-  type t = { type_ : string; value : int }
+  type t = {
+    type_ : string;  (** Always ["thinking_turns"]: [make] sets it. *)
+    value : int;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> value:int -> unit -> t
+  val make : value:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -224,12 +230,12 @@ end
 
 @canonical Anthropic_api.Beta_all_thinking_turns *)
 module Beta_all_thinking_turns : sig
-  type t = { type_ : string }
+  type t = { type_ : string  (** Always ["all"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -268,12 +274,15 @@ end
 
 @canonical Anthropic_api.Beta_input_tokens_trigger *)
 module Beta_input_tokens_trigger : sig
-  type t = { type_ : string; value : int }
+  type t = {
+    type_ : string;  (** Always ["input_tokens"]: [make] sets it. *)
+    value : int;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> value:int -> unit -> t
+  val make : value:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -285,22 +294,22 @@ module Beta_compact20260112 : sig
     instructions : string option option;
         (** Additional instructions for summarization.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with instructions = Some None }]. *)
     pause_after_compaction : bool option;
         (** Whether to pause after compaction and return the compaction block to the user. *)
     trigger : Beta_input_tokens_trigger.t option option;
         (** When to trigger compaction. Defaults to 150000 input tokens.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with trigger = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?instructions:string option ->
+    ?instructions:string ->
     ?pause_after_compaction:bool ->
-    ?trigger:Beta_input_tokens_trigger.t option ->
+    ?trigger:Beta_input_tokens_trigger.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -350,16 +359,15 @@ end
 module Beta_request_mcp_server_tool_configuration : sig
   type t = {
     allowed_tools : string list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_tools = Some None }]. *)
     enabled : bool option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?allowed_tools:string list option -> ?enabled:bool option -> unit -> t
+  val make : ?allowed_tools:string list -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -369,12 +377,12 @@ end
 module Beta_request_mcp_server_url_definition : sig
   type t = {
     authorization_token : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with authorization_token = Some None }]. *)
     name : string;
     tool_configuration :
       Beta_request_mcp_server_tool_configuration.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    type_ : string;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tool_configuration = Some None }]. *)
+    type_ : string;  (** Always ["url"]: [make] sets it. *)
     url : string;
   }
 
@@ -382,10 +390,9 @@ module Beta_request_mcp_server_url_definition : sig
   (** JSON codec. *)
 
   val make :
-    ?authorization_token:string option ->
+    ?authorization_token:string ->
     name:string ->
-    ?tool_configuration:Beta_request_mcp_server_tool_configuration.t option ->
-    type_:string ->
+    ?tool_configuration:Beta_request_mcp_server_tool_configuration.t ->
     url:string ->
     unit ->
     t
@@ -575,13 +582,12 @@ end
 @canonical Anthropic_api.Beta_request_text_block *)
 module Beta_request_text_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations : Beta_request_text_block_citations_item.t list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     text : string;
   }
 
@@ -589,9 +595,8 @@ module Beta_request_text_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?citations:Beta_request_text_block_citations_item.t list option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?citations:Beta_request_text_block_citations_item.t list ->
     text:string ->
     unit ->
     t
@@ -604,7 +609,7 @@ end
 module Beta_base64_image_source : sig
   type t = {
     data : string;
-    media_type : Schemas_fb39c401.Beta_base64_image_source_media_type.t;
+    media_type : Schemas_fb39c401.Base64_image_source_media_type.t;
   }
 
   val jsont : t Jsont.t
@@ -612,7 +617,7 @@ module Beta_base64_image_source : sig
 
   val make :
     data:string ->
-    media_type:Schemas_fb39c401.Beta_base64_image_source_media_type.t ->
+    media_type:Schemas_fb39c401.Base64_image_source_media_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -671,8 +676,7 @@ end
 module Beta_request_image_transformations : sig
   type t = {
     oversized_image :
-      Schemas_fb39c401.Beta_request_image_transformations_oversized_image.t
-      option;
+      Schemas_fb39c401.Request_image_transformations_oversized_image.t option;
         (** What the server does when this image exceeds the model's maximum image size. ["downsize"] (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. ["error"] instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down. *)
   }
 
@@ -681,7 +685,7 @@ module Beta_request_image_transformations : sig
 
   val make :
     ?oversized_image:
-      Schemas_fb39c401.Beta_request_image_transformations_oversized_image.t ->
+      Schemas_fb39c401.Request_image_transformations_oversized_image.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -692,26 +696,24 @@ end
 @canonical Anthropic_api.Beta_request_image_block *)
 module Beta_request_image_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     source : Beta_request_image_block_source.t;
     transformations : Beta_request_image_transformations.t option option;
         (** Configures the transformations the server applies to this image before the model observes it. Each key names a condition the server transforms images for; its value selects the transformation applied. Omitted keys keep their default behavior, and an empty object is equivalent to omitting the field.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with transformations = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     source:Beta_request_image_block_source.t ->
-    ?transformations:Beta_request_image_transformations.t option ->
+    ?transformations:Beta_request_image_transformations.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -721,12 +723,15 @@ end
 
 @canonical Anthropic_api.Beta_base64_pdf_source_2 *)
 module Beta_base64_pdf_source_2 : sig
-  type t = { data : string; media_type : string }
+  type t = {
+    data : string;
+    media_type : string;  (** Always ["application/pdf"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : data:string -> media_type:string -> unit -> t
+  val make : data:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -734,12 +739,15 @@ end
 
 @canonical Anthropic_api.Beta_plain_text_source_2 *)
 module Beta_plain_text_source_2 : sig
-  type t = { data : string; media_type : string }
+  type t = {
+    data : string;
+    media_type : string;  (** Always ["text/plain"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : data:string -> media_type:string -> unit -> t
+  val make : data:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -749,7 +757,7 @@ end
 module Beta_request_text_block_2 : sig
   type t = {
     citations : Beta_request_text_block_citations_item.t list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     text : string;
   }
 
@@ -757,7 +765,7 @@ module Beta_request_text_block_2 : sig
   (** JSON codec. *)
 
   val make :
-    ?citations:Beta_request_text_block_citations_item.t list option ->
+    ?citations:Beta_request_text_block_citations_item.t list ->
     text:string ->
     unit ->
     t
@@ -773,7 +781,7 @@ module Beta_request_image_block_2 : sig
     transformations : Beta_request_image_transformations.t option option;
         (** Configures the transformations the server applies to this image before the model observes it. Each key names a condition the server transforms images for; its value selects the transformation applied. Omitted keys keep their default behavior, and an empty object is equivalent to omitting the field.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with transformations = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -781,7 +789,7 @@ module Beta_request_image_block_2 : sig
 
   val make :
     source:Beta_request_image_block_source.t ->
-    ?transformations:Beta_request_image_transformations.t option ->
+    ?transformations:Beta_request_image_transformations.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -799,11 +807,10 @@ module Beta_content_block_source_content_beta_content_block_source_content_item 
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     type_ : case;  (** The member [type] selects the case. *)
   }
 
@@ -811,8 +818,7 @@ module Beta_content_block_source_content_beta_content_block_source_content_item 
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     type_:case ->
     unit ->
     t
@@ -902,31 +908,29 @@ end
 @canonical Anthropic_api.Beta_request_document_block *)
 module Beta_request_document_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations :
       Schemas_dc2badf7_2.Beta_request_citations_config.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     context : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with context = Some None }]. *)
     source : Beta_request_document_block_source.t;
     title : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?citations:Schemas_dc2badf7_2.Beta_request_citations_config.t option ->
-    ?context:string option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?citations:Schemas_dc2badf7_2.Beta_request_citations_config.t ->
+    ?context:string ->
     source:Beta_request_document_block_source.t ->
-    ?title:string option ->
+    ?title:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -937,26 +941,23 @@ end
 @canonical Anthropic_api.Beta_request_text_block_3 *)
 module Beta_request_text_block_3 : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations : Beta_request_text_block_citations_item.t list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     text : string;
-    type_ : string;
+    type_ : string;  (** Always ["text"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?citations:Beta_request_text_block_citations_item.t list option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?citations:Beta_request_text_block_citations_item.t list ->
     text:string ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -967,11 +968,10 @@ end
 @canonical Anthropic_api.Beta_request_search_result_block *)
 module Beta_request_search_result_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations : Schemas_dc2badf7_2.Beta_request_citations_config.t option;
     content : Beta_request_text_block_3.t list;
     source : string;
@@ -982,8 +982,7 @@ module Beta_request_search_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?citations:Schemas_dc2badf7_2.Beta_request_citations_config.t ->
     content:Beta_request_text_block_3.t list ->
     source:string ->
@@ -1034,32 +1033,30 @@ end
 @canonical Anthropic_api.Beta_request_tool_use_block *)
 module Beta_request_tool_use_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    caller : Schemas_dc2badf7.Beta_response_tool_use_block_caller.t option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
+    caller : Schemas_dc2badf7.Beta_request_tool_use_block_caller.t option;
     id : string;
     input : Jsont.json;
     name : string;
     toolset_name : string option option;
         (** For a toolset member tool_use, the toolset family this member belongs to.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with toolset_name = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?caller:Schemas_dc2badf7.Beta_response_tool_use_block_caller.t ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?caller:Schemas_dc2badf7.Beta_request_tool_use_block_caller.t ->
     id:string ->
     input:Jsont.json ->
     name:string ->
-    ?toolset_name:string option ->
+    ?toolset_name:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1096,22 +1093,22 @@ module Beta_request_document_block_2 : sig
   type t = {
     citations :
       Schemas_dc2badf7_2.Beta_request_citations_config.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     context : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with context = Some None }]. *)
     source : Beta_request_document_block_source.t;
     title : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?citations:Schemas_dc2badf7_2.Beta_request_citations_config.t option ->
-    ?context:string option ->
+    ?citations:Schemas_dc2badf7_2.Beta_request_citations_config.t ->
+    ?context:string ->
     source:Beta_request_document_block_source.t ->
-    ?title:string option ->
+    ?title:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1175,11 +1172,11 @@ module Beta_browser_state_change_download_completed : sig
     path : string option option;
         (** Where the executor saved the file, on the executor's filesystem. Only included when another tool in the same environment can read the file at that path.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with path = Some None }]. *)
     size_bytes : int option option;
         (** The completed download's size.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with size_bytes = Some None }]. *)
     url : string;
         (** The final post-redirect URL the download was served from. *)
   }
@@ -1189,8 +1186,8 @@ module Beta_browser_state_change_download_completed : sig
 
   val make :
     download_id:string ->
-    ?path:string option ->
-    ?size_bytes:int option ->
+    ?path:string ->
+    ?size_bytes:int ->
     url:string ->
     unit ->
     t
@@ -1207,7 +1204,7 @@ module Beta_browser_state_change_download_failed : sig
     error : string option option;
         (** The failure or cancellation detail, when known.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with error = Some None }]. *)
     url : string;
         (** The final post-redirect URL the download was served from. *)
   }
@@ -1215,8 +1212,7 @@ module Beta_browser_state_change_download_failed : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    download_id:string -> ?error:string option -> url:string -> unit -> t
+  val make : download_id:string -> ?error:string -> url:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1277,7 +1273,7 @@ module Beta_request_browser_state_block : sig
       Beta_request_browser_state_block_state_changes_item.t list option option;
         (** Tabs opened and download state changes during this call. "Nothing to report" is expressed by omitting the field, never by an empty list.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with state_changes = Some None }]. *)
     tabs : Beta_browser_state_tab_entry.t list;
         (** All tabs open in the browser after this call — the full inventory, not a delta. May be empty. Whenever non-empty, exactly one entry carries [active: true]. *)
   }
@@ -1286,8 +1282,7 @@ module Beta_request_browser_state_block : sig
   (** JSON codec. *)
 
   val make :
-    ?state_changes:
-      Beta_request_browser_state_block_state_changes_item.t list option ->
+    ?state_changes:Beta_request_browser_state_block_state_changes_item.t list ->
     tabs:Beta_browser_state_tab_entry.t list ->
     unit ->
     t
@@ -1310,11 +1305,10 @@ module Beta_request_tool_result_block_content_2_item : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     type_ : case;  (** The member [type] selects the case. *)
   }
 
@@ -1322,8 +1316,7 @@ module Beta_request_tool_result_block_content_2_item : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     type_:case ->
     unit ->
     t
@@ -1348,30 +1341,28 @@ end
 @canonical Anthropic_api.Beta_request_tool_result_block *)
 module Beta_request_tool_result_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     content : Beta_request_tool_result_block_content.t option;
     is_error : bool option;
     tool_use_id : string;
     toolset_name : string option option;
         (** For a toolset member tool_result, the toolset family of the paired tool_use.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with toolset_name = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?content:Beta_request_tool_result_block_content.t ->
     ?is_error:bool ->
     tool_use_id:string ->
-    ?toolset_name:string option ->
+    ?toolset_name:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1382,27 +1373,25 @@ end
 @canonical Anthropic_api.Beta_request_server_tool_use_block *)
 module Beta_request_server_tool_use_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    caller : Schemas_dc2badf7.Beta_response_tool_use_block_caller.t option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
+    caller : Schemas_dc2badf7.Beta_request_tool_use_block_caller.t option;
     id : string;
     input : Jsont.json;
-    name : Schemas_dc2badf7.Beta_response_server_tool_use_block_name.t;
+    name : Schemas_dc2badf7.Beta_request_server_tool_use_block_name.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?caller:Schemas_dc2badf7.Beta_response_tool_use_block_caller.t ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?caller:Schemas_dc2badf7.Beta_request_tool_use_block_caller.t ->
     id:string ->
     input:Jsont.json ->
-    name:Schemas_dc2badf7.Beta_response_server_tool_use_block_name.t ->
+    name:Schemas_dc2badf7.Beta_request_server_tool_use_block_name.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1415,9 +1404,9 @@ module Beta_request_web_search_result_block : sig
   type t = {
     encrypted_content : string;
     page_age : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with page_age = Some None }]. *)
     title : string;
-    type_ : string;
+    type_ : string;  (** Always ["web_search_result"]: [make] sets it. *)
     url : string;
   }
 
@@ -1426,9 +1415,8 @@ module Beta_request_web_search_result_block : sig
 
   val make :
     encrypted_content:string ->
-    ?page_age:string option ->
+    ?page_age:string ->
     title:string ->
-    type_:string ->
     url:string ->
     unit ->
     t
@@ -1442,6 +1430,7 @@ module Beta_request_web_search_tool_result_error : sig
   type t = {
     error_code : Schemas_dc2badf7.Beta_web_search_tool_result_error_code.t;
     type_ : string;
+        (** Always ["web_search_tool_result_error"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1449,7 +1438,6 @@ module Beta_request_web_search_tool_result_error : sig
 
   val make :
     error_code:Schemas_dc2badf7.Beta_web_search_tool_result_error_code.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1475,12 +1463,11 @@ end
 @canonical Anthropic_api.Beta_request_web_search_tool_result_block *)
 module Beta_request_web_search_tool_result_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    caller : Schemas_dc2badf7.Beta_response_tool_use_block_caller.t option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
+    caller : Schemas_dc2badf7.Beta_request_tool_use_block_caller.t option;
     content : Beta_request_web_search_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -1489,9 +1476,8 @@ module Beta_request_web_search_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?caller:Schemas_dc2badf7.Beta_response_tool_use_block_caller.t ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?caller:Schemas_dc2badf7.Beta_request_tool_use_block_caller.t ->
     content:Beta_request_web_search_tool_result_block_content.t ->
     tool_use_id:string ->
     unit ->
@@ -1522,33 +1508,30 @@ end
 @canonical Anthropic_api.Beta_request_document_block_3 *)
 module Beta_request_document_block_3 : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations :
       Schemas_dc2badf7_2.Beta_request_citations_config.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     context : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with context = Some None }]. *)
     source : Beta_request_document_block_source.t;
     title : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    type_ : string;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
+    type_ : string;  (** Always ["document"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?citations:Schemas_dc2badf7_2.Beta_request_citations_config.t option ->
-    ?context:string option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?citations:Schemas_dc2badf7_2.Beta_request_citations_config.t ->
+    ?context:string ->
     source:Beta_request_document_block_source.t ->
-    ?title:string option ->
-    type_:string ->
+    ?title:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1563,7 +1546,7 @@ module Beta_request_web_fetch_result_block : sig
     retrieved_at : string option option;
         (** ISO 8601 timestamp when the content was retrieved
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with retrieved_at = Some None }]. *)
     url : string;  (** Fetched content URL *)
   }
 
@@ -1572,7 +1555,7 @@ module Beta_request_web_fetch_result_block : sig
 
   val make :
     content:Beta_request_document_block_3.t ->
-    ?retrieved_at:string option ->
+    ?retrieved_at:string ->
     url:string ->
     unit ->
     t
@@ -1604,12 +1587,11 @@ end
 @canonical Anthropic_api.Beta_request_web_fetch_tool_result_block *)
 module Beta_request_web_fetch_tool_result_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    caller : Schemas_dc2badf7.Beta_response_tool_use_block_caller.t option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
+    caller : Schemas_dc2badf7.Beta_request_tool_use_block_caller.t option;
     content : Beta_request_web_fetch_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -1618,9 +1600,8 @@ module Beta_request_web_fetch_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?caller:Schemas_dc2badf7.Beta_response_tool_use_block_caller.t ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?caller:Schemas_dc2badf7.Beta_request_tool_use_block_caller.t ->
     content:Beta_request_web_fetch_tool_result_block_content.t ->
     tool_use_id:string ->
     unit ->
@@ -1652,14 +1633,14 @@ end
 module Beta_request_advisor_result_block : sig
   type t = {
     stop_reason : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with stop_reason = Some None }]. *)
     text : string;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?stop_reason:string option -> text:string -> unit -> t
+  val make : ?stop_reason:string -> text:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1671,13 +1652,13 @@ module Beta_request_advisor_redacted_result_block : sig
     encrypted_content : string;
         (** Opaque blob produced by a prior response; must be round-tripped verbatim. *)
     stop_reason : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with stop_reason = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : encrypted_content:string -> ?stop_reason:string option -> unit -> t
+  val make : encrypted_content:string -> ?stop_reason:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1707,11 +1688,10 @@ end
 @canonical Anthropic_api.Beta_request_advisor_tool_result_block *)
 module Beta_request_advisor_tool_result_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     content : Beta_request_advisor_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -1720,8 +1700,7 @@ module Beta_request_advisor_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     content:Beta_request_advisor_tool_result_block_content.t ->
     tool_use_id:string ->
     unit ->
@@ -1751,12 +1730,15 @@ end
 
 @canonical Anthropic_api.Beta_request_code_execution_output_block *)
 module Beta_request_code_execution_output_block : sig
-  type t = { file_id : string; type_ : string }
+  type t = {
+    file_id : string;
+    type_ : string;  (** Always ["code_execution_output"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : file_id:string -> type_:string -> unit -> t
+  val make : file_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1836,11 +1818,10 @@ end
 @canonical Anthropic_api.Beta_request_code_execution_tool_result_block *)
 module Beta_request_code_execution_tool_result_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     content : Beta_request_code_execution_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -1849,8 +1830,7 @@ module Beta_request_code_execution_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     content:Beta_request_code_execution_tool_result_block_content.t ->
     tool_use_id:string ->
     unit ->
@@ -1882,12 +1862,16 @@ end
 
 @canonical Anthropic_api.Beta_request_bash_code_execution_output_block *)
 module Beta_request_bash_code_execution_output_block : sig
-  type t = { file_id : string; type_ : string }
+  type t = {
+    file_id : string;
+    type_ : string;
+        (** Always ["bash_code_execution_output"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : file_id:string -> type_:string -> unit -> t
+  val make : file_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1942,11 +1926,10 @@ end
 @canonical Anthropic_api.Beta_request_bash_code_execution_tool_result_block *)
 module Beta_request_bash_code_execution_tool_result_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     content : Beta_request_bash_code_execution_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -1955,8 +1938,7 @@ module Beta_request_bash_code_execution_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     content:Beta_request_bash_code_execution_tool_result_block_content.t ->
     tool_use_id:string ->
     unit ->
@@ -1972,7 +1954,7 @@ module Beta_request_text_editor_code_execution_tool_result_error : sig
     error_code :
       Schemas_dc2badf7.Beta_text_editor_code_execution_tool_result_error_code.t;
     error_message : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with error_message = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1981,7 +1963,7 @@ module Beta_request_text_editor_code_execution_tool_result_error : sig
   val make :
     error_code:
       Schemas_dc2badf7.Beta_text_editor_code_execution_tool_result_error_code.t ->
-    ?error_message:string option ->
+    ?error_message:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1995,14 +1977,14 @@ module Beta_request_text_editor_code_execution_view_result_block : sig
     content : string;
     file_type :
       Schemas_6522d5bc
-      .Beta_response_text_editor_code_execution_view_result_block_file_type
+      .Request_text_editor_code_execution_view_result_block_file_type
       .t;
     num_lines : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with num_lines = Some None }]. *)
     start_line : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with start_line = Some None }]. *)
     total_lines : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with total_lines = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -2012,11 +1994,11 @@ module Beta_request_text_editor_code_execution_view_result_block : sig
     content:string ->
     file_type:
       Schemas_6522d5bc
-      .Beta_response_text_editor_code_execution_view_result_block_file_type
+      .Request_text_editor_code_execution_view_result_block_file_type
       .t ->
-    ?num_lines:int option ->
-    ?start_line:int option ->
-    ?total_lines:int option ->
+    ?num_lines:int ->
+    ?start_line:int ->
+    ?total_lines:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2041,26 +2023,26 @@ end
 module Beta_request_text_editor_code_execution_str_replace_result_block : sig
   type t = {
     lines : string list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with lines = Some None }]. *)
     new_lines : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with new_lines = Some None }]. *)
     new_start : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with new_start = Some None }]. *)
     old_lines : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with old_lines = Some None }]. *)
     old_start : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with old_start = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?lines:string list option ->
-    ?new_lines:int option ->
-    ?new_start:int option ->
-    ?old_lines:int option ->
-    ?old_start:int option ->
+    ?lines:string list ->
+    ?new_lines:int ->
+    ?new_start:int ->
+    ?old_lines:int ->
+    ?old_start:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2097,11 +2079,10 @@ end
 @canonical Anthropic_api.Beta_request_text_editor_code_execution_tool_result_block *)
 module Beta_request_text_editor_code_execution_tool_result_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     content :
       Beta_request_text_editor_code_execution_tool_result_block_content.t;
     tool_use_id : string;
@@ -2111,8 +2092,7 @@ module Beta_request_text_editor_code_execution_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     content:Beta_request_text_editor_code_execution_tool_result_block_content.t ->
     tool_use_id:string ->
     unit ->
@@ -2127,7 +2107,7 @@ module Beta_request_tool_search_tool_result_error : sig
   type t = {
     error_code : Schemas_dc2badf7.Beta_tool_search_tool_result_error_code.t;
     error_message : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with error_message = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -2135,7 +2115,7 @@ module Beta_request_tool_search_tool_result_error : sig
 
   val make :
     error_code:Schemas_dc2badf7.Beta_tool_search_tool_result_error_code.t ->
-    ?error_message:string option ->
+    ?error_message:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2146,23 +2126,20 @@ end
 @canonical Anthropic_api.Beta_request_tool_reference_block_2 *)
 module Beta_request_tool_reference_block_2 : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     tool_name : string;
-    type_ : string;
+    type_ : string;  (** Always ["tool_reference"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     tool_name:string ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2209,11 +2186,10 @@ end
 @canonical Anthropic_api.Beta_request_tool_search_tool_result_block *)
 module Beta_request_tool_search_tool_result_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     content : Beta_request_tool_search_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -2222,8 +2198,7 @@ module Beta_request_tool_search_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     content:Beta_request_tool_search_tool_result_block_content.t ->
     tool_use_id:string ->
     unit ->
@@ -2236,11 +2211,10 @@ end
 @canonical Anthropic_api.Beta_request_mcp_tool_use_block *)
 module Beta_request_mcp_tool_use_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     id : string;
     input : Jsont.json;
     name : string;
@@ -2251,8 +2225,7 @@ module Beta_request_mcp_tool_use_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     id:string ->
     input:Jsont.json ->
     name:string ->

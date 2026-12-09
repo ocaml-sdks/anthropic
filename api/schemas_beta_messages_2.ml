@@ -4,8 +4,7 @@
 
 module Beta_request_mcp_tool_result_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     content :
       Schemas_beta_messages.Beta_request_mcp_tool_result_block_content.t option;
     is_error : bool option;
@@ -18,7 +17,7 @@ module Beta_request_mcp_tool_result_block = struct
         { cache_control; content; is_error; tool_use_id })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "content"
@@ -35,13 +34,17 @@ module Beta_request_mcp_tool_result_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ?content ?is_error ~tool_use_id () =
-    { cache_control; content; is_error; tool_use_id }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      content;
+      is_error;
+      tool_use_id;
+    }
 end
 
 module Beta_request_container_upload_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     file_id : string;
   }
 
@@ -50,14 +53,18 @@ module Beta_request_container_upload_block = struct
       (fun cache_control file_id -> { cache_control; file_id })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "file_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.file_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cache_control ~file_id () = { cache_control; file_id }
+  let make ?cache_control ~file_id () =
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      file_id;
+    }
 end
 
 module Beta_tool_change_tool_reference = struct
@@ -122,7 +129,12 @@ module Beta_input_schema = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?properties ?required ~type_ () = { properties; required; type_ }
+  let make ?properties ?required () =
+    {
+      properties = Stdlib.Option.map Stdlib.Option.some properties;
+      required = Stdlib.Option.map Stdlib.Option.some required;
+      type_ = "object";
+    }
 end
 
 module Beta_tool = struct
@@ -131,8 +143,7 @@ module Beta_tool = struct
     description : string option;
     name : string;
     input_schema : Beta_input_schema.t;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     strict : bool option;
     eager_input_streaming : bool option option;
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
@@ -178,7 +189,7 @@ module Beta_tool = struct
          ~enc:(fun (r : t) -> r.input_schema)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
@@ -205,13 +216,14 @@ module Beta_tool = struct
       ?eager_input_streaming ?allowed_callers ?defer_loading ?input_examples ()
       =
     {
-      type_;
+      type_ = Stdlib.Option.map Stdlib.Option.some type_;
       description;
       name;
       input_schema;
-      cache_control;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
       strict;
-      eager_input_streaming;
+      eager_input_streaming =
+        Stdlib.Option.map Stdlib.Option.some eager_input_streaming;
       allowed_callers;
       defer_loading;
       input_examples;
@@ -970,8 +982,7 @@ module Beta_request_compaction_block_tool_changes_item = struct
     | Other of Jsont.json
 
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     type_ : case;
   }
 
@@ -998,7 +1009,7 @@ module Beta_request_compaction_block_tool_changes_item = struct
       (fun cache_control type_ -> { cache_control; type_ })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.case_mem "type"
@@ -1015,13 +1026,16 @@ module Beta_request_compaction_block_tool_changes_item = struct
            [ make case_Tool_addition; make case_Tool_removal; make case_other ]
     |> Jsont.Object.finish
 
-  let make ?cache_control ~type_ () = { cache_control; type_ }
+  let make ?cache_control ~type_ () =
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      type_;
+    }
 end
 
 module Beta_request_compaction_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     content : string option option;
     encrypted_content : string option option;
     signature : string option option;
@@ -1035,7 +1049,7 @@ module Beta_request_compaction_block = struct
         { cache_control; content; encrypted_content; signature; tool_changes })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "content" (Openapi_runtime.nullable Jsont.string)
@@ -1057,13 +1071,18 @@ module Beta_request_compaction_block = struct
 
   let make ?cache_control ?content ?encrypted_content ?signature ?tool_changes
       () =
-    { cache_control; content; encrypted_content; signature; tool_changes }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      content = Stdlib.Option.map Stdlib.Option.some content;
+      encrypted_content = Stdlib.Option.map Stdlib.Option.some encrypted_content;
+      signature = Stdlib.Option.map Stdlib.Option.some signature;
+      tool_changes = Stdlib.Option.map Stdlib.Option.some tool_changes;
+    }
 end
 
 module Beta_request_tool_addition_block_2 = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     tool : Beta_request_tool_addition_block_tool.t;
   }
 
@@ -1072,20 +1091,20 @@ module Beta_request_tool_addition_block_2 = struct
       (fun cache_control tool -> { cache_control; tool })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "tool" Beta_request_tool_addition_block_tool.jsont
          ~enc:(fun (r : t) -> r.tool)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cache_control ~tool () = { cache_control; tool }
+  let make ?cache_control ~tool () =
+    { cache_control = Stdlib.Option.map Stdlib.Option.some cache_control; tool }
 end
 
 module Beta_request_tool_removal_block_2 = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     tool : Beta_request_tool_removal_block_tool.t;
   }
 
@@ -1094,14 +1113,15 @@ module Beta_request_tool_removal_block_2 = struct
       (fun cache_control tool -> { cache_control; tool })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "tool" Beta_request_tool_removal_block_tool.jsont
          ~enc:(fun (r : t) -> r.tool)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cache_control ~tool () = { cache_control; tool }
+  let make ?cache_control ~tool () =
+    { cache_control = Stdlib.Option.map Stdlib.Option.some cache_control; tool }
 end
 
 module Beta_request_mcp_tool_listing_block = struct
@@ -1517,8 +1537,7 @@ module Beta_system_input_message_content_blocks_item = struct
     | Other of Jsont.json
 
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     type_ : case;
   }
 
@@ -1550,7 +1569,7 @@ module Beta_system_input_message_content_blocks_item = struct
       (fun cache_control type_ -> { cache_control; type_ })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.case_mem "type"
@@ -1573,7 +1592,11 @@ module Beta_system_input_message_content_blocks_item = struct
            ]
     |> Jsont.Object.finish
 
-  let make ?cache_control ~type_ () = { cache_control; type_ }
+  let make ?cache_control ~type_ () =
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      type_;
+    }
 end
 
 module Beta_system_input_message_content = struct
@@ -1641,7 +1664,7 @@ module Beta_system_message_output_config = struct
          ~enc:(fun (r : t) -> r.effort)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?effort () = { effort }
+  let make ?effort () = { effort = Stdlib.Option.map Stdlib.Option.some effort }
 end
 
 module Beta_system_input_message = struct
@@ -1670,7 +1693,11 @@ module Beta_system_input_message = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?clear_at ?content ?output_config () =
-    { clear_at; content; output_config }
+    {
+      clear_at = Stdlib.Option.map Stdlib.Option.some clear_at;
+      content;
+      output_config = Stdlib.Option.map Stdlib.Option.some output_config;
+    }
 end
 
 module Beta_input_message_union = struct
@@ -1740,7 +1767,7 @@ module Beta_json_output_format = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~schema ~type_ () = { schema; type_ }
+  let make ~schema () = { schema; type_ = "json_schema" }
 end
 
 module Beta_token_task_budget = struct
@@ -1758,7 +1785,12 @@ module Beta_token_task_budget = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?remaining ~total ~type_ () = { remaining; total; type_ }
+  let make ?remaining ~total () =
+    {
+      remaining = Stdlib.Option.map Stdlib.Option.some remaining;
+      total;
+      type_ = "tokens";
+    }
 end
 
 module Beta_output_config = struct
@@ -1785,7 +1817,12 @@ module Beta_output_config = struct
          ~enc:(fun (r : t) -> r.task_budget)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?effort ?format ?task_budget () = { effort; format; task_budget }
+  let make ?effort ?format ?task_budget () =
+    {
+      effort = Stdlib.Option.map Stdlib.Option.some effort;
+      format = Stdlib.Option.map Stdlib.Option.some format;
+      task_budget = Stdlib.Option.map Stdlib.Option.some task_budget;
+    }
 end
 
 module Beta_count_message_tokens_params_system = struct
@@ -1851,7 +1888,11 @@ module Beta_thinking_block_binding = struct
          ~enc:(fun (r : t) -> r.prefix_mismatch_behavior)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?prefix_mismatch_behavior () = { prefix_mismatch_behavior }
+  let make ?prefix_mismatch_behavior () =
+    {
+      prefix_mismatch_behavior =
+        Stdlib.Option.map Stdlib.Option.some prefix_mismatch_behavior;
+    }
 end
 
 module Beta_thinking_display_mode = struct
@@ -1898,7 +1939,11 @@ module Beta_thinking_config_enabled = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?block_binding ~budget_tokens ?display () =
-    { block_binding; budget_tokens; display }
+    {
+      block_binding = Stdlib.Option.map Stdlib.Option.some block_binding;
+      budget_tokens;
+      display = Stdlib.Option.map Stdlib.Option.some display;
+    }
 end
 
 module Beta_thinking_config_adaptive = struct
@@ -1920,7 +1965,11 @@ module Beta_thinking_config_adaptive = struct
          ~enc:(fun (r : t) -> r.display)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?block_binding ?display () = { block_binding; display }
+  let make ?block_binding ?display () =
+    {
+      block_binding = Stdlib.Option.map Stdlib.Option.some block_binding;
+      display = Stdlib.Option.map Stdlib.Option.some display;
+    }
 end
 
 module Beta_thinking_config_param = struct
@@ -2674,8 +2723,7 @@ module Beta_count_message_tokens_params = struct
   type t = {
     billing_policy : Schemas_beta_messages.Beta_billing_policy.t option option;
     cache_control :
-      Schemas_beta_messages.Beta_count_message_tokens_params_cache_control.t
-      option
+      Schemas_beta_messages.Beta_create_message_params_cache_control.t option
       option;
     compaction : Schemas_beta_messages.Beta_compaction_config.t option option;
     context_management :
@@ -2734,8 +2782,7 @@ module Beta_count_message_tokens_params = struct
          ~enc:(fun (r : t) -> r.billing_policy)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_beta_messages.Beta_count_message_tokens_params_cache_control
-            .jsont)
+            Schemas_beta_messages.Beta_create_message_params_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "compaction"
@@ -2795,16 +2842,17 @@ module Beta_count_message_tokens_params = struct
       ?mcp_servers ~messages ~model ?output_config ?output_format ?speed ?system
       ?thinking ?tool_choice ?tools () =
     {
-      billing_policy;
-      cache_control;
-      compaction;
-      context_management;
+      billing_policy = Stdlib.Option.map Stdlib.Option.some billing_policy;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      compaction = Stdlib.Option.map Stdlib.Option.some compaction;
+      context_management =
+        Stdlib.Option.map Stdlib.Option.some context_management;
       mcp_servers;
       messages;
       model;
       output_config;
-      output_format;
-      speed;
+      output_format = Stdlib.Option.map Stdlib.Option.some output_format;
+      speed = Stdlib.Option.map Stdlib.Option.some speed;
       system;
       thinking;
       tool_choice;
@@ -2851,7 +2899,7 @@ end
 module Beta_skill_params = struct
   type t = {
     skill_id : string;
-    type_ : Schemas_dc2badf7_3.Beta_container_skill_type.t;
+    type_ : Schemas_dc2badf7_3.Beta_skill_params_type.t;
     version : string option;
   }
 
@@ -2860,9 +2908,8 @@ module Beta_skill_params = struct
         { skill_id; type_; version })
     |> Jsont.Object.mem "skill_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
-    |> Jsont.Object.mem "type"
-         Schemas_dc2badf7_3.Beta_container_skill_type.jsont ~enc:(fun (r : t) ->
-           r.type_)
+    |> Jsont.Object.mem "type" Schemas_dc2badf7_3.Beta_skill_params_type.jsont
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
@@ -2889,7 +2936,11 @@ module Beta_container_params = struct
          ~enc:(fun (r : t) -> r.skills)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?id ?skills () = { id; skills }
+  let make ?id ?skills () =
+    {
+      id = Stdlib.Option.map Stdlib.Option.some id;
+      skills = Stdlib.Option.map Stdlib.Option.some skills;
+    }
 end
 
 module Beta_create_message_params_container = struct
@@ -2932,7 +2983,11 @@ module Beta_diagnostics_param = struct
          ~enc:(fun (r : t) -> r.previous_message_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?previous_message_id () = { previous_message_id }
+  let make ?previous_message_id () =
+    {
+      previous_message_id =
+        Stdlib.Option.map Stdlib.Option.some previous_message_id;
+    }
 end
 
 module Beta_fallback_credit_token_param_mode = struct
@@ -3104,7 +3159,13 @@ module Beta_fallback_config_v2 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?max_tokens ~model ?output_config ?speed ?thinking () =
-    { max_tokens; model; output_config; speed; thinking }
+    {
+      max_tokens = Stdlib.Option.map Stdlib.Option.some max_tokens;
+      model;
+      output_config = Stdlib.Option.map Stdlib.Option.some output_config;
+      speed = Stdlib.Option.map Stdlib.Option.some speed;
+      thinking = Stdlib.Option.map Stdlib.Option.some thinking;
+    }
 end
 
 module Beta_create_message_params_fallbacks = struct
@@ -3146,7 +3207,8 @@ module Beta_metadata = struct
          ~enc:(fun (r : t) -> r.user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?user_id () = { user_id }
+  let make ?user_id () =
+    { user_id = Stdlib.Option.map Stdlib.Option.some user_id }
 end
 
 module Beta_create_message_params_system = struct
@@ -3246,8 +3308,7 @@ module Beta_create_message_params = struct
     messages : Beta_input_message_union.t list;
     billing_policy : Schemas_beta_messages.Beta_billing_policy.t option option;
     cache_control :
-      Schemas_beta_messages.Beta_count_message_tokens_params_cache_control.t
-      option
+      Schemas_beta_messages.Beta_create_message_params_cache_control.t option
       option;
     compaction : Schemas_beta_messages.Beta_compaction_config.t option option;
     container : Beta_create_message_params_container.t option option;
@@ -3264,8 +3325,7 @@ module Beta_create_message_params = struct
     metadata : Beta_metadata.t option;
     output_config : Beta_output_config.t option;
     output_format : Beta_json_output_format.t option option;
-    service_tier :
-      Schemas_fb39c401.Beta_create_message_params_service_tier.t option;
+    service_tier : Schemas_fb39c401.Create_message_params_service_tier.t option;
     speed : Schemas_b4ba460e.Beta_speed.t option option;
     stop_sequences : string list option;
     stream : bool option;
@@ -3346,8 +3406,7 @@ module Beta_create_message_params = struct
          ~enc:(fun (r : t) -> r.billing_policy)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_beta_messages.Beta_count_message_tokens_params_cache_control
-            .jsont)
+            Schemas_beta_messages.Beta_create_message_params_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "compaction"
@@ -3400,8 +3459,7 @@ module Beta_create_message_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.output_format)
     |> Jsont.Object.mem "service_tier"
-         (Jsont.option
-            Schemas_fb39c401.Beta_create_message_params_service_tier.jsont)
+         (Jsont.option Schemas_fb39c401.Create_message_params_service_tier.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.service_tier)
     |> Jsont.Object.mem "speed"
@@ -3444,27 +3502,29 @@ module Beta_create_message_params = struct
     {
       model;
       messages;
-      billing_policy;
-      cache_control;
-      compaction;
-      container;
-      context_management;
-      diagnostics;
-      fallback_credit_token;
-      fallbacks;
-      inference_geo;
+      billing_policy = Stdlib.Option.map Stdlib.Option.some billing_policy;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      compaction = Stdlib.Option.map Stdlib.Option.some compaction;
+      container = Stdlib.Option.map Stdlib.Option.some container;
+      context_management =
+        Stdlib.Option.map Stdlib.Option.some context_management;
+      diagnostics = Stdlib.Option.map Stdlib.Option.some diagnostics;
+      fallback_credit_token =
+        Stdlib.Option.map Stdlib.Option.some fallback_credit_token;
+      fallbacks = Stdlib.Option.map Stdlib.Option.some fallbacks;
+      inference_geo = Stdlib.Option.map Stdlib.Option.some inference_geo;
       max_tokens;
       mcp_servers;
       metadata;
       output_config;
-      output_format;
+      output_format = Stdlib.Option.map Stdlib.Option.some output_format;
       service_tier;
-      speed;
+      speed = Stdlib.Option.map Stdlib.Option.some speed;
       stop_sequences;
       stream;
       system;
       thinking;
-      thread;
+      thread = Stdlib.Option.map Stdlib.Option.some thread;
       tool_choice;
       tools;
     }
@@ -3513,7 +3573,7 @@ module Beta_delete_message_batch_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ~type_ () = { id; type_ }
+  let make ~id () = { id; type_ = "message_batch_deleted" }
 end
 
 module Beta_request_counts = struct
@@ -3541,7 +3601,8 @@ module Beta_request_counts = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.succeeded)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~canceled ~errored ~expired ~processing ~succeeded () =
+  let make ?(canceled = 0) ?(errored = 0) ?(expired = 0) ?(processing = 0)
+      ?(succeeded = 0) () =
     { canceled; errored; expired; processing; succeeded }
 end
 
@@ -3553,7 +3614,7 @@ module Beta_message_batch = struct
     ended_at : Ptime.t option;
     expires_at : Ptime.t option;
     id : string;
-    processing_status : Schemas_fb39c401.Beta_message_batch_processing_status.t;
+    processing_status : Schemas_fb39c401.Message_batch_processing_status.t;
     request_counts : Beta_request_counts.t;
     results_url : string option;
     type_ : string;
@@ -3608,7 +3669,7 @@ module Beta_message_batch = struct
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "processing_status"
-         Schemas_fb39c401.Beta_message_batch_processing_status.jsont
+         Schemas_fb39c401.Message_batch_processing_status.jsont
          ~enc:(fun (r : t) -> r.processing_status)
     |> Jsont.Object.mem "request_counts" Beta_request_counts.jsont
          ~enc:(fun (r : t) -> r.request_counts)
@@ -3619,7 +3680,7 @@ module Beta_message_batch = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?archived_at ?cancel_initiated_at ?created_at ?ended_at ?expires_at
-      ~id ~processing_status ~request_counts ?results_url ~type_ () =
+      ~id ~processing_status ~request_counts ?results_url () =
     {
       archived_at;
       cancel_initiated_at;
@@ -3630,7 +3691,7 @@ module Beta_message_batch = struct
       processing_status;
       request_counts;
       results_url;
-      type_;
+      type_ = "message_batch";
     }
 end
 
@@ -3652,11 +3713,12 @@ module Beta_invalid_request_error = struct
   let jsont =
     Jsont.Object.map ~kind:"Beta_invalid_request_error" (fun message ->
         { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Invalid request" Jsont.string)
+         ~dec_absent:"Invalid request" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Invalid request") () = { message }
 end
 
 module Beta_authentication_error = struct
@@ -3665,11 +3727,12 @@ module Beta_authentication_error = struct
   let jsont =
     Jsont.Object.map ~kind:"Beta_authentication_error" (fun message ->
         { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Authentication error" Jsont.string)
+         ~dec_absent:"Authentication error" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Authentication error") () = { message }
 end
 
 module Beta_billing_error = struct
@@ -3677,11 +3740,12 @@ module Beta_billing_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_billing_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Billing error" Jsont.string)
+         ~dec_absent:"Billing error" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Billing error") () = { message }
 end
 
 module Beta_permission_error = struct
@@ -3689,11 +3753,12 @@ module Beta_permission_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_permission_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Permission denied" Jsont.string)
+         ~dec_absent:"Permission denied" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Permission denied") () = { message }
 end
 
 module Beta_not_found_error = struct
@@ -3701,11 +3766,12 @@ module Beta_not_found_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_not_found_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Not found" Jsont.string)
+         ~dec_absent:"Not found" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Not found") () = { message }
 end
 
 module Beta_rate_limit_error = struct
@@ -3713,11 +3779,12 @@ module Beta_rate_limit_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_rate_limit_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Rate limited" Jsont.string)
+         ~dec_absent:"Rate limited" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Rate limited") () = { message }
 end
 
 module Beta_gateway_timeout_error = struct
@@ -3726,11 +3793,12 @@ module Beta_gateway_timeout_error = struct
   let jsont =
     Jsont.Object.map ~kind:"Beta_gateway_timeout_error" (fun message ->
         { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Request timeout" Jsont.string)
+         ~dec_absent:"Request timeout" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Request timeout") () = { message }
 end
 
 module Beta_api_error = struct
@@ -3738,11 +3806,12 @@ module Beta_api_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_api_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Internal server error" Jsont.string)
+         ~dec_absent:"Internal server error" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Internal server error") () = { message }
 end
 
 module Beta_overloaded_error = struct
@@ -3750,11 +3819,12 @@ module Beta_overloaded_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_overloaded_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Overloaded" Jsont.string)
+         ~dec_absent:"Overloaded" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Overloaded") () = { message }
 end
 
 module Beta_error_response_error = struct
@@ -3890,7 +3960,7 @@ module Beta_error_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~error ?request_id ~type_ () = { error; request_id; type_ }
+  let make ~error ?request_id () = { error; request_id; type_ = "error" }
 end
 
 module Beta_errored_result = struct

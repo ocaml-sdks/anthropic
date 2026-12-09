@@ -54,9 +54,12 @@ Example: [application/pdf]. *)
     size_bytes : int;  (** Size of the file in bytes.
 
 Example: [102400]. *)
-    type_ : string;  (** Object type.
+    type_ : string;
+        (** Object type.
 
-For files, this is always ["file"]. *)
+For files, this is always ["file"].
+
+Always ["file"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -70,7 +73,6 @@ For files, this is always ["file"]. *)
     id:string ->
     mime_type:string ->
     size_bytes:int ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

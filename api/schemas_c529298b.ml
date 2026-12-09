@@ -32,7 +32,7 @@ module Beta_monetary_amount = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.amount)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~currency ~amount () = { currency; amount }
+  let make ~amount () = { currency = "USD"; amount }
 end
 
 module Beta_managed_agents_budget = struct
@@ -221,7 +221,7 @@ module Beta_managed_agents_plain_text_document_source = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~media_type ~data () = { media_type; data }
+  let make ~data () = { media_type = "text/plain"; data }
 end
 
 module Beta_managed_agents_url_document_source = struct
@@ -336,7 +336,12 @@ module Beta_managed_agents_document_block = struct
          ~enc:(fun (r : t) -> r.context)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~source ?title ?context () = { source; title; context }
+  let make ~source ?title ?context () =
+    {
+      source;
+      title = Stdlib.Option.map Stdlib.Option.some title;
+      context = Stdlib.Option.map Stdlib.Option.some context;
+    }
 end
 
 module Beta_managed_agents_user_content_block = struct
@@ -539,7 +544,11 @@ module Beta_managed_agents_memory_store_resource_param = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~memory_store_id ?access ?instructions () =
-    { memory_store_id; access; instructions }
+    {
+      memory_store_id;
+      access = Stdlib.Option.map Stdlib.Option.some access;
+      instructions = Stdlib.Option.map Stdlib.Option.some instructions;
+    }
 end
 
 module Beta_managed_agents_system_message_event_params = struct

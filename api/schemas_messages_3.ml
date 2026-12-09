@@ -7,7 +7,7 @@ module Create_message_params = struct
     model : string;
     messages : Schemas_messages.Input_message_union.t list;
     cache_control :
-      Schemas_messages.Count_message_tokens_params_cache_control.t option option;
+      Schemas_messages.Create_message_params_cache_control.t option option;
     container :
       Schemas_messages_2.Create_message_params_container.t option option;
     diagnostics : Schemas_messages_2.Diagnostics_param.t option option;
@@ -15,16 +15,14 @@ module Create_message_params = struct
     max_tokens : int;
     metadata : Schemas_messages_2.Metadata.t option;
     output_config : Schemas_messages.Output_config.t option;
-    service_tier :
-      Schemas_fb39c401.Beta_create_message_params_service_tier.t option;
+    service_tier : Schemas_fb39c401.Create_message_params_service_tier.t option;
     speed : Schemas_messages.Speed.t option option;
     stop_sequences : string list option;
     stream : bool option;
     system : Schemas_messages_2.Create_message_params_system.t option;
     thinking : Schemas_messages_2.Thinking_config_param.t option;
     tool_choice : Schemas_messages_2.Tool_choice.t option;
-    tools :
-      Schemas_messages_2.Count_message_tokens_params_tools_item.t list option;
+    tools : Schemas_messages_2.Create_message_params_tools_item.t list option;
   }
 
   let jsont =
@@ -76,7 +74,7 @@ module Create_message_params = struct
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_messages.Count_message_tokens_params_cache_control.jsont)
+            Schemas_messages.Create_message_params_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "container"
@@ -102,8 +100,7 @@ module Create_message_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.output_config)
     |> Jsont.Object.mem "service_tier"
-         (Jsont.option
-            Schemas_fb39c401.Beta_create_message_params_service_tier.jsont)
+         (Jsont.option Schemas_fb39c401.Create_message_params_service_tier.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.service_tier)
     |> Jsont.Object.mem "speed"
@@ -132,7 +129,7 @@ module Create_message_params = struct
     |> Jsont.Object.mem "tools"
          (Jsont.option
             (Jsont.list
-               Schemas_messages_2.Count_message_tokens_params_tools_item.jsont))
+               Schemas_messages_2.Create_message_params_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -143,15 +140,15 @@ module Create_message_params = struct
     {
       model;
       messages;
-      cache_control;
-      container;
-      diagnostics;
-      inference_geo;
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      container = Stdlib.Option.map Stdlib.Option.some container;
+      diagnostics = Stdlib.Option.map Stdlib.Option.some diagnostics;
+      inference_geo = Stdlib.Option.map Stdlib.Option.some inference_geo;
       max_tokens;
       metadata;
       output_config;
       service_tier;
-      speed;
+      speed = Stdlib.Option.map Stdlib.Option.some speed;
       stop_sequences;
       stream;
       system;
@@ -204,7 +201,7 @@ module Delete_message_batch_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ~type_ () = { id; type_ }
+  let make ~id () = { id; type_ = "message_batch_deleted" }
 end
 
 module Response_char_location_citation = struct
@@ -666,8 +663,16 @@ module Response_tool_use_block = struct
     Jsont.Object.map ~kind:"Response_tool_use_block"
       (fun caller id input name toolset_name ->
         { caller; id; input; name; toolset_name })
-    |> Jsont.Object.mem "caller" Response_tool_use_block_caller.jsont
-         ~enc:(fun (r : t) -> r.caller)
+    |> (match
+          Openapi_runtime.default_value Response_tool_use_block_caller.jsont
+            "{\"type\":\"direct\"}"
+        with
+      | Stdlib.Option.Some d ->
+          Jsont.Object.mem "caller" Response_tool_use_block_caller.jsont
+            ~dec_absent:d ~enc:(fun (r : t) -> r.caller)
+      | Stdlib.Option.None ->
+          Jsont.Object.mem "caller" Response_tool_use_block_caller.jsont
+            ~enc:(fun (r : t) -> r.caller))
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "input" Jsont.json ~enc:(fun (r : t) -> r.input)
@@ -678,7 +683,10 @@ module Response_tool_use_block = struct
          ~enc:(fun (r : t) -> r.toolset_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~caller ~id ~input ~name ?toolset_name () =
+  let make
+      ?(caller =
+        Openapi_runtime.default_exn Response_tool_use_block_caller.jsont
+          "{\"type\":\"direct\"}") ~id ~input ~name ?toolset_name () =
     { caller; id; input; name; toolset_name }
 end
 
@@ -693,8 +701,16 @@ module Response_server_tool_use_block = struct
   let jsont =
     Jsont.Object.map ~kind:"Response_server_tool_use_block"
       (fun caller id input name -> { caller; id; input; name })
-    |> Jsont.Object.mem "caller" Response_tool_use_block_caller.jsont
-         ~enc:(fun (r : t) -> r.caller)
+    |> (match
+          Openapi_runtime.default_value Response_tool_use_block_caller.jsont
+            "{\"type\":\"direct\"}"
+        with
+      | Stdlib.Option.Some d ->
+          Jsont.Object.mem "caller" Response_tool_use_block_caller.jsont
+            ~dec_absent:d ~enc:(fun (r : t) -> r.caller)
+      | Stdlib.Option.None ->
+          Jsont.Object.mem "caller" Response_tool_use_block_caller.jsont
+            ~enc:(fun (r : t) -> r.caller))
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "input" Jsont.json ~enc:(fun (r : t) -> r.input)
@@ -703,7 +719,11 @@ module Response_server_tool_use_block = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~caller ~id ~input ~name () = { caller; id; input; name }
+  let make
+      ?(caller =
+        Openapi_runtime.default_exn Response_tool_use_block_caller.jsont
+          "{\"type\":\"direct\"}") ~id ~input ~name () =
+    { caller; id; input; name }
 end
 
 module Response_web_search_tool_result_error = struct
@@ -722,7 +742,8 @@ module Response_web_search_tool_result_error = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~error_code ~type_ () = { error_code; type_ }
+  let make ~error_code () =
+    { error_code; type_ = "web_search_tool_result_error" }
 end
 
 module Response_web_search_result_block = struct
@@ -751,8 +772,8 @@ module Response_web_search_result_block = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~encrypted_content ?page_age ~title ~type_ ~url () =
-    { encrypted_content; page_age; title; type_; url }
+  let make ~encrypted_content ?page_age ~title ~url () =
+    { encrypted_content; page_age; title; type_ = "web_search_result"; url }
 end
 
 module Response_web_search_tool_result_block_content = struct
@@ -801,8 +822,16 @@ module Response_web_search_tool_result_block = struct
   let jsont =
     Jsont.Object.map ~kind:"Response_web_search_tool_result_block"
       (fun caller content tool_use_id -> { caller; content; tool_use_id })
-    |> Jsont.Object.mem "caller" Response_tool_use_block_caller.jsont
-         ~enc:(fun (r : t) -> r.caller)
+    |> (match
+          Openapi_runtime.default_value Response_tool_use_block_caller.jsont
+            "{\"type\":\"direct\"}"
+        with
+      | Stdlib.Option.Some d ->
+          Jsont.Object.mem "caller" Response_tool_use_block_caller.jsont
+            ~dec_absent:d ~enc:(fun (r : t) -> r.caller)
+      | Stdlib.Option.None ->
+          Jsont.Object.mem "caller" Response_tool_use_block_caller.jsont
+            ~enc:(fun (r : t) -> r.caller))
     |> Jsont.Object.mem "content"
          Response_web_search_tool_result_block_content.jsont
          ~enc:(fun (r : t) -> r.content)
@@ -810,7 +839,11 @@ module Response_web_search_tool_result_block = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tool_use_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~caller ~content ~tool_use_id () = { caller; content; tool_use_id }
+  let make
+      ?(caller =
+        Openapi_runtime.default_exn Response_tool_use_block_caller.jsont
+          "{\"type\":\"direct\"}") ~content ~tool_use_id () =
+    { caller; content; tool_use_id }
 end
 
 module Response_web_fetch_tool_result_error = struct
@@ -837,7 +870,7 @@ module Response_citations_config = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~enabled () = { enabled }
+  let make ?(enabled = false) () = { enabled }
 end
 
 module Base64_pdf_source_2 = struct
@@ -852,7 +885,7 @@ module Base64_pdf_source_2 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~data ~type_ () = { data; type_ }
+  let make ~data () = { data; type_ = "base64" }
 end
 
 module Plain_text_source_2 = struct
@@ -867,7 +900,7 @@ module Plain_text_source_2 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~data ~type_ () = { data; type_ }
+  let make ~data () = { data; type_ = "text" }
 end
 
 module Response_document_block_source = struct
@@ -938,8 +971,8 @@ module Response_document_block = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?citations ~source ?title ~type_ () =
-    { citations; source; title; type_ }
+  let make ?citations ~source ?title () =
+    { citations; source; title; type_ = "document" }
 end
 
 module Response_web_fetch_result_block = struct
@@ -1026,8 +1059,16 @@ module Response_web_fetch_tool_result_block = struct
   let jsont =
     Jsont.Object.map ~kind:"Response_web_fetch_tool_result_block"
       (fun caller content tool_use_id -> { caller; content; tool_use_id })
-    |> Jsont.Object.mem "caller" Response_tool_use_block_caller.jsont
-         ~enc:(fun (r : t) -> r.caller)
+    |> (match
+          Openapi_runtime.default_value Response_tool_use_block_caller.jsont
+            "{\"type\":\"direct\"}"
+        with
+      | Stdlib.Option.Some d ->
+          Jsont.Object.mem "caller" Response_tool_use_block_caller.jsont
+            ~dec_absent:d ~enc:(fun (r : t) -> r.caller)
+      | Stdlib.Option.None ->
+          Jsont.Object.mem "caller" Response_tool_use_block_caller.jsont
+            ~enc:(fun (r : t) -> r.caller))
     |> Jsont.Object.mem "content"
          Response_web_fetch_tool_result_block_content.jsont ~enc:(fun (r : t) ->
            r.content)
@@ -1035,7 +1076,11 @@ module Response_web_fetch_tool_result_block = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tool_use_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~caller ~content ~tool_use_id () = { caller; content; tool_use_id }
+  let make
+      ?(caller =
+        Openapi_runtime.default_exn Response_tool_use_block_caller.jsont
+          "{\"type\":\"direct\"}") ~content ~tool_use_id () =
+    { caller; content; tool_use_id }
 end
 
 module Response_code_execution_tool_result_error = struct
@@ -1066,7 +1111,7 @@ module Response_code_execution_output_block = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~file_id ~type_ () = { file_id; type_ }
+  let make ~file_id () = { file_id; type_ = "code_execution_output" }
 end
 
 module Response_code_execution_result_block = struct
@@ -1248,7 +1293,7 @@ module Response_bash_code_execution_output_block = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~file_id ~type_ () = { file_id; type_ }
+  let make ~file_id () = { file_id; type_ = "bash_code_execution_output" }
 end
 
 module Response_bash_code_execution_result_block = struct
@@ -1385,7 +1430,7 @@ module Response_text_editor_code_execution_view_result_block = struct
     content : string;
     file_type :
       Schemas_6522d5bc
-      .Beta_response_text_editor_code_execution_view_result_block_file_type
+      .Request_text_editor_code_execution_view_result_block_file_type
       .t;
     num_lines : int option;
     start_line : int option;
@@ -1401,7 +1446,7 @@ module Response_text_editor_code_execution_view_result_block = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.mem "file_type"
          Schemas_6522d5bc
-         .Beta_response_text_editor_code_execution_view_result_block_file_type
+         .Request_text_editor_code_execution_view_result_block_file_type
          .jsont ~enc:(fun (r : t) -> r.file_type)
     |> Jsont.Object.mem "num_lines" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.num_lines)
@@ -1605,7 +1650,7 @@ module Response_tool_reference_block = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~tool_name ~type_ () = { tool_name; type_ }
+  let make ~tool_name () = { tool_name; type_ = "tool_reference" }
 end
 
 module Response_tool_search_tool_search_result_block = struct
@@ -1965,7 +2010,8 @@ module Cache_creation = struct
          ~enc:(fun (r : t) -> r.ephemeral_5m_input_tokens)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~ephemeral_1h_input_tokens ~ephemeral_5m_input_tokens () =
+  let make ?(ephemeral_1h_input_tokens = 0) ?(ephemeral_5m_input_tokens = 0) ()
+      =
     { ephemeral_1h_input_tokens; ephemeral_5m_input_tokens }
 end
 
@@ -1979,7 +2025,7 @@ module Output_tokens_details = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.thinking_tokens)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~thinking_tokens () = { thinking_tokens }
+  let make ?(thinking_tokens = 0) () = { thinking_tokens }
 end
 
 module Server_tool_usage = struct
@@ -1997,7 +2043,7 @@ module Server_tool_usage = struct
          ~enc:(fun (r : t) -> r.web_search_requests)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~web_fetch_requests ~web_search_requests () =
+  let make ?(web_fetch_requests = 0) ?(web_search_requests = 0) () =
     { web_fetch_requests; web_search_requests }
 end
 
@@ -2011,7 +2057,7 @@ module Usage = struct
     output_tokens : int;
     output_tokens_details : Output_tokens_details.t option;
     server_tool_use : Server_tool_usage.t option;
-    service_tier : Schemas_6522d5bc.Beta_usage_service_tier.t option;
+    service_tier : Schemas_6522d5bc.Usage_service_tier.t option;
     speed : Schemas_messages.Speed.t option;
   }
 
@@ -2062,7 +2108,7 @@ module Usage = struct
     |> Jsont.Object.mem "server_tool_use" (Jsont.option Server_tool_usage.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.server_tool_use)
     |> Jsont.Object.mem "service_tier"
-         (Jsont.option Schemas_6522d5bc.Beta_usage_service_tier.jsont)
+         (Jsont.option Schemas_6522d5bc.Usage_service_tier.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.service_tier)
     |> Jsont.Object.mem "speed" (Jsont.option Schemas_messages.Speed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.speed)
@@ -2379,12 +2425,12 @@ module Message = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.container)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ~type_ ~role ~content ~model ?stop_reason ?stop_sequence
-      ?stop_details ~usage ?diagnostics ?container () =
+  let make ~id ~content ~model ?stop_reason ?stop_sequence ?stop_details ~usage
+      ?diagnostics ?container () =
     {
       id;
-      type_;
-      role;
+      type_ = "message";
+      role = "assistant";
       content;
       model;
       stop_reason;
@@ -2421,7 +2467,8 @@ module Request_counts = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.succeeded)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~canceled ~errored ~expired ~processing ~succeeded () =
+  let make ?(canceled = 0) ?(errored = 0) ?(expired = 0) ?(processing = 0)
+      ?(succeeded = 0) () =
     { canceled; errored; expired; processing; succeeded }
 end
 
@@ -2433,7 +2480,7 @@ module Message_batch = struct
     ended_at : Ptime.t option;
     expires_at : Ptime.t option;
     id : string;
-    processing_status : Schemas_fb39c401.Beta_message_batch_processing_status.t;
+    processing_status : Schemas_fb39c401.Message_batch_processing_status.t;
     request_counts : Request_counts.t;
     results_url : string option;
     type_ : string;
@@ -2488,7 +2535,7 @@ module Message_batch = struct
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "processing_status"
-         Schemas_fb39c401.Beta_message_batch_processing_status.jsont
+         Schemas_fb39c401.Message_batch_processing_status.jsont
          ~enc:(fun (r : t) -> r.processing_status)
     |> Jsont.Object.mem "request_counts" Request_counts.jsont
          ~enc:(fun (r : t) -> r.request_counts)
@@ -2499,7 +2546,7 @@ module Message_batch = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?archived_at ?cancel_initiated_at ?created_at ?ended_at ?expires_at
-      ~id ~processing_status ~request_counts ?results_url ~type_ () =
+      ~id ~processing_status ~request_counts ?results_url () =
     {
       archived_at;
       cancel_initiated_at;
@@ -2510,7 +2557,7 @@ module Message_batch = struct
       processing_status;
       request_counts;
       results_url;
-      type_;
+      type_ = "message_batch";
     }
 end
 
@@ -2530,11 +2577,12 @@ module Invalid_request_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Invalid_request_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Invalid request" Jsont.string)
+         ~dec_absent:"Invalid request" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Invalid request") () = { message }
 end
 
 module Authentication_error = struct
@@ -2542,11 +2590,12 @@ module Authentication_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Authentication_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Authentication error" Jsont.string)
+         ~dec_absent:"Authentication error" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Authentication error") () = { message }
 end
 
 module Billing_error = struct
@@ -2554,11 +2603,12 @@ module Billing_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Billing_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Billing error" Jsont.string)
+         ~dec_absent:"Billing error" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Billing error") () = { message }
 end
 
 module Permission_error = struct
@@ -2566,11 +2616,12 @@ module Permission_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Permission_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Permission denied" Jsont.string)
+         ~dec_absent:"Permission denied" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Permission denied") () = { message }
 end
 
 module Not_found_error = struct
@@ -2578,11 +2629,12 @@ module Not_found_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Not_found_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Not found" Jsont.string)
+         ~dec_absent:"Not found" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Not found") () = { message }
 end
 
 module Rate_limit_error = struct
@@ -2590,11 +2642,12 @@ module Rate_limit_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Rate_limit_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Rate limited" Jsont.string)
+         ~dec_absent:"Rate limited" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Rate limited") () = { message }
 end
 
 module Gateway_timeout_error = struct
@@ -2602,11 +2655,12 @@ module Gateway_timeout_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Gateway_timeout_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Request timeout" Jsont.string)
+         ~dec_absent:"Request timeout" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Request timeout") () = { message }
 end
 
 module Api_error = struct
@@ -2614,11 +2668,12 @@ module Api_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Api_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Internal server error" Jsont.string)
+         ~dec_absent:"Internal server error" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Internal server error") () = { message }
 end
 
 module Overloaded_error = struct
@@ -2626,11 +2681,12 @@ module Overloaded_error = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Overloaded_error" (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "message"
+         (Openapi_runtime.lenient "Overloaded" Jsont.string)
+         ~dec_absent:"Overloaded" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~message () = { message }
+  let make ?(message = "Overloaded") () = { message }
 end
 
 module Error_response_error = struct
@@ -2766,7 +2822,7 @@ module Error_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~error ?request_id ~type_ () = { error; request_id; type_ }
+  let make ~error ?request_id () = { error; request_id; type_ = "error" }
 end
 
 module Errored_result = struct

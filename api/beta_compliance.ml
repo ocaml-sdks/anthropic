@@ -21,13 +21,6 @@ module Beta_bash_code_execution_tool_result_error_code =
   Schemas_dc2badf7.Beta_bash_code_execution_tool_result_error_code
 
 module Beta_bash_tool_20241022 = Schemas_dc2badf7.Beta_bash_tool_20241022
-
-module Beta_bash_tool_20241022_cache_control =
-  Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control
-
-module Beta_bash_tool_20241022_cache_control_ttl =
-  Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl
-
 module Beta_bash_tool_20250124 = Schemas_dc2badf7.Beta_bash_tool_20250124
 
 module Beta_browser_close_tab_config =
@@ -291,7 +284,6 @@ module Beta_computer_wait_config = Schemas_dc2badf7_2.Beta_computer_wait_config
 module Beta_computer_zoom_config = Schemas_dc2badf7_2.Beta_computer_zoom_config
 module Beta_container = Schemas_dc2badf7_3.Beta_container
 module Beta_container_skill = Schemas_dc2badf7_3.Beta_container_skill
-module Beta_container_skill_type = Schemas_dc2badf7_3.Beta_container_skill_type
 module Beta_content_block = Schemas_dc2badf7_2.Beta_content_block
 module Beta_diagnostics = Schemas_dc2badf7_3.Beta_diagnostics
 
@@ -338,6 +330,12 @@ module Beta_plain_text_source = Schemas_dc2badf7.Beta_plain_text_source
 
 module Beta_request_citations_config =
   Schemas_dc2badf7_2.Beta_request_citations_config
+
+module Beta_request_server_tool_use_block_name =
+  Schemas_dc2badf7.Beta_request_server_tool_use_block_name
+
+module Beta_request_tool_use_block_caller =
+  Schemas_dc2badf7.Beta_request_tool_use_block_caller
 
 module Beta_respond_to_review_case_request_body =
   Schemas_beta_compliance.Beta_respond_to_review_case_request_body
@@ -458,9 +456,6 @@ module Beta_response_search_result_location_citation =
 module Beta_response_server_tool_use_block =
   Schemas_dc2badf7.Beta_response_server_tool_use_block
 
-module Beta_response_server_tool_use_block_name =
-  Schemas_dc2badf7.Beta_response_server_tool_use_block_name
-
 module Beta_response_text_block = Schemas_dc2badf7.Beta_response_text_block
 module Beta_response_text_block_2 = Schemas_dc2badf7.Beta_response_text_block_2
 
@@ -486,10 +481,6 @@ module Beta_response_text_editor_code_execution_tool_result_error =
 
 module Beta_response_text_editor_code_execution_view_result_block =
   Schemas_dc2badf7.Beta_response_text_editor_code_execution_view_result_block
-
-module Beta_response_text_editor_code_execution_view_result_block_file_type =
-  Schemas_6522d5bc
-  .Beta_response_text_editor_code_execution_view_result_block_file_type
 
 module Beta_response_thinking_block =
   Schemas_dc2badf7.Beta_response_thinking_block
@@ -543,9 +534,6 @@ module Beta_response_tool_union = Schemas_dc2badf7_2.Beta_response_tool_union
 module Beta_response_tool_use_block =
   Schemas_dc2badf7.Beta_response_tool_use_block
 
-module Beta_response_tool_use_block_caller =
-  Schemas_dc2badf7.Beta_response_tool_use_block_caller
-
 module Beta_response_web_fetch_result_block =
   Schemas_dc2badf7.Beta_response_web_fetch_result_block
 
@@ -579,6 +567,7 @@ module Beta_server_tool_caller_20260120 =
   Schemas_dc2badf7.Beta_server_tool_caller_20260120
 
 module Beta_server_tool_usage = Schemas_dc2badf7_2.Beta_server_tool_usage
+module Beta_skill_params_type = Schemas_dc2badf7_3.Beta_skill_params_type
 module Beta_speed = Schemas_b4ba460e.Beta_speed
 module Beta_stop_details = Schemas_dc2badf7_2.Beta_stop_details
 module Beta_stop_reason = Schemas_dc2badf7_2.Beta_stop_reason
@@ -602,23 +591,18 @@ module Beta_thinking_mismatch_allowed_input_transformation =
 module Beta_thinking_mismatch_allowed_input_transformation_reason =
   Schemas_dc2badf7_2.Beta_thinking_mismatch_allowed_input_transformation_reason
 
+module Beta_tool_cache_control = Schemas_dc2badf7.Beta_tool_cache_control
+
 module Beta_tool_search_tool_bm25_20251119 =
   Schemas_dc2badf7_2.Beta_tool_search_tool_bm25_20251119
 
-module Beta_tool_search_tool_bm25_20251119_type =
-  Schemas_6522d5bc.Beta_tool_search_tool_bm25_20251119_type
-
 module Beta_tool_search_tool_regex_20251119 =
   Schemas_dc2badf7_2.Beta_tool_search_tool_regex_20251119
-
-module Beta_tool_search_tool_regex_20251119_type =
-  Schemas_6522d5bc.Beta_tool_search_tool_regex_20251119_type
 
 module Beta_tool_search_tool_result_error_code =
   Schemas_dc2badf7.Beta_tool_search_tool_result_error_code
 
 module Beta_usage = Schemas_dc2badf7_2.Beta_usage
-module Beta_usage_service_tier = Schemas_6522d5bc.Beta_usage_service_tier
 module Beta_user_location = Schemas_dc2badf7_2.Beta_user_location
 
 module Beta_web_fetch_tool_20250910 =
@@ -666,11 +650,26 @@ module Beta_web_search_tool_20260209 =
 module Beta_web_search_tool_20260318 =
   Schemas_dc2badf7_2.Beta_web_search_tool_20260318
 
-module Beta_web_search_tool_20260318_response_inclusion =
-  Schemas_6522d5bc.Beta_web_search_tool_20260318_response_inclusion
-
 module Beta_web_search_tool_result_error_code =
   Schemas_dc2badf7.Beta_web_search_tool_result_error_code
+
+module Request_text_block_cache_control_ttl =
+  Schemas_6522d5bc.Request_text_block_cache_control_ttl
+
+module Request_text_editor_code_execution_view_result_block_file_type =
+  Schemas_6522d5bc
+  .Request_text_editor_code_execution_view_result_block_file_type
+
+module Tool_search_tool_bm25_20251119_type =
+  Schemas_6522d5bc.Tool_search_tool_bm25_20251119_type
+
+module Tool_search_tool_regex_20251119_type =
+  Schemas_6522d5bc.Tool_search_tool_regex_20251119_type
+
+module Usage_service_tier = Schemas_6522d5bc.Usage_service_tier
+
+module Web_fetch_tool_20260318_response_inclusion =
+  Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion
 
 let list_review_cases ?status ?created_at_gte ?created_at_gt ?created_at_lte
     ?created_at_lt ?updated_at_gte ?updated_at_gt ?updated_at_lte ?updated_at_lt

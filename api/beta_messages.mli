@@ -4,6 +4,9 @@
 
 (** {1 Types} *)
 
+module Base64_image_source_media_type =
+  Schemas_fb39c401.Base64_image_source_media_type
+
 module Beta_advisor_message_iteration_usage =
   Schemas_dc2badf7_2.Beta_advisor_message_iteration_usage
 
@@ -27,10 +30,6 @@ module Beta_authentication_error =
   Schemas_beta_messages_2.Beta_authentication_error
 
 module Beta_base64_image_source = Schemas_beta_messages.Beta_base64_image_source
-
-module Beta_base64_image_source_media_type =
-  Schemas_fb39c401.Beta_base64_image_source_media_type
-
 module Beta_base64_pdf_source = Schemas_dc2badf7.Beta_base64_pdf_source
 module Beta_base64_pdf_source_2 = Schemas_beta_messages.Beta_base64_pdf_source_2
 
@@ -38,13 +37,6 @@ module Beta_bash_code_execution_tool_result_error_code =
   Schemas_dc2badf7.Beta_bash_code_execution_tool_result_error_code
 
 module Beta_bash_tool_20241022 = Schemas_dc2badf7.Beta_bash_tool_20241022
-
-module Beta_bash_tool_20241022_cache_control =
-  Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control
-
-module Beta_bash_tool_20241022_cache_control_ttl =
-  Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl
-
 module Beta_bash_tool_20250124 = Schemas_dc2badf7.Beta_bash_tool_20250124
 module Beta_bill_to = Schemas_beta_messages.Beta_bill_to
 module Beta_billing_error = Schemas_beta_messages_2.Beta_billing_error
@@ -278,7 +270,6 @@ module Beta_computer_zoom_config = Schemas_dc2badf7_2.Beta_computer_zoom_config
 module Beta_container = Schemas_dc2badf7_3.Beta_container
 module Beta_container_params = Schemas_beta_messages_2.Beta_container_params
 module Beta_container_skill = Schemas_dc2badf7_3.Beta_container_skill
-module Beta_container_skill_type = Schemas_dc2badf7_3.Beta_container_skill_type
 module Beta_content_block = Schemas_dc2badf7_2.Beta_content_block
 
 module Beta_content_block_delta_event =
@@ -318,9 +309,6 @@ module Beta_context_management_response =
 module Beta_count_message_tokens_params =
   Schemas_beta_messages_2.Beta_count_message_tokens_params
 
-module Beta_count_message_tokens_params_cache_control =
-  Schemas_beta_messages.Beta_count_message_tokens_params_cache_control
-
 module Beta_count_message_tokens_params_system =
   Schemas_beta_messages_2.Beta_count_message_tokens_params_system
 
@@ -336,6 +324,9 @@ module Beta_create_message_batch_params =
 module Beta_create_message_params =
   Schemas_beta_messages_2.Beta_create_message_params
 
+module Beta_create_message_params_cache_control =
+  Schemas_beta_messages.Beta_create_message_params_cache_control
+
 module Beta_create_message_params_container =
   Schemas_beta_messages_2.Beta_create_message_params_container
 
@@ -344,9 +335,6 @@ module Beta_create_message_params_fallback_credit_token =
 
 module Beta_create_message_params_fallbacks =
   Schemas_beta_messages_2.Beta_create_message_params_fallbacks
-
-module Beta_create_message_params_service_tier =
-  Schemas_fb39c401.Beta_create_message_params_service_tier
 
 module Beta_create_message_params_system =
   Schemas_beta_messages_2.Beta_create_message_params_system
@@ -451,9 +439,6 @@ module Beta_message_batch_individual_response =
 
 module Beta_message_batch_individual_response_result =
   Schemas_beta_messages_2.Beta_message_batch_individual_response_result
-
-module Beta_message_batch_processing_status =
-  Schemas_fb39c401.Beta_message_batch_processing_status
 
 module Beta_message_delta = Schemas_beta_messages_2.Beta_message_delta
 
@@ -589,9 +574,6 @@ module Beta_request_image_block_source =
 module Beta_request_image_transformations =
   Schemas_beta_messages.Beta_request_image_transformations
 
-module Beta_request_image_transformations_oversized_image =
-  Schemas_fb39c401.Beta_request_image_transformations_oversized_image
-
 module Beta_request_mcp_server_tool_configuration =
   Schemas_beta_messages.Beta_request_mcp_server_tool_configuration
 
@@ -627,6 +609,9 @@ module Beta_request_search_result_location_citation =
 
 module Beta_request_server_tool_use_block =
   Schemas_beta_messages.Beta_request_server_tool_use_block
+
+module Beta_request_server_tool_use_block_name =
+  Schemas_dc2badf7.Beta_request_server_tool_use_block_name
 
 module Beta_request_text_block = Schemas_beta_messages.Beta_request_text_block
 
@@ -713,6 +698,9 @@ module Beta_request_tool_search_tool_search_result_block =
 
 module Beta_request_tool_use_block =
   Schemas_beta_messages.Beta_request_tool_use_block
+
+module Beta_request_tool_use_block_caller =
+  Schemas_dc2badf7.Beta_request_tool_use_block_caller
 
 module Beta_request_web_fetch_result_block =
   Schemas_beta_messages.Beta_request_web_fetch_result_block
@@ -857,9 +845,6 @@ module Beta_response_search_result_location_citation =
 module Beta_response_server_tool_use_block =
   Schemas_dc2badf7.Beta_response_server_tool_use_block
 
-module Beta_response_server_tool_use_block_name =
-  Schemas_dc2badf7.Beta_response_server_tool_use_block_name
-
 module Beta_response_text_block = Schemas_dc2badf7.Beta_response_text_block
 module Beta_response_text_block_2 = Schemas_dc2badf7.Beta_response_text_block_2
 
@@ -885,10 +870,6 @@ module Beta_response_text_editor_code_execution_tool_result_error =
 
 module Beta_response_text_editor_code_execution_view_result_block =
   Schemas_dc2badf7.Beta_response_text_editor_code_execution_view_result_block
-
-module Beta_response_text_editor_code_execution_view_result_block_file_type =
-  Schemas_6522d5bc
-  .Beta_response_text_editor_code_execution_view_result_block_file_type
 
 module Beta_response_thinking_block =
   Schemas_dc2badf7.Beta_response_thinking_block
@@ -942,9 +923,6 @@ module Beta_response_tool_union = Schemas_dc2badf7_2.Beta_response_tool_union
 module Beta_response_tool_use_block =
   Schemas_dc2badf7.Beta_response_tool_use_block
 
-module Beta_response_tool_use_block_caller =
-  Schemas_dc2badf7.Beta_response_tool_use_block_caller
-
 module Beta_response_web_fetch_result_block =
   Schemas_dc2badf7.Beta_response_web_fetch_result_block
 
@@ -983,6 +961,7 @@ module Beta_signature_content_block_delta =
   Schemas_beta_messages_2.Beta_signature_content_block_delta
 
 module Beta_skill_params = Schemas_beta_messages_2.Beta_skill_params
+module Beta_skill_params_type = Schemas_dc2badf7_3.Beta_skill_params_type
 module Beta_speed = Schemas_b4ba460e.Beta_speed
 module Beta_stop_details = Schemas_dc2badf7_2.Beta_stop_details
 module Beta_stop_reason = Schemas_dc2badf7_2.Beta_stop_reason
@@ -1054,6 +1033,7 @@ module Beta_thread_continue_params =
 
 module Beta_token_task_budget = Schemas_beta_messages_2.Beta_token_task_budget
 module Beta_tool = Schemas_beta_messages_2.Beta_tool
+module Beta_tool_cache_control = Schemas_dc2badf7.Beta_tool_cache_control
 
 module Beta_tool_change_mcp_tool_reference =
   Schemas_beta_messages_2.Beta_tool_change_mcp_tool_reference
@@ -1075,14 +1055,8 @@ module Beta_tool_choice_tool = Schemas_beta_messages_2.Beta_tool_choice_tool
 module Beta_tool_search_tool_bm25_20251119 =
   Schemas_dc2badf7_2.Beta_tool_search_tool_bm25_20251119
 
-module Beta_tool_search_tool_bm25_20251119_type =
-  Schemas_6522d5bc.Beta_tool_search_tool_bm25_20251119_type
-
 module Beta_tool_search_tool_regex_20251119 =
   Schemas_dc2badf7_2.Beta_tool_search_tool_regex_20251119
-
-module Beta_tool_search_tool_regex_20251119_type =
-  Schemas_6522d5bc.Beta_tool_search_tool_regex_20251119_type
 
 module Beta_tool_search_tool_result_error_code =
   Schemas_dc2badf7.Beta_tool_search_tool_result_error_code
@@ -1091,7 +1065,6 @@ module Beta_tool_union = Schemas_beta_messages_2.Beta_tool_union
 module Beta_url_image_source = Schemas_beta_messages.Beta_url_image_source
 module Beta_urlpdf_source = Schemas_beta_messages.Beta_urlpdf_source
 module Beta_usage = Schemas_dc2badf7_2.Beta_usage
-module Beta_usage_service_tier = Schemas_6522d5bc.Beta_usage_service_tier
 module Beta_user_input_message = Schemas_beta_messages_2.Beta_user_input_message
 module Beta_user_location = Schemas_dc2badf7_2.Beta_user_location
 
@@ -1140,11 +1113,35 @@ module Beta_web_search_tool_20260209 =
 module Beta_web_search_tool_20260318 =
   Schemas_dc2badf7_2.Beta_web_search_tool_20260318
 
-module Beta_web_search_tool_20260318_response_inclusion =
-  Schemas_6522d5bc.Beta_web_search_tool_20260318_response_inclusion
-
 module Beta_web_search_tool_result_error_code =
   Schemas_dc2badf7.Beta_web_search_tool_result_error_code
+
+module Create_message_params_service_tier =
+  Schemas_fb39c401.Create_message_params_service_tier
+
+module Message_batch_processing_status =
+  Schemas_fb39c401.Message_batch_processing_status
+
+module Request_image_transformations_oversized_image =
+  Schemas_fb39c401.Request_image_transformations_oversized_image
+
+module Request_text_block_cache_control_ttl =
+  Schemas_6522d5bc.Request_text_block_cache_control_ttl
+
+module Request_text_editor_code_execution_view_result_block_file_type =
+  Schemas_6522d5bc
+  .Request_text_editor_code_execution_view_result_block_file_type
+
+module Tool_search_tool_bm25_20251119_type =
+  Schemas_6522d5bc.Tool_search_tool_bm25_20251119_type
+
+module Tool_search_tool_regex_20251119_type =
+  Schemas_6522d5bc.Tool_search_tool_regex_20251119_type
+
+module Usage_service_tier = Schemas_6522d5bc.Usage_service_tier
+
+module Web_fetch_tool_20260318_response_inclusion =
+  Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion
 
 (** {1 Operations}
 

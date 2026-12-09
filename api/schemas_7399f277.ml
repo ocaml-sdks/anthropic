@@ -394,7 +394,12 @@ module Beta_managed_agents_model_config_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~id ?speed ?effort ?inference_geo () =
-    { id; speed; effort; inference_geo }
+    {
+      id;
+      speed = Stdlib.Option.map Stdlib.Option.some speed;
+      effort = Stdlib.Option.map Stdlib.Option.some effort;
+      inference_geo = Stdlib.Option.map Stdlib.Option.some inference_geo;
+    }
 end
 
 module Beta_managed_agents_model_params = struct
@@ -643,7 +648,8 @@ module Beta_managed_agents_anthropic_skill_params = struct
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~skill_id ?version () = { skill_id; version }
+  let make ~skill_id ?version () =
+    { skill_id; version = Stdlib.Option.map Stdlib.Option.some version }
 end
 
 module Beta_managed_agents_custom_skill_params = struct
@@ -659,7 +665,8 @@ module Beta_managed_agents_custom_skill_params = struct
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~skill_id ?version () = { skill_id; version }
+  let make ~skill_id ?version () =
+    { skill_id; version = Stdlib.Option.map Stdlib.Option.some version }
 end
 
 module Beta_managed_agents_skill_params = struct

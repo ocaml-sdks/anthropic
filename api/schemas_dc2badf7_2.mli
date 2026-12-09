@@ -10,17 +10,17 @@ module Beta_browser_read_network_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -32,17 +32,17 @@ module Beta_browser_read_page_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -54,17 +54,17 @@ module Beta_browser_right_click_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -76,17 +76,17 @@ module Beta_browser_screenshot_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -98,17 +98,17 @@ module Beta_browser_scroll_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -120,17 +120,17 @@ module Beta_browser_scroll_to_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -142,17 +142,17 @@ module Beta_browser_switch_tab_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -164,17 +164,17 @@ module Beta_browser_triple_click_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -186,17 +186,17 @@ module Beta_browser_type_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -208,17 +208,17 @@ module Beta_browser_wait_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -230,17 +230,17 @@ module Beta_browser_zoom_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -252,179 +252,176 @@ module Beta_browser_toolset_configs : sig
     close_tab : Schemas_dc2badf7.Beta_browser_close_tab_config.t option option;
         (** [close_tab]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with close_tab = Some None }]. *)
     double_click :
       Schemas_dc2badf7.Beta_browser_double_click_config.t option option;
         (** [double_click]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with double_click = Some None }]. *)
     file_upload :
       Schemas_dc2badf7.Beta_browser_file_upload_config.t option option;
         (** [file_upload]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with file_upload = Some None }]. *)
     find : Schemas_dc2badf7.Beta_browser_find_config.t option option;
         (** [find]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with find = Some None }]. *)
     form_input :
       Schemas_dc2badf7.Beta_browser_form_input_config.t option option;
         (** [form_input]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with form_input = Some None }]. *)
     get_page_text :
       Schemas_dc2badf7.Beta_browser_get_page_text_config.t option option;
         (** [get_page_text]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with get_page_text = Some None }]. *)
     hold_key : Schemas_dc2badf7.Beta_browser_hold_key_config.t option option;
         (** [hold_key]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with hold_key = Some None }]. *)
     hover : Schemas_dc2badf7.Beta_browser_hover_config.t option option;
         (** [hover]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with hover = Some None }]. *)
     javascript_exec :
       Schemas_dc2badf7.Beta_browser_javascript_exec_config.t option option;
         (** [javascript_exec]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with javascript_exec = Some None }]. *)
     key : Schemas_dc2badf7.Beta_browser_key_config.t option option;
         (** [key]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with key = Some None }]. *)
     left_click :
       Schemas_dc2badf7.Beta_browser_left_click_config.t option option;
         (** [left_click]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with left_click = Some None }]. *)
     left_click_drag :
       Schemas_dc2badf7.Beta_browser_left_click_drag_config.t option option;
         (** [left_click_drag]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with left_click_drag = Some None }]. *)
     left_mouse_down :
       Schemas_dc2badf7.Beta_browser_left_mouse_down_config.t option option;
         (** [left_mouse_down]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with left_mouse_down = Some None }]. *)
     left_mouse_up :
       Schemas_dc2badf7.Beta_browser_left_mouse_up_config.t option option;
         (** [left_mouse_up]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with left_mouse_up = Some None }]. *)
     list_tabs : Schemas_dc2badf7.Beta_browser_list_tabs_config.t option option;
         (** [list_tabs]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with list_tabs = Some None }]. *)
     middle_click :
       Schemas_dc2badf7.Beta_browser_middle_click_config.t option option;
         (** [middle_click]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with middle_click = Some None }]. *)
     mouse_move :
       Schemas_dc2badf7.Beta_browser_mouse_move_config.t option option;
         (** [mouse_move]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with mouse_move = Some None }]. *)
     navigate : Schemas_dc2badf7.Beta_browser_navigate_config.t option option;
         (** [navigate]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with navigate = Some None }]. *)
     new_tab : Schemas_dc2badf7.Beta_browser_new_tab_config.t option option;
         (** [new_tab]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with new_tab = Some None }]. *)
     read_console :
       Schemas_dc2badf7.Beta_browser_read_console_config.t option option;
         (** [read_console]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with read_console = Some None }]. *)
     read_network : Beta_browser_read_network_config.t option option;
         (** [read_network]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with read_network = Some None }]. *)
     read_page : Beta_browser_read_page_config.t option option;
         (** [read_page]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with read_page = Some None }]. *)
     right_click : Beta_browser_right_click_config.t option option;
         (** [right_click]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with right_click = Some None }]. *)
     screenshot : Beta_browser_screenshot_config.t option option;
         (** [screenshot]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with screenshot = Some None }]. *)
     scroll : Beta_browser_scroll_config.t option option;
         (** [scroll]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with scroll = Some None }]. *)
     scroll_to : Beta_browser_scroll_to_config.t option option;
         (** [scroll_to]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with scroll_to = Some None }]. *)
     switch_tab : Beta_browser_switch_tab_config.t option option;
         (** [switch_tab]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with switch_tab = Some None }]. *)
     triple_click : Beta_browser_triple_click_config.t option option;
         (** [triple_click]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with triple_click = Some None }]. *)
     type_ : Beta_browser_type_config.t option option;
         (** [type]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with type_ = Some None }]. *)
     wait : Beta_browser_wait_config.t option option;
         (** [wait]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with wait = Some None }]. *)
     zoom : Beta_browser_zoom_config.t option option;
         (** [zoom]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with zoom = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?close_tab:Schemas_dc2badf7.Beta_browser_close_tab_config.t option ->
-    ?double_click:Schemas_dc2badf7.Beta_browser_double_click_config.t option ->
-    ?file_upload:Schemas_dc2badf7.Beta_browser_file_upload_config.t option ->
-    ?find:Schemas_dc2badf7.Beta_browser_find_config.t option ->
-    ?form_input:Schemas_dc2badf7.Beta_browser_form_input_config.t option ->
-    ?get_page_text:Schemas_dc2badf7.Beta_browser_get_page_text_config.t option ->
-    ?hold_key:Schemas_dc2badf7.Beta_browser_hold_key_config.t option ->
-    ?hover:Schemas_dc2badf7.Beta_browser_hover_config.t option ->
-    ?javascript_exec:
-      Schemas_dc2badf7.Beta_browser_javascript_exec_config.t option ->
-    ?key:Schemas_dc2badf7.Beta_browser_key_config.t option ->
-    ?left_click:Schemas_dc2badf7.Beta_browser_left_click_config.t option ->
-    ?left_click_drag:
-      Schemas_dc2badf7.Beta_browser_left_click_drag_config.t option ->
-    ?left_mouse_down:
-      Schemas_dc2badf7.Beta_browser_left_mouse_down_config.t option ->
-    ?left_mouse_up:Schemas_dc2badf7.Beta_browser_left_mouse_up_config.t option ->
-    ?list_tabs:Schemas_dc2badf7.Beta_browser_list_tabs_config.t option ->
-    ?middle_click:Schemas_dc2badf7.Beta_browser_middle_click_config.t option ->
-    ?mouse_move:Schemas_dc2badf7.Beta_browser_mouse_move_config.t option ->
-    ?navigate:Schemas_dc2badf7.Beta_browser_navigate_config.t option ->
-    ?new_tab:Schemas_dc2badf7.Beta_browser_new_tab_config.t option ->
-    ?read_console:Schemas_dc2badf7.Beta_browser_read_console_config.t option ->
-    ?read_network:Beta_browser_read_network_config.t option ->
-    ?read_page:Beta_browser_read_page_config.t option ->
-    ?right_click:Beta_browser_right_click_config.t option ->
-    ?screenshot:Beta_browser_screenshot_config.t option ->
-    ?scroll:Beta_browser_scroll_config.t option ->
-    ?scroll_to:Beta_browser_scroll_to_config.t option ->
-    ?switch_tab:Beta_browser_switch_tab_config.t option ->
-    ?triple_click:Beta_browser_triple_click_config.t option ->
-    ?type_:Beta_browser_type_config.t option ->
-    ?wait:Beta_browser_wait_config.t option ->
-    ?zoom:Beta_browser_zoom_config.t option ->
+    ?close_tab:Schemas_dc2badf7.Beta_browser_close_tab_config.t ->
+    ?double_click:Schemas_dc2badf7.Beta_browser_double_click_config.t ->
+    ?file_upload:Schemas_dc2badf7.Beta_browser_file_upload_config.t ->
+    ?find:Schemas_dc2badf7.Beta_browser_find_config.t ->
+    ?form_input:Schemas_dc2badf7.Beta_browser_form_input_config.t ->
+    ?get_page_text:Schemas_dc2badf7.Beta_browser_get_page_text_config.t ->
+    ?hold_key:Schemas_dc2badf7.Beta_browser_hold_key_config.t ->
+    ?hover:Schemas_dc2badf7.Beta_browser_hover_config.t ->
+    ?javascript_exec:Schemas_dc2badf7.Beta_browser_javascript_exec_config.t ->
+    ?key:Schemas_dc2badf7.Beta_browser_key_config.t ->
+    ?left_click:Schemas_dc2badf7.Beta_browser_left_click_config.t ->
+    ?left_click_drag:Schemas_dc2badf7.Beta_browser_left_click_drag_config.t ->
+    ?left_mouse_down:Schemas_dc2badf7.Beta_browser_left_mouse_down_config.t ->
+    ?left_mouse_up:Schemas_dc2badf7.Beta_browser_left_mouse_up_config.t ->
+    ?list_tabs:Schemas_dc2badf7.Beta_browser_list_tabs_config.t ->
+    ?middle_click:Schemas_dc2badf7.Beta_browser_middle_click_config.t ->
+    ?mouse_move:Schemas_dc2badf7.Beta_browser_mouse_move_config.t ->
+    ?navigate:Schemas_dc2badf7.Beta_browser_navigate_config.t ->
+    ?new_tab:Schemas_dc2badf7.Beta_browser_new_tab_config.t ->
+    ?read_console:Schemas_dc2badf7.Beta_browser_read_console_config.t ->
+    ?read_network:Beta_browser_read_network_config.t ->
+    ?read_page:Beta_browser_read_page_config.t ->
+    ?right_click:Beta_browser_right_click_config.t ->
+    ?screenshot:Beta_browser_screenshot_config.t ->
+    ?scroll:Beta_browser_scroll_config.t ->
+    ?scroll_to:Beta_browser_scroll_to_config.t ->
+    ?switch_tab:Beta_browser_switch_tab_config.t ->
+    ?triple_click:Beta_browser_triple_click_config.t ->
+    ?type_:Beta_browser_type_config.t ->
+    ?wait:Beta_browser_wait_config.t ->
+    ?zoom:Beta_browser_zoom_config.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -435,26 +432,23 @@ end
 @canonical Anthropic_api.Beta_browser_toolset_20260801 *)
 module Beta_browser_toolset_20260801 : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     configs : Beta_browser_toolset_configs.t option option;
         (** Sparse per-member overrides, keyed by member name. Absent, null, and \{\} are equivalent; a member's defaults apply wherever its key is absent.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    type_ : string;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with configs = Some None }]. *)
+    type_ : string;  (** Always ["browser_toolset_20260801"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?configs:Beta_browser_toolset_configs.t option ->
-    type_:string ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?configs:Beta_browser_toolset_configs.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -466,27 +460,28 @@ end
 module Beta_computer_use_tool_20241022 : sig
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     display_height_px : int;  (** The height of the display in pixels. *)
     display_number : int option option;
         (** The X11 display number (e.g. 0, 1) for the display.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_number = Some None }]. *)
     display_width_px : int;  (** The width of the display in pixels. *)
     input_examples : Jsont.json Openapi_runtime.String_map.t list option;
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["computer"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["computer_20241022"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -494,16 +489,13 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
     display_height_px:int ->
-    ?display_number:int option ->
+    ?display_number:int ->
     display_width_px:int ->
     ?input_examples:Jsont.json Openapi_runtime.String_map.t list ->
-    name:string ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -515,21 +507,22 @@ end
 module Beta_memory_tool_20250818 : sig
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     input_examples : Jsont.json Openapi_runtime.String_map.t list option;
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["memory"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["memory_20250818"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -537,13 +530,10 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
     ?input_examples:Jsont.json Openapi_runtime.String_map.t list ->
-    name:string ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -555,27 +545,28 @@ end
 module Beta_computer_use_tool_20250124 : sig
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     display_height_px : int;  (** The height of the display in pixels. *)
     display_number : int option option;
         (** The X11 display number (e.g. 0, 1) for the display.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_number = Some None }]. *)
     display_width_px : int;  (** The width of the display in pixels. *)
     input_examples : Jsont.json Openapi_runtime.String_map.t list option;
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["computer"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["computer_20250124"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -583,16 +574,13 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
     display_height_px:int ->
-    ?display_number:int option ->
+    ?display_number:int ->
     display_width_px:int ->
     ?input_examples:Jsont.json Openapi_runtime.String_map.t list ->
-    name:string ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -604,21 +592,22 @@ end
 module Beta_text_editor_20241022 : sig
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     input_examples : Jsont.json Openapi_runtime.String_map.t list option;
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["str_replace_editor"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["text_editor_20241022"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -626,13 +615,10 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
     ?input_examples:Jsont.json Openapi_runtime.String_map.t list ->
-    name:string ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -644,18 +630,17 @@ end
 module Beta_computer_use_tool_20251124 : sig
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     display_height_px : int;  (** The height of the display in pixels. *)
     display_number : int option option;
         (** The X11 display number (e.g. 0, 1) for the display.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_number = Some None }]. *)
     display_width_px : int;  (** The width of the display in pixels. *)
     enable_zoom : bool option;
         (** Whether to enable an action to take a zoomed-in screenshot of the screen. *)
@@ -663,10 +648,12 @@ module Beta_computer_use_tool_20251124 : sig
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["computer"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["computer_20251124"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -674,17 +661,14 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
     display_height_px:int ->
-    ?display_number:int option ->
+    ?display_number:int ->
     display_width_px:int ->
     ?enable_zoom:bool ->
     ?input_examples:Jsont.json Openapi_runtime.String_map.t list ->
-    name:string ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -698,17 +682,17 @@ module Beta_computer_cursor_position_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -720,17 +704,17 @@ module Beta_computer_double_click_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -742,17 +726,17 @@ module Beta_computer_hold_key_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -764,17 +748,17 @@ module Beta_computer_key_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -786,17 +770,17 @@ module Beta_computer_left_click_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -808,17 +792,17 @@ module Beta_computer_left_click_drag_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -830,17 +814,17 @@ module Beta_computer_left_mouse_down_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -852,17 +836,17 @@ module Beta_computer_left_mouse_up_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -874,17 +858,17 @@ module Beta_computer_middle_click_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -896,17 +880,17 @@ module Beta_computer_mouse_move_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -918,17 +902,17 @@ module Beta_computer_right_click_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -940,17 +924,17 @@ module Beta_computer_screenshot_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -962,17 +946,17 @@ module Beta_computer_scroll_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -984,17 +968,17 @@ module Beta_computer_triple_click_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1006,17 +990,17 @@ module Beta_computer_type_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1028,17 +1012,17 @@ module Beta_computer_wait_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1050,17 +1034,17 @@ module Beta_computer_zoom_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1072,94 +1056,94 @@ module Beta_computer_toolset_configs : sig
     cursor_position : Beta_computer_cursor_position_config.t option option;
         (** [cursor_position]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cursor_position = Some None }]. *)
     double_click : Beta_computer_double_click_config.t option option;
         (** [double_click]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with double_click = Some None }]. *)
     hold_key : Beta_computer_hold_key_config.t option option;
         (** [hold_key]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with hold_key = Some None }]. *)
     key : Beta_computer_key_config.t option option;
         (** [key]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with key = Some None }]. *)
     left_click : Beta_computer_left_click_config.t option option;
         (** [left_click]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with left_click = Some None }]. *)
     left_click_drag : Beta_computer_left_click_drag_config.t option option;
         (** [left_click_drag]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with left_click_drag = Some None }]. *)
     left_mouse_down : Beta_computer_left_mouse_down_config.t option option;
         (** [left_mouse_down]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with left_mouse_down = Some None }]. *)
     left_mouse_up : Beta_computer_left_mouse_up_config.t option option;
         (** [left_mouse_up]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with left_mouse_up = Some None }]. *)
     middle_click : Beta_computer_middle_click_config.t option option;
         (** [middle_click]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with middle_click = Some None }]. *)
     mouse_move : Beta_computer_mouse_move_config.t option option;
         (** [mouse_move]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with mouse_move = Some None }]. *)
     right_click : Beta_computer_right_click_config.t option option;
         (** [right_click]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with right_click = Some None }]. *)
     screenshot : Beta_computer_screenshot_config.t option option;
         (** [screenshot]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with screenshot = Some None }]. *)
     scroll : Beta_computer_scroll_config.t option option;
         (** [scroll]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with scroll = Some None }]. *)
     triple_click : Beta_computer_triple_click_config.t option option;
         (** [triple_click]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with triple_click = Some None }]. *)
     type_ : Beta_computer_type_config.t option option;
         (** [type]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with type_ = Some None }]. *)
     wait : Beta_computer_wait_config.t option option;
         (** [wait]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with wait = Some None }]. *)
     zoom : Beta_computer_zoom_config.t option option;
         (** [zoom]'s config overrides.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with zoom = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cursor_position:Beta_computer_cursor_position_config.t option ->
-    ?double_click:Beta_computer_double_click_config.t option ->
-    ?hold_key:Beta_computer_hold_key_config.t option ->
-    ?key:Beta_computer_key_config.t option ->
-    ?left_click:Beta_computer_left_click_config.t option ->
-    ?left_click_drag:Beta_computer_left_click_drag_config.t option ->
-    ?left_mouse_down:Beta_computer_left_mouse_down_config.t option ->
-    ?left_mouse_up:Beta_computer_left_mouse_up_config.t option ->
-    ?middle_click:Beta_computer_middle_click_config.t option ->
-    ?mouse_move:Beta_computer_mouse_move_config.t option ->
-    ?right_click:Beta_computer_right_click_config.t option ->
-    ?screenshot:Beta_computer_screenshot_config.t option ->
-    ?scroll:Beta_computer_scroll_config.t option ->
-    ?triple_click:Beta_computer_triple_click_config.t option ->
-    ?type_:Beta_computer_type_config.t option ->
-    ?wait:Beta_computer_wait_config.t option ->
-    ?zoom:Beta_computer_zoom_config.t option ->
+    ?cursor_position:Beta_computer_cursor_position_config.t ->
+    ?double_click:Beta_computer_double_click_config.t ->
+    ?hold_key:Beta_computer_hold_key_config.t ->
+    ?key:Beta_computer_key_config.t ->
+    ?left_click:Beta_computer_left_click_config.t ->
+    ?left_click_drag:Beta_computer_left_click_drag_config.t ->
+    ?left_mouse_down:Beta_computer_left_mouse_down_config.t ->
+    ?left_mouse_up:Beta_computer_left_mouse_up_config.t ->
+    ?middle_click:Beta_computer_middle_click_config.t ->
+    ?mouse_move:Beta_computer_mouse_move_config.t ->
+    ?right_click:Beta_computer_right_click_config.t ->
+    ?screenshot:Beta_computer_screenshot_config.t ->
+    ?scroll:Beta_computer_scroll_config.t ->
+    ?triple_click:Beta_computer_triple_click_config.t ->
+    ?type_:Beta_computer_type_config.t ->
+    ?wait:Beta_computer_wait_config.t ->
+    ?zoom:Beta_computer_zoom_config.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1170,26 +1154,23 @@ end
 @canonical Anthropic_api.Beta_computer_toolset_20260801 *)
 module Beta_computer_toolset_20260801 : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     configs : Beta_computer_toolset_configs.t option option;
         (** Sparse per-member overrides, keyed by member name. Absent, null, and \{\} are equivalent; a member's defaults apply wherever its key is absent.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    type_ : string;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with configs = Some None }]. *)
+    type_ : string;  (** Always ["computer_toolset_20260801"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?configs:Beta_computer_toolset_configs.t option ->
-    type_:string ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?configs:Beta_computer_toolset_configs.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1201,21 +1182,22 @@ end
 module Beta_text_editor_20250124 : sig
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     input_examples : Jsont.json Openapi_runtime.String_map.t list option;
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["str_replace_editor"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["text_editor_20250124"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1223,13 +1205,10 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
     ?input_examples:Jsont.json Openapi_runtime.String_map.t list ->
-    name:string ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1241,21 +1220,22 @@ end
 module Beta_text_editor_20250429 : sig
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     input_examples : Jsont.json Openapi_runtime.String_map.t list option;
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["str_replace_based_edit_tool"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["text_editor_20250429"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1263,13 +1243,10 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
     ?input_examples:Jsont.json Openapi_runtime.String_map.t list ->
-    name:string ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1281,25 +1258,26 @@ end
 module Beta_text_editor_20250728 : sig
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     input_examples : Jsont.json Openapi_runtime.String_map.t list option;
     max_characters : int option option;
         (** Maximum number of characters to display when viewing a file. If not specified, defaults to displaying the full file.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_characters = Some None }]. *)
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["str_replace_based_edit_tool"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["text_editor_20250728"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1307,14 +1285,11 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
     ?input_examples:Jsont.json Openapi_runtime.String_map.t list ->
-    ?max_characters:int option ->
-    name:string ->
+    ?max_characters:int ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1330,37 +1305,36 @@ module Beta_user_location : sig
 
 Example: [New York].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with city = Some None }]. *)
     country : string option option;
         (** The two letter {{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2} ISO country code} of the user.
 
 Example: [US].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with country = Some None }]. *)
     region : string option option;
         (** The region of the user.
 
 Example: [California].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with region = Some None }]. *)
     timezone : string option option;
         (** The {{:https://nodatime.org/TimeZones} IANA timezone} of the user.
 
 Example: [America/New_York].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    type_ : string;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with timezone = Some None }]. *)
+    type_ : string;  (** Always ["approximate"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?city:string option ->
-    ?country:string option ->
-    ?region:string option ->
-    ?timezone:string option ->
-    type_:string ->
+    ?city:string ->
+    ?country:string ->
+    ?region:string ->
+    ?timezone:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1375,33 +1349,34 @@ module Beta_web_search_tool_20250305 : sig
     allowed_domains : string list option option;
         (** If provided, only these domains will be included in results. Cannot be used alongside [blocked_domains].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_domains = Some None }]. *)
     blocked_domains : string list option option;
         (** If provided, these domains will never appear in results. Cannot be used alongside [allowed_domains].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with blocked_domains = Some None }]. *)
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     max_uses : int option option;
         (** Maximum number of times the tool can be used in the API request.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_uses = Some None }]. *)
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["web_search"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["web_search_20250305"]: [make] sets it. *)
     user_location : Beta_user_location.t option option;
         (** Parameters for the user's location. Used to provide more relevant search results.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with user_location = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1409,16 +1384,13 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?allowed_domains:string list option ->
-    ?blocked_domains:string list option ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?allowed_domains:string list ->
+    ?blocked_domains:string list ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
-    ?max_uses:int option ->
-    name:string ->
+    ?max_uses:int ->
     ?strict:bool ->
-    type_:string ->
-    ?user_location:Beta_user_location.t option ->
+    ?user_location:Beta_user_location.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1441,12 +1413,15 @@ end
 
 @canonical Anthropic_api.Beta_web_fetch_url_source_tool_reference *)
 module Beta_web_fetch_url_source_tool_reference : sig
-  type t = { name : string; type_ : string }
+  type t = {
+    name : string;
+    type_ : string;  (** Always ["tool_reference"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> type_:string -> unit -> t
+  val make : name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1578,41 +1553,42 @@ module Beta_web_fetch_tool_20250910 : sig
     allowed_domains : string list option option;
         (** List of domains to allow fetching from
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_domains = Some None }]. *)
     blocked_domains : string list option option;
         (** List of domains to block fetching from
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with blocked_domains = Some None }]. *)
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations : Beta_request_citations_config.t option option;
         (** Citations configuration for fetched documents. Citations are disabled by default.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     max_content_tokens : int option option;
         (** Maximum number of tokens used by including web page text content in the context. The limit is approximate and does not apply to binary content such as PDFs.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_content_tokens = Some None }]. *)
     max_uses : int option option;
         (** Maximum number of times the tool can be used in the API request.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_uses = Some None }]. *)
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["web_fetch"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["web_fetch_20250910"]: [make] sets it. *)
     url_sources : Beta_web_fetch_url_sources.t option option;
         (** Which sources contribute to the set of URLs the tool may fetch. Omitted means every source.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with url_sources = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1620,18 +1596,15 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?allowed_domains:string list option ->
-    ?blocked_domains:string list option ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?citations:Beta_request_citations_config.t option ->
+    ?allowed_domains:string list ->
+    ?blocked_domains:string list ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?citations:Beta_request_citations_config.t ->
     ?defer_loading:bool ->
-    ?max_content_tokens:int option ->
-    ?max_uses:int option ->
-    name:string ->
+    ?max_content_tokens:int ->
+    ?max_uses:int ->
     ?strict:bool ->
-    type_:string ->
-    ?url_sources:Beta_web_fetch_url_sources.t option ->
+    ?url_sources:Beta_web_fetch_url_sources.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1646,33 +1619,34 @@ module Beta_web_search_tool_20260209 : sig
     allowed_domains : string list option option;
         (** If provided, only these domains will be included in results. Cannot be used alongside [blocked_domains].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_domains = Some None }]. *)
     blocked_domains : string list option option;
         (** If provided, these domains will never appear in results. Cannot be used alongside [allowed_domains].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with blocked_domains = Some None }]. *)
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     max_uses : int option option;
         (** Maximum number of times the tool can be used in the API request.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_uses = Some None }]. *)
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["web_search"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["web_search_20260209"]: [make] sets it. *)
     user_location : Beta_user_location.t option option;
         (** Parameters for the user's location. Used to provide more relevant search results.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with user_location = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1680,16 +1654,13 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?allowed_domains:string list option ->
-    ?blocked_domains:string list option ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?allowed_domains:string list ->
+    ?blocked_domains:string list ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
-    ?max_uses:int option ->
-    name:string ->
+    ?max_uses:int ->
     ?strict:bool ->
-    type_:string ->
-    ?user_location:Beta_user_location.t option ->
+    ?user_location:Beta_user_location.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1704,41 +1675,42 @@ module Beta_web_fetch_tool_20260209 : sig
     allowed_domains : string list option option;
         (** List of domains to allow fetching from
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_domains = Some None }]. *)
     blocked_domains : string list option option;
         (** List of domains to block fetching from
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with blocked_domains = Some None }]. *)
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations : Beta_request_citations_config.t option option;
         (** Citations configuration for fetched documents. Citations are disabled by default.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     max_content_tokens : int option option;
         (** Maximum number of tokens used by including web page text content in the context. The limit is approximate and does not apply to binary content such as PDFs.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_content_tokens = Some None }]. *)
     max_uses : int option option;
         (** Maximum number of times the tool can be used in the API request.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_uses = Some None }]. *)
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["web_fetch"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["web_fetch_20260209"]: [make] sets it. *)
     url_sources : Beta_web_fetch_url_sources.t option option;
         (** Which sources contribute to the set of URLs the tool may fetch. Omitted means every source.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with url_sources = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1746,18 +1718,15 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?allowed_domains:string list option ->
-    ?blocked_domains:string list option ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?citations:Beta_request_citations_config.t option ->
+    ?allowed_domains:string list ->
+    ?blocked_domains:string list ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?citations:Beta_request_citations_config.t ->
     ?defer_loading:bool ->
-    ?max_content_tokens:int option ->
-    ?max_uses:int option ->
-    name:string ->
+    ?max_content_tokens:int ->
+    ?max_uses:int ->
     ?strict:bool ->
-    type_:string ->
-    ?url_sources:Beta_web_fetch_url_sources.t option ->
+    ?url_sources:Beta_web_fetch_url_sources.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1772,41 +1741,42 @@ module Beta_web_fetch_tool_20260309 : sig
     allowed_domains : string list option option;
         (** List of domains to allow fetching from
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_domains = Some None }]. *)
     blocked_domains : string list option option;
         (** List of domains to block fetching from
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with blocked_domains = Some None }]. *)
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations : Beta_request_citations_config.t option option;
         (** Citations configuration for fetched documents. Citations are disabled by default.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     max_content_tokens : int option option;
         (** Maximum number of tokens used by including web page text content in the context. The limit is approximate and does not apply to binary content such as PDFs.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_content_tokens = Some None }]. *)
     max_uses : int option option;
         (** Maximum number of times the tool can be used in the API request.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_uses = Some None }]. *)
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["web_fetch"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["web_fetch_20260309"]: [make] sets it. *)
     url_sources : Beta_web_fetch_url_sources.t option option;
         (** Which sources contribute to the set of URLs the tool may fetch. Omitted means every source.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with url_sources = Some None }]. *)
     use_cache : bool option;
         (** Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources. *)
   }
@@ -1816,18 +1786,15 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?allowed_domains:string list option ->
-    ?blocked_domains:string list option ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?citations:Beta_request_citations_config.t option ->
+    ?allowed_domains:string list ->
+    ?blocked_domains:string list ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?citations:Beta_request_citations_config.t ->
     ?defer_loading:bool ->
-    ?max_content_tokens:int option ->
-    ?max_uses:int option ->
-    name:string ->
+    ?max_content_tokens:int ->
+    ?max_uses:int ->
     ?strict:bool ->
-    type_:string ->
-    ?url_sources:Beta_web_fetch_url_sources.t option ->
+    ?url_sources:Beta_web_fetch_url_sources.t ->
     ?use_cache:bool ->
     unit ->
     t
@@ -1843,36 +1810,37 @@ module Beta_web_search_tool_20260318 : sig
     allowed_domains : string list option option;
         (** If provided, only these domains will be included in results. Cannot be used alongside [blocked_domains].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_domains = Some None }]. *)
     blocked_domains : string list option option;
         (** If provided, these domains will never appear in results. Cannot be used alongside [allowed_domains].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with blocked_domains = Some None }]. *)
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     max_uses : int option option;
         (** Maximum number of times the tool can be used in the API request.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_uses = Some None }]. *)
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["web_search"]: [make] sets it. *)
     response_inclusion :
-      Schemas_6522d5bc.Beta_web_search_tool_20260318_response_inclusion.t option;
+      Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion.t option;
         (** How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["web_search_20260318"]: [make] sets it. *)
     user_location : Beta_user_location.t option option;
         (** Parameters for the user's location. Used to provide more relevant search results.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with user_location = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1880,18 +1848,15 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?allowed_domains:string list option ->
-    ?blocked_domains:string list option ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?allowed_domains:string list ->
+    ?blocked_domains:string list ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
-    ?max_uses:int option ->
-    name:string ->
+    ?max_uses:int ->
     ?response_inclusion:
-      Schemas_6522d5bc.Beta_web_search_tool_20260318_response_inclusion.t ->
+      Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion.t ->
     ?strict:bool ->
-    type_:string ->
-    ?user_location:Beta_user_location.t option ->
+    ?user_location:Beta_user_location.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1906,44 +1871,45 @@ module Beta_web_fetch_tool_20260318 : sig
     allowed_domains : string list option option;
         (** List of domains to allow fetching from
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_domains = Some None }]. *)
     blocked_domains : string list option option;
         (** List of domains to block fetching from
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with blocked_domains = Some None }]. *)
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     citations : Beta_request_citations_config.t option option;
         (** Citations configuration for fetched documents. Citations are disabled by default.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with citations = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     max_content_tokens : int option option;
         (** Maximum number of tokens used by including web page text content in the context. The limit is approximate and does not apply to binary content such as PDFs.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_content_tokens = Some None }]. *)
     max_uses : int option option;
         (** Maximum number of times the tool can be used in the API request.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_uses = Some None }]. *)
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["web_fetch"]: [make] sets it. *)
     response_inclusion :
-      Schemas_6522d5bc.Beta_web_search_tool_20260318_response_inclusion.t option;
+      Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion.t option;
         (** How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["web_fetch_20260318"]: [make] sets it. *)
     url_sources : Beta_web_fetch_url_sources.t option option;
         (** Which sources contribute to the set of URLs the tool may fetch. Omitted means every source.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with url_sources = Some None }]. *)
     use_cache : bool option;
         (** Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources. *)
   }
@@ -1953,20 +1919,17 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?allowed_domains:string list option ->
-    ?blocked_domains:string list option ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?citations:Beta_request_citations_config.t option ->
+    ?allowed_domains:string list ->
+    ?blocked_domains:string list ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?citations:Beta_request_citations_config.t ->
     ?defer_loading:bool ->
-    ?max_content_tokens:int option ->
-    ?max_uses:int option ->
-    name:string ->
+    ?max_content_tokens:int ->
+    ?max_uses:int ->
     ?response_inclusion:
-      Schemas_6522d5bc.Beta_web_search_tool_20260318_response_inclusion.t ->
+      Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion.t ->
     ?strict:bool ->
-    type_:string ->
-    ?url_sources:Beta_web_fetch_url_sources.t option ->
+    ?url_sources:Beta_web_fetch_url_sources.t ->
     ?use_cache:bool ->
     unit ->
     t
@@ -1984,7 +1947,7 @@ module Beta_advisor_tool_20260301_caching : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    ttl : Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl.t option;
+    ttl : Schemas_6522d5bc.Request_text_block_cache_control_ttl.t option;
         (** The time-to-live for the cache control breakpoint.
 
 This may be one the following values:
@@ -2001,7 +1964,7 @@ Defaults to [5m]. See {{:https://platform.claude.com/docs/en/build-with-claude/p
   (** JSON codec. *)
 
   val make :
-    ?ttl:Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl.t ->
+    ?ttl:Schemas_6522d5bc.Request_text_block_cache_control_ttl.t ->
     type_:case ->
     unit ->
     t
@@ -2014,25 +1977,24 @@ end
 module Beta_advisor_tool_20260301 : sig
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     caching : Beta_advisor_tool_20260301_caching.t option option;
         (** Caching for the advisor's own prompt. When set, each advisor call writes a cache entry at the given TTL so subsequent calls in the same conversation read the stable prefix. When omitted, the advisor prompt is not cached.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with caching = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     max_tokens : int option option;
         (** Bounds the advisor's total output (thinking + text) per call. When the advisor hits this cap, the returned advisor_result or advisor_redacted_result block carries stop_reason='max_tokens', and a truncation note is appended to the advice text the worker model sees (inside the encrypted blob in redacted mode). When set, the API also passes the advisor its remaining-token budget, so the advisor shapes its output toward the cap. When omitted, the advisor model's default output cap applies and the API doesn't pass a budget.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_tokens = Some None }]. *)
     max_uses : int option option;
         (** Maximum number of times the tool can be used in the API request.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_uses = Some None }]. *)
     model : string;
         (** The model that will complete your prompt.
 
@@ -2040,10 +2002,12 @@ See {{:https://docs.anthropic.com/en/docs/models-overview} models} for additiona
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["advisor"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["advisor_20260301"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -2051,16 +2015,13 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?caching:Beta_advisor_tool_20260301_caching.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?caching:Beta_advisor_tool_20260301_caching.t ->
     ?defer_loading:bool ->
-    ?max_tokens:int option ->
-    ?max_uses:int option ->
+    ?max_tokens:int ->
+    ?max_uses:int ->
     model:string ->
-    name:string ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2072,20 +2033,21 @@ end
 module Beta_tool_search_tool_bm25_20251119 : sig
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["tool_search_tool_bm25"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : Schemas_6522d5bc.Beta_tool_search_tool_bm25_20251119_type.t;
+    type_ : Schemas_6522d5bc.Tool_search_tool_bm25_20251119_type.t;
   }
 
   val jsont : t Jsont.t
@@ -2093,12 +2055,10 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
-    name:string ->
     ?strict:bool ->
-    type_:Schemas_6522d5bc.Beta_tool_search_tool_bm25_20251119_type.t ->
+    type_:Schemas_6522d5bc.Tool_search_tool_bm25_20251119_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2110,20 +2070,21 @@ end
 module Beta_tool_search_tool_regex_20251119 : sig
   type t = {
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["tool_search_tool_regex"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : Schemas_6522d5bc.Beta_tool_search_tool_regex_20251119_type.t;
+    type_ : Schemas_6522d5bc.Tool_search_tool_regex_20251119_type.t;
   }
 
   val jsont : t Jsont.t
@@ -2131,12 +2092,10 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
-    name:string ->
     ?strict:bool ->
-    type_:Schemas_6522d5bc.Beta_tool_search_tool_regex_20251119_type.t ->
+    type_:Schemas_6522d5bc.Tool_search_tool_regex_20251119_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2176,7 +2135,7 @@ module Beta_mcp_tool : sig
     description : string option option;
         (** The tool's description as the MCP server lists it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     input_schema : Jsont.json Openapi_runtime.String_map.t;
         (** The tool's input schema as the MCP server lists it, verbatim. *)
     name : string;
@@ -2187,7 +2146,7 @@ module Beta_mcp_tool : sig
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
+    ?description:string ->
     input_schema:Jsont.json Openapi_runtime.String_map.t ->
     name:string ->
     unit ->
@@ -2202,15 +2161,14 @@ Allows configuring enabled status and defer_loading for all tools from an MCP se
 @canonical Anthropic_api.Beta_mcp_toolset *)
 module Beta_mcp_toolset : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     configs : Beta_mcp_tool_config.t Openapi_runtime.String_map.t option option;
         (** Configuration overrides for specific tools, keyed by tool name
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with configs = Some None }]. *)
     default_config : Beta_mcp_tool_default_config.t option;
         (** Default configuration applied to all tools from this server *)
     mcp_server_name : string;
@@ -2218,21 +2176,19 @@ module Beta_mcp_toolset : sig
     tools : Beta_mcp_tool.t list option option;
         (** The server's tool listing, pinned: when present, the server is not asked for its tools before sampling and exactly these entries, with [default_config] and [configs] applied, are the toolset's tools. Copy it from the [mcp_tool_listing] block of an earlier response.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    type_ : string;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tools = Some None }]. *)
+    type_ : string;  (** Always ["mcp_toolset"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?configs:Beta_mcp_tool_config.t Openapi_runtime.String_map.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?configs:Beta_mcp_tool_config.t Openapi_runtime.String_map.t ->
     ?default_config:Beta_mcp_tool_default_config.t ->
     mcp_server_name:string ->
-    ?tools:Beta_mcp_tool.t list option ->
-    type_:string ->
+    ?tools:Beta_mcp_tool.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2487,13 +2443,13 @@ module Beta_fallback_refusal_trigger : sig
   type t = {
     category : string option;
         (** The policy category that triggered the [from] model's refusal at this hop. [null] when the refusal doesn't map to a named category. Same vocabulary as [stop_details.category]. *)
-    type_ : string;
+    type_ : string;  (** Always ["refusal"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?category:string -> type_:string -> unit -> t
+  val make : ?category:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2861,9 +2817,13 @@ module Beta_iterations_usage_item : sig
     cache_creation : Schemas_5df9e350.Beta_cache_creation.t option;
         (** Breakdown of cached tokens by TTL *)
     cache_creation_input_tokens : int;
-        (** The number of input tokens used to create the cache entry. *)
+        (** The number of input tokens used to create the cache entry.
+
+Default: [0]. *)
     cache_read_input_tokens : int;
-        (** The number of input tokens read from the cache. *)
+        (** The number of input tokens read from the cache.
+
+Default: [0]. *)
     input_tokens : int;  (** The number of input tokens which were used. *)
     output_tokens : int;  (** The number of output tokens which were used. *)
     type_ : case;  (** The member [type] selects the case. *)
@@ -2874,8 +2834,8 @@ module Beta_iterations_usage_item : sig
 
   val make :
     ?cache_creation:Schemas_5df9e350.Beta_cache_creation.t ->
-    cache_creation_input_tokens:int ->
-    cache_read_input_tokens:int ->
+    ?cache_creation_input_tokens:int ->
+    ?cache_read_input_tokens:int ->
     input_tokens:int ->
     output_tokens:int ->
     type_:case ->
@@ -2892,13 +2852,15 @@ module Beta_output_tokens_details : sig
     thinking_tokens : int;
         (** Number of output tokens the model generated as internal reasoning, including the thinking-block delimiter tokens.
 
-Reflects the raw reasoning the model produced, not the (possibly shorter) summarized thinking text returned in the response body. It may differ from the model's exact generation count by a small number of tokens. Always ≤ [output_tokens]; [output_tokens - thinking_tokens] approximates the non-reasoning output. *)
+Reflects the raw reasoning the model produced, not the (possibly shorter) summarized thinking text returned in the response body. It may differ from the model's exact generation count by a small number of tokens. Always ≤ [output_tokens]; [output_tokens - thinking_tokens] approximates the non-reasoning output.
+
+Default: [0]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : thinking_tokens:int -> unit -> t
+  val make : ?thinking_tokens:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2910,17 +2872,21 @@ module Beta_server_tool_usage : sig
     web_fetch_requests : int;
         (** The number of web fetch tool requests.
 
-Example: [2]. *)
+Example: [2].
+
+Default: [0]. *)
     web_search_requests : int;
         (** The number of web search tool requests.
 
-Example: [0]. *)
+Example: [0].
+
+Default: [0]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : web_fetch_requests:int -> web_search_requests:int -> unit -> t
+  val make : ?web_fetch_requests:int -> ?web_search_requests:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2971,7 +2937,7 @@ Example: [503]. *)
 [output_tokens] remains the inclusive, authoritative total used for billing. This object provides a read-only decomposition for observability — for example, how many of the billed output tokens were spent on internal reasoning that may have been summarized before being returned to you. *)
     server_tool_use : Beta_server_tool_usage.t option;
         (** The number of server tool requests. *)
-    service_tier : Schemas_6522d5bc.Beta_usage_service_tier.t option;
+    service_tier : Schemas_6522d5bc.Usage_service_tier.t option;
         (** If the request used the priority, standard, or batch tier. *)
     speed : Schemas_b4ba460e.Beta_speed.t option;
         (** The inference speed mode used for this request. *)
@@ -2991,7 +2957,7 @@ Example: [503]. *)
     output_tokens:int ->
     ?output_tokens_details:Beta_output_tokens_details.t ->
     ?server_tool_use:Beta_server_tool_usage.t ->
-    ?service_tier:Schemas_6522d5bc.Beta_usage_service_tier.t ->
+    ?service_tier:Schemas_6522d5bc.Usage_service_tier.t ->
     ?speed:Schemas_b4ba460e.Beta_speed.t ->
     unit ->
     t

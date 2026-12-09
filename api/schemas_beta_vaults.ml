@@ -149,8 +149,8 @@ module Beta_managed_agents_mcp_oauth_refresh_params = struct
       refresh_token;
       token_endpoint;
       client_id;
-      scope;
-      resource;
+      scope = Stdlib.Option.map Stdlib.Option.some scope;
+      resource = Stdlib.Option.map Stdlib.Option.some resource;
       token_endpoint_auth;
     }
 end
@@ -184,7 +184,12 @@ module Beta_managed_agents_mcp_oauth_create_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~mcp_server_url ~access_token ?expires_at ?refresh () =
-    { mcp_server_url; access_token; expires_at; refresh }
+    {
+      mcp_server_url;
+      access_token;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
+      refresh = Stdlib.Option.map Stdlib.Option.some refresh;
+    }
 end
 
 module Beta_managed_agents_static_bearer_create_params = struct
@@ -398,7 +403,12 @@ module Beta_managed_agents_create_credential_request_body = struct
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~auth ?display_name ?metadata () = { auth; display_name; metadata }
+  let make ~auth ?display_name ?metadata () =
+    {
+      auth;
+      display_name = Stdlib.Option.map Stdlib.Option.some display_name;
+      metadata;
+    }
 end
 
 module Beta_managed_agents_create_vault_request = struct
@@ -799,10 +809,10 @@ module Beta_managed_agents_credential = struct
          ~enc:(fun (r : t) -> r.auth)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~vault_id ?display_name ~metadata ?created_at ?updated_at
+  let make ~id ~vault_id ?display_name ~metadata ?created_at ?updated_at
       ?archived_at ~auth () =
     {
-      type_;
+      type_ = "vault_credential";
       id;
       vault_id;
       display_name;
@@ -986,10 +996,10 @@ module Beta_managed_agents_credential_validation = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.refresh)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~credential_id ~vault_id ~status ?validated_at
-      ~has_refresh_token ?mcp_probe ?refresh () =
+  let make ~credential_id ~vault_id ~status ?validated_at ~has_refresh_token
+      ?mcp_probe ?refresh () =
     {
-      type_;
+      type_ = "vault_credential_validation";
       credential_id;
       vault_id;
       status;
@@ -1012,7 +1022,7 @@ module Beta_managed_agents_deleted_credential = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id () = { type_; id }
+  let make ~id () = { type_ = "vault_credential_deleted"; id }
 end
 
 module Beta_managed_agents_deleted_vault = struct
@@ -1027,7 +1037,7 @@ module Beta_managed_agents_deleted_vault = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id () = { type_; id }
+  let make ~id () = { type_ = "vault_deleted"; id }
 end
 
 module Beta_managed_agents_mcp_oauth_refresh_update_params_token_endpoint_auth =
@@ -1085,7 +1095,11 @@ struct
            ]
     |> Jsont.Object.finish
 
-  let make ?client_secret ~type_ () = { client_secret; type_ }
+  let make ?client_secret ~type_ () =
+    {
+      client_secret = Stdlib.Option.map Stdlib.Option.some client_secret;
+      type_;
+    }
 end
 
 module Beta_managed_agents_mcp_oauth_refresh_update_params = struct
@@ -1116,7 +1130,11 @@ module Beta_managed_agents_mcp_oauth_refresh_update_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?refresh_token ?scope ?token_endpoint_auth () =
-    { refresh_token; scope; token_endpoint_auth }
+    {
+      refresh_token = Stdlib.Option.map Stdlib.Option.some refresh_token;
+      scope = Stdlib.Option.map Stdlib.Option.some scope;
+      token_endpoint_auth;
+    }
 end
 
 module Beta_managed_agents_mcp_oauth_update_params = struct
@@ -1146,7 +1164,11 @@ module Beta_managed_agents_mcp_oauth_update_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?access_token ?expires_at ?refresh () =
-    { access_token; expires_at; refresh }
+    {
+      access_token = Stdlib.Option.map Stdlib.Option.some access_token;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
+      refresh = Stdlib.Option.map Stdlib.Option.some refresh;
+    }
 end
 
 module Beta_managed_agents_static_bearer_update_params = struct
@@ -1160,7 +1182,7 @@ module Beta_managed_agents_static_bearer_update_params = struct
          ~enc:(fun (r : t) -> r.token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?token () = { token }
+  let make ?token () = { token = Stdlib.Option.map Stdlib.Option.some token }
 end
 
 module Beta_managed_agents_injection_location_update_params = struct
@@ -1211,7 +1233,11 @@ module Beta_managed_agents_environment_variable_update_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?secret_value ?networking ?injection_location () =
-    { secret_value; networking; injection_location }
+    {
+      secret_value = Stdlib.Option.map Stdlib.Option.some secret_value;
+      networking = Stdlib.Option.map Stdlib.Option.some networking;
+      injection_location;
+    }
 end
 
 module Beta_managed_agents_credential_update_auth = struct
@@ -1300,7 +1326,12 @@ module Beta_managed_agents_update_credential_request_body = struct
          ~enc:(fun (r : t) -> r.auth)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?display_name ?metadata ?auth () = { display_name; metadata; auth }
+  let make ?display_name ?metadata ?auth () =
+    {
+      display_name = Stdlib.Option.map Stdlib.Option.some display_name;
+      metadata = Stdlib.Option.map Stdlib.Option.some metadata;
+      auth;
+    }
 end
 
 module Beta_managed_agents_update_vault_request_body = struct
@@ -1322,7 +1353,11 @@ module Beta_managed_agents_update_vault_request_body = struct
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?display_name ?metadata () = { display_name; metadata }
+  let make ?display_name ?metadata () =
+    {
+      display_name = Stdlib.Option.map Stdlib.Option.some display_name;
+      metadata = Stdlib.Option.map Stdlib.Option.some metadata;
+    }
 end
 
 module Beta_managed_agents_vault = struct
@@ -1373,7 +1408,14 @@ module Beta_managed_agents_vault = struct
          ~enc:(fun (r : t) -> r.archived_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~display_name ~metadata ?created_at ?updated_at
-      ?archived_at () =
-    { type_; id; display_name; metadata; created_at; updated_at; archived_at }
+  let make ~id ~display_name ~metadata ?created_at ?updated_at ?archived_at () =
+    {
+      type_ = "vault";
+      id;
+      display_name;
+      metadata;
+      created_at;
+      updated_at;
+      archived_at;
+    }
 end

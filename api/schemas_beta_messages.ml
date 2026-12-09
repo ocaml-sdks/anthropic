@@ -32,14 +32,14 @@ module Beta_billing_policy = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?bill_to ~type_ () = { bill_to; type_ }
+  let make ?bill_to () = { bill_to; type_ = "billing_policy" }
 end
 
-module Beta_count_message_tokens_params_cache_control = struct
+module Beta_create_message_params_cache_control = struct
   type case = Ephemeral | Other of Jsont.json
 
   type t = {
-    ttl : Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl.t option;
+    ttl : Schemas_6522d5bc.Request_text_block_cache_control_ttl.t option;
     type_ : case;
   }
 
@@ -60,11 +60,11 @@ module Beta_count_message_tokens_params_cache_control = struct
         |> Jsont.Object.finish)
         ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
     in
-    Jsont.Object.map ~kind:"Beta_count_message_tokens_params_cache_control"
+    Jsont.Object.map ~kind:"Beta_create_message_params_cache_control"
       (fun ttl type_ -> { ttl; type_ })
     |> Jsont.Object.mem "ttl"
          (Jsont.option
-            Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl.jsont)
+            Schemas_6522d5bc.Request_text_block_cache_control_ttl.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.case_mem "type"
@@ -120,7 +120,8 @@ module Beta_compaction_config = struct
          Jsont.Object.Case.[ make case_Summarize; make case_other ]
     |> Jsont.Object.finish
 
-  let make ?instructions ~type_ () = { instructions; type_ }
+  let make ?instructions ~type_ () =
+    { instructions = Stdlib.Option.map Stdlib.Option.some instructions; type_ }
 end
 
 module Beta_input_tokens_clear_at_least = struct
@@ -135,7 +136,7 @@ module Beta_input_tokens_clear_at_least = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~value () = { type_; value }
+  let make ~value () = { type_ = "input_tokens"; value }
 end
 
 module Beta_clear_tool_uses20250919_clear_tool_inputs = struct
@@ -287,7 +288,13 @@ module Beta_clear_tool_uses20250919 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?clear_at_least ?clear_tool_inputs ?exclude_tools ?keep ?trigger () =
-    { clear_at_least; clear_tool_inputs; exclude_tools; keep; trigger }
+    {
+      clear_at_least = Stdlib.Option.map Stdlib.Option.some clear_at_least;
+      clear_tool_inputs = Stdlib.Option.map Stdlib.Option.some clear_tool_inputs;
+      exclude_tools = Stdlib.Option.map Stdlib.Option.some exclude_tools;
+      keep;
+      trigger;
+    }
 end
 
 module Beta_thinking_turns = struct
@@ -302,7 +309,7 @@ module Beta_thinking_turns = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~value () = { type_; value }
+  let make ~value () = { type_ = "thinking_turns"; value }
 end
 
 module Beta_all_thinking_turns = struct
@@ -314,7 +321,7 @@ module Beta_all_thinking_turns = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ () = { type_ }
+  let make () = { type_ = "all" }
 end
 
 module Beta_clear_thinking20251015_keep = struct
@@ -380,7 +387,7 @@ module Beta_input_tokens_trigger = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~value () = { type_; value }
+  let make ~value () = { type_ = "input_tokens"; value }
 end
 
 module Beta_compact20260112 = struct
@@ -407,7 +414,11 @@ module Beta_compact20260112 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?instructions ?pause_after_compaction ?trigger () =
-    { instructions; pause_after_compaction; trigger }
+    {
+      instructions = Stdlib.Option.map Stdlib.Option.some instructions;
+      pause_after_compaction;
+      trigger = Stdlib.Option.map Stdlib.Option.some trigger;
+    }
 end
 
 module Beta_context_management_config_edits_item = struct
@@ -512,7 +523,11 @@ module Beta_request_mcp_server_tool_configuration = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_tools ?enabled () = { allowed_tools; enabled }
+  let make ?allowed_tools ?enabled () =
+    {
+      allowed_tools = Stdlib.Option.map Stdlib.Option.some allowed_tools;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 module Beta_request_mcp_server_url_definition = struct
@@ -546,8 +561,16 @@ module Beta_request_mcp_server_url_definition = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?authorization_token ~name ?tool_configuration ~type_ ~url () =
-    { authorization_token; name; tool_configuration; type_; url }
+  let make ?authorization_token ~name ?tool_configuration ~url () =
+    {
+      authorization_token =
+        Stdlib.Option.map Stdlib.Option.some authorization_token;
+      name;
+      tool_configuration =
+        Stdlib.Option.map Stdlib.Option.some tool_configuration;
+      type_ = "url";
+      url;
+    }
 end
 
 module Beta_request_char_location_citation = struct
@@ -869,8 +892,7 @@ end
 
 module Beta_request_text_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     citations : Beta_request_text_block_citations_item.t list option option;
     text : string;
   }
@@ -880,7 +902,7 @@ module Beta_request_text_block = struct
       (fun cache_control citations text -> { cache_control; citations; text })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "citations"
@@ -893,13 +915,17 @@ module Beta_request_text_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ?citations ~text () =
-    { cache_control; citations; text }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      citations = Stdlib.Option.map Stdlib.Option.some citations;
+      text;
+    }
 end
 
 module Beta_base64_image_source = struct
   type t = {
     data : string;
-    media_type : Schemas_fb39c401.Beta_base64_image_source_media_type.t;
+    media_type : Schemas_fb39c401.Base64_image_source_media_type.t;
   }
 
   let jsont =
@@ -908,7 +934,7 @@ module Beta_base64_image_source = struct
     |> Jsont.Object.mem "data" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "media_type"
-         Schemas_fb39c401.Beta_base64_image_source_media_type.jsont
+         Schemas_fb39c401.Base64_image_source_media_type.jsont
          ~enc:(fun (r : t) -> r.media_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -994,8 +1020,7 @@ end
 module Beta_request_image_transformations = struct
   type t = {
     oversized_image :
-      Schemas_fb39c401.Beta_request_image_transformations_oversized_image.t
-      option;
+      Schemas_fb39c401.Request_image_transformations_oversized_image.t option;
   }
 
   let jsont =
@@ -1003,8 +1028,7 @@ module Beta_request_image_transformations = struct
       (fun oversized_image -> { oversized_image })
     |> Jsont.Object.mem "oversized_image"
          (Jsont.option
-            Schemas_fb39c401.Beta_request_image_transformations_oversized_image
-            .jsont)
+            Schemas_fb39c401.Request_image_transformations_oversized_image.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.oversized_image)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1014,8 +1038,7 @@ end
 
 module Beta_request_image_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     source : Beta_request_image_block_source.t;
     transformations : Beta_request_image_transformations.t option option;
   }
@@ -1026,7 +1049,7 @@ module Beta_request_image_block = struct
         { cache_control; source; transformations })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "source" Beta_request_image_block_source.jsont
@@ -1038,7 +1061,11 @@ module Beta_request_image_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ~source ?transformations () =
-    { cache_control; source; transformations }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      source;
+      transformations = Stdlib.Option.map Stdlib.Option.some transformations;
+    }
 end
 
 module Beta_base64_pdf_source_2 = struct
@@ -1053,7 +1080,7 @@ module Beta_base64_pdf_source_2 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.media_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~data ~media_type () = { data; media_type }
+  let make ~data () = { data; media_type = "application/pdf" }
 end
 
 module Beta_plain_text_source_2 = struct
@@ -1068,7 +1095,7 @@ module Beta_plain_text_source_2 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.media_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~data ~media_type () = { data; media_type }
+  let make ~data () = { data; media_type = "text/plain" }
 end
 
 module Beta_request_text_block_2 = struct
@@ -1089,7 +1116,8 @@ module Beta_request_text_block_2 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?citations ~text () = { citations; text }
+  let make ?citations ~text () =
+    { citations = Stdlib.Option.map Stdlib.Option.some citations; text }
 end
 
 module Beta_request_image_block_2 = struct
@@ -1109,7 +1137,11 @@ module Beta_request_image_block_2 = struct
          ~enc:(fun (r : t) -> r.transformations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~source ?transformations () = { source; transformations }
+  let make ~source ?transformations () =
+    {
+      source;
+      transformations = Stdlib.Option.map Stdlib.Option.some transformations;
+    }
 end
 
 module Beta_content_block_source_content_beta_content_block_source_content_item =
@@ -1120,8 +1152,7 @@ struct
     | Other of Jsont.json
 
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     type_ : case;
   }
 
@@ -1150,7 +1181,7 @@ struct
       (fun cache_control type_ -> { cache_control; type_ })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.case_mem "type"
@@ -1166,7 +1197,11 @@ struct
          Jsont.Object.Case.[ make case_Text; make case_Image; make case_other ]
     |> Jsont.Object.finish
 
-  let make ?cache_control ~type_ () = { cache_control; type_ }
+  let make ?cache_control ~type_ () =
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      type_;
+    }
 end
 
 module Beta_content_block_source_content = struct
@@ -1315,8 +1350,7 @@ end
 
 module Beta_request_document_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     citations :
       Schemas_dc2badf7_2.Beta_request_citations_config.t option option;
     context : string option option;
@@ -1330,7 +1364,7 @@ module Beta_request_document_block = struct
         { cache_control; citations; context; source; title })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "citations"
@@ -1349,13 +1383,18 @@ module Beta_request_document_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ?citations ?context ~source ?title () =
-    { cache_control; citations; context; source; title }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      citations = Stdlib.Option.map Stdlib.Option.some citations;
+      context = Stdlib.Option.map Stdlib.Option.some context;
+      source;
+      title = Stdlib.Option.map Stdlib.Option.some title;
+    }
 end
 
 module Beta_request_text_block_3 = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     citations : Beta_request_text_block_citations_item.t list option option;
     text : string;
     type_ : string;
@@ -1367,7 +1406,7 @@ module Beta_request_text_block_3 = struct
         { cache_control; citations; text; type_ })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "citations"
@@ -1381,14 +1420,18 @@ module Beta_request_text_block_3 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cache_control ?citations ~text ~type_ () =
-    { cache_control; citations; text; type_ }
+  let make ?cache_control ?citations ~text () =
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      citations = Stdlib.Option.map Stdlib.Option.some citations;
+      text;
+      type_ = "text";
+    }
 end
 
 module Beta_request_search_result_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     citations : Schemas_dc2badf7_2.Beta_request_citations_config.t option;
     content : Beta_request_text_block_3.t list;
     source : string;
@@ -1401,7 +1444,7 @@ module Beta_request_search_result_block = struct
         { cache_control; citations; content; source; title })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "citations"
@@ -1420,7 +1463,13 @@ module Beta_request_search_result_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ?citations ~content ~source ~title () =
-    { cache_control; citations; content; source; title }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      citations;
+      content;
+      source;
+      title;
+    }
 end
 
 module Beta_request_thinking_block = struct
@@ -1453,9 +1502,8 @@ end
 
 module Beta_request_tool_use_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
-    caller : Schemas_dc2badf7.Beta_response_tool_use_block_caller.t option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
+    caller : Schemas_dc2badf7.Beta_request_tool_use_block_caller.t option;
     id : string;
     input : Jsont.json;
     name : string;
@@ -1468,12 +1516,11 @@ module Beta_request_tool_use_block = struct
         { cache_control; caller; id; input; name; toolset_name })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "caller"
-         (Jsont.option
-            Schemas_dc2badf7.Beta_response_tool_use_block_caller.jsont)
+         (Jsont.option Schemas_dc2badf7.Beta_request_tool_use_block_caller.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.caller)
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
@@ -1487,7 +1534,14 @@ module Beta_request_tool_use_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ?caller ~id ~input ~name ?toolset_name () =
-    { cache_control; caller; id; input; name; toolset_name }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      caller;
+      id;
+      input;
+      name;
+      toolset_name = Stdlib.Option.map Stdlib.Option.some toolset_name;
+    }
 end
 
 module Beta_request_search_result_block_2 = struct
@@ -1550,7 +1604,12 @@ module Beta_request_document_block_2 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?citations ?context ~source ?title () =
-    { citations; context; source; title }
+    {
+      citations = Stdlib.Option.map Stdlib.Option.some citations;
+      context = Stdlib.Option.map Stdlib.Option.some context;
+      source;
+      title = Stdlib.Option.map Stdlib.Option.some title;
+    }
 end
 
 module Beta_request_tool_reference_block = struct
@@ -1619,7 +1678,12 @@ module Beta_browser_state_change_download_completed = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~download_id ?path ?size_bytes ~url () =
-    { download_id; path; size_bytes; url }
+    {
+      download_id;
+      path = Stdlib.Option.map Stdlib.Option.some path;
+      size_bytes = Stdlib.Option.map Stdlib.Option.some size_bytes;
+      url;
+    }
 end
 
 module Beta_browser_state_change_download_failed = struct
@@ -1637,7 +1701,8 @@ module Beta_browser_state_change_download_failed = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~download_id ?error ~url () = { download_id; error; url }
+  let make ~download_id ?error ~url () =
+    { download_id; error = Stdlib.Option.map Stdlib.Option.some error; url }
 end
 
 module Beta_request_browser_state_block_state_changes_item = struct
@@ -1764,7 +1829,8 @@ module Beta_request_browser_state_block = struct
          ~enc:(fun (r : t) -> r.tabs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?state_changes ~tabs () = { state_changes; tabs }
+  let make ?state_changes ~tabs () =
+    { state_changes = Stdlib.Option.map Stdlib.Option.some state_changes; tabs }
 end
 
 module Beta_request_tool_result_block_content_2_item = struct
@@ -1778,8 +1844,7 @@ module Beta_request_tool_result_block_content_2_item = struct
     | Other of Jsont.json
 
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     type_ : case;
   }
 
@@ -1831,7 +1896,7 @@ module Beta_request_tool_result_block_content_2_item = struct
       (fun cache_control type_ -> { cache_control; type_ })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.case_mem "type"
@@ -1860,7 +1925,11 @@ module Beta_request_tool_result_block_content_2_item = struct
            ]
     |> Jsont.Object.finish
 
-  let make ?cache_control ~type_ () = { cache_control; type_ }
+  let make ?cache_control ~type_ () =
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      type_;
+    }
 end
 
 module Beta_request_tool_result_block_content = struct
@@ -1895,8 +1964,7 @@ end
 
 module Beta_request_tool_result_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     content : Beta_request_tool_result_block_content.t option;
     is_error : bool option;
     tool_use_id : string;
@@ -1909,7 +1977,7 @@ module Beta_request_tool_result_block = struct
         { cache_control; content; is_error; tool_use_id; toolset_name })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "content"
@@ -1927,17 +1995,22 @@ module Beta_request_tool_result_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ?content ?is_error ~tool_use_id ?toolset_name () =
-    { cache_control; content; is_error; tool_use_id; toolset_name }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      content;
+      is_error;
+      tool_use_id;
+      toolset_name = Stdlib.Option.map Stdlib.Option.some toolset_name;
+    }
 end
 
 module Beta_request_server_tool_use_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
-    caller : Schemas_dc2badf7.Beta_response_tool_use_block_caller.t option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
+    caller : Schemas_dc2badf7.Beta_request_tool_use_block_caller.t option;
     id : string;
     input : Jsont.json;
-    name : Schemas_dc2badf7.Beta_response_server_tool_use_block_name.t;
+    name : Schemas_dc2badf7.Beta_request_server_tool_use_block_name.t;
   }
 
   let jsont =
@@ -1946,24 +2019,29 @@ module Beta_request_server_tool_use_block = struct
         { cache_control; caller; id; input; name })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "caller"
-         (Jsont.option
-            Schemas_dc2badf7.Beta_response_tool_use_block_caller.jsont)
+         (Jsont.option Schemas_dc2badf7.Beta_request_tool_use_block_caller.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.caller)
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "input" Jsont.json ~enc:(fun (r : t) -> r.input)
     |> Jsont.Object.mem "name"
-         Schemas_dc2badf7.Beta_response_server_tool_use_block_name.jsont
+         Schemas_dc2badf7.Beta_request_server_tool_use_block_name.jsont
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ?caller ~id ~input ~name () =
-    { cache_control; caller; id; input; name }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      caller;
+      id;
+      input;
+      name;
+    }
 end
 
 module Beta_request_web_search_result_block = struct
@@ -1993,8 +2071,14 @@ module Beta_request_web_search_result_block = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~encrypted_content ?page_age ~title ~type_ ~url () =
-    { encrypted_content; page_age; title; type_; url }
+  let make ~encrypted_content ?page_age ~title ~url () =
+    {
+      encrypted_content;
+      page_age = Stdlib.Option.map Stdlib.Option.some page_age;
+      title;
+      type_ = "web_search_result";
+      url;
+    }
 end
 
 module Beta_request_web_search_tool_result_error = struct
@@ -2013,7 +2097,8 @@ module Beta_request_web_search_tool_result_error = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~error_code ~type_ () = { error_code; type_ }
+  let make ~error_code () =
+    { error_code; type_ = "web_search_tool_result_error" }
 end
 
 module Beta_request_web_search_tool_result_block_content = struct
@@ -2054,9 +2139,8 @@ end
 
 module Beta_request_web_search_tool_result_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
-    caller : Schemas_dc2badf7.Beta_response_tool_use_block_caller.t option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
+    caller : Schemas_dc2badf7.Beta_request_tool_use_block_caller.t option;
     content : Beta_request_web_search_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -2067,12 +2151,11 @@ module Beta_request_web_search_tool_result_block = struct
         { cache_control; caller; content; tool_use_id })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "caller"
-         (Jsont.option
-            Schemas_dc2badf7.Beta_response_tool_use_block_caller.jsont)
+         (Jsont.option Schemas_dc2badf7.Beta_request_tool_use_block_caller.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.caller)
     |> Jsont.Object.mem "content"
@@ -2083,7 +2166,12 @@ module Beta_request_web_search_tool_result_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ?caller ~content ~tool_use_id () =
-    { cache_control; caller; content; tool_use_id }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      caller;
+      content;
+      tool_use_id;
+    }
 end
 
 module Beta_request_web_fetch_tool_result_error = struct
@@ -2104,8 +2192,7 @@ end
 
 module Beta_request_document_block_3 = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     citations :
       Schemas_dc2badf7_2.Beta_request_citations_config.t option option;
     context : string option option;
@@ -2120,7 +2207,7 @@ module Beta_request_document_block_3 = struct
         { cache_control; citations; context; source; title; type_ })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "citations"
@@ -2140,8 +2227,15 @@ module Beta_request_document_block_3 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cache_control ?citations ?context ~source ?title ~type_ () =
-    { cache_control; citations; context; source; title; type_ }
+  let make ?cache_control ?citations ?context ~source ?title () =
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      citations = Stdlib.Option.map Stdlib.Option.some citations;
+      context = Stdlib.Option.map Stdlib.Option.some context;
+      source;
+      title = Stdlib.Option.map Stdlib.Option.some title;
+      type_ = "document";
+    }
 end
 
 module Beta_request_web_fetch_result_block = struct
@@ -2163,7 +2257,12 @@ module Beta_request_web_fetch_result_block = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~content ?retrieved_at ~url () = { content; retrieved_at; url }
+  let make ~content ?retrieved_at ~url () =
+    {
+      content;
+      retrieved_at = Stdlib.Option.map Stdlib.Option.some retrieved_at;
+      url;
+    }
 end
 
 module Beta_request_web_fetch_tool_result_block_content = struct
@@ -2222,9 +2321,8 @@ end
 
 module Beta_request_web_fetch_tool_result_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
-    caller : Schemas_dc2badf7.Beta_response_tool_use_block_caller.t option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
+    caller : Schemas_dc2badf7.Beta_request_tool_use_block_caller.t option;
     content : Beta_request_web_fetch_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -2235,12 +2333,11 @@ module Beta_request_web_fetch_tool_result_block = struct
         { cache_control; caller; content; tool_use_id })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "caller"
-         (Jsont.option
-            Schemas_dc2badf7.Beta_response_tool_use_block_caller.jsont)
+         (Jsont.option Schemas_dc2badf7.Beta_request_tool_use_block_caller.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.caller)
     |> Jsont.Object.mem "content"
@@ -2251,7 +2348,12 @@ module Beta_request_web_fetch_tool_result_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ?caller ~content ~tool_use_id () =
-    { cache_control; caller; content; tool_use_id }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      caller;
+      content;
+      tool_use_id;
+    }
 end
 
 module Beta_request_advisor_tool_result_error = struct
@@ -2283,7 +2385,8 @@ module Beta_request_advisor_result_block = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?stop_reason ~text () = { stop_reason; text }
+  let make ?stop_reason ~text () =
+    { stop_reason = Stdlib.Option.map Stdlib.Option.some stop_reason; text }
 end
 
 module Beta_request_advisor_redacted_result_block = struct
@@ -2301,7 +2404,10 @@ module Beta_request_advisor_redacted_result_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~encrypted_content ?stop_reason () =
-    { encrypted_content; stop_reason }
+    {
+      encrypted_content;
+      stop_reason = Stdlib.Option.map Stdlib.Option.some stop_reason;
+    }
 end
 
 module Beta_request_advisor_tool_result_block_content = struct
@@ -2371,8 +2477,7 @@ end
 
 module Beta_request_advisor_tool_result_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     content : Beta_request_advisor_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -2383,7 +2488,7 @@ module Beta_request_advisor_tool_result_block = struct
         { cache_control; content; tool_use_id })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "content"
@@ -2394,7 +2499,11 @@ module Beta_request_advisor_tool_result_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ~content ~tool_use_id () =
-    { cache_control; content; tool_use_id }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      content;
+      tool_use_id;
+    }
 end
 
 module Beta_request_code_execution_tool_result_error = struct
@@ -2425,7 +2534,7 @@ module Beta_request_code_execution_output_block = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~file_id ~type_ () = { file_id; type_ }
+  let make ~file_id () = { file_id; type_ = "code_execution_output" }
 end
 
 module Beta_request_code_execution_result_block = struct
@@ -2563,8 +2672,7 @@ end
 
 module Beta_request_code_execution_tool_result_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     content : Beta_request_code_execution_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -2575,7 +2683,7 @@ module Beta_request_code_execution_tool_result_block = struct
         { cache_control; content; tool_use_id })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "content"
@@ -2586,7 +2694,11 @@ module Beta_request_code_execution_tool_result_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ~content ~tool_use_id () =
-    { cache_control; content; tool_use_id }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      content;
+      tool_use_id;
+    }
 end
 
 module Beta_request_bash_code_execution_tool_result_error = struct
@@ -2618,7 +2730,7 @@ module Beta_request_bash_code_execution_output_block = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~file_id ~type_ () = { file_id; type_ }
+  let make ~file_id () = { file_id; type_ = "bash_code_execution_output" }
 end
 
 module Beta_request_bash_code_execution_result_block = struct
@@ -2713,8 +2825,7 @@ end
 
 module Beta_request_bash_code_execution_tool_result_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     content : Beta_request_bash_code_execution_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -2725,7 +2836,7 @@ module Beta_request_bash_code_execution_tool_result_block = struct
         { cache_control; content; tool_use_id })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "content"
@@ -2736,7 +2847,11 @@ module Beta_request_bash_code_execution_tool_result_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ~content ~tool_use_id () =
-    { cache_control; content; tool_use_id }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      content;
+      tool_use_id;
+    }
 end
 
 module Beta_request_text_editor_code_execution_tool_result_error = struct
@@ -2758,7 +2873,11 @@ module Beta_request_text_editor_code_execution_tool_result_error = struct
          ~enc:(fun (r : t) -> r.error_message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~error_code ?error_message () = { error_code; error_message }
+  let make ~error_code ?error_message () =
+    {
+      error_code;
+      error_message = Stdlib.Option.map Stdlib.Option.some error_message;
+    }
 end
 
 module Beta_request_text_editor_code_execution_view_result_block = struct
@@ -2766,7 +2885,7 @@ module Beta_request_text_editor_code_execution_view_result_block = struct
     content : string;
     file_type :
       Schemas_6522d5bc
-      .Beta_response_text_editor_code_execution_view_result_block_file_type
+      .Request_text_editor_code_execution_view_result_block_file_type
       .t;
     num_lines : int option option;
     start_line : int option option;
@@ -2782,7 +2901,7 @@ module Beta_request_text_editor_code_execution_view_result_block = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.mem "file_type"
          Schemas_6522d5bc
-         .Beta_response_text_editor_code_execution_view_result_block_file_type
+         .Request_text_editor_code_execution_view_result_block_file_type
          .jsont ~enc:(fun (r : t) -> r.file_type)
     |> Jsont.Object.mem "num_lines" (Openapi_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2796,7 +2915,13 @@ module Beta_request_text_editor_code_execution_view_result_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~content ~file_type ?num_lines ?start_line ?total_lines () =
-    { content; file_type; num_lines; start_line; total_lines }
+    {
+      content;
+      file_type;
+      num_lines = Stdlib.Option.map Stdlib.Option.some num_lines;
+      start_line = Stdlib.Option.map Stdlib.Option.some start_line;
+      total_lines = Stdlib.Option.map Stdlib.Option.some total_lines;
+    }
 end
 
 module Beta_request_text_editor_code_execution_create_result_block = struct
@@ -2847,7 +2972,13 @@ module Beta_request_text_editor_code_execution_str_replace_result_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?lines ?new_lines ?new_start ?old_lines ?old_start () =
-    { lines; new_lines; new_start; old_lines; old_start }
+    {
+      lines = Stdlib.Option.map Stdlib.Option.some lines;
+      new_lines = Stdlib.Option.map Stdlib.Option.some new_lines;
+      new_start = Stdlib.Option.map Stdlib.Option.some new_start;
+      old_lines = Stdlib.Option.map Stdlib.Option.some old_lines;
+      old_start = Stdlib.Option.map Stdlib.Option.some old_start;
+    }
 end
 
 module Beta_request_text_editor_code_execution_tool_result_block_content =
@@ -2945,8 +3076,7 @@ end
 
 module Beta_request_text_editor_code_execution_tool_result_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     content :
       Beta_request_text_editor_code_execution_tool_result_block_content.t;
     tool_use_id : string;
@@ -2959,7 +3089,7 @@ module Beta_request_text_editor_code_execution_tool_result_block = struct
         { cache_control; content; tool_use_id })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "content"
@@ -2970,7 +3100,11 @@ module Beta_request_text_editor_code_execution_tool_result_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ~content ~tool_use_id () =
-    { cache_control; content; tool_use_id }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      content;
+      tool_use_id;
+    }
 end
 
 module Beta_request_tool_search_tool_result_error = struct
@@ -2990,13 +3124,16 @@ module Beta_request_tool_search_tool_result_error = struct
          ~enc:(fun (r : t) -> r.error_message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~error_code ?error_message () = { error_code; error_message }
+  let make ~error_code ?error_message () =
+    {
+      error_code;
+      error_message = Stdlib.Option.map Stdlib.Option.some error_message;
+    }
 end
 
 module Beta_request_tool_reference_block_2 = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     tool_name : string;
     type_ : string;
   }
@@ -3006,7 +3143,7 @@ module Beta_request_tool_reference_block_2 = struct
       (fun cache_control tool_name type_ -> { cache_control; tool_name; type_ })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "tool_name" (Openapi_runtime.lenient "" Jsont.string)
@@ -3015,8 +3152,12 @@ module Beta_request_tool_reference_block_2 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cache_control ~tool_name ~type_ () =
-    { cache_control; tool_name; type_ }
+  let make ?cache_control ~tool_name () =
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      tool_name;
+      type_ = "tool_reference";
+    }
 end
 
 module Beta_request_tool_search_tool_search_result_block = struct
@@ -3096,8 +3237,7 @@ end
 
 module Beta_request_tool_search_tool_result_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     content : Beta_request_tool_search_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -3108,7 +3248,7 @@ module Beta_request_tool_search_tool_result_block = struct
         { cache_control; content; tool_use_id })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "content"
@@ -3119,13 +3259,16 @@ module Beta_request_tool_search_tool_result_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ~content ~tool_use_id () =
-    { cache_control; content; tool_use_id }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      content;
+      tool_use_id;
+    }
 end
 
 module Beta_request_mcp_tool_use_block = struct
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     id : string;
     input : Jsont.json;
     name : string;
@@ -3138,7 +3281,7 @@ module Beta_request_mcp_tool_use_block = struct
         { cache_control; id; input; name; server_name })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.jsont)
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
@@ -3151,7 +3294,13 @@ module Beta_request_mcp_tool_use_block = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cache_control ~id ~input ~name ~server_name () =
-    { cache_control; id; input; name; server_name }
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      id;
+      input;
+      name;
+      server_name;
+    }
 end
 
 module Beta_request_mcp_tool_result_block_content = struct

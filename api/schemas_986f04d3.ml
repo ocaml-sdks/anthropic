@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Beta_model_info_lifecycle = struct
+module Model_info_lifecycle = struct
   type t = Active | Deprecated | Retired | Other of string
 
   let of_string = function
@@ -18,6 +18,6 @@ module Beta_model_info_lifecycle = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_model_info_lifecycle" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Model_info_lifecycle" ~dec:of_string ~enc:to_string
       Jsont.string
 end

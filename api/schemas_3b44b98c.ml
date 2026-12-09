@@ -209,7 +209,7 @@ module Beta_managed_agents_bash_tool_config = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name () = { name }
+  let make () = { name = "bash" }
 end
 
 module Beta_managed_agents_edit_tool_config = struct
@@ -222,7 +222,7 @@ module Beta_managed_agents_edit_tool_config = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name () = { name }
+  let make () = { name = "edit" }
 end
 
 module Beta_managed_agents_read_tool_config = struct
@@ -235,7 +235,7 @@ module Beta_managed_agents_read_tool_config = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name () = { name }
+  let make () = { name = "read" }
 end
 
 module Beta_managed_agents_write_tool_config = struct
@@ -248,7 +248,7 @@ module Beta_managed_agents_write_tool_config = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name () = { name }
+  let make () = { name = "write" }
 end
 
 module Beta_managed_agents_glob_tool_config = struct
@@ -261,7 +261,7 @@ module Beta_managed_agents_glob_tool_config = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name () = { name }
+  let make () = { name = "glob" }
 end
 
 module Beta_managed_agents_grep_tool_config = struct
@@ -274,7 +274,7 @@ module Beta_managed_agents_grep_tool_config = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name () = { name }
+  let make () = { name = "grep" }
 end
 
 module Beta_managed_agents_web_fetch_url_source_user_input = struct
@@ -335,7 +335,7 @@ module Beta_managed_agents_web_fetch_url_source_tool_reference = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~name () = { type_; name }
+  let make ~name () = { type_ = "tool_reference"; name }
 end
 
 module Beta_managed_agents_web_fetch_url_source_only = struct
@@ -517,9 +517,15 @@ module Beta_managed_agents_web_fetch_tool_config = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.url_sources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name ?allowed_domains ?blocked_domains ?max_content_tokens
-      ?url_sources () =
-    { name; allowed_domains; blocked_domains; max_content_tokens; url_sources }
+  let make ?allowed_domains ?blocked_domains ?max_content_tokens ?url_sources ()
+      =
+    {
+      name = "web_fetch";
+      allowed_domains;
+      blocked_domains;
+      max_content_tokens;
+      url_sources;
+    }
 end
 
 module Beta_managed_agents_user_location = struct
@@ -551,8 +557,14 @@ module Beta_managed_agents_user_location = struct
          ~enc:(fun (r : t) -> r.timezone)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ?city ?region ?country ?timezone () =
-    { type_; city; region; country; timezone }
+  let make ?city ?region ?country ?timezone () =
+    {
+      type_ = "approximate";
+      city = Stdlib.Option.map Stdlib.Option.some city;
+      region = Stdlib.Option.map Stdlib.Option.some region;
+      country = Stdlib.Option.map Stdlib.Option.some country;
+      timezone = Stdlib.Option.map Stdlib.Option.some timezone;
+    }
 end
 
 module Beta_managed_agents_web_search_tool_config = struct
@@ -583,8 +595,8 @@ module Beta_managed_agents_web_search_tool_config = struct
          ~enc:(fun (r : t) -> r.user_location)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name ?allowed_domains ?blocked_domains ?user_location () =
-    { name; allowed_domains; blocked_domains; user_location }
+  let make ?allowed_domains ?blocked_domains ?user_location () =
+    { name = "web_search"; allowed_domains; blocked_domains; user_location }
 end
 
 module Beta_managed_agents_agent_tool_config_union = struct
@@ -817,7 +829,12 @@ module Beta_managed_agents_custom_tool_input_schema = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?properties ?required ~type_ () = { properties; required; type_ }
+  let make ?properties ?required () =
+    {
+      properties = Stdlib.Option.map Stdlib.Option.some properties;
+      required = Stdlib.Option.map Stdlib.Option.some required;
+      type_ = "object";
+    }
 end
 
 module Beta_managed_agents_custom_tool = struct
@@ -877,7 +894,7 @@ module Beta_managed_agents_effort_low = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ () = { type_ }
+  let make () = { type_ = "low" }
 end
 
 module Beta_managed_agents_effort_medium = struct
@@ -890,7 +907,7 @@ module Beta_managed_agents_effort_medium = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ () = { type_ }
+  let make () = { type_ = "medium" }
 end
 
 module Beta_managed_agents_effort_high = struct
@@ -903,7 +920,7 @@ module Beta_managed_agents_effort_high = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ () = { type_ }
+  let make () = { type_ = "high" }
 end
 
 module Beta_managed_agents_effort_xhigh = struct
@@ -916,7 +933,7 @@ module Beta_managed_agents_effort_xhigh = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ () = { type_ }
+  let make () = { type_ = "xhigh" }
 end
 
 module Beta_managed_agents_effort_max = struct
@@ -929,7 +946,7 @@ module Beta_managed_agents_effort_max = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ () = { type_ }
+  let make () = { type_ = "max" }
 end
 
 module Beta_managed_agents_effort_params = struct
@@ -1015,7 +1032,11 @@ module Beta_managed_agents_agent_toolset_default_config_params = struct
          ~enc:(fun (r : t) -> r.permission_policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?enabled ?permission_policy () = { enabled; permission_policy }
+  let make ?enabled ?permission_policy () =
+    {
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+      permission_policy = Stdlib.Option.map Stdlib.Option.some permission_policy;
+    }
 end
 
 module Beta_managed_agents_bash_tool_config_params = struct
@@ -1028,7 +1049,7 @@ module Beta_managed_agents_bash_tool_config_params = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name () = { name }
+  let make () = { name = "bash" }
 end
 
 module Beta_managed_agents_edit_tool_config_params = struct
@@ -1041,7 +1062,7 @@ module Beta_managed_agents_edit_tool_config_params = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name () = { name }
+  let make () = { name = "edit" }
 end
 
 module Beta_managed_agents_read_tool_config_params = struct
@@ -1054,7 +1075,7 @@ module Beta_managed_agents_read_tool_config_params = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name () = { name }
+  let make () = { name = "read" }
 end
 
 module Beta_managed_agents_write_tool_config_params = struct
@@ -1067,7 +1088,7 @@ module Beta_managed_agents_write_tool_config_params = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name () = { name }
+  let make () = { name = "write" }
 end
 
 module Beta_managed_agents_glob_tool_config_params = struct
@@ -1080,7 +1101,7 @@ module Beta_managed_agents_glob_tool_config_params = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name () = { name }
+  let make () = { name = "glob" }
 end
 
 module Beta_managed_agents_grep_tool_config_params = struct
@@ -1093,7 +1114,7 @@ module Beta_managed_agents_grep_tool_config_params = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name () = { name }
+  let make () = { name = "grep" }
 end
 
 module Beta_managed_agents_web_fetch_url_source_shorthand = struct
@@ -1117,7 +1138,7 @@ module Beta_managed_agents_web_fetch_url_source_all = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ () = { type_ }
+  let make () = { type_ = "all" }
 end
 
 module Beta_managed_agents_web_fetch_url_source_none = struct
@@ -1130,7 +1151,7 @@ module Beta_managed_agents_web_fetch_url_source_none = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ () = { type_ }
+  let make () = { type_ = "none" }
 end
 
 module Beta_managed_agents_web_fetch_url_source_user_input_params = struct
@@ -1197,7 +1218,7 @@ module Beta_managed_agents_web_fetch_url_source_only_2 = struct
          ~enc:(fun (r : t) -> r.tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~tools () = { type_; tools }
+  let make ~tools () = { type_ = "only"; tools }
 end
 
 module Beta_managed_agents_web_fetch_url_source_except_2 = struct
@@ -1219,7 +1240,7 @@ module Beta_managed_agents_web_fetch_url_source_except_2 = struct
          ~enc:(fun (r : t) -> r.tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~tools () = { type_; tools }
+  let make ~tools () = { type_ = "except"; tools }
 end
 
 module Beta_managed_agents_web_fetch_url_source_tool_filter_params = struct
@@ -1322,7 +1343,13 @@ module Beta_managed_agents_web_fetch_url_sources_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?user_input ?client_tool_results ?server_tool_results () =
-    { user_input; client_tool_results; server_tool_results }
+    {
+      user_input = Stdlib.Option.map Stdlib.Option.some user_input;
+      client_tool_results =
+        Stdlib.Option.map Stdlib.Option.some client_tool_results;
+      server_tool_results =
+        Stdlib.Option.map Stdlib.Option.some server_tool_results;
+    }
 end
 
 module Beta_managed_agents_web_fetch_tool_config_params = struct
@@ -1367,9 +1394,16 @@ module Beta_managed_agents_web_fetch_tool_config_params = struct
          ~enc:(fun (r : t) -> r.url_sources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name ?allowed_domains ?blocked_domains ?max_content_tokens
-      ?url_sources () =
-    { name; allowed_domains; blocked_domains; max_content_tokens; url_sources }
+  let make ?allowed_domains ?blocked_domains ?max_content_tokens ?url_sources ()
+      =
+    {
+      name = "web_fetch";
+      allowed_domains;
+      blocked_domains;
+      max_content_tokens =
+        Stdlib.Option.map Stdlib.Option.some max_content_tokens;
+      url_sources = Stdlib.Option.map Stdlib.Option.some url_sources;
+    }
 end
 
 module Beta_managed_agents_web_search_tool_config_params = struct
@@ -1400,8 +1434,13 @@ module Beta_managed_agents_web_search_tool_config_params = struct
          ~enc:(fun (r : t) -> r.user_location)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name ?allowed_domains ?blocked_domains ?user_location () =
-    { name; allowed_domains; blocked_domains; user_location }
+  let make ?allowed_domains ?blocked_domains ?user_location () =
+    {
+      name = "web_search";
+      allowed_domains;
+      blocked_domains;
+      user_location = Stdlib.Option.map Stdlib.Option.some user_location;
+    }
 end
 
 module Beta_managed_agents_agent_tool_config_union_params = struct
@@ -1520,7 +1559,11 @@ module Beta_managed_agents_agent_tool_config_union_params = struct
     |> Jsont.Object.finish
 
   let make ?enabled ?permission_policy ~type_ () =
-    { enabled; permission_policy; type_ }
+    {
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+      permission_policy = Stdlib.Option.map Stdlib.Option.some permission_policy;
+      type_;
+    }
 end
 
 module Beta_managed_agents_agent_toolset20260401_params = struct
@@ -1545,7 +1588,11 @@ module Beta_managed_agents_agent_toolset20260401_params = struct
          ~enc:(fun (r : t) -> r.configs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?default_config ?configs () = { default_config; configs }
+  let make ?default_config ?configs () =
+    {
+      default_config = Stdlib.Option.map Stdlib.Option.some default_config;
+      configs;
+    }
 end
 
 module Beta_managed_agents_mcp_toolset_default_config_params = struct
@@ -1567,7 +1614,11 @@ module Beta_managed_agents_mcp_toolset_default_config_params = struct
          ~enc:(fun (r : t) -> r.permission_policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?enabled ?permission_policy () = { enabled; permission_policy }
+  let make ?enabled ?permission_policy () =
+    {
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+      permission_policy = Stdlib.Option.map Stdlib.Option.some permission_policy;
+    }
 end
 
 module Beta_managed_agents_mcp_tool_config_params = struct
@@ -1593,7 +1644,11 @@ module Beta_managed_agents_mcp_tool_config_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~name ?enabled ?permission_policy () =
-    { name; enabled; permission_policy }
+    {
+      name;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+      permission_policy = Stdlib.Option.map Stdlib.Option.some permission_policy;
+    }
 end
 
 module Beta_managed_agents_mcp_toolset_params = struct
@@ -1624,7 +1679,11 @@ module Beta_managed_agents_mcp_toolset_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~mcp_server_name ?default_config ?configs () =
-    { mcp_server_name; default_config; configs }
+    {
+      mcp_server_name;
+      default_config = Stdlib.Option.map Stdlib.Option.some default_config;
+      configs;
+    }
 end
 
 module Beta_managed_agents_custom_tool_params = struct

@@ -224,11 +224,11 @@ module Beta_managed_agents_bedrock_agent = struct
          ~enc:(fun (r : t) -> r.execution_identity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~version ~name ?description ~model ?system ~tools
-      ~mcp_servers ~skills ~metadata ?created_at ?updated_at ?archived_at
-      ?multiagent ?resource_arn ?created_by ?execution_identity () =
+  let make ~id ~version ~name ?description ~model ?system ~tools ~mcp_servers
+      ~skills ~metadata ?created_at ?updated_at ?archived_at ?multiagent
+      ?resource_arn ?created_by ?execution_identity () =
     {
-      type_;
+      type_ = "agent";
       id;
       version;
       name;
@@ -326,10 +326,10 @@ module Beta_managed_agents_bedrock_agent_list_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.resource_arn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~version ~name ~model ?created_at ?updated_at ?archived_at
+  let make ~id ~version ~name ~model ?created_at ?updated_at ?archived_at
       ?resource_arn () =
     {
-      type_;
+      type_ = "agent";
       id;
       version;
       name;
@@ -529,13 +529,13 @@ module Beta_managed_agents_create_bedrock_agent_params = struct
     {
       name;
       model;
-      description;
-      system;
-      tools;
-      mcp_servers;
-      skills;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      system = Stdlib.Option.map Stdlib.Option.some system;
+      tools = Stdlib.Option.map Stdlib.Option.some tools;
+      mcp_servers = Stdlib.Option.map Stdlib.Option.some mcp_servers;
+      skills = Stdlib.Option.map Stdlib.Option.some skills;
       metadata;
-      multiagent;
+      multiagent = Stdlib.Option.map Stdlib.Option.some multiagent;
       execution_identity;
     }
 end
@@ -640,15 +640,15 @@ module Beta_managed_agents_update_bedrock_agent_params = struct
   let make ?version ?name ?description ?model ?system ?tools ?mcp_servers
       ?skills ?metadata ?multiagent () =
     {
-      version;
+      version = Stdlib.Option.map Stdlib.Option.some version;
       name;
-      description;
+      description = Stdlib.Option.map Stdlib.Option.some description;
       model;
-      system;
-      tools;
-      mcp_servers;
-      skills;
-      metadata;
-      multiagent;
+      system = Stdlib.Option.map Stdlib.Option.some system;
+      tools = Stdlib.Option.map Stdlib.Option.some tools;
+      mcp_servers = Stdlib.Option.map Stdlib.Option.some mcp_servers;
+      skills = Stdlib.Option.map Stdlib.Option.some skills;
+      metadata = Stdlib.Option.map Stdlib.Option.some metadata;
+      multiagent = Stdlib.Option.map Stdlib.Option.some multiagent;
     }
 end

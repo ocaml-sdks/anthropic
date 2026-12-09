@@ -118,10 +118,10 @@ module Beta_managed_agents_bedrock_memory_store = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~name ~description ?created_at ?updated_at ~metadata
-      ?archived_at ?resource_arn ~backend ?created_by () =
+  let make ~id ~name ~description ?created_at ?updated_at ~metadata ?archived_at
+      ?resource_arn ~backend ?created_by () =
     {
-      type_;
+      type_ = "memory_store";
       id;
       name;
       description;
@@ -194,10 +194,10 @@ module Beta_managed_agents_bedrock_memory_store_list_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.resource_arn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~name ~created_by_me ?created_at ?updated_at ?archived_at
+  let make ~id ~name ~created_by_me ?created_at ?updated_at ?archived_at
       ?resource_arn () =
     {
-      type_;
+      type_ = "memory_store";
       id;
       name;
       created_by_me;
@@ -379,11 +379,11 @@ module Beta_managed_agents_bedrock_memory_version = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.redacted_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~memory_store_id ~memory_id ?path ~operation ?content
+  let make ~id ~memory_store_id ~memory_id ?path ~operation ?content
       ?content_size_bytes ?content_sha256 ~created_by ?created_at ?redacted_at
       ?redacted_by () =
     {
-      type_;
+      type_ = "memory_version";
       id;
       memory_store_id;
       memory_id;
@@ -429,7 +429,12 @@ module Beta_managed_agents_create_bedrock_memory_store_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~name ?description ?metadata ?backend () =
-    { name; description; metadata; backend }
+    {
+      name;
+      description;
+      metadata;
+      backend = Stdlib.Option.map Stdlib.Option.some backend;
+    }
 end
 
 module Beta_managed_agents_deleted_memory_store = struct
@@ -444,7 +449,7 @@ module Beta_managed_agents_deleted_memory_store = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id () = { type_; id }
+  let make ~id () = { type_ = "memory_store_deleted"; id }
 end
 
 module Beta_managed_agents_update_memory_store_params = struct
@@ -470,5 +475,10 @@ module Beta_managed_agents_update_memory_store_params = struct
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?name ?description ?metadata () = { name; description; metadata }
+  let make ?name ?description ?metadata () =
+    {
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      metadata = Stdlib.Option.map Stdlib.Option.some metadata;
+    }
 end

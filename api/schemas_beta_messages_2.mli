@@ -7,11 +7,10 @@
 @canonical Anthropic_api.Beta_request_mcp_tool_result_block *)
 module Beta_request_mcp_tool_result_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     content :
       Schemas_beta_messages.Beta_request_mcp_tool_result_block_content.t option;
     is_error : bool option;
@@ -22,8 +21,7 @@ module Beta_request_mcp_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?content:Schemas_beta_messages.Beta_request_mcp_tool_result_block_content.t ->
     ?is_error:bool ->
     tool_use_id:string ->
@@ -37,11 +35,10 @@ end
 @canonical Anthropic_api.Beta_request_container_upload_block *)
 module Beta_request_container_upload_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     file_id : string;
   }
 
@@ -49,8 +46,7 @@ module Beta_request_container_upload_block : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     file_id:string ->
     unit ->
     t
@@ -102,21 +98,16 @@ end
 module Beta_input_schema : sig
   type t = {
     properties : Jsont.json option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with properties = Some None }]. *)
     required : string list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    type_ : string;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with required = Some None }]. *)
+    type_ : string;  (** Always ["object"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?properties:Jsont.json option ->
-    ?required:string list option ->
-    type_:string ->
-    unit ->
-    t
+  val make : ?properties:Jsont.json -> ?required:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -126,7 +117,7 @@ end
 module Beta_tool : sig
   type t = {
     type_ : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with type_ = Some None }]. *)
     description : string option;
         (** Description of what this tool does.
 
@@ -141,17 +132,16 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
         (** {{:https://json-schema.org/draft/2020-12} JSON schema} for this tool's input.
 
 This defines the shape of the [input] that your tool accepts and that the model will produce. *)
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
     eager_input_streaming : bool option option;
         (** Enable eager input streaming for this tool. When true, tool input parameters will be streamed incrementally as they are generated, and types will be inferred on-the-fly rather than buffering the full JSON output. When false, streaming is disabled for this tool even if the fine-grained-tool-streaming beta is active. When null (default), uses the default behavior based on beta headers.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with eager_input_streaming = Some None }]. *)
     allowed_callers : Schemas_dc2badf7.Beta_allowed_caller.t list option;
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
@@ -162,14 +152,13 @@ This defines the shape of the [input] that your tool accepts and that the model 
   (** JSON codec. *)
 
   val make :
-    ?type_:string option ->
+    ?type_:string ->
     ?description:string ->
     name:string ->
     input_schema:Beta_input_schema.t ->
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?strict:bool ->
-    ?eager_input_streaming:bool option ->
+    ?eager_input_streaming:bool ->
     ?allowed_callers:Schemas_dc2badf7.Beta_allowed_caller.t list ->
     ?defer_loading:bool ->
     ?input_examples:Jsont.json Openapi_runtime.String_map.t list ->
@@ -372,11 +361,10 @@ module Beta_request_compaction_block_tool_changes_item : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     type_ : case;  (** The member [type] selects the case. *)
   }
 
@@ -384,8 +372,7 @@ module Beta_request_compaction_block_tool_changes_item : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     type_:case ->
     unit ->
     t
@@ -401,40 +388,38 @@ When content is None, the block represents a failed compaction. The server treat
 @canonical Anthropic_api.Beta_request_compaction_block *)
 module Beta_request_compaction_block : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     content : string option option;
         (** Summary of previously compacted content, or null if compaction failed
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with content = Some None }]. *)
     encrypted_content : string option option;
         (** Opaque metadata from prior compaction, to be round-tripped verbatim
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with encrypted_content = Some None }]. *)
     signature : string option option;
         (** The block's signature as returned, to be sent back verbatim
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with signature = Some None }]. *)
     tool_changes :
       Beta_request_compaction_block_tool_changes_item.t list option option;
         (** The tool changes of the compacted range, as the server returned them on this block: the [tool_addition] and [tool_removal] entries that take the request's [tools] to the tool set in effect at the end of the range. Send them back unchanged with the block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tool_changes = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
-    ?content:string option ->
-    ?encrypted_content:string option ->
-    ?signature:string option ->
-    ?tool_changes:Beta_request_compaction_block_tool_changes_item.t list option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?content:string ->
+    ?encrypted_content:string ->
+    ?signature:string ->
+    ?tool_changes:Beta_request_compaction_block_tool_changes_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -447,11 +432,10 @@ end
 @canonical Anthropic_api.Beta_request_tool_addition_block_2 *)
 module Beta_request_tool_addition_block_2 : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     tool : Beta_request_tool_addition_block_tool.t;
   }
 
@@ -459,8 +443,7 @@ module Beta_request_tool_addition_block_2 : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     tool:Beta_request_tool_addition_block_tool.t ->
     unit ->
     t
@@ -474,11 +457,10 @@ end
 @canonical Anthropic_api.Beta_request_tool_removal_block_2 *)
 module Beta_request_tool_removal_block_2 : sig
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     tool : Beta_request_tool_removal_block_tool.t;
   }
 
@@ -486,8 +468,7 @@ module Beta_request_tool_removal_block_2 : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     tool:Beta_request_tool_removal_block_tool.t ->
     unit ->
     t
@@ -692,11 +673,10 @@ module Beta_system_input_message_content_blocks_item : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    cache_control :
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     type_ : case;  (** The member [type] selects the case. *)
   }
 
@@ -704,8 +684,7 @@ module Beta_system_input_message_content_blocks_item : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_control:
-      Schemas_dc2badf7.Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     type_:case ->
     unit ->
     t
@@ -760,13 +739,13 @@ module Beta_system_message_output_config : sig
 
 Valid values are [low], [medium], [high], [xhigh], or [max].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with effort = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?effort:Beta_effort_level.t option -> unit -> t
+  val make : ?effort:Beta_effort_level.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -778,23 +757,23 @@ module Beta_system_input_message : sig
     clear_at : Beta_system_input_message_clear_at.t option option;
         (** How long this system message's text stays in front of the model. ["never"] (the default) renders it on every request that includes it. ["next_user_message"] renders it only for the user turn it follows: once a later [role: "user"] message exists in [messages] the message stays in the array (send it unchanged) but is no longer shown to the model. Only permitted on [role: "system"] messages.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with clear_at = Some None }]. *)
     content : Beta_system_input_message_content.t option;
     output_config : Beta_system_message_output_config.t option option;
         (** Per-message output configuration on a role:"system" input message.
 
 Fields here apply per-turn; [format] remains top-level only. An empty [{}] is accepted on a message that carries content; a message with neither content nor output_config fields is rejected.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with output_config = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?clear_at:Beta_system_input_message_clear_at.t option ->
+    ?clear_at:Beta_system_input_message_clear_at.t ->
     ?content:Beta_system_input_message_content.t ->
-    ?output_config:Beta_system_message_output_config.t option ->
+    ?output_config:Beta_system_message_output_config.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -827,13 +806,13 @@ end
 module Beta_json_output_format : sig
   type t = {
     schema : Jsont.json;  (** The JSON schema of the format *)
-    type_ : string;
+    type_ : string;  (** Always ["json_schema"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : schema:Jsont.json -> type_:string -> unit -> t
+  val make : schema:Jsont.json -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -845,16 +824,18 @@ module Beta_token_task_budget : sig
     remaining : int option option;
         (** Remaining tokens in the budget. Use this to track usage across contexts when implementing compaction client-side. Defaults to total if not provided.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with remaining = Some None }]. *)
     total : int;  (** Total token budget across all contexts in the session. *)
     type_ : string;
-        (** The budget type. Currently only 'tokens' is supported. *)
+        (** The budget type. Currently only 'tokens' is supported.
+
+Always ["tokens"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?remaining:int option -> total:int -> type_:string -> unit -> t
+  val make : ?remaining:int -> total:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -868,24 +849,24 @@ module Beta_output_config : sig
 
 Valid values are [low], [medium], [high], [xhigh], or [max].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with effort = Some None }]. *)
     format : Beta_json_output_format.t option option;
         (** A schema to specify Claude's output format in responses. See {{:https://platform.claude.com/docs/en/build-with-claude/structured-outputs} structured outputs}
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with format = Some None }]. *)
     task_budget : Beta_token_task_budget.t option option;
         (** Configuration for token budget tracking across contexts.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with task_budget = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?effort:Beta_effort_level.t option ->
-    ?format:Beta_json_output_format.t option ->
-    ?task_budget:Beta_token_task_budget.t option ->
+    ?effort:Beta_effort_level.t ->
+    ?format:Beta_json_output_format.t ->
+    ?task_budget:Beta_token_task_budget.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -934,14 +915,14 @@ module Beta_thinking_block_binding : sig
       Beta_thinking_prefix_mismatch_behavior.t option option;
         (** "error" (default) | "drop_block". What happens when a thinking block in [messages] fails the conversation check (it was created in a different conversation, or the messages before it have changed since). "error" fails the request with a 400 error. "drop_block" removes the failing blocks and the request proceeds; each removal is reported in [input_transformations].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with prefix_mismatch_behavior = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?prefix_mismatch_behavior:Beta_thinking_prefix_mismatch_behavior.t option ->
+    ?prefix_mismatch_behavior:Beta_thinking_prefix_mismatch_behavior.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -975,7 +956,7 @@ module Beta_thinking_config_enabled : sig
     block_binding : Beta_thinking_block_binding.t option option;
         (** Controls for block binding: what happens when a thinking block this request sends back fails the conversation check. [null], absent or an empty object means every default.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with block_binding = Some None }]. *)
     budget_tokens : int;
         (** Determines how many tokens Claude can use for its internal reasoning process. Larger budgets can enable more thorough analysis for complex problems, improving response quality.
 
@@ -985,16 +966,16 @@ See {{:https://platform.claude.com/docs/en/build-with-claude/extended-thinking} 
     display : Beta_thinking_display_mode.t option option;
         (** Controls how thinking content appears in the response. When set to [summarized], thinking is returned normally. When set to [omitted], thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see {{:https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display} Controlling thinking display}.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?block_binding:Beta_thinking_block_binding.t option ->
+    ?block_binding:Beta_thinking_block_binding.t ->
     budget_tokens:int ->
-    ?display:Beta_thinking_display_mode.t option ->
+    ?display:Beta_thinking_display_mode.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1008,19 +989,19 @@ module Beta_thinking_config_adaptive : sig
     block_binding : Beta_thinking_block_binding.t option option;
         (** Controls for block binding: what happens when a thinking block this request sends back fails the conversation check. [null], absent or an empty object means every default.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with block_binding = Some None }]. *)
     display : Beta_thinking_display_mode.t option option;
         (** Controls how thinking content appears in the response. When set to [summarized], thinking is returned normally. When set to [omitted], thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see {{:https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display} Controlling thinking display}.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?block_binding:Beta_thinking_block_binding.t option ->
-    ?display:Beta_thinking_display_mode.t option ->
+    ?block_binding:Beta_thinking_block_binding.t ->
+    ?display:Beta_thinking_display_mode.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1231,27 +1212,26 @@ module Beta_count_message_tokens_params : sig
     billing_policy : Schemas_beta_messages.Beta_billing_policy.t option option;
         (** Declares which organization is billed when this body is sent to [/v1/messages]. Accepted here so that you can count the tokens of the exact body you will send, and otherwise ignored: counting tokens bills nobody, so no user profile is required.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with billing_policy = Some None }]. *)
     cache_control :
-      Schemas_beta_messages.Beta_count_message_tokens_params_cache_control.t
-      option
+      Schemas_beta_messages.Beta_create_message_params_cache_control.t option
       option;
         (** Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     compaction : Schemas_beta_messages.Beta_compaction_config.t option option;
         (** Compaction configuration.
 
 When set on [POST /v1/messages], the request is a compaction request: the conversation in [messages] is summarized and the response holds only the resulting [compaction] block ([stop_reason] ["compaction"]), which later requests send first in [messages] in place of the messages it summarizes. [POST /v1/messages/count_tokens] accepts this parameter and ignores it: the count it returns is for the conversation in [messages] as sent. Cannot be combined with [context_management].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with compaction = Some None }]. *)
     context_management :
       Schemas_beta_messages.Beta_context_management_config.t option option;
         (** Context management configuration.
 
 This allows you to control how Claude manages context across multiple requests, such as whether to clear function results or not.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with context_management = Some None }]. *)
     mcp_servers :
       Schemas_beta_messages.Beta_request_mcp_server_url_definition.t list option;
         (** MCP servers to be utilized in this request *)
@@ -1315,7 +1295,7 @@ See {{:https://docs.anthropic.com/en/docs/models-overview} models} for additiona
 
 A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with output_format = Some None }].
 
 {b Deprecated.} *)
     speed : Schemas_b4ba460e.Beta_speed.t option option;
@@ -1323,7 +1303,7 @@ A schema to specify Claude's output format in responses. This parameter will be 
 
 Some models require the [fast-mode-2026-02-01] beta header when [speed] is ["fast"]. See {{:https://platform.claude.com/docs/en/build-with-claude/fast-mode} fast mode} for which models.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with speed = Some None }]. *)
     system : Beta_count_message_tokens_params_system.t option;
         (** System prompt.
 
@@ -1409,20 +1389,18 @@ See our {{:https://platform.claude.com/docs/en/agents-and-tools/tool-use/overvie
   (** JSON codec. *)
 
   val make :
-    ?billing_policy:Schemas_beta_messages.Beta_billing_policy.t option ->
+    ?billing_policy:Schemas_beta_messages.Beta_billing_policy.t ->
     ?cache_control:
-      Schemas_beta_messages.Beta_count_message_tokens_params_cache_control.t
-      option ->
-    ?compaction:Schemas_beta_messages.Beta_compaction_config.t option ->
-    ?context_management:
-      Schemas_beta_messages.Beta_context_management_config.t option ->
+      Schemas_beta_messages.Beta_create_message_params_cache_control.t ->
+    ?compaction:Schemas_beta_messages.Beta_compaction_config.t ->
+    ?context_management:Schemas_beta_messages.Beta_context_management_config.t ->
     ?mcp_servers:
       Schemas_beta_messages.Beta_request_mcp_server_url_definition.t list ->
     messages:Beta_input_message_union.t list ->
     model:string ->
     ?output_config:Beta_output_config.t ->
-    ?output_format:Beta_json_output_format.t option ->
-    ?speed:Schemas_b4ba460e.Beta_speed.t option ->
+    ?output_format:Beta_json_output_format.t ->
+    ?speed:Schemas_b4ba460e.Beta_speed.t ->
     ?system:Beta_count_message_tokens_params_system.t ->
     ?thinking:Beta_thinking_config_param.t ->
     ?tool_choice:Beta_tool_choice.t ->
@@ -1478,7 +1456,7 @@ module Beta_skill_params : sig
     skill_id : string;  (** Skill ID
 
 Example: [pdf]. *)
-    type_ : Schemas_dc2badf7_3.Beta_container_skill_type.t;
+    type_ : Schemas_dc2badf7_3.Beta_skill_params_type.t;
         (** Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
 
 Example: [anthropic]. *)
@@ -1493,7 +1471,7 @@ Example: [latest]. *)
 
   val make :
     skill_id:string ->
-    type_:Schemas_dc2badf7_3.Beta_container_skill_type.t ->
+    type_:Schemas_dc2badf7_3.Beta_skill_params_type.t ->
     ?version:string ->
     unit ->
     t
@@ -1508,18 +1486,17 @@ module Beta_container_params : sig
     id : string option option;
         (** Container id
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with id = Some None }]. *)
     skills : Beta_skill_params.t list option option;
         (** List of skills to load in the container
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with skills = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?id:string option -> ?skills:Beta_skill_params.t list option -> unit -> t
+  val make : ?id:string -> ?skills:Beta_skill_params.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1545,13 +1522,13 @@ module Beta_diagnostics_param : sig
     previous_message_id : string option option;
         (** The [id] ([msg_...]) from this client's previous /v1/messages response. The server compares that request's prompt fingerprint against this one and returns [diagnostics.cache_miss_reason] when the prompt-cache prefix could not be reused. Pass [null] on the first turn to opt in without a prior message to compare.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with previous_message_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?previous_message_id:string option -> unit -> t
+  val make : ?previous_message_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1653,7 +1630,7 @@ module Beta_fallback_config_v2 : sig
 
 See the {{:https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#naming-your-own-fallback-models} refusals and fallback guide} to learn more about fallback entries.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_tokens = Some None }]. *)
     model : string;
         (** The model that will complete your prompt.
 
@@ -1670,7 +1647,7 @@ Set [output_config] to [null] to run the attempt without a format or a task budg
 
 These rules apply with the [server-side-fallback-2026-07-01] beta header.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with output_config = Some None }]. *)
     speed : Schemas_b4ba460e.Beta_speed.t option option;
         (** The inference speed mode for the fallback attempt that uses this [fallbacks] entry's [model]. If you leave it out, the attempt runs at [fast] speed only when the request sets [speed] to [fast] and your organization can use fast mode on [model].
 
@@ -1678,7 +1655,7 @@ Otherwise, or when you set this field to [null], the attempt runs at [standard] 
 
 These rules apply with the [server-side-fallback-2026-07-01] beta header.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with speed = Some None }]. *)
     thinking : Beta_fallback_config_v2_thinking.t option option;
         (** The thinking configuration for the fallback attempt that uses this [fallbacks] entry's [model]. If you leave it out, the attempt uses the request's [thinking] when [model] supports that thinking [type].
 
@@ -1686,18 +1663,18 @@ If you leave it out and the request's thinking [type] is [between_tools] but [mo
 
 These rules apply with the [server-side-fallback-2026-07-01] beta header.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with thinking = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?max_tokens:int option ->
+    ?max_tokens:int ->
     model:string ->
-    ?output_config:Beta_output_config.t option ->
-    ?speed:Schemas_b4ba460e.Beta_speed.t option ->
-    ?thinking:Beta_fallback_config_v2_thinking.t option ->
+    ?output_config:Beta_output_config.t ->
+    ?speed:Schemas_b4ba460e.Beta_speed.t ->
+    ?thinking:Beta_fallback_config_v2_thinking.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1728,13 +1705,13 @@ This should be a uuid, hash value, or other opaque identifier. Anthropic may use
 
 Example: [13803d75-b4b5-4c3e-b2a2-6f21399b021b].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with user_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?user_id:string option -> unit -> t
+  val make : ?user_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1854,35 +1831,34 @@ There is a limit of 100,000 messages in a single request. *)
 
 Message Batches does not currently support billing the customer behind a user profile. In a batch, omit the field or send ["bill_to": "self"]. A request in a batch that sets ["bill_to": "user_profile"] gets an [errored] result with an [invalid_request_error], nobody is billed for it, and the batch's other requests run as usual.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with billing_policy = Some None }]. *)
     cache_control :
-      Schemas_beta_messages.Beta_count_message_tokens_params_cache_control.t
-      option
+      Schemas_beta_messages.Beta_create_message_params_cache_control.t option
       option;
         (** Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     compaction : Schemas_beta_messages.Beta_compaction_config.t option option;
         (** Compaction configuration.
 
 When set on [POST /v1/messages], the request is a compaction request: the conversation in [messages] is summarized and the response holds only the resulting [compaction] block ([stop_reason] ["compaction"]), which later requests send first in [messages] in place of the messages it summarizes. [POST /v1/messages/count_tokens] accepts this parameter and ignores it: the count it returns is for the conversation in [messages] as sent. Cannot be combined with [context_management].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with compaction = Some None }]. *)
     container : Beta_create_message_params_container.t option option;
         (** Container identifier for reuse across requests.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with container = Some None }]. *)
     context_management :
       Schemas_beta_messages.Beta_context_management_config.t option option;
         (** Context management configuration.
 
 This allows you to control how Claude manages context across multiple requests, such as whether to clear function results or not.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with context_management = Some None }]. *)
     diagnostics : Beta_diagnostics_param.t option option;
         (** Request-level diagnostics. Supply [previous_message_id] to have the response include [diagnostics.cache_miss_reason] explaining any prompt-cache divergence from that prior request.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with diagnostics = Some None }]. *)
     fallback_credit_token :
       Beta_create_message_params_fallback_credit_token.t option option;
         (** The [fallback_credit_token] from a prior refusal's [stop_details].
@@ -1891,15 +1867,15 @@ When a preceding request was refused and returned a [fallback_credit_token], pas
 
 When the appended-assistant form is used on a model that otherwise disallows assistant-turn prefill, this token also authorizes that one prefill.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with fallback_credit_token = Some None }]. *)
     fallbacks : Beta_create_message_params_fallbacks.t option option;
         (** Opt-in server-side retry on one or more substitute models when the requested model declines for policy reasons. Tried in order: if the first entry also declines, the second is tried, and so on. Some models don't support fallbacks; on those models, a list of fallback models returns a 400 error. See {{:https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback} Server-side fallback}. The string "default" requests the requested model's server-defined default fallback configuration. On a model that doesn't support fallbacks, the request runs on the requested model alone, so a declined request stays declined.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with fallbacks = Some None }]. *)
     inference_geo : string option option;
         (** Specifies the geographic region for inference processing. If not specified, the workspace's [default_inference_geo] is used.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with inference_geo = Some None }]. *)
     max_tokens : int;
         (** The maximum number of tokens to generate before stopping.
 
@@ -1922,11 +1898,10 @@ Example: [1024]. *)
 
 A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with output_format = Some None }].
 
 {b Deprecated.} *)
-    service_tier :
-      Schemas_fb39c401.Beta_create_message_params_service_tier.t option;
+    service_tier : Schemas_fb39c401.Create_message_params_service_tier.t option;
         (** Determines whether to use priority capacity (if available) or standard capacity for this request.
 
 Anthropic offers different levels of service for your API requests. See {{:https://platform.claude.com/docs/en/api/service-tiers} service-tiers} for details. *)
@@ -1935,7 +1910,7 @@ Anthropic offers different levels of service for your API requests. See {{:https
 
 Some models require the [fast-mode-2026-02-01] beta header when [speed] is ["fast"]. See {{:https://platform.claude.com/docs/en/build-with-claude/fast-mode} fast mode} for which models.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with speed = Some None }]. *)
     stop_sequences : string list option;
         (** Custom text sequences that will cause the model to stop generating.
 
@@ -1965,7 +1940,7 @@ Example: [{"type":"adaptive"}]. *)
     thread : Beta_create_message_params_thread.t option option;
         (** Server-held conversation state (a Thread). [{"type": "create"}] asks the server to hold this conversation's state under the response's [id]; [{"type": "continue", "previous_message_id": ...}] resumes from a previous response so only the new turn's messages are sent. The response shape is unchanged.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with thread = Some None }]. *)
     tool_choice : Beta_tool_choice.t option;
         (** How the model should use the provided tools. The model can use a specific tool, any available tool, decide by itself, or not use tools at all. *)
     tools : Beta_tool_union.t list option;
@@ -2039,32 +2014,29 @@ See our {{:https://platform.claude.com/docs/en/agents-and-tools/tool-use/overvie
   val make :
     model:string ->
     messages:Beta_input_message_union.t list ->
-    ?billing_policy:Schemas_beta_messages.Beta_billing_policy.t option ->
+    ?billing_policy:Schemas_beta_messages.Beta_billing_policy.t ->
     ?cache_control:
-      Schemas_beta_messages.Beta_count_message_tokens_params_cache_control.t
-      option ->
-    ?compaction:Schemas_beta_messages.Beta_compaction_config.t option ->
-    ?container:Beta_create_message_params_container.t option ->
-    ?context_management:
-      Schemas_beta_messages.Beta_context_management_config.t option ->
-    ?diagnostics:Beta_diagnostics_param.t option ->
-    ?fallback_credit_token:
-      Beta_create_message_params_fallback_credit_token.t option ->
-    ?fallbacks:Beta_create_message_params_fallbacks.t option ->
-    ?inference_geo:string option ->
+      Schemas_beta_messages.Beta_create_message_params_cache_control.t ->
+    ?compaction:Schemas_beta_messages.Beta_compaction_config.t ->
+    ?container:Beta_create_message_params_container.t ->
+    ?context_management:Schemas_beta_messages.Beta_context_management_config.t ->
+    ?diagnostics:Beta_diagnostics_param.t ->
+    ?fallback_credit_token:Beta_create_message_params_fallback_credit_token.t ->
+    ?fallbacks:Beta_create_message_params_fallbacks.t ->
+    ?inference_geo:string ->
     max_tokens:int ->
     ?mcp_servers:
       Schemas_beta_messages.Beta_request_mcp_server_url_definition.t list ->
     ?metadata:Beta_metadata.t ->
     ?output_config:Beta_output_config.t ->
-    ?output_format:Beta_json_output_format.t option ->
-    ?service_tier:Schemas_fb39c401.Beta_create_message_params_service_tier.t ->
-    ?speed:Schemas_b4ba460e.Beta_speed.t option ->
+    ?output_format:Beta_json_output_format.t ->
+    ?service_tier:Schemas_fb39c401.Create_message_params_service_tier.t ->
+    ?speed:Schemas_b4ba460e.Beta_speed.t ->
     ?stop_sequences:string list ->
     ?stream:bool ->
     ?system:Beta_create_message_params_system.t ->
     ?thinking:Beta_thinking_config_param.t ->
-    ?thread:Beta_create_message_params_thread.t option ->
+    ?thread:Beta_create_message_params_thread.t ->
     ?tool_choice:Beta_tool_choice.t ->
     ?tools:Beta_tool_union.t list ->
     unit ->
@@ -2124,13 +2096,15 @@ Example: [msgbatch_013Zva2CMHLNnXjNJJKqJ2EF]. *)
     type_ : string;
         (** Deleted object type.
 
-For Message Batches, this is always ["message_batch_deleted"]. *)
+For Message Batches, this is always ["message_batch_deleted"].
+
+Always ["message_batch_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2144,40 +2118,50 @@ module Beta_request_counts : sig
 
 This is zero until processing of the entire Message Batch has ended.
 
-Example: [10]. *)
+Example: [10].
+
+Default: [0]. *)
     errored : int;
         (** Number of requests in the Message Batch that encountered an error.
 
 This is zero until processing of the entire Message Batch has ended.
 
-Example: [30]. *)
+Example: [30].
+
+Default: [0]. *)
     expired : int;
         (** Number of requests in the Message Batch that have expired.
 
 This is zero until processing of the entire Message Batch has ended.
 
-Example: [10]. *)
+Example: [10].
+
+Default: [0]. *)
     processing : int;
         (** Number of requests in the Message Batch that are processing.
 
-Example: [100]. *)
+Example: [100].
+
+Default: [0]. *)
     succeeded : int;
         (** Number of requests in the Message Batch that have completed successfully.
 
 This is zero until processing of the entire Message Batch has ended.
 
-Example: [50]. *)
+Example: [50].
+
+Default: [0]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    canceled:int ->
-    errored:int ->
-    expired:int ->
-    processing:int ->
-    succeeded:int ->
+    ?canceled:int ->
+    ?errored:int ->
+    ?expired:int ->
+    ?processing:int ->
+    ?succeeded:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2214,7 +2198,7 @@ Example: [2024-08-20T18:37:24.100435Z]. *)
 The format and length of IDs may change over time.
 
 Example: [msgbatch_013Zva2CMHLNnXjNJJKqJ2EF]. *)
-    processing_status : Schemas_fb39c401.Beta_message_batch_processing_status.t;
+    processing_status : Schemas_fb39c401.Message_batch_processing_status.t;
         (** Processing status of the Message Batch.
 
 Example: [in_progress]. *)
@@ -2231,7 +2215,9 @@ Example: [https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXj
     type_ : string;
         (** Object type.
 
-For Message Batches, this is always ["message_batch"]. *)
+For Message Batches, this is always ["message_batch"].
+
+Always ["message_batch"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -2244,10 +2230,9 @@ For Message Batches, this is always ["message_batch"]. *)
     ?ended_at:Ptime.t ->
     ?expires_at:Ptime.t ->
     id:string ->
-    processing_status:Schemas_fb39c401.Beta_message_batch_processing_status.t ->
+    processing_status:Schemas_fb39c401.Message_batch_processing_status.t ->
     request_counts:Beta_request_counts.t ->
     ?results_url:string ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2272,13 +2257,15 @@ end
 module Beta_invalid_request_error : sig
   type t = {
     message : string;
-        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+Default: ["Invalid request"]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : message:string -> unit -> t
+  val make : ?message:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2288,13 +2275,15 @@ end
 module Beta_authentication_error : sig
   type t = {
     message : string;
-        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+Default: ["Authentication error"]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : message:string -> unit -> t
+  val make : ?message:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2304,13 +2293,15 @@ end
 module Beta_billing_error : sig
   type t = {
     message : string;
-        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+Default: ["Billing error"]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : message:string -> unit -> t
+  val make : ?message:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2320,13 +2311,15 @@ end
 module Beta_permission_error : sig
   type t = {
     message : string;
-        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+Default: ["Permission denied"]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : message:string -> unit -> t
+  val make : ?message:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2336,13 +2329,15 @@ end
 module Beta_not_found_error : sig
   type t = {
     message : string;
-        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+Default: ["Not found"]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : message:string -> unit -> t
+  val make : ?message:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2352,13 +2347,15 @@ end
 module Beta_rate_limit_error : sig
   type t = {
     message : string;
-        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+Default: ["Rate limited"]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : message:string -> unit -> t
+  val make : ?message:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2368,13 +2365,15 @@ end
 module Beta_gateway_timeout_error : sig
   type t = {
     message : string;
-        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+Default: ["Request timeout"]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : message:string -> unit -> t
+  val make : ?message:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2384,13 +2383,15 @@ end
 module Beta_api_error : sig
   type t = {
     message : string;
-        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+Default: ["Internal server error"]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : message:string -> unit -> t
+  val make : ?message:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2400,13 +2401,15 @@ end
 module Beta_overloaded_error : sig
   type t = {
     message : string;
-        (** A human-readable explanation of the error. Its wording can change, so don't match on it. *)
+        (** A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+Default: ["Overloaded"]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : message:string -> unit -> t
+  val make : ?message:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2444,18 +2447,14 @@ module Beta_error_response : sig
   type t = {
     error : Beta_error_response_error.t;
     request_id : string option;
-    type_ : string;
+    type_ : string;  (** Always ["error"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    error:Beta_error_response_error.t ->
-    ?request_id:string ->
-    type_:string ->
-    unit ->
-    t
+    error:Beta_error_response_error.t -> ?request_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

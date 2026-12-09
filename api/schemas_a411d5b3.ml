@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Beta_analytics_skill_activity_share_status = struct
+module Analytics_skill_activity_share_status = struct
   type t = Organization | Private | Public | Other of string
 
   let of_string = function
@@ -18,11 +18,11 @@ module Beta_analytics_skill_activity_share_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_analytics_skill_activity_share_status" ~dec:of_string
+    Jsont.map ~kind:"Analytics_skill_activity_share_status" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Beta_created_by_type = struct
+module Created_by_type = struct
   type t = Service_account | User | Other of string
 
   let of_string = function
@@ -36,11 +36,10 @@ module Beta_created_by_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_created_by_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Created_by_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Beta_api_key_status = struct
+module Api_key_status = struct
   type t = Active | Archived | Expired | Inactive | Other of string
 
   let of_string = function
@@ -58,11 +57,10 @@ module Beta_api_key_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_api_key_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Api_key_status" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Beta_api_key_update_params_status = struct
+module Api_key_update_params_status = struct
   type t = Active | Archived | Inactive | Other of string
 
   let of_string = function
@@ -78,11 +76,11 @@ module Beta_api_key_update_params_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_api_key_update_params_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Api_key_update_params_status" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module Beta_create_invite_params_role = struct
+module Create_invite_params_role = struct
   type t =
     | Billing
     | Claude_code_user
@@ -108,22 +106,22 @@ module Beta_create_invite_params_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_create_invite_params_role" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_invite_params_role" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module Beta_rbac_group_source_type = struct
+module Rbac_group_source_type = struct
   type t = Direct | Scim | Other of string
 
   let of_string = function "direct" -> Direct | "scim" -> Scim | s -> Other s
   let to_string = function Direct -> "direct" | Scim -> "scim" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_rbac_group_source_type" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Rbac_group_source_type" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module Beta_service_account_organization_role = struct
+module Service_account_organization_role = struct
   type t = Admin | Developer | Other of string
 
   let of_string = function
@@ -137,11 +135,11 @@ module Beta_service_account_organization_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_service_account_organization_role" ~dec:of_string
+    Jsont.map ~kind:"Service_account_organization_role" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Beta_service_account_create_params_organization_role = struct
+module Service_account_create_params_organization_role = struct
   type t = Admin | Developer | Other of string
 
   let of_string = function
@@ -155,11 +153,11 @@ module Beta_service_account_create_params_organization_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_service_account_create_params_organization_role"
+    Jsont.map ~kind:"Service_account_create_params_organization_role"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Beta_service_account_update_params_organization_role = struct
+module Service_account_update_params_organization_role = struct
   type t = Admin | Developer | Other of string
 
   let of_string = function
@@ -173,11 +171,11 @@ module Beta_service_account_update_params_organization_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_service_account_update_params_organization_role"
+    Jsont.map ~kind:"Service_account_update_params_organization_role"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Beta_update_user_params_role = struct
+module Update_user_params_role = struct
   type t =
     | Billing
     | Claude_code_user
@@ -203,11 +201,11 @@ module Beta_update_user_params_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_update_user_params_role" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Update_user_params_role" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module Beta_validate_external_key_response_status = struct
+module Validate_external_key_response_status = struct
   type t = Failure | Success | Other of string
 
   let of_string = function
@@ -221,11 +219,11 @@ module Beta_validate_external_key_response_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_validate_external_key_response_status" ~dec:of_string
+    Jsont.map ~kind:"Validate_external_key_response_status" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Beta_workspace_rate_limit_update_value_type = struct
+module Workspace_rate_limit_update_value_type = struct
   type t =
     | Fast_itpmca
     | Fast_otpm
@@ -265,6 +263,6 @@ module Beta_workspace_rate_limit_update_value_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_workspace_rate_limit_update_value_type" ~dec:of_string
+    Jsont.map ~kind:"Workspace_rate_limit_update_value_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end

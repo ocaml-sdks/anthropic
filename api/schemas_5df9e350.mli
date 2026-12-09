@@ -8,15 +8,22 @@
 module Beta_cache_creation : sig
   type t = {
     ephemeral_1h_input_tokens : int;
-        (** The number of input tokens used to create the 1 hour cache entry. *)
+        (** The number of input tokens used to create the 1 hour cache entry.
+
+Default: [0]. *)
     ephemeral_5m_input_tokens : int;
-        (** The number of input tokens used to create the 5 minute cache entry. *)
+        (** The number of input tokens used to create the 5 minute cache entry.
+
+Default: [0]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ephemeral_1h_input_tokens:int -> ephemeral_5m_input_tokens:int -> unit -> t
+    ?ephemeral_1h_input_tokens:int ->
+    ?ephemeral_5m_input_tokens:int ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end

@@ -90,7 +90,8 @@ module Beta_dream_model_config_params = struct
          ~enc:(fun (r : t) -> r.speed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ?speed () = { id; speed }
+  let make ~id ?speed () =
+    { id; speed = Stdlib.Option.map Stdlib.Option.some speed }
 end
 
 module Beta_dream_model_params = struct
@@ -211,7 +212,12 @@ module Beta_create_dream_request = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~inputs ~model ?instructions ?output_behavior () =
-    { inputs; model; instructions; output_behavior }
+    {
+      inputs;
+      model;
+      instructions = Stdlib.Option.map Stdlib.Option.some instructions;
+      output_behavior;
+    }
 end
 
 module Beta_dream_output = struct
@@ -446,11 +452,10 @@ module Beta_dream = struct
          ~enc:(fun (r : t) -> r.output_behavior)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~inputs ~outputs ~status ?created_at ?ended_at
-      ?archived_at ?error ~model ?instructions ?session_id ~usage
-      ~output_behavior () =
+  let make ~id ~inputs ~outputs ~status ?created_at ?ended_at ?archived_at
+      ?error ~model ?instructions ?session_id ~usage ~output_behavior () =
     {
-      type_;
+      type_ = "dream";
       id;
       inputs;
       outputs;

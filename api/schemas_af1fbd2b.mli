@@ -7,7 +7,7 @@
 @canonical Anthropic_api.Beta_managed_agents_agent_params *)
 module Beta_managed_agents_agent_params : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["agent"]: [make] sets it. *)
     id : string;  (** The [agent] ID. *)
     version : int option;
         (** The specific [agent] version to use. Omit to use the latest version. Must be at least 1 if specified. *)
@@ -16,6 +16,6 @@ module Beta_managed_agents_agent_params : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> id:string -> ?version:int -> unit -> t
+  val make : id:string -> ?version:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

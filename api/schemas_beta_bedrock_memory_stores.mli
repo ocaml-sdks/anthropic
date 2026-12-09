@@ -26,7 +26,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_bedrock_memory_store *)
 module Beta_managed_agents_bedrock_memory_store : sig
   type t = {
-    type_ : string;  (** Example: [memory_store]. *)
+    type_ : string;
+        (** Example: [memory_store].
+
+Always ["memory_store"]: [make] sets it. *)
     id : string;
         (** The unique ID of the memory store ([memstore_...]). Use it to attach the store to a session.
 
@@ -73,7 +76,6 @@ Example: [{"type":"role_actor","role_id":"AROAEXAMPLEID","arn":"arn:aws:iam::111
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     name:string ->
     description:string ->
@@ -94,7 +96,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_bedrock_memory_store_list_item *)
 module Beta_managed_agents_bedrock_memory_store_list_item : sig
   type t = {
-    type_ : string;  (** Example: [memory_store]. *)
+    type_ : string;
+        (** Example: [memory_store].
+
+Always ["memory_store"]: [make] sets it. *)
     id : string;
         (** The unique ID of the memory store ([memstore_...]). Use it to attach the store to a session.
 
@@ -129,7 +134,6 @@ Example: [null]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     name:string ->
     created_by_me:bool ->
@@ -194,7 +198,10 @@ Every change to a memory adds one version, whether it came through the API or th
 @canonical Anthropic_api.Beta_managed_agents_bedrock_memory_version *)
 module Beta_managed_agents_bedrock_memory_version : sig
   type t = {
-    type_ : string;  (** Example: [memory_version]. *)
+    type_ : string;
+        (** Example: [memory_version].
+
+Always ["memory_version"]: [make] sets it. *)
     id : string;
         (** Unique identifier for this version (a [memver_...] value).
 
@@ -247,7 +254,6 @@ Example: [null]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     memory_store_id:string ->
     memory_id:string ->
@@ -283,7 +289,7 @@ Example: [Per-user preferences and project context.]. *)
     backend : Beta_managed_agents_memory_store_backend.t option option;
         (** Where the store's memories are kept. Omitted and null mean [{"type": "managed"}]. Can't be changed after create.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with backend = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -293,7 +299,7 @@ Example: [Per-user preferences and project context.]. *)
     name:string ->
     ?description:string ->
     ?metadata:string Openapi_runtime.String_map.t ->
-    ?backend:Beta_managed_agents_memory_store_backend.t option ->
+    ?backend:Beta_managed_agents_memory_store_backend.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -304,7 +310,7 @@ end
 @canonical Anthropic_api.Beta_managed_agents_deleted_memory_store *)
 module Beta_managed_agents_deleted_memory_store : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["memory_store_deleted"]: [make] sets it. *)
     id : string;
         (** ID of the deleted memory store (a [memstore_...] identifier). The store and all its memories and versions are no longer retrievable. *)
   }
@@ -312,7 +318,7 @@ module Beta_managed_agents_deleted_memory_store : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> id:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -326,26 +332,26 @@ module Beta_managed_agents_update_memory_store_params : sig
 
 Sessions created after the change use the new name for the store's directory under [/mnt/memory/].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
     description : string option option;
         (** New description for the store, up to 1,024 characters. Pass an empty string to clear it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     metadata : string option Openapi_runtime.String_map.t option option;
         (** Changes to apply to the memory store's metadata. Keys you leave out keep their values.
 
 Set a key to a string to add or replace it, or to [null] to remove it. After the change, the metadata can hold at most 16 key-value pairs. Keys are 1 to 64 characters long and values at most 512 characters.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?name:string option ->
-    ?description:string option ->
-    ?metadata:string option Openapi_runtime.String_map.t option ->
+    ?name:string ->
+    ?description:string ->
+    ?metadata:string option Openapi_runtime.String_map.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

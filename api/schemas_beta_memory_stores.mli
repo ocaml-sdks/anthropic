@@ -220,7 +220,7 @@ end
 @canonical Anthropic_api.Beta_managed_agents_memory_store *)
 module Beta_managed_agents_memory_store : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["memory_store"]: [make] sets it. *)
     id : string;
         (** The unique ID of the memory store ([memstore_...]). Use it to attach the store to a session. *)
     name : string;
@@ -249,7 +249,6 @@ See the {{:https://platform.claude.com/docs/en/managed-agents/memory#archive-a-s
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     name:string ->
     description:string ->
@@ -356,7 +355,7 @@ See the {{:https://platform.claude.com/docs/en/managed-agents/memory#audit-memor
 @canonical Anthropic_api.Beta_managed_agents_memory_version *)
 module Beta_managed_agents_memory_version : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["memory_version"]: [make] sets it. *)
     id : string;
         (** Unique identifier for this version (a [memver_...] value). *)
     memory_store_id : string;
@@ -397,7 +396,6 @@ See the {{:https://platform.claude.com/docs/en/managed-agents/memory#redact-a-ve
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     memory_store_id:string ->
     memory_id:string ->
@@ -423,26 +421,26 @@ module Beta_managed_agents_update_memory_store_request_body : sig
 
 Sessions created after the change use the new name for the store's directory under [/mnt/memory/].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
     description : string option option;
         (** New description for the store, up to 1,024 characters. Pass an empty string to clear it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     metadata : string option Openapi_runtime.String_map.t option option;
         (** Changes to apply to the memory store's metadata. Keys you leave out keep their values.
 
 Set a key to a string to add or replace it, or to [null] to remove it. After the change, the metadata can hold at most 16 key-value pairs. Keys are 1 to 64 characters long and values at most 512 characters.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?name:string option ->
-    ?description:string option ->
-    ?metadata:string option Openapi_runtime.String_map.t option ->
+    ?name:string ->
+    ?description:string ->
+    ?metadata:string option Openapi_runtime.String_map.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

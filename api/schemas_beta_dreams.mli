@@ -76,14 +76,13 @@ The {{:https://platform.claude.com/docs/en/managed-agents/dreams#feature-availab
 
 Dreams accept only [standard].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with speed = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    id:string -> ?speed:Schemas_b4ba460e.Beta_speed.t option -> unit -> t
+  val make : id:string -> ?speed:Schemas_b4ba460e.Beta_speed.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -159,7 +158,7 @@ The {{:https://platform.claude.com/docs/en/managed-agents/dreams#feature-availab
 
 See the {{:https://platform.claude.com/docs/en/managed-agents/dreams#steer-with-instructions} Dreams guide} for what kinds of instructions work well.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with instructions = Some None }]. *)
     output_behavior : Beta_output_behavior.t option;
         (** Which memory store a dream writes its result to. Defaults to [create_new] when left out of a create request. *)
   }
@@ -170,7 +169,7 @@ See the {{:https://platform.claude.com/docs/en/managed-agents/dreams#steer-with-
   val make :
     inputs:Beta_dream_input.t list ->
     model:Beta_dream_model_params.t ->
-    ?instructions:string option ->
+    ?instructions:string ->
     ?output_behavior:Beta_output_behavior.t ->
     unit ->
     t
@@ -324,7 +323,7 @@ See the {{:https://platform.claude.com/docs/en/managed-agents/dreams#how-it-work
 @canonical Anthropic_api.Beta_dream *)
 module Beta_dream : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["dream"]: [make] sets it. *)
     id : string;  (** The unique ID of the dream ([drm_...]). *)
     inputs : Beta_dream_input.t list;
         (** The sources that the dream reads, from the request that created it. *)
@@ -372,7 +371,6 @@ See the {{:https://platform.claude.com/docs/en/managed-agents/dreams#watch-the-p
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     inputs:Beta_dream_input.t list ->
     outputs:Beta_dream_output.t list ->

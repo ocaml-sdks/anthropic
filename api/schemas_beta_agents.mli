@@ -209,7 +209,9 @@ end
 @canonical Anthropic_api.Beta_managed_agents_agent *)
 module Beta_managed_agents_agent : sig
   type t = {
-    type_ : string;  (** Example: [agent]. *)
+    type_ : string;  (** Example: [agent].
+
+Always ["agent"]: [make] sets it. *)
     id : string;  (** Example: [agent_011CZkYpogX7uDKUyvBTophP]. *)
     version : int;
         (** The agent's current version. Starts at 1 and increments when the agent is modified.
@@ -256,7 +258,6 @@ Example: [{"type":"service_account"}]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     version:int ->
     name:string ->
@@ -282,7 +283,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_advisor_params *)
 module Beta_managed_agents_advisor_params : sig
   type t = {
-    type_ : string;  (** Example: [advisor]. *)
+    type_ : string;
+        (** Example: [advisor].
+
+Always ["advisor"]: [make] sets it. *)
     model : string;
         (** A Claude model id. The model must be permitted as an advisor for this agent's model.
 
@@ -292,7 +296,7 @@ Example: [claude-opus-5-5]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> model:string -> unit -> t
+  val make : model:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -386,7 +390,7 @@ module Beta_managed_agents_multiagent_workflows_enabled_params : sig
 
 Example: [{"type":"disabled"}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with inline_agents = Some None }]. *)
     predefined_agents :
       Beta_managed_agents_multiagent_predefined_agent_params.t list option
       option;
@@ -394,16 +398,16 @@ Example: [{"type":"disabled"}].
 
 Example: [[{"type":"agent","id":"agent_011CZkYqphY8vELVzwCUpqiQ","version":1}]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with predefined_agents = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?inline_agents:Beta_managed_agents_multiagent_inline_agents_params.t option ->
+    ?inline_agents:Beta_managed_agents_multiagent_inline_agents_params.t ->
     ?predefined_agents:
-      Beta_managed_agents_multiagent_predefined_agent_params.t list option ->
+      Beta_managed_agents_multiagent_predefined_agent_params.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -440,7 +444,7 @@ module Beta_managed_agents_multiagent_subagents_enabled_params : sig
 
 Example: [{"type":"disabled"}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with inline_agents = Some None }]. *)
     predefined_agents :
       Beta_managed_agents_multiagent_predefined_agent_params.t list option
       option;
@@ -448,16 +452,16 @@ Example: [{"type":"disabled"}].
 
 Example: [["agent_011CZkYqphY8vELVzwCUpqiQ",{"type":"self"}]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with predefined_agents = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?inline_agents:Beta_managed_agents_multiagent_inline_agents_params.t option ->
+    ?inline_agents:Beta_managed_agents_multiagent_inline_agents_params.t ->
     ?predefined_agents:
-      Beta_managed_agents_multiagent_predefined_agent_params.t list option ->
+      Beta_managed_agents_multiagent_predefined_agent_params.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -531,28 +535,28 @@ module Beta_managed_agents_multiagent20261001_params : sig
 
 Example: [{"type":"enabled"}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with workflows = Some None }]. *)
     subagents : Beta_managed_agents_multiagent_subagents_params.t option option;
         (** Whether the agent can spawn session threads. Defaults to enabled.
 
 Example: [{"type":"enabled","predefined_agents":["agent_011CZkYqphY8vELVzwCUpqiQ"]}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with subagents = Some None }]. *)
     advisor : Beta_managed_agents_multiagent_advisor_params.t option option;
         (** Whether the session's primary thread can consult an advisor model. Defaults to disabled.
 
 Example: [{"type":"disabled"}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with advisor = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?workflows:Beta_managed_agents_multiagent_workflows_params.t option ->
-    ?subagents:Beta_managed_agents_multiagent_subagents_params.t option ->
-    ?advisor:Beta_managed_agents_multiagent_advisor_params.t option ->
+    ?workflows:Beta_managed_agents_multiagent_workflows_params.t ->
+    ?subagents:Beta_managed_agents_multiagent_subagents_params.t ->
+    ?advisor:Beta_managed_agents_multiagent_advisor_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -632,11 +636,11 @@ Example: [claude-opus-5-5]. *)
 
 Example: [A general-purpose starter agent.].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     system : string option option;
         (** System prompt for the agent.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with system = Some None }]. *)
     tools :
       Schemas_7399f277.Beta_managed_agents_agent_tool_params.t list option;
         (** Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
@@ -656,12 +660,12 @@ Example: [{"foo":"bar"}]. *)
 
 Example: [{"type":"multiagent_20261001","workflows":{"type":"enabled"}}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with multiagent = Some None }]. *)
     execution_identity :
       Beta_managed_agents_execution_identity_params.t option option;
         (** Execution principal for runs of this agent. Omitting it, sending null, or sending [{"type": "service_account"}] stores the default.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with execution_identity = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -670,14 +674,14 @@ Example: [{"type":"multiagent_20261001","workflows":{"type":"enabled"}}].
   val make :
     name:string ->
     model:Schemas_7399f277.Beta_managed_agents_model_params.t ->
-    ?description:string option ->
-    ?system:string option ->
+    ?description:string ->
+    ?system:string ->
     ?tools:Schemas_7399f277.Beta_managed_agents_agent_tool_params.t list ->
     ?mcp_servers:Schemas_7399f277.Beta_managed_agents_mcp_server_params.t list ->
     ?skills:Schemas_7399f277.Beta_managed_agents_skill_params.t list ->
     ?metadata:string Openapi_runtime.String_map.t ->
-    ?multiagent:Beta_managed_agents_multiagent_params.t option ->
-    ?execution_identity:Beta_managed_agents_execution_identity_params.t option ->
+    ?multiagent:Beta_managed_agents_multiagent_params.t ->
+    ?execution_identity:Beta_managed_agents_execution_identity_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -697,43 +701,43 @@ Example: [1]. *)
     description : string option option;
         (** Description. Omit to preserve; send empty string or null to clear.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     model : Schemas_7399f277.Beta_managed_agents_model_params.t option;
         (** Model identifier. Accepts the {{:https://platform.claude.com/docs/en/about-claude/models/overview#latest-models-comparison} model string}, e.g. [claude-opus-5-5], or a [model_config] object for additional configuration control. Omit to preserve. Cannot be cleared. *)
     system : string option option;
         (** System prompt. Omit to preserve; send empty string or null to clear.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with system = Some None }]. *)
     tools :
       Schemas_7399f277.Beta_managed_agents_agent_tool_params.t list option
       option;
         (** Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array or null to clear. Maximum of 256 tools across all toolsets allowed.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tools = Some None }]. *)
     mcp_servers :
       Schemas_7399f277.Beta_managed_agents_mcp_server_params.t list option
       option;
         (** MCP servers. Full replacement. Omit to preserve; send empty array or [null] to clear. Names must be unique. Maximum 20. Every server must be referenced by an [mcp_toolset] in the agent's resulting [tools]; unreferenced servers are rejected. See the {{:https://platform.claude.com/docs/en/managed-agents/mcp-connector} MCP connector guide}.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with mcp_servers = Some None }]. *)
     skills :
       Schemas_7399f277.Beta_managed_agents_skill_params.t list option option;
         (** Skills. Full replacement. Omit to preserve; send empty array or null to clear.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with skills = Some None }]. *)
     metadata : string option Openapi_runtime.String_map.t option option;
         (** Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve. The stored bag is limited to 16 keys (up to 64 chars each) with values up to 512 chars.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata = Some None }]. *)
     multiagent : Beta_managed_agents_multiagent_params.t option option;
         (** Multiagent orchestration configuration. Full replacement. Omit to preserve; send null to clear.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with multiagent = Some None }]. *)
     execution_identity :
       Beta_managed_agents_execution_identity_params.t option option;
         (** Execution principal for runs of this agent. Full replacement. Omit to preserve; send null or [{"type": "service_account"}] to restore the default.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with execution_identity = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -742,16 +746,15 @@ Example: [1]. *)
   val make :
     ?version:int ->
     ?name:string ->
-    ?description:string option ->
+    ?description:string ->
     ?model:Schemas_7399f277.Beta_managed_agents_model_params.t ->
-    ?system:string option ->
-    ?tools:Schemas_7399f277.Beta_managed_agents_agent_tool_params.t list option ->
-    ?mcp_servers:
-      Schemas_7399f277.Beta_managed_agents_mcp_server_params.t list option ->
-    ?skills:Schemas_7399f277.Beta_managed_agents_skill_params.t list option ->
-    ?metadata:string option Openapi_runtime.String_map.t option ->
-    ?multiagent:Beta_managed_agents_multiagent_params.t option ->
-    ?execution_identity:Beta_managed_agents_execution_identity_params.t option ->
+    ?system:string ->
+    ?tools:Schemas_7399f277.Beta_managed_agents_agent_tool_params.t list ->
+    ?mcp_servers:Schemas_7399f277.Beta_managed_agents_mcp_server_params.t list ->
+    ?skills:Schemas_7399f277.Beta_managed_agents_skill_params.t list ->
+    ?metadata:string option Openapi_runtime.String_map.t ->
+    ?multiagent:Beta_managed_agents_multiagent_params.t ->
+    ?execution_identity:Beta_managed_agents_execution_identity_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -97,7 +97,7 @@ Example: [{"type":"text","content":"Must cover all five sections; cite sources i
 
 Example: [3].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_iterations = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -106,7 +106,7 @@ Example: [3].
   val make :
     description:string ->
     rubric:Beta_managed_agents_rubric_params.t ->
-    ?max_iterations:int option ->
+    ?max_iterations:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -176,11 +176,11 @@ Example: [ghp_exampletoken]. *)
     mount_path : string option option;
         (** Mount path in the container. Defaults to [/workspace/<repo-name>].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with mount_path = Some None }]. *)
     checkout : Beta_managed_agents_repository_checkout.t option option;
         (** Branch or commit to check out. Defaults to the repository's default branch.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with checkout = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -189,8 +189,8 @@ Example: [ghp_exampletoken]. *)
   val make :
     url:string ->
     ?authorization_token:string ->
-    ?mount_path:string option ->
-    ?checkout:Beta_managed_agents_repository_checkout.t option ->
+    ?mount_path:string ->
+    ?checkout:Beta_managed_agents_repository_checkout.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -210,13 +210,13 @@ Example: [file_011CNha8iCJcU1wXNR6q4V8w]. *)
 
 Example: [/uploads/receipt.pdf].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with mount_path = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : file_id:string -> ?mount_path:string option -> unit -> t
+  val make : file_id:string -> ?mount_path:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

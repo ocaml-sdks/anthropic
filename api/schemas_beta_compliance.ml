@@ -271,10 +271,10 @@ module Beta_compliance_review_case = struct
          ~enc:(fun (r : t) -> r.transcripts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~organization_id ~status ?created_at ?updated_at
-      ?workspace_id ~policy_categories ?enforcement_action ~transcripts () =
+  let make ~id ~organization_id ~status ?created_at ?updated_at ?workspace_id
+      ~policy_categories ?enforcement_action ~transcripts () =
     {
-      type_;
+      type_ = "compliance_review_case";
       id;
       organization_id;
       status;
@@ -678,10 +678,10 @@ module Beta_compliance_review_item = struct
          ~enc:(fun (r : t) -> r.details)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~organization_id ?created_at ?content_expires_at
-      ?workspace_id ?actor ?user_profile_id ~read_reason ~details () =
+  let make ~id ~organization_id ?created_at ?content_expires_at ?workspace_id
+      ?actor ?user_profile_id ~read_reason ~details () =
     {
-      type_;
+      type_ = "compliance_review_item";
       id;
       organization_id;
       created_at;
@@ -778,10 +778,10 @@ module Beta_compliance_review_notice = struct
          ~enc:(fun (r : t) -> r.respond_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~organization_id ~case_ids ~kind ?created_at ~message
-      ?respond_by () =
+  let make ~id ~organization_id ~case_ids ~kind ?created_at ~message ?respond_by
+      () =
     {
-      type_;
+      type_ = "compliance_review_notice";
       id;
       organization_id;
       case_ids;
@@ -912,7 +912,11 @@ module Beta_compliance_review_verdict = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~item_id ~determination ?policy_category () =
-    { item_id; determination; policy_category }
+    {
+      item_id;
+      determination;
+      policy_category = Stdlib.Option.map Stdlib.Option.some policy_category;
+    }
 end
 
 module Beta_respond_to_review_case_request_body = struct

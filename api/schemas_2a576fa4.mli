@@ -30,7 +30,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_outcome_evaluation_resource *)
 module Beta_managed_agents_outcome_evaluation_resource : sig
   type t = {
-    type_ : string;  (** Example: [outcome_evaluation]. *)
+    type_ : string;
+        (** Example: [outcome_evaluation].
+
+Always ["outcome_evaluation"]: [make] sets it. *)
     outcome_id : string;
         (** Server-generated outc_ ID for this outcome.
 
@@ -61,7 +64,6 @@ Example: [All five sections present with inline citations.]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     outcome_id:string ->
     description:string ->
     result:string ->
@@ -199,12 +201,15 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_search_result_content *)
 module Beta_managed_agents_search_result_content : sig
-  type t = { type_ : string; text : string  (** The text content. *) }
+  type t = {
+    type_ : string;  (** Always ["text"]: [make] sets it. *)
+    text : string;  (** The text content. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> text:string -> unit -> t
+  val make : text:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1590,14 +1595,17 @@ end
 @canonical Anthropic_api.Beta_managed_agents_deleted_session *)
 module Beta_managed_agents_deleted_session : sig
   type t = {
-    type_ : string;  (** Example: [session_deleted]. *)
+    type_ : string;
+        (** Example: [session_deleted].
+
+Always ["session_deleted"]: [make] sets it. *)
     id : string;  (** Example: [sesn_011CZkZAtmR3yMPDzynEDxu7]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> id:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1626,13 +1634,13 @@ module Beta_managed_agents_user_interrupt_event_params : sig
     session_thread_id : string option option;
         (** If absent, interrupts every non-archived thread in a multiagent session (or the primary alone in a single-agent session). If present, interrupts only the named thread.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with session_thread_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?session_thread_id:string option -> unit -> t
+  val make : ?session_thread_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1648,7 +1656,7 @@ module Beta_managed_agents_user_tool_confirmation_event_params : sig
     deny_message : string option option;
         (** Optional message providing context for a 'deny' decision. Only allowed when result is 'deny'.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with deny_message = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1657,7 +1665,7 @@ module Beta_managed_agents_user_tool_confirmation_event_params : sig
   val make :
     tool_use_id:string ->
     result:Beta_managed_agents_user_tool_confirmation_result.t ->
-    ?deny_message:string option ->
+    ?deny_message:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1675,7 +1683,7 @@ module Beta_managed_agents_user_custom_tool_result_event_params : sig
     is_error : bool option option;
         (** Whether the tool execution resulted in an error.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with is_error = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1684,7 +1692,7 @@ module Beta_managed_agents_user_custom_tool_result_event_params : sig
   val make :
     custom_tool_use_id:string ->
     ?content:Beta_managed_agents_tool_result_content_block.t list ->
-    ?is_error:bool option ->
+    ?is_error:bool ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1765,7 +1773,9 @@ end
 @canonical Anthropic_api.Beta_managed_agents_text_block_2 *)
 module Beta_managed_agents_text_block_2 : sig
   type t = {
-    type_ : string;  (** Example: [text]. *)
+    type_ : string;  (** Example: [text].
+
+Always ["text"]: [make] sets it. *)
     text : string;
         (** The text content.
 
@@ -1775,7 +1785,7 @@ Example: [Where is my order #1234?]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> text:string -> unit -> t
+  val make : text:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

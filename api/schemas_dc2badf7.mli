@@ -279,8 +279,8 @@ end
 
 (** Type of the [caller] member of {!Anthropic_api.Beta_response_tool_use_block.t}.
 
-@canonical Anthropic_api.Beta_response_tool_use_block_caller *)
-module Beta_response_tool_use_block_caller : sig
+@canonical Anthropic_api.Beta_request_tool_use_block_caller *)
+module Beta_request_tool_use_block_caller : sig
   type case =
     | Direct
     | Code_execution_20250825 of Beta_server_tool_caller.t
@@ -303,7 +303,7 @@ end
 @canonical Anthropic_api.Beta_response_tool_use_block *)
 module Beta_response_tool_use_block : sig
   type t = {
-    caller : Beta_response_tool_use_block_caller.t option;
+    caller : Beta_request_tool_use_block_caller.t option;
     id : string;
     input : Jsont.json;
     name : string;
@@ -315,7 +315,7 @@ module Beta_response_tool_use_block : sig
   (** JSON codec. *)
 
   val make :
-    ?caller:Beta_response_tool_use_block_caller.t ->
+    ?caller:Beta_request_tool_use_block_caller.t ->
     id:string ->
     input:Jsont.json ->
     name:string ->
@@ -327,8 +327,8 @@ end
 
 (** Type of the [name] member of {!Anthropic_api.Beta_response_server_tool_use_block.t}.
 
-@canonical Anthropic_api.Beta_response_server_tool_use_block_name *)
-module Beta_response_server_tool_use_block_name : sig
+@canonical Anthropic_api.Beta_request_server_tool_use_block_name *)
+module Beta_request_server_tool_use_block_name : sig
   type t =
     | Advisor
     | Web_search
@@ -355,20 +355,20 @@ end
 @canonical Anthropic_api.Beta_response_server_tool_use_block *)
 module Beta_response_server_tool_use_block : sig
   type t = {
-    caller : Beta_response_tool_use_block_caller.t option;
+    caller : Beta_request_tool_use_block_caller.t option;
     id : string;
     input : Jsont.json;
-    name : Beta_response_server_tool_use_block_name.t;
+    name : Beta_request_server_tool_use_block_name.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?caller:Beta_response_tool_use_block_caller.t ->
+    ?caller:Beta_request_tool_use_block_caller.t ->
     id:string ->
     input:Jsont.json ->
-    name:Beta_response_server_tool_use_block_name.t ->
+    name:Beta_request_server_tool_use_block_name.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -404,16 +404,13 @@ module Beta_response_web_search_tool_result_error : sig
   type t = {
     error_code : Beta_web_search_tool_result_error_code.t;
     type_ : string;
+        (** Always ["web_search_tool_result_error"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    error_code:Beta_web_search_tool_result_error_code.t ->
-    type_:string ->
-    unit ->
-    t
+  val make : error_code:Beta_web_search_tool_result_error_code.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -425,7 +422,7 @@ module Beta_response_web_search_result_block : sig
     encrypted_content : string;
     page_age : string option;
     title : string;
-    type_ : string;
+    type_ : string;  (** Always ["web_search_result"]: [make] sets it. *)
     url : string;
   }
 
@@ -436,7 +433,6 @@ module Beta_response_web_search_result_block : sig
     encrypted_content:string ->
     ?page_age:string ->
     title:string ->
-    type_:string ->
     url:string ->
     unit ->
     t
@@ -463,7 +459,7 @@ end
 @canonical Anthropic_api.Beta_response_web_search_tool_result_block *)
 module Beta_response_web_search_tool_result_block : sig
   type t = {
-    caller : Beta_response_tool_use_block_caller.t option;
+    caller : Beta_request_tool_use_block_caller.t option;
     content : Beta_response_web_search_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -472,7 +468,7 @@ module Beta_response_web_search_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?caller:Beta_response_tool_use_block_caller.t ->
+    ?caller:Beta_request_tool_use_block_caller.t ->
     content:Beta_response_web_search_tool_result_block_content.t ->
     tool_use_id:string ->
     unit ->
@@ -524,12 +520,12 @@ end
 
 @canonical Anthropic_api.Beta_response_citations_config *)
 module Beta_response_citations_config : sig
-  type t = { enabled : bool }
+  type t = { enabled : bool  (** Default: [false]. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : enabled:bool -> unit -> t
+  val make : ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -537,12 +533,15 @@ end
 
 @canonical Anthropic_api.Beta_base64_pdf_source *)
 module Beta_base64_pdf_source : sig
-  type t = { data : string; type_ : string }
+  type t = {
+    data : string;
+    type_ : string;  (** Always ["base64"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : data:string -> type_:string -> unit -> t
+  val make : data:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -550,12 +549,15 @@ end
 
 @canonical Anthropic_api.Beta_plain_text_source *)
 module Beta_plain_text_source : sig
-  type t = { data : string; type_ : string }
+  type t = {
+    data : string;
+    type_ : string;  (** Always ["text"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : data:string -> type_:string -> unit -> t
+  val make : data:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -590,7 +592,7 @@ module Beta_response_document_block : sig
         (** Citation configuration for the document *)
     source : Beta_response_document_block_source.t;
     title : string option;  (** The title of the document *)
-    type_ : string;
+    type_ : string;  (** Always ["document"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -600,7 +602,6 @@ module Beta_response_document_block : sig
     ?citations:Beta_response_citations_config.t ->
     source:Beta_response_document_block_source.t ->
     ?title:string ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -654,7 +655,7 @@ end
 @canonical Anthropic_api.Beta_response_web_fetch_tool_result_block *)
 module Beta_response_web_fetch_tool_result_block : sig
   type t = {
-    caller : Beta_response_tool_use_block_caller.t option;
+    caller : Beta_request_tool_use_block_caller.t option;
     content : Beta_response_web_fetch_tool_result_block_content.t;
     tool_use_id : string;
   }
@@ -663,7 +664,7 @@ module Beta_response_web_fetch_tool_result_block : sig
   (** JSON codec. *)
 
   val make :
-    ?caller:Beta_response_tool_use_block_caller.t ->
+    ?caller:Beta_request_tool_use_block_caller.t ->
     content:Beta_response_web_fetch_tool_result_block_content.t ->
     tool_use_id:string ->
     unit ->
@@ -823,12 +824,15 @@ end
 
 @canonical Anthropic_api.Beta_response_code_execution_output_block *)
 module Beta_response_code_execution_output_block : sig
-  type t = { file_id : string; type_ : string }
+  type t = {
+    file_id : string;
+    type_ : string;  (** Always ["code_execution_output"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : file_id:string -> type_:string -> unit -> t
+  val make : file_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -967,12 +971,16 @@ end
 
 @canonical Anthropic_api.Beta_response_bash_code_execution_output_block *)
 module Beta_response_bash_code_execution_output_block : sig
-  type t = { file_id : string; type_ : string }
+  type t = {
+    file_id : string;
+    type_ : string;
+        (** Always ["bash_code_execution_output"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : file_id:string -> type_:string -> unit -> t
+  val make : file_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1092,7 +1100,7 @@ module Beta_response_text_editor_code_execution_view_result_block : sig
     content : string;
     file_type :
       Schemas_6522d5bc
-      .Beta_response_text_editor_code_execution_view_result_block_file_type
+      .Request_text_editor_code_execution_view_result_block_file_type
       .t;
     num_lines : int option;
     start_line : int option;
@@ -1106,7 +1114,7 @@ module Beta_response_text_editor_code_execution_view_result_block : sig
     content:string ->
     file_type:
       Schemas_6522d5bc
-      .Beta_response_text_editor_code_execution_view_result_block_file_type
+      .Request_text_editor_code_execution_view_result_block_file_type
       .t ->
     ?num_lines:int ->
     ?start_line:int ->
@@ -1247,12 +1255,15 @@ end
 
 @canonical Anthropic_api.Beta_response_tool_reference_block *)
 module Beta_response_tool_reference_block : sig
-  type t = { tool_name : string; type_ : string }
+  type t = {
+    tool_name : string;
+    type_ : string;  (** Always ["tool_reference"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : tool_name:string -> type_:string -> unit -> t
+  val make : tool_name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1346,7 +1357,7 @@ module Beta_response_text_block_2 : sig
 
 The type of citation returned will depend on the type of document being cited. Citing a PDF results in [page_location], plain text results in [char_location], and content document results in [content_block_location]. *)
     text : string;
-    type_ : string;
+    type_ : string;  (** Always ["text"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1355,7 +1366,6 @@ The type of citation returned will depend on the type of document being cited. C
   val make :
     ?citations:Beta_response_text_block_citations_item.t list ->
     text:string ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1381,7 +1391,7 @@ end
 module Beta_response_mcp_tool_result_block : sig
   type t = {
     content : Beta_response_mcp_tool_result_block_content.t;
-    is_error : bool;
+    is_error : bool;  (** Default: [false]. *)
     tool_use_id : string;
   }
 
@@ -1390,7 +1400,7 @@ module Beta_response_mcp_tool_result_block : sig
 
   val make :
     content:Beta_response_mcp_tool_result_block_content.t ->
-    is_error:bool ->
+    ?is_error:bool ->
     tool_use_id:string ->
     unit ->
     t
@@ -1458,14 +1468,13 @@ module Beta_response_tool_input_schema : sig
   type t = {
     properties : Jsont.json option;
     required : string list option;
-    type_ : string;
+    type_ : string;  (** Always ["object"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?properties:Jsont.json -> ?required:string list -> type_:string -> unit -> t
+  val make : ?properties:Jsont.json -> ?required:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1542,8 +1551,8 @@ end
 
 (** Create a cache control breakpoint at this content block.
 
-@canonical Anthropic_api.Beta_bash_tool_20241022_cache_control *)
-module Beta_bash_tool_20241022_cache_control : sig
+@canonical Anthropic_api.Beta_tool_cache_control *)
+module Beta_tool_cache_control : sig
   type case =
     | Ephemeral
     | Other of Jsont.json
@@ -1551,7 +1560,7 @@ module Beta_bash_tool_20241022_cache_control : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    ttl : Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl.t option;
+    ttl : Schemas_6522d5bc.Request_text_block_cache_control_ttl.t option;
         (** The time-to-live for the cache control breakpoint.
 
 This may be one the following values:
@@ -1568,7 +1577,7 @@ Defaults to [5m]. See {{:https://platform.claude.com/docs/en/build-with-claude/p
   (** JSON codec. *)
 
   val make :
-    ?ttl:Schemas_6522d5bc.Beta_bash_tool_20241022_cache_control_ttl.t ->
+    ?ttl:Schemas_6522d5bc.Request_text_block_cache_control_ttl.t ->
     type_:case ->
     unit ->
     t
@@ -1581,20 +1590,22 @@ end
 module Beta_bash_tool_20241022 : sig
   type t = {
     allowed_callers : Beta_allowed_caller.t list option;
-    cache_control : Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     input_examples : Jsont.json Openapi_runtime.String_map.t list option;
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["bash"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["bash_20241022"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1602,12 +1613,10 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Beta_allowed_caller.t list ->
-    ?cache_control:Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
     ?input_examples:Jsont.json Openapi_runtime.String_map.t list ->
-    name:string ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1619,20 +1628,22 @@ end
 module Beta_bash_tool_20250124 : sig
   type t = {
     allowed_callers : Beta_allowed_caller.t list option;
-    cache_control : Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     input_examples : Jsont.json Openapi_runtime.String_map.t list option;
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["bash"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["bash_20250124"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1640,12 +1651,10 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Beta_allowed_caller.t list ->
-    ?cache_control:Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
     ?input_examples:Jsont.json Openapi_runtime.String_map.t list ->
-    name:string ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1657,19 +1666,21 @@ end
 module Beta_code_execution_tool_20250522 : sig
   type t = {
     allowed_callers : Beta_allowed_caller.t list option;
-    cache_control : Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["code_execution"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["code_execution_20250522"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1677,11 +1688,9 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Beta_allowed_caller.t list ->
-    ?cache_control:Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
-    name:string ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1693,19 +1702,21 @@ end
 module Beta_code_execution_tool_20250825 : sig
   type t = {
     allowed_callers : Beta_allowed_caller.t list option;
-    cache_control : Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["code_execution"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["code_execution_20250825"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1713,11 +1724,9 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Beta_allowed_caller.t list ->
-    ?cache_control:Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
-    name:string ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1733,19 +1742,21 @@ See the {{:https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-ex
 module Beta_code_execution_tool_20260120 : sig
   type t = {
     allowed_callers : Beta_allowed_caller.t list option;
-    cache_control : Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["code_execution"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["code_execution_20260120"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1753,11 +1764,9 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Beta_allowed_caller.t list ->
-    ?cache_control:Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
-    name:string ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1769,19 +1778,21 @@ end
 module Beta_code_execution_tool_20260521 : sig
   type t = {
     allowed_callers : Beta_allowed_caller.t list option;
-    cache_control : Beta_bash_tool_20241022_cache_control.t option option;
+    cache_control : Beta_tool_cache_control.t option option;
         (** Create a cache control breakpoint at this content block.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     defer_loading : bool option;
         (** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. *)
     name : string;
         (** Name of the tool.
 
-This is how the tool will be called by the model and in [tool_use] blocks. *)
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["code_execution"]: [make] sets it. *)
     strict : bool option;
         (** When true, guarantees schema validation on tool names and inputs *)
-    type_ : string;
+    type_ : string;  (** Always ["code_execution_20260521"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1789,11 +1800,9 @@ This is how the tool will be called by the model and in [tool_use] blocks. *)
 
   val make :
     ?allowed_callers:Beta_allowed_caller.t list ->
-    ?cache_control:Beta_bash_tool_20241022_cache_control.t option ->
+    ?cache_control:Beta_tool_cache_control.t ->
     ?defer_loading:bool ->
-    name:string ->
     ?strict:bool ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1807,17 +1816,17 @@ module Beta_browser_close_tab_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1829,17 +1838,17 @@ module Beta_browser_double_click_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1851,17 +1860,17 @@ module Beta_browser_file_upload_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1873,17 +1882,17 @@ module Beta_browser_find_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1895,17 +1904,17 @@ module Beta_browser_form_input_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1917,17 +1926,17 @@ module Beta_browser_get_page_text_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1939,17 +1948,17 @@ module Beta_browser_hold_key_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1961,17 +1970,17 @@ module Beta_browser_hover_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1983,17 +1992,17 @@ module Beta_browser_javascript_exec_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2005,17 +2014,17 @@ module Beta_browser_key_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2027,17 +2036,17 @@ module Beta_browser_left_click_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2049,17 +2058,17 @@ module Beta_browser_left_click_drag_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2071,17 +2080,17 @@ module Beta_browser_left_mouse_down_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2093,17 +2102,17 @@ module Beta_browser_left_mouse_up_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2115,17 +2124,17 @@ module Beta_browser_list_tabs_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2137,17 +2146,17 @@ module Beta_browser_middle_click_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2159,17 +2168,17 @@ module Beta_browser_mouse_move_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2181,17 +2190,17 @@ module Beta_browser_navigate_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2203,17 +2212,17 @@ module Beta_browser_new_tab_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2225,16 +2234,16 @@ module Beta_browser_read_console_config : sig
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
     enabled : bool option option;
         (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?defer_loading:bool option -> ?enabled:bool option -> unit -> t
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

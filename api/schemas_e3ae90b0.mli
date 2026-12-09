@@ -80,7 +80,7 @@ end
 @canonical Anthropic_api.Beta_managed_agents_deployment_run *)
 module Beta_managed_agents_deployment_run : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["deployment_run"]: [make] sets it. *)
     id : string;  (** Unique identifier for this run ([drun_...]). *)
     deployment_id : string;  (** ID of the deployment that produced this run. *)
     trigger_context : Beta_managed_agents_trigger_context.t;
@@ -100,7 +100,6 @@ Example: [{"type":"agent","id":"agent_011CZkYqphY8vELVzwCUpqiQ","version":1}]. *
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     deployment_id:string ->
     trigger_context:Beta_managed_agents_trigger_context.t ->

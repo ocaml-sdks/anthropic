@@ -104,7 +104,12 @@ module Beta_managed_agents_add_session_resource_params = struct
          Jsont.Object.Case.[ make case_File; make case_other ]
     |> Jsont.Object.finish
 
-  let make ~file_id ?mount_path ~type_ () = { file_id; mount_path; type_ }
+  let make ~file_id ?mount_path ~type_ () =
+    {
+      file_id;
+      mount_path = Stdlib.Option.map Stdlib.Option.some mount_path;
+      type_;
+    }
 end
 
 module Beta_managed_agents_agent_with_overrides_params = struct
@@ -158,8 +163,17 @@ module Beta_managed_agents_agent_with_overrides_params = struct
          ~enc:(fun (r : t) -> r.skills)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ?version ?model ?system ?tools ?mcp_servers ?skills () =
-    { type_; id; version; model; system; tools; mcp_servers; skills }
+  let make ~id ?version ?model ?system ?tools ?mcp_servers ?skills () =
+    {
+      type_ = "agent_with_overrides";
+      id;
+      version;
+      model;
+      system = Stdlib.Option.map Stdlib.Option.some system;
+      tools;
+      mcp_servers;
+      skills;
+    }
 end
 
 module Beta_managed_agents_create_session_agent_union_params = struct
@@ -345,7 +359,7 @@ module Beta_managed_agents_create_session_params = struct
     {
       agent;
       environment_id;
-      title;
+      title = Stdlib.Option.map Stdlib.Option.some title;
       metadata;
       resources;
       vault_ids;
@@ -366,7 +380,7 @@ module Beta_managed_agents_delete_session_resource = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id () = { type_; id }
+  let make ~id () = { type_ = "session_resource_deleted"; id }
 end
 
 module Beta_managed_agents_event_delta_type = struct
@@ -933,7 +947,11 @@ module Beta_managed_agents_user_tool_result_event_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~tool_use_id ?content ?is_error () =
-    { tool_use_id; content; is_error }
+    {
+      tool_use_id;
+      content;
+      is_error = Stdlib.Option.map Stdlib.Option.some is_error;
+    }
 end
 
 module Beta_managed_agents_event_params = struct
@@ -1300,10 +1318,10 @@ module Beta_managed_agents_session_thread_agent_2 = struct
          ~enc:(fun (r : t) -> r.execution_identity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~version ~name ?description ~model ?system ~tools
-      ~mcp_servers ~skills ~execution_identity () =
+  let make ~id ~version ~name ?description ~model ?system ~tools ~mcp_servers
+      ~skills ~execution_identity () =
     {
-      type_;
+      type_ = "agent";
       id;
       version;
       name;
@@ -1629,10 +1647,10 @@ module Beta_managed_agents_session_agent = struct
          ~enc:(fun (r : t) -> r.execution_identity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~version ~name ?description ~model ?system ~tools
-      ~mcp_servers ~skills ?multiagent ~execution_identity () =
+  let make ~id ~version ~name ?description ~model ?system ~tools ~mcp_servers
+      ~skills ?multiagent ~execution_identity () =
     {
-      type_;
+      type_ = "agent";
       id;
       version;
       name;
@@ -1830,11 +1848,11 @@ module Beta_managed_agents_session = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.budget)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~status ?created_at ?updated_at ~environment_id ?title
-      ~metadata ~agent ~resources ~vault_ids ~outcome_evaluations ~usage ~stats
+  let make ~id ~status ?created_at ?updated_at ~environment_id ?title ~metadata
+      ~agent ~resources ~vault_ids ~outcome_evaluations ~usage ~stats
       ?archived_at ?deployment_id ?budget () =
     {
-      type_;
+      type_ = "session";
       id;
       status;
       created_at;
@@ -3566,10 +3584,10 @@ module Beta_managed_agents_session_thread = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.stats)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~id ~session_id ?workflow_run_id ~status ~agent
-      ?parent_thread_id ?created_at ?updated_at ?archived_at ?usage ?stats () =
+  let make ~id ~session_id ?workflow_run_id ~status ~agent ?parent_thread_id
+      ?created_at ?updated_at ?archived_at ?usage ?stats () =
     {
-      type_;
+      type_ = "session_thread";
       id;
       session_id;
       workflow_run_id;
@@ -4685,7 +4703,13 @@ module Beta_managed_agents_update_session_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?title ?metadata ?vault_ids ?agent ?budget () =
-    { title; metadata; vault_ids; agent; budget }
+    {
+      title = Stdlib.Option.map Stdlib.Option.some title;
+      metadata = Stdlib.Option.map Stdlib.Option.some metadata;
+      vault_ids;
+      agent;
+      budget = Stdlib.Option.map Stdlib.Option.some budget;
+    }
 end
 
 module Beta_managed_agents_update_session_resource = struct

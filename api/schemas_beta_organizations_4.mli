@@ -50,8 +50,8 @@ end
 
 (** Type of the [enabled_events] member of {!Anthropic_api.Beta_new_organization_webhook_endpoint.t}.
 
-@canonical Anthropic_api.Beta_new_organization_webhook_endpoint_enabled_events_item *)
-module Beta_new_organization_webhook_endpoint_enabled_events_item : sig
+@canonical Anthropic_api.Beta_organization_webhook_endpoint_enabled_events_item *)
+module Beta_organization_webhook_endpoint_enabled_events_item : sig
   type t =
     | External_key_failed
     | External_key_recovered
@@ -103,7 +103,7 @@ module Beta_new_organization_webhook_endpoint : sig
     disabled_reason : string;
         (** Why Anthropic disabled the endpoint automatically. An empty string when the endpoint is enabled, or when you disabled it. *)
     enabled_events :
-      Beta_new_organization_webhook_endpoint_enabled_events_item.t list;
+      Beta_organization_webhook_endpoint_enabled_events_item.t list;
         (** The event types delivered to the endpoint. *)
     id : string;  (** ID of the webhook endpoint. *)
     name : string;
@@ -124,8 +124,7 @@ module Beta_new_organization_webhook_endpoint : sig
     ?created_at:Ptime.t ->
     description:string ->
     disabled_reason:string ->
-    enabled_events:
-      Beta_new_organization_webhook_endpoint_enabled_events_item.t list ->
+    enabled_events:Beta_organization_webhook_endpoint_enabled_events_item.t list ->
     id:string ->
     name:string ->
     signing_secret:string ->
@@ -151,13 +150,15 @@ Example: [Organization Name]. *)
     type_ : string;
         (** Object type.
 
-For Organizations, this is always ["organization"]. *)
+For Organizations, this is always ["organization"].
+
+Always ["organization"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> name:string -> type_:string -> unit -> t
+  val make : id:string -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -184,7 +185,10 @@ Example: [a1b2c3d4.tunnel.anthropic.com]. *)
         (** ID of the Tunnel.
 
 Example: [tnl_01Hx9Kp2RtQvMn3sWbYdLcF8]. *)
-    type_ : string;  (** Object type. Always [tunnel] for Tunnels. *)
+    type_ : string;
+        (** Object type. Always [tunnel] for Tunnels.
+
+Always ["tunnel"]: [make] sets it. *)
     workspace_id : string option;
         (** ID of the Workspace this Tunnel belongs to. May be [null] for a Tunnel in the default Workspace. A Tunnel never moves to another Workspace.
 
@@ -200,7 +204,6 @@ Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
     ?display_name:string ->
     domain:string ->
     id:string ->
-    type_:string ->
     ?workspace_id:string ->
     unit ->
     t
@@ -235,7 +238,9 @@ Example: [tcrt_01JmWq4ZxnBvR7tKpY2sLdH9]. *)
 
 Example: [tnl_01Hx9Kp2RtQvMn3sWbYdLcF8]. *)
     type_ : string;
-        (** Object type. Always [tunnel_certificate] for Tunnel Certificates. *)
+        (** Object type. Always [tunnel_certificate] for Tunnel Certificates.
+
+Always ["tunnel_certificate"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -248,7 +253,6 @@ Example: [tnl_01Hx9Kp2RtQvMn3sWbYdLcF8]. *)
     fingerprint:string ->
     id:string ->
     tunnel_id:string ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -265,13 +269,16 @@ Example: [ttkn_bb97000eaec162831399ca9b6684a4fdf5be49ace5683057b017aab5c87e19e0]
         (** The tunnel's connection token.
 
 Example: [eyJhIjoiRVhBTVBMRSIsInQiOiJFWEFNUExFIiwicyI6IkVYQU1QTEUifQ==]. *)
-    type_ : string;  (** Object type. Always [tunnel_token] for Tunnel Tokens. *)
+    type_ : string;
+        (** Object type. Always [tunnel_token] for Tunnel Tokens.
+
+Always ["tunnel_token"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> tunnel_token:string -> type_:string -> unit -> t
+  val make : id:string -> tunnel_token:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -287,7 +294,7 @@ module Beta_organization_webhook_endpoint : sig
     disabled_reason : string;
         (** Why Anthropic disabled the endpoint automatically. An empty string when the endpoint is enabled, or when you disabled it. *)
     enabled_events :
-      Beta_new_organization_webhook_endpoint_enabled_events_item.t list;
+      Beta_organization_webhook_endpoint_enabled_events_item.t list;
         (** The event types delivered to the endpoint. *)
     id : string;  (** ID of the webhook endpoint. *)
     name : string;
@@ -306,8 +313,7 @@ module Beta_organization_webhook_endpoint : sig
     ?created_at:Ptime.t ->
     description:string ->
     disabled_reason:string ->
-    enabled_events:
-      Beta_new_organization_webhook_endpoint_enabled_events_item.t list ->
+    enabled_events:Beta_organization_webhook_endpoint_enabled_events_item.t list ->
     id:string ->
     name:string ->
     state:Beta_organization_webhook_endpoint_state.t ->
@@ -663,7 +669,9 @@ If the frontmatter of a skill, command, or other Markdown file that could change
 Example: [pluginver_01K9wPcHd4Rm2Tx8Vq6Ln3Sb]. *)
     served_version_pinned : bool;
         (** True once the served version has been pinned, through Update Plugin or in claude.ai. While false, a new version normally becomes the served version when it is stored. While the newest version is not the served version, as when a version saved in claude.ai is waiting for its content scan, [served_version_id] differs from [latest_version_id]. *)
-    type_ : string;  (** Always [plugin]. *)
+    type_ : string;  (** Always [plugin].
+
+Always ["plugin"]: [make] sets it. *)
     updated_at : Ptime.t option;
         (** RFC 3339. Moves on a served-version change (including pinning an unpinned Plugin to the version it already serves) and, normally, on a new version. A version saved in claude.ai that waits for its content scan moves it when it becomes the served version, and not necessarily when it is stored. A change to the Plugin's installation settings or shares does not move it.
 
@@ -692,7 +700,6 @@ Example: [2026-03-14T09:26:53.589793Z]. *)
     ?reach:Beta_plugin_reach.t ->
     served_version_id:string ->
     served_version_pinned:bool ->
-    type_:string ->
     ?updated_at:Ptime.t ->
     unit ->
     t
@@ -706,13 +713,16 @@ module Beta_plugin_deleted : sig
         (** The deleted Plugin's ID.
 
 Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
-    type_ : string;  (** Always [plugin_deleted]. *)
+    type_ : string;
+        (** Always [plugin_deleted].
+
+Always ["plugin_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> type_:string -> unit -> t
+  val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -814,7 +824,10 @@ Example: [required]. *)
 Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
     target : Beta_plugin_installation_setting_target.t;
         (** Whose setting this is: [organization] (the Plugin's own organization-wide setting) or [rbac_group] (one RBAC Group's own setting); [organization_member] does not occur here. *)
-    type_ : string;  (** Always [plugin_installation_setting]. *)
+    type_ : string;
+        (** Always [plugin_installation_setting].
+
+Always ["plugin_installation_setting"]: [make] sets it. *)
     updated_at : Ptime.t option;
         (** When its setting last changed.
 
@@ -830,7 +843,6 @@ Example: [2026-03-14T09:26:53.589793Z]. *)
       Beta_plugin_installation_setting_installation_preference.t ->
     plugin_id:string ->
     target:Beta_plugin_installation_setting_target.t ->
-    type_:string ->
     ?updated_at:Ptime.t ->
     unit ->
     t
@@ -871,7 +883,10 @@ Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
         (** Whose setting was removed.
 
 Example: [{"rbac_group_id":"rbac_group_012rppKaSVsmTo6NqRDXQXNF","type":"rbac_group"}]. *)
-    type_ : string;  (** Always [plugin_installation_setting_deleted]. *)
+    type_ : string;
+        (** Always [plugin_installation_setting_deleted].
+
+Always ["plugin_installation_setting_deleted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -880,7 +895,6 @@ Example: [{"rbac_group_id":"rbac_group_012rppKaSVsmTo6NqRDXQXNF","type":"rbac_gr
   val make :
     plugin_id:string ->
     target:Beta_plugin_installation_setting_deleted_target.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1010,7 +1024,10 @@ Example: [github]. *)
         (** Outcome of the plugin marketplace's most recent synchronization: one of [success], [in_progress], [failed_content], [failed_transient], [failed_auth], [failed_limits]; a value this API does not yet name is returned as stored. Null until a synchronization is first attempted — so always for a [manual] plugin marketplace.
 
 Example: [success]. *)
-    type_ : string;  (** Always [plugin_marketplace]. *)
+    type_ : string;
+        (** Always [plugin_marketplace].
+
+Always ["plugin_marketplace"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1027,7 +1044,6 @@ Example: [success]. *)
     owner:Beta_plugin_marketplace_owner.t ->
     source:Beta_plugin_marketplace_source.t ->
     ?sync_status:Beta_plugin_marketplace_sync_status.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1121,7 +1137,10 @@ Example: [marketplace_sync_manifest_not_found]. *)
 Example: [main]. *)
     total_plugin_count : int;
         (** How many plugins marketplace.json declares; 0 when it could not be read. *)
-    type_ : string;  (** Always [plugin_marketplace_validation_report]. *)
+    type_ : string;
+        (** Always [plugin_marketplace_validation_report].
+
+Always ["plugin_marketplace_validation_report"]: [make] sets it. *)
     valid : bool;
         (** True when marketplace.json is well-formed and no plugin would be skipped; warnings never make it false.
 
@@ -1139,7 +1158,6 @@ Example: [false]. *)
     plugin_warnings:Beta_plugin_marketplace_validation_plugin_warnings.t list ->
     ?ref:string ->
     total_plugin_count:int ->
-    type_:string ->
     valid:bool ->
     unit ->
     t
@@ -1182,7 +1200,10 @@ Example: [2026-03-14T09:26:53.589793Z]. *)
 Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
     target : Beta_plugin_share_target.t;
         (** Who the Plugin is shared with: [organization] (every member), [rbac_group] (one RBAC Group), or [organization_member] (one member). *)
-    type_ : string;  (** Always [plugin_share]. *)
+    type_ : string;
+        (** Always [plugin_share].
+
+Always ["plugin_share"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1192,7 +1213,6 @@ Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
     ?granted_at:Ptime.t ->
     plugin_id:string ->
     target:Beta_plugin_share_target.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1277,7 +1297,10 @@ Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
         (** As supplied with the upload; null when none were supplied.
 
 Example: [Adds a review checklist for database migrations.]. *)
-    type_ : string;  (** Always [plugin_version]. *)
+    type_ : string;
+        (** Always [plugin_version].
+
+Always ["plugin_version"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1295,7 +1318,6 @@ Example: [Adds a review checklist for database migrations.]. *)
     plugin_id:string ->
     ?reach:Beta_plugin_version_reach.t ->
     ?release_notes:string ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1374,7 +1396,9 @@ module Beta_rate_limit : sig
     models : string list option;
         (** Model names this entry's limits apply to, including aliases. [null] when [group.type] is not ["model_group"]. The list covers the models your organization has access to, so it can differ between organizations. *)
     type_ : string;
-        (** Object type. Always [rate_limit] for organization rate-limit entries. *)
+        (** Object type. Always [rate_limit] for organization rate-limit entries.
+
+Always ["rate_limit"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1385,7 +1409,6 @@ module Beta_rate_limit : sig
     id:string ->
     limits:Beta_rate_limit_value.t list ->
     ?models:string list ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1410,12 +1433,14 @@ Example: [Engineering]. *)
         (** RBAC Role IDs attached to this RBAC Group. Role attachment is managed in the admin settings and is read-only on this API. [null] means role data was temporarily unavailable — retry to distinguish from an empty list.
 
 Example: [["rbac_role_016J8xVtKpDq3Wy9ZmN2hR4s"]]. *)
-    source_type : Schemas_a411d5b3.Beta_rbac_group_source_type.t;
+    source_type : Schemas_a411d5b3.Rbac_group_source_type.t;
         (** How the RBAC Group was created: ["direct"] for groups created directly (for example, in the organization's admin settings), ["scim"] for groups provisioned by the identity provider. *)
     type_ : string;
         (** Object type.
 
-For RBAC Groups, this is always ["rbac_group"]. *)
+For RBAC Groups, this is always ["rbac_group"].
+
+Always ["rbac_group"]: [make] sets it. *)
     updated_at : Ptime.t option;
         (** RFC 3339 timestamp of when the RBAC Group was last updated.
 
@@ -1430,8 +1455,7 @@ Example: [2024-10-30T23:58:27.427722Z]. *)
     id:string ->
     name:string ->
     ?role_ids:string list ->
-    source_type:Schemas_a411d5b3.Beta_rbac_group_source_type.t ->
-    type_:string ->
+    source_type:Schemas_a411d5b3.Rbac_group_source_type.t ->
     ?updated_at:Ptime.t ->
     unit ->
     t
@@ -1455,7 +1479,9 @@ Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
     type_ : string;
         (** Object type.
 
-For RBAC Group Members, this is always ["rbac_group_member"]. *)
+For RBAC Group Members, this is always ["rbac_group_member"].
+
+Always ["rbac_group_member"]: [make] sets it. *)
     user_id : string;
         (** ID of the User.
 
@@ -1469,7 +1495,6 @@ Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
     ?created_at:Ptime.t ->
     email:string ->
     rbac_group_id:string ->
-    type_:string ->
     user_id:string ->
     unit ->
     t
@@ -1518,7 +1543,9 @@ Example: [{"type":"custom"}]. *)
     type_ : string;
         (** Object type.
 
-For RBAC Roles, this is always ["rbac_role"]. *)
+For RBAC Roles, this is always ["rbac_role"].
+
+Always ["rbac_role"]: [make] sets it. *)
     updated_at : Ptime.t option;
         (** RFC 3339 datetime string indicating when the RBAC Role was last updated.
 
@@ -1533,7 +1560,6 @@ Example: [2024-10-30T23:58:27.427722Z]. *)
     display_name:string ->
     id:string ->
     source:Beta_rbac_role_source.t ->
-    type_:string ->
     ?updated_at:Ptime.t ->
     unit ->
     t
@@ -1665,18 +1691,16 @@ A tagged union: [type] names the kind of resource and determines which identifie
     type_ : string;
         (** Object type.
 
-For RBAC Role Permissions, this is always ["rbac_role_permission"]. *)
+For RBAC Role Permissions, this is always ["rbac_role_permission"].
+
+Always ["rbac_role_permission"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    action:string ->
-    resource:Beta_rbac_role_permission_resource.t ->
-    type_:string ->
-    unit ->
-    t
+    action:string -> resource:Beta_rbac_role_permission_resource.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1685,6 +1709,7 @@ module Beta_remove_federation_rule_workspace_response : sig
   type t = {
     federation_rule_id : string;  (** Tagged ID of the federation rule. *)
     type_ : string;
+        (** Always ["federation_rule_workspace_deleted"]: [make] sets it. *)
     workspace_id : string;
         (** Tagged ID of the workspace named in the delete request. Removal is idempotent. *)
   }
@@ -1692,12 +1717,7 @@ module Beta_remove_federation_rule_workspace_response : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    federation_rule_id:string ->
-    type_:string ->
-    workspace_id:string ->
-    unit ->
-    t
+  val make : federation_rule_id:string -> workspace_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1709,13 +1729,13 @@ module Beta_rotate_tunnel_token_params : sig
 
 Example: [Suspected key compromise].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with reason = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?reason:string option -> unit -> t
+  val make : ?reason:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1745,10 +1765,9 @@ Example: [svac_01SDCCSbTxrXDpWc1phhtcfK]. *)
         (** Admin-chosen slug identifier.
 
 Example: [ci-deploy-bot]. *)
-    organization_role :
-      Schemas_a411d5b3.Beta_service_account_organization_role.t;
+    organization_role : Schemas_a411d5b3.Service_account_organization_role.t;
         (** Org-level role. A token with [org:admin] scope can do only what the service account's roles allow. Rules granting [org:admin] are managed in the Console. *)
-    type_ : string;
+    type_ : string;  (** Always ["service_account"]: [make] sets it. *)
     updated_at : Ptime.t option;
         (** When this service account was last updated.
 
@@ -1768,8 +1787,7 @@ Example: [2024-10-30T23:58:27.427722Z]. *)
     ?description:string ->
     id:string ->
     name:string ->
-    organization_role:Schemas_a411d5b3.Beta_service_account_organization_role.t ->
-    type_:string ->
+    organization_role:Schemas_a411d5b3.Service_account_organization_role.t ->
     ?updated_at:Ptime.t ->
     ?updated_by_actor_id:string ->
     unit ->
@@ -1783,14 +1801,13 @@ module Beta_service_account_create_params : sig
     description : string option option;
         (** Optional free-text description.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     name : string;
         (** Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
 
 Example: [ci-deploy-bot]. *)
     organization_role :
-      Schemas_a411d5b3.Beta_service_account_create_params_organization_role.t
-      option;
+      Schemas_a411d5b3.Service_account_create_params_organization_role.t option;
         (** Org-level role. Defaults to [developer]. *)
   }
 
@@ -1798,10 +1815,10 @@ Example: [ci-deploy-bot]. *)
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
+    ?description:string ->
     name:string ->
     ?organization_role:
-      Schemas_a411d5b3.Beta_service_account_create_params_organization_role.t ->
+      Schemas_a411d5b3.Service_account_create_params_organization_role.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1815,24 +1832,22 @@ module Beta_service_account_update_params : sig
     description : string option option;
         (** Replaces the description. Omit to leave unchanged; send [null] to clear (the field is stored as an empty string).
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     organization_role :
-      Schemas_a411d5b3.Beta_service_account_update_params_organization_role.t
-      option
+      Schemas_a411d5b3.Service_account_update_params_organization_role.t option
       option;
         (** Replaces the org-level role. Omit or send [null] to leave unchanged.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with organization_role = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
+    ?description:string ->
     ?organization_role:
-      Schemas_a411d5b3.Beta_service_account_update_params_organization_role.t
-      option ->
+      Schemas_a411d5b3.Service_account_update_params_organization_role.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1869,6 +1884,7 @@ module Beta_service_account_workspace_member : sig
         (** True when this is the implicit default-workspace membership every service account has when no explicit membership exists. Implicit memberships have role [workspace_user] and cannot be removed. *)
     service_account_id : string;  (** Tagged service account ID ([svac_...]). *)
     type_ : string;
+        (** Always ["service_account_workspace_member"]: [make] sets it. *)
     workspace_id : string;  (** Tagged workspace ID ([wrkspc_...]). *)
     workspace_role : Beta_workspace_role_schema.t;
         (** Role of the service account in this workspace. Service accounts cannot hold the [workspace_billing] role. *)
@@ -1881,7 +1897,6 @@ module Beta_service_account_workspace_member : sig
     ?created_by_actor_id:string ->
     ?implicit:bool ->
     service_account_id:string ->
-    type_:string ->
     workspace_id:string ->
     workspace_role:Beta_workspace_role_schema.t ->
     unit ->
@@ -1941,6 +1956,7 @@ module Beta_service_account_workspace_member_delete_response : sig
     service_account_id : string;
         (** Tagged service account ID ([svac_...]) named in the delete request. Removal is idempotent; see the endpoint description for the implicit-membership no-op. *)
     type_ : string;
+        (** Always ["service_account_workspace_member_deleted"]: [make] sets it. *)
     workspace_id : string;
         (** Tagged workspace ID ([wrkspc_...]) named in the delete request. *)
   }
@@ -1948,12 +1964,7 @@ module Beta_service_account_workspace_member_delete_response : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    service_account_id:string ->
-    type_:string ->
-    workspace_id:string ->
-    unit ->
-    t
+  val make : service_account_id:string -> workspace_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2043,6 +2054,7 @@ module Beta_spend_limit_increase_request_schema : sig
     status :
       Schemas_beta_organizations_2.Beta_spend_limit_increase_request_status.t;
     type_ : string;
+        (** Always ["spend_limit_increase_request"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -2060,7 +2072,6 @@ module Beta_spend_limit_increase_request_schema : sig
     ?spend_summary:Schemas_beta_organizations_2.Beta_spend_summary.t ->
     status:
       Schemas_beta_organizations_2.Beta_spend_limit_increase_request_status.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2074,20 +2085,20 @@ module Beta_update_rbac_group_params : sig
 
 Example: [Engineering].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?name:string option -> unit -> t
+  val make : ?name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** @canonical Anthropic_api.Beta_update_user_params *)
 module Beta_update_user_params : sig
   type t = {
-    role : Schemas_a411d5b3.Beta_update_user_params_role.t;
+    role : Schemas_a411d5b3.Update_user_params_role.t;
         (** New role for the User.
 
 The accepted values depend on the organization type. Console and API organizations accept [user], [developer], [billing], and [claude_code_user]; [admin] cannot be assigned through the API. Claude Enterprise organizations accept [user] and [managed]; changing a User's role to [managed] requires the [write:rbac_groups] scope in addition to [write:members].
@@ -2098,7 +2109,7 @@ Example: [user]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : role:Schemas_a411d5b3.Beta_update_user_params_role.t -> unit -> t
+  val make : role:Schemas_a411d5b3.Update_user_params_role.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2137,9 +2148,12 @@ Example: [Jane Doe]. *)
         (** Organization role of the User.
 
 Example: [user]. *)
-    type_ : string;  (** Object type.
+    type_ : string;
+        (** Object type.
 
-For Users, this is always ["user"]. *)
+For Users, this is always ["user"].
+
+Always ["user"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -2151,7 +2165,6 @@ For Users, this is always ["user"]. *)
     id:string ->
     name:string ->
     role:Schemas_beta_organizations_3.Beta_organization_role_schema.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2166,9 +2179,9 @@ module Beta_validate_external_key_response : sig
   type t = {
     error : string option;
         (** Error message when status is [failure]. Null otherwise. *)
-    status : Schemas_a411d5b3.Beta_validate_external_key_response_status.t;
+    status : Schemas_a411d5b3.Validate_external_key_response_status.t;
         (** [success] — encrypt/decrypt roundtrip succeeded. [failure] — the roundtrip failed or timed out; see [error]. *)
-    type_ : string;
+    type_ : string;  (** Always ["external_key_validation"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -2176,8 +2189,7 @@ module Beta_validate_external_key_response : sig
 
   val make :
     ?error:string ->
-    status:Schemas_a411d5b3.Beta_validate_external_key_response_status.t ->
-    type_:string ->
+    status:Schemas_a411d5b3.Validate_external_key_response_status.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2225,7 +2237,9 @@ module Beta_data_residency : sig
     default_inference_geo : Schemas_beta_organizations.Beta_inference_geo.t;
         (** Default inference geo applied when requests omit the parameter. *)
     workspace_geo : string;
-        (** Geographic region for workspace data storage. Immutable after creation. *)
+        (** Geographic region for workspace data storage. Immutable after creation.
+
+Always ["us"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -2234,7 +2248,6 @@ module Beta_data_residency : sig
   val make :
     allowed_inference_geos:Beta_data_residency_allowed_inference_geos.t ->
     default_inference_geo:Schemas_beta_organizations.Beta_inference_geo.t ->
-    workspace_geo:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2244,17 +2257,13 @@ end
 
 @canonical Anthropic_api.Beta_human_review *)
 module Beta_human_review : sig
-  type t = {
-    type_ : Schemas_beta_organizations_2.Beta_access_transparency_type.t;
-  }
+  type t = { type_ : Schemas_beta_organizations_2.Beta_human_review_type.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    type_:Schemas_beta_organizations_2.Beta_access_transparency_type.t ->
-    unit ->
-    t
+    type_:Schemas_beta_organizations_2.Beta_human_review_type.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2360,7 +2369,9 @@ Example: [{"env":"prod","team":"platform"}]. *)
     type_ : string;
         (** Object type.
 
-For Workspaces, this is always ["workspace"]. *)
+For Workspaces, this is always ["workspace"].
+
+Always ["workspace"]: [make] sets it. *)
     user_profile_id : string option;
         (** ID of the user profile attached to the Workspace, or null if it has none. Every inference request through a Workspace that has a user profile must name that profile.
 
@@ -2381,7 +2392,6 @@ Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK]. *)
     ?inference_data_privacy:Beta_inference_data_privacy.t ->
     name:string ->
     tags:string Openapi_runtime.String_map.t ->
-    type_:string ->
     ?user_profile_id:string ->
     unit ->
     t
@@ -2410,16 +2420,16 @@ module Beta_data_residency_create_params : sig
       Beta_data_residency_create_params_allowed_inference_geos.t option option;
         (** Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_inference_geos = Some None }]. *)
     default_inference_geo :
       Schemas_beta_organizations.Beta_inference_geo.t option option;
         (** Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of [allowed_inference_geos] unless [allowed_inference_geos] is ["unrestricted"].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_inference_geo = Some None }]. *)
     workspace_geo : string option option;
         (** Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if omitted.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with workspace_geo = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -2427,10 +2437,9 @@ module Beta_data_residency_create_params : sig
 
   val make :
     ?allowed_inference_geos:
-      Beta_data_residency_create_params_allowed_inference_geos.t option ->
-    ?default_inference_geo:
-      Schemas_beta_organizations.Beta_inference_geo.t option ->
-    ?workspace_geo:string option ->
+      Beta_data_residency_create_params_allowed_inference_geos.t ->
+    ?default_inference_geo:Schemas_beta_organizations.Beta_inference_geo.t ->
+    ?workspace_geo:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2535,24 +2544,24 @@ module Beta_workspace_create_params : sig
     data_residency : Beta_data_residency_create_params.t option option;
         (** Data residency configuration for the workspace. If omitted, defaults to [workspace_geo: "us"], [allowed_inference_geos: "unrestricted"], and [default_inference_geo: "global"].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with data_residency = Some None }]. *)
     display_color : string option option;
         (** Hex color code representing the Workspace in the Anthropic Console.
 
 Example: [#6C5BB9].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_color = Some None }]. *)
     external_key_id : string option option;
         (** ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the [external_key_id] stays the same.
 
 Example: [ekey_01SDCCSbTxrXDpWc1phhtcfK].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with external_key_id = Some None }]. *)
     inference_data_privacy :
       Beta_inference_data_privacy_create_params.t option option;
         (** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires the [efs-2026-10-01] [anthropic-beta] value. When omitted, [safeguards_storage] and [transcripts_storage] are [internal] and [human_review] is [enabled]. Cannot be null. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with inference_data_privacy = Some None }]. *)
     name : string;  (** Name of the Workspace.
 
 Example: [Workspace Name]. *)
@@ -2561,26 +2570,26 @@ Example: [Workspace Name]. *)
 
 Example: [{"env":"prod","team":"platform"}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tags = Some None }]. *)
     user_profile_id : string option option;
         (** ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 
 Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with user_profile_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?data_residency:Beta_data_residency_create_params.t option ->
-    ?display_color:string option ->
-    ?external_key_id:string option ->
-    ?inference_data_privacy:Beta_inference_data_privacy_create_params.t option ->
+    ?data_residency:Beta_data_residency_create_params.t ->
+    ?display_color:string ->
+    ?external_key_id:string ->
+    ?inference_data_privacy:Beta_inference_data_privacy_create_params.t ->
     name:string ->
-    ?tags:string Openapi_runtime.String_map.t option ->
-    ?user_profile_id:string option ->
+    ?tags:string Openapi_runtime.String_map.t ->
+    ?user_profile_id:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2592,7 +2601,9 @@ module Beta_workspace_member_schema : sig
     type_ : string;
         (** Object type.
 
-For Workspace Members, this is always ["workspace_member"]. *)
+For Workspace Members, this is always ["workspace_member"].
+
+Always ["workspace_member"]: [make] sets it. *)
     user_id : string;
         (** ID of the User.
 
@@ -2611,7 +2622,6 @@ Example: [workspace_user]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     user_id:string ->
     workspace_id:string ->
     workspace_role:Beta_workspace_role_schema.t ->
@@ -2680,7 +2690,9 @@ module Beta_workspace_rate_limit : sig
     rate_limit_id : string;
         (** The [id] of the organization's RateLimit entry this entry applies to. *)
     type_ : string;
-        (** Object type. Always [workspace_rate_limit] for workspace rate-limit entries. *)
+        (** Object type. Always [workspace_rate_limit] for workspace rate-limit entries.
+
+Always ["workspace_rate_limit"]: [make] sets it. *)
     workspace_id : string;  (** ID of the Workspace this entry applies to. *)
   }
 
@@ -2692,7 +2704,6 @@ module Beta_workspace_rate_limit : sig
     limits:Beta_workspace_rate_limit_value.t list ->
     ?models:string list ->
     rate_limit_id:string ->
-    type_:string ->
     workspace_id:string ->
     unit ->
     t
@@ -2704,7 +2715,7 @@ end
 @canonical Anthropic_api.Beta_workspace_rate_limit_update_value *)
 module Beta_workspace_rate_limit_update_value : sig
   type t = {
-    type_ : Schemas_a411d5b3.Beta_workspace_rate_limit_update_value_type.t;
+    type_ : Schemas_a411d5b3.Workspace_rate_limit_update_value_type.t;
         (** Rate limiter type. [input_tokens_per_minute] counts every input token, cache reads included. [input_tokens_per_minute_cache_aware] does not count cache reads, and on current models the organization's input-token limit usually has this type. A workspace limit of either type applies alongside the organization's limit, not in place of it. Because cache reads count toward an [input_tokens_per_minute] limit, it can reject requests that read mostly from the cache while the organization's limit still has room. *)
     value : int64 option;
         (** New limit value. Set to null to clear the workspace override and fall back to the organization limit. *)
@@ -2714,7 +2725,7 @@ module Beta_workspace_rate_limit_update_value : sig
   (** JSON codec. *)
 
   val make :
-    type_:Schemas_a411d5b3.Beta_workspace_rate_limit_update_value_type.t ->
+    type_:Schemas_a411d5b3.Workspace_rate_limit_update_value_type.t ->
     ?value:int64 ->
     unit ->
     t

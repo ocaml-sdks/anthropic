@@ -17,6 +17,7 @@ module Beta_cache_creation = struct
          ~enc:(fun (r : t) -> r.ephemeral_5m_input_tokens)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~ephemeral_1h_input_tokens ~ephemeral_5m_input_tokens () =
+  let make ?(ephemeral_1h_input_tokens = 0) ?(ephemeral_5m_input_tokens = 0) ()
+      =
     { ephemeral_1h_input_tokens; ephemeral_5m_input_tokens }
 end

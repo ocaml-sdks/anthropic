@@ -9,8 +9,8 @@
 {- [deprecated]: The model remains callable for organizations with existing access, but is headed for retirement and closed to new adopters.}
 {- [retired]: The model is no longer available for use; inference requests naming it fail. It remains in the catalogue as the historical record of its retirement.}}
 
-@canonical Anthropic_api.Beta_model_info_lifecycle *)
-module Beta_model_info_lifecycle : sig
+@canonical Anthropic_api.Model_info_lifecycle *)
+module Model_info_lifecycle : sig
   type t =
     | Active
     | Deprecated

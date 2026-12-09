@@ -101,7 +101,7 @@ end
 @canonical Anthropic_api.Beta_managed_agents_bedrock_session_agent *)
 module Beta_managed_agents_bedrock_session_agent : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["agent"]: [make] sets it. *)
     id : string;  (** Unique identifier of the agent. *)
     version : int;  (** Version of the agent the session was created from. *)
     name : string;  (** Human-readable name of the agent. *)
@@ -127,7 +127,6 @@ Example: [{"id":"claude-opus-5-5","speed":"standard"}]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     version:int ->
     name:string ->
@@ -387,7 +386,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_bedrock_session *)
 module Beta_managed_agents_bedrock_session : sig
   type t = {
-    type_ : string;  (** Example: [session]. *)
+    type_ : string;
+        (** Example: [session].
+
+Always ["session"]: [make] sets it. *)
     id : string;
         (** Unique identifier of the session.
 
@@ -464,7 +466,6 @@ Example: [{"type":"aws_role","role_arn":"arn:aws:iam::111122223333:role/ExampleR
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     status:Schemas_2a576fa4.Beta_managed_agents_session_status.t ->
     ?created_at:Ptime.t ->
@@ -1322,7 +1323,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_bedrock_session_list_item *)
 module Beta_managed_agents_bedrock_session_list_item : sig
   type t = {
-    type_ : string;  (** Example: [session]. *)
+    type_ : string;
+        (** Example: [session].
+
+Always ["session"]: [make] sets it. *)
     id : string;
         (** Unique identifier of the session.
 
@@ -1373,7 +1377,6 @@ Example: [[{"type":"memory_store","id":"sesrsc_011CZkZB2nPq8yVxKdE4wQ1a","memory
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     status:Schemas_2a576fa4.Beta_managed_agents_session_status.t ->
     ?title:string ->
@@ -1445,7 +1448,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_bedrock_session_thread *)
 module Beta_managed_agents_bedrock_session_thread : sig
   type t = {
-    type_ : string;  (** Example: [session_thread]. *)
+    type_ : string;
+        (** Example: [session_thread].
+
+Always ["session_thread"]: [make] sets it. *)
     id : string;
         (** Unique identifier for this thread.
 
@@ -1488,7 +1494,6 @@ Example: [{"duration_seconds":0,"startup_seconds":0,"active_seconds":0}]. *)
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
     session_id:string ->
     status:Schemas_2a576fa4.Beta_managed_agents_session_thread_status.t ->
@@ -1509,57 +1514,52 @@ end
 @canonical Anthropic_api.Beta_managed_agents_bedrock_agent_with_overrides_params *)
 module Beta_managed_agents_bedrock_agent_with_overrides_params : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["agent_with_overrides"]: [make] sets it. *)
     id : string;  (** The [agent] ID. *)
     version : int option option;
         (** The specific [agent] version to use. Omit, or send null, to use the latest version.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with version = Some None }]. *)
     model : Schemas_3f6ab6ce.Beta_managed_agents_bedrock_model_params.t option;
         (** Replacement model. Amazon Bedrock takes an inference profile ID, such as [us.anthropic.claude-sonnet-5-5]. The prefix of the ID, such as [us.], [eu.] or [global.], decides where the model runs. Amazon Bedrock refuses these with a 400 error: a Claude model name ([claude-sonnet-5-5]), an ID with no geography prefix ([anthropic.claude-sonnet-5-5]) and an inference profile ARN. Send the inference profile ID as a string, or as [id] in an object. Omit to use the agent's model. *)
     system : string option option;
         (** Replacement system prompt. Up to 100,000 characters. Set to null to clear the agent's system prompt; omit to preserve it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with system = Some None }]. *)
     tools :
       Schemas_3f6ab6ce.Beta_managed_agents_bedrock_agent_tool_params.t list
       option
       option;
         (** Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send an empty array or null to clear; omit to preserve the agent's tools. Maximum 128. [web_fetch] and [web_search] are not supported on Amazon Bedrock: a [configs] entry that names either fails with a 400 error.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tools = Some None }]. *)
     mcp_servers :
       Schemas_3f6ab6ce.Beta_managed_agents_gateway_mcp_server_params.t list
       option
       option;
         (** Replacement MCP server list. Full replacement: the provided array becomes the MCP servers. Send an empty array or null to clear; omit to preserve the agent's servers. Maximum 20.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with mcp_servers = Some None }]. *)
     skills :
       Schemas_3f6ab6ce.Beta_managed_agents_sandbox_skill_params.t list option
       option;
         (** Replacement list of skills folders. Full replacement: the provided array becomes the skills. Send an empty array or null to clear; omit to preserve the agent's skills. Maximum 20.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with skills = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     id:string ->
-    ?version:int option ->
+    ?version:int ->
     ?model:Schemas_3f6ab6ce.Beta_managed_agents_bedrock_model_params.t ->
-    ?system:string option ->
-    ?tools:
-      Schemas_3f6ab6ce.Beta_managed_agents_bedrock_agent_tool_params.t list
-      option ->
+    ?system:string ->
+    ?tools:Schemas_3f6ab6ce.Beta_managed_agents_bedrock_agent_tool_params.t list ->
     ?mcp_servers:
-      Schemas_3f6ab6ce.Beta_managed_agents_gateway_mcp_server_params.t list
-      option ->
-    ?skills:
-      Schemas_3f6ab6ce.Beta_managed_agents_sandbox_skill_params.t list option ->
+      Schemas_3f6ab6ce.Beta_managed_agents_gateway_mcp_server_params.t list ->
+    ?skills:Schemas_3f6ab6ce.Beta_managed_agents_sandbox_skill_params.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1634,19 +1634,19 @@ Example: [read_only]. *)
     is_output : bool option option;
         (** Whether the agent writes finished work here. If true, the model is told to put finished work there. Defaults to false, which null also selects. Needs [mount_as] to be [read_write].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with is_output = Some None }]. *)
     description : string option option;
         (** What the folder holds. Given to the model as context. Up to 1024 characters.
 
 Example: [The documents filed with claim 2291].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     instructions : string option option;
         (** How the agent should use the folder. Given to the model as context. Up to 4096 characters.
 
 Example: [Cite the file and page for every fact you take from these.].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with instructions = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1657,9 +1657,9 @@ Example: [Cite the file and page for every fact you take from these.].
     region:string ->
     mount_path:string ->
     mount_as:Beta_managed_agents_s3_mount_resource_params_mount_as.t ->
-    ?is_output:bool option ->
-    ?description:string option ->
-    ?instructions:string option ->
+    ?is_output:bool ->
+    ?description:string ->
+    ?instructions:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1693,11 +1693,11 @@ Example: [/mnt/workspace/report.xlsx]. *)
     description : string option option;
         (** What the file holds. Given to the model as context. Up to 1024 characters.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     instructions : string option option;
         (** How the agent should use the file. Given to the model as context. Up to 4096 characters.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with instructions = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1707,8 +1707,8 @@ Example: [/mnt/workspace/report.xlsx]. *)
     s3_uri:string ->
     region:string ->
     mount_path:string ->
-    ?description:string option ->
-    ?instructions:string option ->
+    ?description:string ->
+    ?instructions:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1726,17 +1726,17 @@ Example: [/opt/reference-data]. *)
     is_output : bool option option;
         (** Whether the agent writes finished work here. If true, the model is told to put finished work there. Defaults to false, which null also selects.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with is_output = Some None }]. *)
     description : string option option;
         (** What the path holds. Given to the model as context. Up to 1024 characters.
 
 Example: [Rate tables for 2026].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     instructions : string option option;
         (** How the agent should use the path. Given to the model as context. Up to 4096 characters.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with instructions = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1744,9 +1744,9 @@ Example: [Rate tables for 2026].
 
   val make :
     path:string ->
-    ?is_output:bool option ->
-    ?description:string option ->
-    ?instructions:string option ->
+    ?is_output:bool ->
+    ?description:string ->
+    ?instructions:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1845,11 +1845,11 @@ module Beta_managed_agents_bedrock_document_block : sig
     title : string option option;
         (** The title of the document.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
     context : string option option;
         (** Additional context about the document for the model.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with context = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1857,8 +1857,8 @@ module Beta_managed_agents_bedrock_document_block : sig
 
   val make :
     source:Beta_managed_agents_bedrock_document_source.t ->
-    ?title:string option ->
-    ?context:string option ->
+    ?title:string ->
+    ?context:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1932,20 +1932,20 @@ Example: [arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/example-sandb
     working_directory : string option option;
         (** Absolute path in the sandbox where the session's built-in tools start. Up to 1024 printable ASCII characters, with no ".." segment. Defaults to [/mnt/workspace], which null and an empty string also select.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with working_directory = Some None }]. *)
     title : string option option;
         (** Human-readable session title.
 
 Example: [Claim 2291].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
     metadata : string Openapi_runtime.String_map.t option;
         (** Arbitrary key-value metadata attached to the session. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars. *)
     resources :
       Beta_managed_agents_bedrock_session_resource_params.t list option option;
         (** Resources for the session's sandbox. Maximum 8 [memory_store] entries, and 20 of the other types together. Null is treated as absent.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with resources = Some None }]. *)
     initial_events :
       Beta_managed_agents_bedrock_session_initial_event_params.t list option
       option;
@@ -1953,7 +1953,7 @@ Example: [Claim 2291].
 
 Example: [[{"type":"user.message","content":[{"type":"text","text":"Summarize claim 2291."}]}]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with initial_events = Some None }]. *)
     budget : Schemas_c529298b.Beta_managed_agents_budget.t option;
         (** Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run (the agent's model and the model of each agent in its [multiagent] roster) must have a list price, or the request fails with a 400 error. If the service does not support this field, the request fails with a 400 error that says [budget] is an unknown field, and the session is not created. A retry does not help. A session created without this field has no spend ceiling, so send the request again without it only if you accept that. *)
     execution_identity :
@@ -1975,12 +1975,12 @@ Example: [{"type":"aws_role","role_arn":"arn:aws:iam::111122223333:role/ExampleR
     agent:Beta_managed_agents_create_bedrock_session_agent_union_params.t ->
     environment_id:string ->
     ?role_arn:string ->
-    ?working_directory:string option ->
-    ?title:string option ->
+    ?working_directory:string ->
+    ?title:string ->
     ?metadata:string Openapi_runtime.String_map.t ->
-    ?resources:Beta_managed_agents_bedrock_session_resource_params.t list option ->
+    ?resources:Beta_managed_agents_bedrock_session_resource_params.t list ->
     ?initial_events:
-      Beta_managed_agents_bedrock_session_initial_event_params.t list option ->
+      Beta_managed_agents_bedrock_session_initial_event_params.t list ->
     ?budget:Schemas_c529298b.Beta_managed_agents_budget.t ->
     ?execution_identity:
       Schemas_3f6ab6ce.Beta_managed_agents_bedrock_execution_identity_params.t ->
@@ -2337,26 +2337,23 @@ module Beta_managed_agents_bedrock_session_agent_update : sig
       option;
         (** Replacement tool list. Full replacement: the provided array becomes the new value. Send an empty array or null to clear; omit to preserve. [web_fetch] and [web_search] are not supported on Amazon Bedrock: a [configs] entry that names either fails with a 400 error.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tools = Some None }]. *)
     mcp_servers :
       Schemas_3f6ab6ce.Beta_managed_agents_gateway_mcp_server_params.t list
       option
       option;
         (** Replacement MCP server list. Full replacement: the provided array becomes the new value. Send an empty array or null to clear; omit to preserve.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with mcp_servers = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?tools:
-      Schemas_3f6ab6ce.Beta_managed_agents_bedrock_agent_tool_params.t list
-      option ->
+    ?tools:Schemas_3f6ab6ce.Beta_managed_agents_bedrock_agent_tool_params.t list ->
     ?mcp_servers:
-      Schemas_3f6ab6ce.Beta_managed_agents_gateway_mcp_server_params.t list
-      option ->
+      Schemas_3f6ab6ce.Beta_managed_agents_gateway_mcp_server_params.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2372,29 +2369,29 @@ module Beta_managed_agents_update_bedrock_session_params : sig
 
 Example: [Claim 2291].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
     metadata : string option Openapi_runtime.String_map.t option option;
         (** Changes to the metadata. Set a key to a string to add or replace it, or to null to delete it. Omit this field to keep the metadata as it is. Do not set the whole field to null. It does not clear the metadata: the service either ignores the null or fails the request with a 400 error and saves nothing. To clear the metadata, set each key to null.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata = Some None }]. *)
     agent : Beta_managed_agents_bedrock_session_agent_update.t option option;
         (** Agent configuration update. Only [tools] and [mcp_servers] are updatable mid-session. The session must not be running. Null is treated as absent.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with agent = Some None }]. *)
     budget : Schemas_c529298b.Beta_managed_agents_budget.t option option;
         (** Enforced spend ceiling for the session. Set an object to replace the budget of a session that was created with one, or [null] to remove it; omit this field to keep the budget. A budget cannot be added to a session created without one, and a removed budget cannot be re-added. You can change the budget until the session is terminated. An object fails with a 400 error if its [max_list_cost] is at or below the session's consumed list cost, or if the session has used a model that has no list price. [null] skips those two checks, and changes nothing on a session that has no budget. A change restarts the work that the budget stopped, with no new event from the client. In a session that has an [s3_mount] or [s3_object] resource, restarting the work also starts the sandbox if none is running. If the sandbox does not start, the update still succeeds. In such a session, [session.error] events report a failed mount or copy, or a [working_directory] that cannot be created, and can report other causes. If the service does not support this field, the request fails, even with [null], with a 400 error that says [budget] is an unknown field, and nothing is saved. A retry does not help. To make the other changes, send the request again without this field. The session's budget then stays as it was.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with budget = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?title:string option ->
-    ?metadata:string option Openapi_runtime.String_map.t option ->
-    ?agent:Beta_managed_agents_bedrock_session_agent_update.t option ->
-    ?budget:Schemas_c529298b.Beta_managed_agents_budget.t option ->
+    ?title:string ->
+    ?metadata:string option Openapi_runtime.String_map.t ->
+    ?agent:Beta_managed_agents_bedrock_session_agent_update.t ->
+    ?budget:Schemas_c529298b.Beta_managed_agents_budget.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

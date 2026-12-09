@@ -4,8 +4,8 @@
 
 (** Skill share status (claude.ai only): one of [private], [organization], or [public]. Null for skills used only in Claude Code or Office (no per-skill share-status concept) and when share-status reporting is not yet available for the organization. Filterable via [filter[]=share_status:{value}].
 
-@canonical Anthropic_api.Beta_analytics_skill_activity_share_status *)
-module Beta_analytics_skill_activity_share_status : sig
+@canonical Anthropic_api.Analytics_skill_activity_share_status *)
+module Analytics_skill_activity_share_status : sig
   type t =
     | Organization
     | Private
@@ -24,8 +24,8 @@ end
 
 (** Type of the actor that created the object.
 
-@canonical Anthropic_api.Beta_created_by_type *)
-module Beta_created_by_type : sig
+@canonical Anthropic_api.Created_by_type *)
+module Created_by_type : sig
   type t =
     | Service_account
     | User
@@ -43,8 +43,8 @@ end
 
 (** Status of the API key.
 
-@canonical Anthropic_api.Beta_api_key_status *)
-module Beta_api_key_status : sig
+@canonical Anthropic_api.Api_key_status *)
+module Api_key_status : sig
   type t =
     | Active
     | Archived
@@ -64,8 +64,8 @@ end
 
 (** Status of the API key.
 
-@canonical Anthropic_api.Beta_api_key_update_params_status *)
-module Beta_api_key_update_params_status : sig
+@canonical Anthropic_api.Api_key_update_params_status *)
+module Api_key_update_params_status : sig
   type t =
     | Active
     | Archived
@@ -86,8 +86,8 @@ end
 
 The accepted values depend on the organization type. Console and API organizations accept [user], [developer], [billing], and [claude_code_user]; [admin] cannot be assigned through the API. Claude Enterprise organizations accept [user] and [managed]; inviting with the [managed] role requires the [write:rbac_groups] scope in addition to [write:members].
 
-@canonical Anthropic_api.Beta_create_invite_params_role *)
-module Beta_create_invite_params_role : sig
+@canonical Anthropic_api.Create_invite_params_role *)
+module Create_invite_params_role : sig
   type t =
     | Billing
     | Claude_code_user
@@ -108,8 +108,8 @@ end
 
 (** How the RBAC Group was created: ["direct"] for groups created directly (for example, in the organization's admin settings), ["scim"] for groups provisioned by the identity provider.
 
-@canonical Anthropic_api.Beta_rbac_group_source_type *)
-module Beta_rbac_group_source_type : sig
+@canonical Anthropic_api.Rbac_group_source_type *)
+module Rbac_group_source_type : sig
   type t =
     | Direct
     | Scim
@@ -127,8 +127,8 @@ end
 
 (** Org-level role. A token with [org:admin] scope can do only what the service account's roles allow. Rules granting [org:admin] are managed in the Console.
 
-@canonical Anthropic_api.Beta_service_account_organization_role *)
-module Beta_service_account_organization_role : sig
+@canonical Anthropic_api.Service_account_organization_role *)
+module Service_account_organization_role : sig
   type t =
     | Admin
     | Developer
@@ -146,8 +146,8 @@ end
 
 (** Org-level role. Defaults to [developer].
 
-@canonical Anthropic_api.Beta_service_account_create_params_organization_role *)
-module Beta_service_account_create_params_organization_role : sig
+@canonical Anthropic_api.Service_account_create_params_organization_role *)
+module Service_account_create_params_organization_role : sig
   type t =
     | Admin
     | Developer
@@ -165,8 +165,8 @@ end
 
 (** Replaces the org-level role. Omit or send [null] to leave unchanged.
 
-@canonical Anthropic_api.Beta_service_account_update_params_organization_role *)
-module Beta_service_account_update_params_organization_role : sig
+@canonical Anthropic_api.Service_account_update_params_organization_role *)
+module Service_account_update_params_organization_role : sig
   type t =
     | Admin
     | Developer
@@ -186,8 +186,8 @@ end
 
 The accepted values depend on the organization type. Console and API organizations accept [user], [developer], [billing], and [claude_code_user]; [admin] cannot be assigned through the API. Claude Enterprise organizations accept [user] and [managed]; changing a User's role to [managed] requires the [write:rbac_groups] scope in addition to [write:members].
 
-@canonical Anthropic_api.Beta_update_user_params_role *)
-module Beta_update_user_params_role : sig
+@canonical Anthropic_api.Update_user_params_role *)
+module Update_user_params_role : sig
   type t =
     | Billing
     | Claude_code_user
@@ -208,8 +208,8 @@ end
 
 (** [success] — encrypt/decrypt roundtrip succeeded. [failure] — the roundtrip failed or timed out; see [error].
 
-@canonical Anthropic_api.Beta_validate_external_key_response_status *)
-module Beta_validate_external_key_response_status : sig
+@canonical Anthropic_api.Validate_external_key_response_status *)
+module Validate_external_key_response_status : sig
   type t =
     | Failure
     | Success
@@ -227,8 +227,8 @@ end
 
 (** Rate limiter type. [input_tokens_per_minute] counts every input token, cache reads included. [input_tokens_per_minute_cache_aware] does not count cache reads, and on current models the organization's input-token limit usually has this type. A workspace limit of either type applies alongside the organization's limit, not in place of it. Because cache reads count toward an [input_tokens_per_minute] limit, it can reject requests that read mostly from the cache while the organization's limit still has room.
 
-@canonical Anthropic_api.Beta_workspace_rate_limit_update_value_type *)
-module Beta_workspace_rate_limit_update_value_type : sig
+@canonical Anthropic_api.Workspace_rate_limit_update_value_type *)
+module Workspace_rate_limit_update_value_type : sig
   type t =
     | Fast_itpmca
     | Fast_otpm

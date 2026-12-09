@@ -2,11 +2,11 @@
 
 [@@@warning "-30"]
 
-module Beta_skill_source_type = Schemas_243e3701.Beta_skill_source_type
 module Deleted_skill = Schemas_skills.Deleted_skill
 module Deleted_skill_version = Schemas_skills.Deleted_skill_version
 module Skill = Schemas_skills.Skill
 module Skill_source = Schemas_skills.Skill_source
+module Skill_source_type = Schemas_243e3701.Skill_source_type
 module Skill_version = Schemas_skills.Skill_version
 
 module Create_body = struct

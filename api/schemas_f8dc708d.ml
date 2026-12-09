@@ -114,7 +114,11 @@ module Beta_managed_agents_user_define_outcome_event_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~description ~rubric ?max_iterations () =
-    { description; rubric; max_iterations }
+    {
+      description;
+      rubric;
+      max_iterations = Stdlib.Option.map Stdlib.Option.some max_iterations;
+    }
 end
 
 module Beta_managed_agents_branch_checkout = struct
@@ -217,7 +221,12 @@ module Beta_managed_agents_git_hub_repository_resource_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~url ?authorization_token ?mount_path ?checkout () =
-    { url; authorization_token; mount_path; checkout }
+    {
+      url;
+      authorization_token;
+      mount_path = Stdlib.Option.map Stdlib.Option.some mount_path;
+      checkout = Stdlib.Option.map Stdlib.Option.some checkout;
+    }
 end
 
 module Beta_managed_agents_file_resource_params = struct
@@ -233,7 +242,8 @@ module Beta_managed_agents_file_resource_params = struct
          ~enc:(fun (r : t) -> r.mount_path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~file_id ?mount_path () = { file_id; mount_path }
+  let make ~file_id ?mount_path () =
+    { file_id; mount_path = Stdlib.Option.map Stdlib.Option.some mount_path }
 end
 
 module Beta_managed_agents_session_resource_params = struct

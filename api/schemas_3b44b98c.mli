@@ -124,12 +124,12 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_bash_tool_config *)
 module Beta_managed_agents_bash_tool_config : sig
-  type t = { name : string }
+  type t = { name : string  (** Always ["bash"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -137,12 +137,12 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_edit_tool_config *)
 module Beta_managed_agents_edit_tool_config : sig
-  type t = { name : string }
+  type t = { name : string  (** Always ["edit"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -150,12 +150,12 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_read_tool_config *)
 module Beta_managed_agents_read_tool_config : sig
-  type t = { name : string }
+  type t = { name : string  (** Always ["read"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -163,12 +163,12 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_write_tool_config *)
 module Beta_managed_agents_write_tool_config : sig
-  type t = { name : string }
+  type t = { name : string  (** Always ["write"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -176,12 +176,12 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_glob_tool_config *)
 module Beta_managed_agents_glob_tool_config : sig
-  type t = { name : string }
+  type t = { name : string  (** Always ["glob"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -189,12 +189,12 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_grep_tool_config *)
 module Beta_managed_agents_grep_tool_config : sig
-  type t = { name : string }
+  type t = { name : string  (** Always ["grep"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -223,7 +223,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_web_fetch_url_source_tool_reference *)
 module Beta_managed_agents_web_fetch_url_source_tool_reference : sig
   type t = {
-    type_ : string;  (** Must be "tool_reference". *)
+    type_ : string;
+        (** Must be "tool_reference".
+
+Always ["tool_reference"]: [make] sets it. *)
     name : string;
         (** Name of the tool. Compared exactly, so upper and lower case letters are different. *)
   }
@@ -231,7 +234,7 @@ module Beta_managed_agents_web_fetch_url_source_tool_reference : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> name:string -> unit -> t
+  val make : name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -327,7 +330,7 @@ end
 @canonical Anthropic_api.Beta_managed_agents_web_fetch_tool_config *)
 module Beta_managed_agents_web_fetch_tool_config : sig
   type t = {
-    name : string;
+    name : string;  (** Always ["web_fetch"]: [make] sets it. *)
     allowed_domains : string list option;
     blocked_domains : string list option;
     max_content_tokens : int option;
@@ -339,7 +342,6 @@ module Beta_managed_agents_web_fetch_tool_config : sig
   (** JSON codec. *)
 
   val make :
-    name:string ->
     ?allowed_domains:string list ->
     ?blocked_domains:string list ->
     ?max_content_tokens:int ->
@@ -354,34 +356,36 @@ end
 @canonical Anthropic_api.Beta_managed_agents_user_location *)
 module Beta_managed_agents_user_location : sig
   type t = {
-    type_ : string;  (** Location precision. Only "approximate" is supported. *)
+    type_ : string;
+        (** Location precision. Only "approximate" is supported.
+
+Always ["approximate"]: [make] sets it. *)
     city : string option option;
         (** City name.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with city = Some None }]. *)
     region : string option option;
         (** Region or state name.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with region = Some None }]. *)
     country : string option option;
         (** Two-letter ISO 3166-1 country code, uppercase.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with country = Some None }]. *)
     timezone : string option option;
         (** IANA timezone identifier, e.g. "America/Los_Angeles".
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with timezone = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    type_:string ->
-    ?city:string option ->
-    ?region:string option ->
-    ?country:string option ->
-    ?timezone:string option ->
+    ?city:string ->
+    ?region:string ->
+    ?country:string ->
+    ?timezone:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -392,7 +396,7 @@ end
 @canonical Anthropic_api.Beta_managed_agents_web_search_tool_config *)
 module Beta_managed_agents_web_search_tool_config : sig
   type t = {
-    name : string;
+    name : string;  (** Always ["web_search"]: [make] sets it. *)
     allowed_domains : string list option;
     blocked_domains : string list option;
     user_location : Beta_managed_agents_user_location.t option;
@@ -403,7 +407,6 @@ module Beta_managed_agents_web_search_tool_config : sig
   (** JSON codec. *)
 
   val make :
-    name:string ->
     ?allowed_domains:string list ->
     ?blocked_domains:string list ->
     ?user_location:Beta_managed_agents_user_location.t ->
@@ -542,21 +545,16 @@ end
 module Beta_managed_agents_custom_tool_input_schema : sig
   type t = {
     properties : Jsont.json option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with properties = Some None }]. *)
     required : string list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    type_ : string;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with required = Some None }]. *)
+    type_ : string;  (** Always ["object"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?properties:Jsont.json option ->
-    ?required:string list option ->
-    type_:string ->
-    unit ->
-    t
+  val make : ?properties:Jsont.json -> ?required:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -609,12 +607,12 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_effort_low *)
 module Beta_managed_agents_effort_low : sig
-  type t = { type_ : string }
+  type t = { type_ : string  (** Always ["low"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -622,12 +620,12 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_effort_medium *)
 module Beta_managed_agents_effort_medium : sig
-  type t = { type_ : string }
+  type t = { type_ : string  (** Always ["medium"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -635,12 +633,12 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_effort_high *)
 module Beta_managed_agents_effort_high : sig
-  type t = { type_ : string }
+  type t = { type_ : string  (** Always ["high"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -648,12 +646,12 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_effort_xhigh *)
 module Beta_managed_agents_effort_xhigh : sig
-  type t = { type_ : string }
+  type t = { type_ : string  (** Always ["xhigh"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -661,12 +659,12 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_effort_max *)
 module Beta_managed_agents_effort_max : sig
-  type t = { type_ : string }
+  type t = { type_ : string  (** Always ["max"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -701,19 +699,19 @@ module Beta_managed_agents_agent_toolset_default_config_params : sig
     enabled : bool option option;
         (** Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
     permission_policy : Beta_managed_agents_permission_policy.t option option;
         (** Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with permission_policy = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?enabled:bool option ->
-    ?permission_policy:Beta_managed_agents_permission_policy.t option ->
+    ?enabled:bool ->
+    ?permission_policy:Beta_managed_agents_permission_policy.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -723,12 +721,16 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_bash_tool_config_params *)
 module Beta_managed_agents_bash_tool_config_params : sig
-  type t = { name : string  (** Must be "bash". *) }
+  type t = {
+    name : string;  (** Must be "bash".
+
+Always ["bash"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -736,12 +738,16 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_edit_tool_config_params *)
 module Beta_managed_agents_edit_tool_config_params : sig
-  type t = { name : string  (** Must be "edit". *) }
+  type t = {
+    name : string;  (** Must be "edit".
+
+Always ["edit"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -749,12 +755,16 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_read_tool_config_params *)
 module Beta_managed_agents_read_tool_config_params : sig
-  type t = { name : string  (** Must be "read". *) }
+  type t = {
+    name : string;  (** Must be "read".
+
+Always ["read"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -762,12 +772,16 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_write_tool_config_params *)
 module Beta_managed_agents_write_tool_config_params : sig
-  type t = { name : string  (** Must be "write". *) }
+  type t = {
+    name : string;  (** Must be "write".
+
+Always ["write"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -775,12 +789,16 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_glob_tool_config_params *)
 module Beta_managed_agents_glob_tool_config_params : sig
-  type t = { name : string  (** Must be "glob". *) }
+  type t = {
+    name : string;  (** Must be "glob".
+
+Always ["glob"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -788,12 +806,16 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_grep_tool_config_params *)
 module Beta_managed_agents_grep_tool_config_params : sig
-  type t = { name : string  (** Must be "grep". *) }
+  type t = {
+    name : string;  (** Must be "grep".
+
+Always ["grep"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -820,12 +842,12 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_web_fetch_url_source_all *)
 module Beta_managed_agents_web_fetch_url_source_all : sig
-  type t = { type_ : string }
+  type t = { type_ : string  (** Always ["all"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -833,12 +855,12 @@ end
 
 @canonical Anthropic_api.Beta_managed_agents_web_fetch_url_source_none *)
 module Beta_managed_agents_web_fetch_url_source_none : sig
-  type t = { type_ : string }
+  type t = { type_ : string  (** Always ["none"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -867,7 +889,7 @@ end
 @canonical Anthropic_api.Beta_managed_agents_web_fetch_url_source_only_2 *)
 module Beta_managed_agents_web_fetch_url_source_only_2 : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["only"]: [make] sets it. *)
     tools : Beta_managed_agents_web_fetch_url_source_tool_reference.t list;
         (** The tools whose results contribute. Between 1 and 128 entries, each with a different name. An empty list is rejected; use "none" to allow no tool's results. *)
   }
@@ -876,7 +898,6 @@ module Beta_managed_agents_web_fetch_url_source_only_2 : sig
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     tools:Beta_managed_agents_web_fetch_url_source_tool_reference.t list ->
     unit ->
     t
@@ -888,7 +909,7 @@ end
 @canonical Anthropic_api.Beta_managed_agents_web_fetch_url_source_except_2 *)
 module Beta_managed_agents_web_fetch_url_source_except_2 : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["except"]: [make] sets it. *)
     tools : Beta_managed_agents_web_fetch_url_source_tool_reference.t list;
         (** The tools whose results do not contribute. Between 1 and 128 entries, each with a different name. An empty list is rejected; use "all" to leave out no tool's results. *)
   }
@@ -897,7 +918,6 @@ module Beta_managed_agents_web_fetch_url_source_except_2 : sig
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     tools:Beta_managed_agents_web_fetch_url_source_tool_reference.t list ->
     unit ->
     t
@@ -939,31 +959,30 @@ module Beta_managed_agents_web_fetch_url_sources_params : sig
       Beta_managed_agents_web_fetch_url_source_user_input_params.t option option;
         (** Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with user_input = Some None }]. *)
     client_tool_results :
       Beta_managed_agents_web_fetch_url_source_tool_filter_params.t option
       option;
         (** Which custom tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be a custom tool in the same tools array.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with client_tool_results = Some None }]. *)
     server_tool_results :
       Beta_managed_agents_web_fetch_url_source_tool_filter_params.t option
       option;
         (** Which of the web_search and web_fetch tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be "web_search" or "web_fetch".
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with server_tool_results = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?user_input:
-      Beta_managed_agents_web_fetch_url_source_user_input_params.t option ->
+    ?user_input:Beta_managed_agents_web_fetch_url_source_user_input_params.t ->
     ?client_tool_results:
-      Beta_managed_agents_web_fetch_url_source_tool_filter_params.t option ->
+      Beta_managed_agents_web_fetch_url_source_tool_filter_params.t ->
     ?server_tool_results:
-      Beta_managed_agents_web_fetch_url_source_tool_filter_params.t option ->
+      Beta_managed_agents_web_fetch_url_source_tool_filter_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -974,7 +993,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_web_fetch_tool_config_params *)
 module Beta_managed_agents_web_fetch_tool_config_params : sig
   type t = {
-    name : string;  (** Must be "web_fetch". *)
+    name : string;
+        (** Must be "web_fetch".
+
+Always ["web_fetch"]: [make] sets it. *)
     allowed_domains : string list option;
         (** Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains. *)
     blocked_domains : string list option;
@@ -982,23 +1004,22 @@ module Beta_managed_agents_web_fetch_tool_config_params : sig
     max_content_tokens : int option option;
         (** Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_content_tokens = Some None }]. *)
     url_sources :
       Beta_managed_agents_web_fetch_url_sources_params.t option option;
         (** Which sources contribute URLs the tool may fetch. Omit to allow every source.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with url_sources = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    name:string ->
     ?allowed_domains:string list ->
     ?blocked_domains:string list ->
-    ?max_content_tokens:int option ->
-    ?url_sources:Beta_managed_agents_web_fetch_url_sources_params.t option ->
+    ?max_content_tokens:int ->
+    ?url_sources:Beta_managed_agents_web_fetch_url_sources_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1009,7 +1030,10 @@ end
 @canonical Anthropic_api.Beta_managed_agents_web_search_tool_config_params *)
 module Beta_managed_agents_web_search_tool_config_params : sig
   type t = {
-    name : string;  (** Must be "web_search". *)
+    name : string;
+        (** Must be "web_search".
+
+Always ["web_search"]: [make] sets it. *)
     allowed_domains : string list option;
         (** Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains. *)
     blocked_domains : string list option;
@@ -1017,17 +1041,16 @@ module Beta_managed_agents_web_search_tool_config_params : sig
     user_location : Beta_managed_agents_user_location.t option option;
         (** Approximate user location for search result localization.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with user_location = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    name:string ->
     ?allowed_domains:string list ->
     ?blocked_domains:string list ->
-    ?user_location:Beta_managed_agents_user_location.t option ->
+    ?user_location:Beta_managed_agents_user_location.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1054,11 +1077,11 @@ module Beta_managed_agents_agent_tool_config_union_params : sig
     enabled : bool option option;
         (** Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
     permission_policy : Beta_managed_agents_permission_policy.t option option;
         (** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with permission_policy = Some None }]. *)
     type_ : case;  (** The member [type] selects the case. *)
   }
 
@@ -1066,8 +1089,8 @@ module Beta_managed_agents_agent_tool_config_union_params : sig
   (** JSON codec. *)
 
   val make :
-    ?enabled:bool option ->
-    ?permission_policy:Beta_managed_agents_permission_policy.t option ->
+    ?enabled:bool ->
+    ?permission_policy:Beta_managed_agents_permission_policy.t ->
     type_:case ->
     unit ->
     t
@@ -1083,7 +1106,7 @@ module Beta_managed_agents_agent_toolset20260401_params : sig
       Beta_managed_agents_agent_toolset_default_config_params.t option option;
         (** Default configuration applied to all tools in this set.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_config = Some None }]. *)
     configs : Beta_managed_agents_agent_tool_config_union_params.t list option;
         (** Per-tool configuration overrides. *)
   }
@@ -1092,8 +1115,7 @@ module Beta_managed_agents_agent_toolset20260401_params : sig
   (** JSON codec. *)
 
   val make :
-    ?default_config:
-      Beta_managed_agents_agent_toolset_default_config_params.t option ->
+    ?default_config:Beta_managed_agents_agent_toolset_default_config_params.t ->
     ?configs:Beta_managed_agents_agent_tool_config_union_params.t list ->
     unit ->
     t
@@ -1108,19 +1130,19 @@ module Beta_managed_agents_mcp_toolset_default_config_params : sig
     enabled : bool option option;
         (** Whether tools are enabled by default. Defaults to true if not specified.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
     permission_policy : Beta_managed_agents_permission_policy.t option option;
         (** Default permission policy for tools from this server.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with permission_policy = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?enabled:bool option ->
-    ?permission_policy:Beta_managed_agents_permission_policy.t option ->
+    ?enabled:bool ->
+    ?permission_policy:Beta_managed_agents_permission_policy.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1135,11 +1157,11 @@ module Beta_managed_agents_mcp_tool_config_params : sig
     enabled : bool option option;
         (** Whether this tool is enabled. Overrides the [default_config] setting.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
     permission_policy : Beta_managed_agents_permission_policy.t option option;
         (** Permission policy for this tool. Overrides the [default_config] setting.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with permission_policy = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1147,8 +1169,8 @@ module Beta_managed_agents_mcp_tool_config_params : sig
 
   val make :
     name:string ->
-    ?enabled:bool option ->
-    ?permission_policy:Beta_managed_agents_permission_policy.t option ->
+    ?enabled:bool ->
+    ?permission_policy:Beta_managed_agents_permission_policy.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1165,7 +1187,7 @@ module Beta_managed_agents_mcp_toolset_params : sig
       Beta_managed_agents_mcp_toolset_default_config_params.t option option;
         (** Default configuration for all tools from this server.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_config = Some None }]. *)
     configs : Beta_managed_agents_mcp_tool_config_params.t list option;
         (** Per-tool configuration overrides. *)
   }
@@ -1175,8 +1197,7 @@ module Beta_managed_agents_mcp_toolset_params : sig
 
   val make :
     mcp_server_name:string ->
-    ?default_config:
-      Beta_managed_agents_mcp_toolset_default_config_params.t option ->
+    ?default_config:Beta_managed_agents_mcp_toolset_default_config_params.t ->
     ?configs:Beta_managed_agents_mcp_tool_config_params.t list ->
     unit ->
     t
