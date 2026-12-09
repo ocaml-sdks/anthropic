@@ -1,6 +1,7 @@
 #!/bin/sh
-# checks/stream/run.sh [PORT]: streamed messages through the Lwt (libcurl),
-# Eio and Async runners, against server.py, a local stand-in for the API.
+# checks/stream/run.sh [PORT]: streamed messages and a batch's results
+# through the Lwt (libcurl), Eio and Async runners, against server.py, a
+# local stand-in for the API.
 # Each runner's output must be expected.txt.
 set -eu
 cd "$(dirname "$0")/../.."

@@ -5,9 +5,9 @@
    short messages to Claude Haiku (billed, at half the price of
    messages), waits for it to end, reads its results as they stream in
    (Anthropic_lwt.batch_results) and whole (run, then
-   Anthropic_batch.decode), and deletes the batch. A batch usually ends in
-   minutes but may take hours: after 30 minutes the check stops and
-   prints its ID, which a second run takes to resume. *)
+   Anthropic_batch.decode), and deletes the batch. A batch may take up to
+   24 hours: after 30 minutes the check stops and prints its ID, which a
+   second run takes to resume. *)
 
 module A = Anthropic_api
 

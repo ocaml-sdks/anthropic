@@ -30,4 +30,27 @@ let message (m : A.Message.t) =
     (Option.fold ~none:"no stop reason" ~some:A.Stop_reason.to_string m.stop_reason)
     m.usage.output_tokens
 
+(* Message batches' results (batch_results). *)
+let batches = [ "msgbatch_ok"; "msgbatch_bad"; "msgbatch_missing" ]
+let results_op id = A.Messages.batches_results ~message_batch_id:id ()
+
+let result (r : A.Message_batch_individual_response.t) =
+  r.custom_id ^ ":"
+  ^
+  match r.result.type_ with
+  | Succeeded _ -> "succeeded"
+  | Errored _ -> "errored"
+  | Canceled -> "canceled"
+  | Expired -> "expired"
+  | Other _ -> "other"
+
+(* An error, without the decoder's own words after the reason's first
+   colon. *)
+let error (e : Openapi_runner.error) =
+  match e with
+  | Unexpected { status; reason; _ } ->
+      Printf.sprintf "error: HTTP %d, unexpected response: %s" status
+        (match String.index_opt reason ':' with Some i -> String.sub reason 0 i | None -> reason)
+  | e -> Format.asprintf "error: %a" Openapi_runner.pp_error e
+
 let line name events outcome = Printf.printf "%-10s [%s] %s\n%!" name (String.concat " " (List.rev events)) outcome

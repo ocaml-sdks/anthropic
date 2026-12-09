@@ -129,8 +129,8 @@ next piece.
 
 ### Message batches
 
-A batch sends many messages at once, at half the price, and answers
-within a day, usually within minutes. `A.Messages.batches_create` sends
+A batch sends many messages at once, at half the price, and ends within
+24 hours. `A.Messages.batches_create` sends
 the batch, and `A.Messages.batches_retrieve` says when it has ended.
 Its results come as one line of JSON for each request, in no particular
 order, and there can be many. `Anthropic_lwt.batch_results` decodes them
@@ -225,8 +225,9 @@ dune test
 
 The checks:
 
-- `checks/stream/run.sh` sends streamed messages through the three
-  runners to a local stand-in for the API, with no key and no network.
+- `checks/stream/run.sh` sends streamed messages, and asks for a batch's
+  results, through the three runners to a local stand-in for the API,
+  with no key and no network.
 - `checks/live/models_check.exe` asks the API for its models and for
   the sessions of managed agents, and counts a message's tokens, none of
   which is billed.

@@ -3,3 +3,6 @@ error      [start block "Hello"] error: HTTP 200, overloaded_error: Overloaded
 cut        [start block "Hello" " there" stop] error: HTTP 200, unexpected response: the stream ended before message_stop
 whole      [] "Hello there", end_turn, 1 output tokens
 overloaded [] error: HTTP 529, overloaded_error: Overloaded
+msgbatch_ok [sum:succeeded bad:errored late:expired] ended
+msgbatch_bad [sum:succeeded] error: HTTP 200, unexpected response: a batch result
+msgbatch_missing [] error: HTTP 404, not_found_error: No batch with ID msgbatch_missing

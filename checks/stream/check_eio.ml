@@ -13,4 +13,12 @@ let () =
       match Anthropic_eio.stream ~retry:Anthropic_eio.no_retry ~on_event client (op name) with
       | m -> line name !events (message m)
       | exception Anthropic_eio.Error e -> line name !events (Format.asprintf "error: %a" Openapi_runner.pp_error e))
-    cases
+    cases;
+  List.iter
+    (fun id ->
+      let results = ref [] in
+      let on_result r = results := result r :: !results in
+      match Anthropic_eio.batch_results ~retry:Anthropic_eio.no_retry ~on_result client (results_op id) with
+      | () -> line id !results "ended"
+      | exception Anthropic_eio.Error e -> line id !results (error e))
+    batches

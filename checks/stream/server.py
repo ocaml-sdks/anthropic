@@ -9,6 +9,13 @@ python3 server.py PORT. The request's model picks the answer:
 Each answer is checked against the request: the key (x-api-key: test),
 the version header and, but for whole, "stream": true. A mismatch is a
 400 that says what is wrong.
+
+GET /v1/messages/batches/ID/results answers a batch's results, as JSON
+Lines sent 5 bytes at a time:
+  msgbatch_ok       three results, one line ending with \r\n, then a
+                    blank line, and the last without a newline
+  msgbatch_bad      a result, then a line that is not one
+  other IDs         a 404, as for an unknown batch
 """
 
 import json
@@ -75,6 +82,39 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.flush()
             time.sleep(0.001)
         self.wfile.write(b"0\r\n\r\n")
+
+    def chunked(self, content_type, data):
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Transfer-Encoding", "chunked")
+        self.end_headers()
+        for i in range(0, len(data), 5):
+            piece = data[i:i + 5]
+            self.wfile.write(b"%x\r\n%s\r\n" % (len(piece), piece))
+            self.wfile.flush()
+            time.sleep(0.001)
+        self.wfile.write(b"0\r\n\r\n")
+
+    def do_GET(self):
+        parts = self.path.split("/")
+        if self.headers.get("x-api-key") != "test" or len(parts) != 6 or parts[-1] != "results":
+            return self.reply(400, {"type": "error", "error": {"type": "invalid_request_error",
+                                                               "message": "bad request: " + self.path}})
+        batch = parts[4]
+        message = dict(START["message"])
+        message.update(content=[{"type": "text", "text": "4"}], stop_reason="end_turn")
+        succeeded = json.dumps({"custom_id": "sum", "result": {"type": "succeeded", "message": message}})
+        if batch == "msgbatch_ok":
+            errored = json.dumps({"custom_id": "bad", "result": {"type": "errored", "error": {
+                "type": "error", "error": {"type": "invalid_request_error", "message": "max_tokens: Field required"},
+                "request_id": "req_1"}}})
+            expired = json.dumps({"custom_id": "late", "result": {"type": "expired"}})
+            self.chunked("application/x-jsonl", (succeeded + "\r\n" + errored + "\n\n" + expired).encode())
+        elif batch == "msgbatch_bad":
+            self.chunked("application/x-jsonl", (succeeded + "\n" + '{"custom_id": 1}\n').encode())
+        else:
+            self.reply(404, {"type": "error", "error": {"type": "not_found_error",
+                                                        "message": "No batch with ID " + batch}})
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", "0"))

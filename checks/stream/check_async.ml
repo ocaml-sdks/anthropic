@@ -17,5 +17,18 @@ let main () =
          | Ok m -> line name !events (message m)
          | Error (Anthropic_async.Error e) -> line name !events (Format.asprintf "error: %a" Openapi_runner.pp_error e)
          | Error e -> raise e)
+  >>= fun () ->
+  Deferred.List.iter ~how:`Sequential batches ~f:(fun id ->
+      let results = ref [] in
+      let on_result r =
+        results := result r :: !results;
+        return ()
+      in
+      Monitor.try_with ~extract_exn:true (fun () ->
+          Anthropic_async.batch_results ~retry:Anthropic_async.no_retry ~on_result client (results_op id))
+      >>| function
+      | Ok () -> line id !results "ended"
+      | Error (Anthropic_async.Error e) -> line id !results (error e)
+      | Error e -> raise e)
 
 let () = Async_unix.Thread_safe.block_on_async_exn main

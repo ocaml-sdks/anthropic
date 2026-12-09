@@ -15,8 +15,3 @@ generator and the runners is in
   not been tried, with a Bedrock API key as a bearer token at
   `https://bedrock-mantle.REGION.api.aws/anthropic`. Requests signed with
   AWS credentials (SigV4) are not supported.
-
-## Checks
-
-- **`checks/live/files_batch_check`** (a file, and a billed batch of two
-  short messages) has not been run against the API yet.
