@@ -45,7 +45,7 @@ val stream :
     each wait for the next piece of the body, so that a long answer can
     take as long as it needs while it keeps coming. [deadline] limits the
     whole call, in seconds: once it passes, the connection is closed and
-    the call fails with {!Openapi_runner.constructor-Deadline}. There is
+    the call fails with [Openapi_runner.Deadline]. There is
     none by default.
 
     Without [stream] in its parameters, the answer is the whole message at
