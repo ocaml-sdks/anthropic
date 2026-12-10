@@ -1,6 +1,6 @@
 {0 anthropic-api}
 
-Bindings for the whole Claude API: all 447 operations, generated from
+Bindings for the whole Claude API: every operation, generated from
 Anthropic's OpenAPI specification. A function describes a request and
 decodes its response; a runner sends it:
 {{:https://ocaml-sdks.github.io/anthropic/anthropic-api-lwt/index.html}anthropic-api-lwt},

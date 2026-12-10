@@ -2,7 +2,7 @@
 
 This repository lets you use Anthropic's Claude API from OCaml:
 
-- **Every operation**, all 447 of them, in modules such as
+- **Every operation**, in modules such as
   `Anthropic_api.Messages`, `Anthropic_api.Models` and
   `Anthropic_api.Files`, their beta versions (`Anthropic_api.Beta_messages`
   and so on) and the Admin API (`Anthropic_api.Organizations`),
