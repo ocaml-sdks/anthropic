@@ -10,7 +10,7 @@ on:
 # openapi-gen is not released yet: pinned at a commit, bumped with the
 # code that needs it, so that its pushes do not break this build.
 env:
-  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#64c13e0b52882ace40457696a49364d508c84f33
+  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#4140d251b81616ed0ad95932d8188c0a8f1694f4
   PACKAGES: ./anthropic-api.opam ./anthropic-api-lwt.opam ./anthropic-api-eio.opam ./anthropic-api-async.opam
 
 jobs:

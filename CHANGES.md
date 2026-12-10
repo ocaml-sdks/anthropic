@@ -32,5 +32,9 @@ First release, with openapi-gen 0.1.0.
   arrives. `Anthropic_stream.decoder` and `Anthropic_batch.decoder` make
   them decoders for openapi-gen's `stream_with`, which the runners'
   streams are built on.
+- `stream`, `beta_stream`, `batch_results` and `beta_batch_results` take a
+  `~deadline`, a time limit for the whole call, as openapi-gen's
+  `stream_with` does: once it passes, the connection is closed and the
+  call fails with `Deadline`.
 - `gen/update-spec.sh` and a weekly workflow, which follow the
   specification and open a pull request when it changes.
