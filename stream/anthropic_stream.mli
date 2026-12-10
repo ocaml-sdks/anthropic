@@ -55,3 +55,8 @@ val final : ('event, 'message) t -> 'message
 (** [final s] is the whole message, once the body has ended. It raises
     [Openapi_runner.Error] as {!message} does, and as an [Unexpected]
     error when [message_stop] has not come: the body ended early. *)
+
+val decoder : ('event, 'message) t -> ('event, 'message) Openapi_runner.Stream.t
+(** [decoder s] is [s] as a decoder for the runners' [stream]
+    ({!Openapi_runner.Stream}): {!feed}, {!finish}, and {!final} as its
+    result. *)

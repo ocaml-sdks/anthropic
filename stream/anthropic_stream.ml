@@ -228,3 +228,5 @@ and message s =
       match Openapi_runtime.decode_json s.message_jsont text with
       | Ok v -> v
       | Error reason -> raise (unexpected ~reason text)
+
+let decoder s = { Openapi_runner.Stream.feed = feed s; finish = (fun () -> finish s); result = (fun () -> final s) }

@@ -38,3 +38,5 @@ let finish r =
 let decode r body =
   let l = feed r body in
   l @ finish r
+
+let decoder r = { R.Stream.feed = feed r; finish = (fun () -> finish r); result = ignore }

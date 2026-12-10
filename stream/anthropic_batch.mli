@@ -30,3 +30,7 @@ val finish : 'a t -> 'a list
 val decode : 'a t -> string -> 'a list
 (** [decode r body] is the results of a whole body, such as [run] gives:
     [feed] then [finish]. *)
+
+val decoder : 'a t -> ('a, unit) Openapi_runner.Stream.t
+(** [decoder r] is [r] as a decoder for the runners' [stream]
+    ({!Openapi_runner.Stream}): {!feed} and {!finish}. *)
