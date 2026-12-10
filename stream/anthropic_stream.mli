@@ -58,5 +58,5 @@ val final : ('event, 'message) t -> 'message
 
 val decoder : ('event, 'message) t -> ('event, 'message) Openapi_runner.Stream.t
 (** [decoder s] is [s] as a decoder for the runners' [stream]
-    ({!Openapi_runner.Stream}): {!feed}, {!finish}, and {!final} as its
+    ([Openapi_runner.Stream]): {!feed}, {!finish}, and {!final} as its
     result. *)

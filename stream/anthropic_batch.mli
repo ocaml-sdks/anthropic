@@ -33,4 +33,4 @@ val decode : 'a t -> string -> 'a list
 
 val decoder : 'a t -> ('a, unit) Openapi_runner.Stream.t
 (** [decoder r] is [r] as a decoder for the runners' [stream]
-    ({!Openapi_runner.Stream}): {!feed} and {!finish}. *)
+    ([Openapi_runner.Stream]): {!feed} and {!finish}. *)
