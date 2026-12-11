@@ -11,7 +11,8 @@ let message =
 let body =
   String.concat ""
     [
-      {|{"custom_id":"sum","result":{"type":"succeeded","message":|} ^ message ^ "}}\n";
+      {|{"custom_id":"sum","result":{"type":"succeeded","message":|} ^ message
+      ^ "}}\n";
       {|{"custom_id":"bad","result":{"type":"errored","error":{"type":"error","error":{"type":"invalid_request_error","message":"max_tokens: Field required"},"request_id":"req_1"}}}|}
       ^ "\r\n";
       "\n";
@@ -25,7 +26,10 @@ let show (r : A.Message_batch_individual_response.t) =
     | Succeeded s ->
         String.concat ""
           (List.filter_map
-             (fun (b : A.Content_block.t) -> match b.type_ with Text t -> Some ("text " ^ t.text) | _ -> None)
+             (fun (b : A.Content_block.t) ->
+               match b.type_ with
+               | Text t -> Some ("text " ^ t.text)
+               | _ -> None)
              s.message.content)
     | Errored e -> (
         match e.error.error.type_ with
@@ -35,7 +39,10 @@ let show (r : A.Message_batch_individual_response.t) =
     | Expired -> "expired"
     | Other _ -> "another result")
 
-let chunks n s = List.init ((String.length s + n - 1) / n) (fun i -> String.sub s (i * n) (min n (String.length s - (i * n))))
+let chunks n s =
+  List.init
+    ((String.length s + n - 1) / n)
+    (fun i -> String.sub s (i * n) (min n (String.length s - (i * n))))
 
 let () =
   print_endline "in chunks of 7 bytes:";
@@ -45,6 +52,11 @@ let () =
   print_endline "whole:";
   List.iter show (Anthropic_batch.decode (Anthropic_batch.results ()) body);
   print_endline "not a result:";
-  match Anthropic_batch.decode (Anthropic_batch.results ()) "{\"custom_id\":\"x\"}\n" with
+  match
+    Anthropic_batch.decode
+      (Anthropic_batch.results ())
+      "{\"custom_id\":\"x\"}\n"
+  with
   | _ -> print_endline "  decoded?!"
-  | exception R.Error (Unexpected { body; _ }) -> Printf.printf "  Unexpected, line %s\n" body
+  | exception R.Error (Unexpected { body; _ }) ->
+      Printf.printf "  Unexpected, line %s\n" body

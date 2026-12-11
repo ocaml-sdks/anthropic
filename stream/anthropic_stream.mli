@@ -15,10 +15,13 @@ type ('event, 'message) t
 (** A stream of events of type ['event], which build a message of type
     ['message]. *)
 
-val messages : unit -> (Anthropic_api.Message_stream_event.t, Anthropic_api.Message.t) t
+val messages :
+  unit -> (Anthropic_api.Message_stream_event.t, Anthropic_api.Message.t) t
 (** A stream for [Messages.create]. *)
 
-val beta_messages : unit -> (Anthropic_api.Beta_message_stream_event.t, Anthropic_api.Beta_message.t) t
+val beta_messages :
+  unit ->
+  (Anthropic_api.Beta_message_stream_event.t, Anthropic_api.Beta_message.t) t
 (** A stream for [Beta_messages.create]. *)
 
 val feed : ('event, 'message) t -> string -> 'event list

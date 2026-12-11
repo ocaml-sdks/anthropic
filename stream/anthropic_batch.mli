@@ -14,7 +14,8 @@ type 'a t
 val results : unit -> Anthropic_api.Message_batch_individual_response.t t
 (** A reader for [Messages.batches_results]. *)
 
-val beta_results : unit -> Anthropic_api.Beta_message_batch_individual_response.t t
+val beta_results :
+  unit -> Anthropic_api.Beta_message_batch_individual_response.t t
 (** A reader for [Beta_messages.batches_results]. *)
 
 val feed : 'a t -> string -> 'a list

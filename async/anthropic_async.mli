@@ -13,7 +13,6 @@
     [openapi-async] uses libcurl. *)
 
 open Async_kernel
-
 include Openapi_async.S
 
 (** {1 Streamed messages} *)
@@ -79,7 +78,8 @@ val batch_results :
   ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
   ?credentials:bool ->
   ?deadline:float ->
-  on_result:(Anthropic_api.Message_batch_individual_response.t -> unit Deferred.t) ->
+  on_result:
+    (Anthropic_api.Message_batch_individual_response.t -> unit Deferred.t) ->
   Client.t ->
   string Openapi_runtime.op ->
   unit Deferred.t
@@ -104,7 +104,8 @@ val beta_batch_results :
   ?on_retry:(attempt:int -> delay:float -> Openapi_runner.error -> unit) ->
   ?credentials:bool ->
   ?deadline:float ->
-  on_result:(Anthropic_api.Beta_message_batch_individual_response.t -> unit Deferred.t) ->
+  on_result:
+    (Anthropic_api.Beta_message_batch_individual_response.t -> unit Deferred.t) ->
   Client.t ->
   string Openapi_runtime.op ->
   unit Deferred.t

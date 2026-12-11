@@ -4,21 +4,31 @@ open Common
 
 let () =
   Eio_main.run @@ fun env ->
-  let conn = Openapi_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
+  let conn =
+    Openapi_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) ()
+  in
   let client = Anthropic_eio.Client.from_env conn in
   List.iter
     (fun name ->
       let events = ref [] in
       let on_event e = events := event e :: !events in
-      match Anthropic_eio.stream ~retry:Anthropic_eio.no_retry ~on_event client (op name) with
+      match
+        Anthropic_eio.stream ~retry:Anthropic_eio.no_retry ~on_event client
+          (op name)
+      with
       | m -> line name !events (message m)
-      | exception Anthropic_eio.Error e -> line name !events (Format.asprintf "error: %a" Openapi_runner.pp_error e))
+      | exception Anthropic_eio.Error e ->
+          line name !events
+            (Format.asprintf "error: %a" Openapi_runner.pp_error e))
     cases;
   List.iter
     (fun id ->
       let results = ref [] in
       let on_result r = results := result r :: !results in
-      match Anthropic_eio.batch_results ~retry:Anthropic_eio.no_retry ~on_result client (results_op id) with
+      match
+        Anthropic_eio.batch_results ~retry:Anthropic_eio.no_retry ~on_result
+          client (results_op id)
+      with
       | () -> line id !results "ended"
       | exception Anthropic_eio.Error e -> line id !results (error e))
     batches
