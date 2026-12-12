@@ -12,8 +12,9 @@ let main () =
         return ()
       in
       Monitor.try_with ~extract_exn:true (fun () ->
-          Anthropic_async.stream ~retry:Anthropic_async.no_retry ~on_event
-            client (op name))
+          Anthropic_async.stream ~on_event
+            (Anthropic_async.Client.with_ ~retry:Anthropic_async.no_retry client)
+            (op name))
       >>| function
       | Ok m -> line name !events (message m)
       | Error (Anthropic_async.Error e) ->
@@ -28,8 +29,9 @@ let main () =
         return ()
       in
       Monitor.try_with ~extract_exn:true (fun () ->
-          Anthropic_async.batch_results ~retry:Anthropic_async.no_retry
-            ~on_result client (results_op id))
+          Anthropic_async.batch_results ~on_result
+            (Anthropic_async.Client.with_ ~retry:Anthropic_async.no_retry client)
+            (results_op id))
       >>| function
       | Ok () -> line id !results "ended"
       | Error (Anthropic_async.Error e) -> line id !results (error e)

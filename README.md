@@ -123,8 +123,9 @@ Requests are retried after a network error, a 408, a 409, a 429 or a
 5xx, as Anthropic's SDKs do. They wait as long as the API asks, up to a
 minute; a request asked to wait longer fails at once with
 `Rate_limited`. Each
-attempt may take 10 minutes; `Client.make ~timeout` or the `~timeout` of
-one call changes that. A stream's timeout is the longest wait for its
+attempt may take 10 minutes; `Client.make ~timeout` changes that, and
+`Client.with_ ~timeout` gives a copy of a client another timeout for
+some calls. A stream's timeout is the longest wait for its
 next piece.
 
 ### Message batches

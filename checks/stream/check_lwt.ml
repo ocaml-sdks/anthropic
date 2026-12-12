@@ -16,8 +16,10 @@ let () =
            (fun () ->
              Lwt.map
                (fun m -> line name !events (message m))
-               (Anthropic_lwt.stream ~retry:Anthropic_lwt.no_retry ~on_event
-                  client (op name)))
+               (Anthropic_lwt.stream ~on_event
+                  (Anthropic_lwt.Client.with_ ~retry:Anthropic_lwt.no_retry
+                     client)
+                  (op name)))
            (function
              | Anthropic_lwt.Error e ->
                  Lwt.return
@@ -37,8 +39,10 @@ let () =
            (fun () ->
              Lwt.map
                (fun () -> line id !results "ended")
-               (Anthropic_lwt.batch_results ~retry:Anthropic_lwt.no_retry
-                  ~on_result client (results_op id)))
+               (Anthropic_lwt.batch_results ~on_result
+                  (Anthropic_lwt.Client.with_ ~retry:Anthropic_lwt.no_retry
+                     client)
+                  (results_op id)))
            (function
              | Anthropic_lwt.Error e -> Lwt.return (line id !results (error e))
              | e -> Lwt.fail e))
