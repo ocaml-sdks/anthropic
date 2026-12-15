@@ -71,6 +71,9 @@ of your tools, each a case of `A.Content_block.t`.
 
 `Client.from_env` reads your key in `ANTHROPIC_API_KEY`. Set
 `ANTHROPIC_LOG=debug` to see each request on stderr, without the key.
+`ANTHROPIC_LOG=trace` also prints the bodies of requests and responses, the
+first 4 KB of each. They hold whatever the API exchanges, secrets
+included, so use `trace` to debug, not in logs that others read.
 
 ### Streaming the answer
 
