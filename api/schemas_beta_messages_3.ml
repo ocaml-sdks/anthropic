@@ -2,6 +2,19 @@
 
 [@@@warning "-30"]
 
+module Beta_content_block_stop_event = struct
+  type t = { index : int }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_content_block_stop_event" (fun index ->
+        { index })
+    |> Jsont.Object.mem "index" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.index)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~index () = { index }
+end
+
 module Beta_message_stream_event = struct
   type case =
     | Message_start of Schemas_beta_messages_2.Beta_message_start_event.t
@@ -11,8 +24,7 @@ module Beta_message_stream_event = struct
         Schemas_beta_messages_2.Beta_content_block_start_event.t
     | Content_block_delta of
         Schemas_beta_messages_2.Beta_content_block_delta_event.t
-    | Content_block_stop of
-        Schemas_beta_messages_2.Beta_content_block_stop_event.t
+    | Content_block_stop of Beta_content_block_stop_event.t
     | Other of Jsont.json
 
   type t = { type_ : case }
@@ -58,8 +70,7 @@ module Beta_message_stream_event = struct
     in
     let case_Content_block_stop =
       Jsont.Object.Case.map (Stdlib.Option.Some "content_block_stop")
-        Schemas_beta_messages_2.Beta_content_block_stop_event.jsont
-        ~dec:(fun x -> Content_block_stop x)
+        Beta_content_block_stop_event.jsont ~dec:(fun x -> Content_block_stop x)
     in
     let case_other =
       Jsont.Object.Case.map Stdlib.Option.None

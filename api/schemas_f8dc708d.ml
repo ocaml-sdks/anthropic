@@ -307,3 +307,95 @@ module Beta_managed_agents_session_resource_params = struct
 
   let make ~type_ () = { type_ }
 end
+
+module Beta_managed_agents_session_async_tools_params = struct
+  type case = Enabled | Disabled | Other of Jsont.json
+  type t = { type_ : case }
+
+  let jsont =
+    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+    let known = [ "enabled"; "disabled" ] in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+    let case_Enabled =
+      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+        (Jsont.Object.map ~kind:"enabled" ()
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+        ~dec:(fun () -> Enabled)
+    in
+    let case_Disabled =
+      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+        (Jsont.Object.map ~kind:"disabled" ()
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+        ~dec:(fun () -> Disabled)
+    in
+    let case_other =
+      Jsont.Object.Case.map Stdlib.Option.None
+        (Jsont.Object.map Stdlib.Fun.id
+        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+        |> Jsont.Object.finish)
+        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+    in
+    Jsont.Object.map ~kind:"Beta_managed_agents_session_async_tools_params"
+      (fun type_ -> { type_ })
+    |> Jsont.Object.case_mem "type"
+         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+         ~tag_compare
+         ~enc:(fun (r : t) -> r.type_)
+         ~enc_case:(function
+           | Enabled -> Jsont.Object.Case.value case_Enabled ()
+           | Disabled -> Jsont.Object.Case.value case_Disabled ()
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Openapi_runtime.Tagged.encode_other tagged j))
+         Jsont.Object.Case.
+           [ make case_Enabled; make case_Disabled; make case_other ]
+    |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
+end
+
+module Beta_managed_agents_session_async_tools = struct
+  type case = Enabled | Disabled | Other of Jsont.json
+  type t = { type_ : case }
+
+  let jsont =
+    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+    let known = [ "enabled"; "disabled" ] in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+    let case_Enabled =
+      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+        (Jsont.Object.map ~kind:"enabled" ()
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+        ~dec:(fun () -> Enabled)
+    in
+    let case_Disabled =
+      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+        (Jsont.Object.map ~kind:"disabled" ()
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+        ~dec:(fun () -> Disabled)
+    in
+    let case_other =
+      Jsont.Object.Case.map Stdlib.Option.None
+        (Jsont.Object.map Stdlib.Fun.id
+        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+        |> Jsont.Object.finish)
+        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+    in
+    Jsont.Object.map ~kind:"Beta_managed_agents_session_async_tools"
+      (fun type_ -> { type_ })
+    |> Jsont.Object.case_mem "type"
+         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+         ~tag_compare
+         ~enc:(fun (r : t) -> r.type_)
+         ~enc_case:(function
+           | Enabled -> Jsont.Object.Case.value case_Enabled ()
+           | Disabled -> Jsont.Object.Case.value case_Disabled ()
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Openapi_runtime.Tagged.encode_other tagged j))
+         Jsont.Object.Case.
+           [ make case_Enabled; make case_Disabled; make case_other ]
+    |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
+end

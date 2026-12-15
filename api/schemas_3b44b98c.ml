@@ -842,11 +842,13 @@ module Beta_managed_agents_custom_tool = struct
     name : string;
     description : string;
     input_schema : Beta_managed_agents_custom_tool_input_schema.t;
+    permission_policy : Beta_managed_agents_permission_policy.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_managed_agents_custom_tool"
-      (fun name description input_schema -> { name; description; input_schema })
+      (fun name description input_schema permission_policy ->
+        { name; description; input_schema; permission_policy })
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
@@ -854,10 +856,14 @@ module Beta_managed_agents_custom_tool = struct
     |> Jsont.Object.mem "input_schema"
          Beta_managed_agents_custom_tool_input_schema.jsont ~enc:(fun (r : t) ->
            r.input_schema)
+    |> Jsont.Object.mem "permission_policy"
+         (Jsont.option Beta_managed_agents_permission_policy.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.permission_policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name ~description ~input_schema () =
-    { name; description; input_schema }
+  let make ~name ~description ~input_schema ?permission_policy () =
+    { name; description; input_schema; permission_policy }
 end
 
 module Beta_managed_agents_effort_level = struct
@@ -1691,11 +1697,13 @@ module Beta_managed_agents_custom_tool_params = struct
     name : string;
     description : string;
     input_schema : Beta_managed_agents_custom_tool_input_schema.t;
+    permission_policy : Beta_managed_agents_permission_policy.t option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_managed_agents_custom_tool_params"
-      (fun name description input_schema -> { name; description; input_schema })
+      (fun name description input_schema permission_policy ->
+        { name; description; input_schema; permission_policy })
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
@@ -1703,8 +1711,17 @@ module Beta_managed_agents_custom_tool_params = struct
     |> Jsont.Object.mem "input_schema"
          Beta_managed_agents_custom_tool_input_schema.jsont ~enc:(fun (r : t) ->
            r.input_schema)
+    |> Jsont.Object.mem "permission_policy"
+         (Openapi_runtime.nullable Beta_managed_agents_permission_policy.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.permission_policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name ~description ~input_schema () =
-    { name; description; input_schema }
+  let make ~name ~description ~input_schema ?permission_policy () =
+    {
+      name;
+      description;
+      input_schema;
+      permission_policy = Stdlib.Option.map Stdlib.Option.some permission_policy;
+    }
 end

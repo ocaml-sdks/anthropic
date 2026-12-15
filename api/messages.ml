@@ -173,10 +173,10 @@ module Container_params = Schemas_messages_2.Container_params
 module Container_skill = Schemas_messages_3.Container_skill
 module Container_skill_type = Schemas_messages_3.Container_skill_type
 module Content_block = Schemas_messages_3.Content_block
-module Content_block_delta_event = Schemas_messages_3.Content_block_delta_event
+module Content_block_delta_event = Schemas_messages_4.Content_block_delta_event
 
 module Content_block_delta_event_delta =
-  Schemas_messages_3.Content_block_delta_event_delta
+  Schemas_messages_4.Content_block_delta_event_delta
 
 module Content_block_source = Schemas_messages.Content_block_source
 
@@ -218,7 +218,7 @@ module Create_message_params_service_tier =
   Schemas_fb39c401.Create_message_params_service_tier
 
 module Create_message_params_system =
-  Schemas_messages_2.Create_message_params_system
+  Schemas_messages_3.Create_message_params_system
 
 module Create_message_params_tools_item =
   Schemas_messages_2.Create_message_params_tools_item
@@ -266,7 +266,7 @@ module Message_delta_event = Schemas_messages_3.Message_delta_event
 module Message_delta_usage = Schemas_messages_3.Message_delta_usage
 module Message_start_event = Schemas_messages_3.Message_start_event
 module Message_stream_event = Schemas_messages_4.Message_stream_event
-module Metadata = Schemas_messages_2.Metadata
+module Metadata = Schemas_messages_3.Metadata
 module Not_found_error = Schemas_messages_3.Not_found_error
 module Output_config = Schemas_messages.Output_config
 module Output_tokens_details = Schemas_messages_3.Output_tokens_details
@@ -412,6 +412,9 @@ module Request_tool_result_block_content =
 
 module Request_tool_result_block_content_2_item =
   Schemas_messages.Request_tool_result_block_content_2_item
+
+module Request_tool_result_block_status =
+  Schemas_messages.Request_tool_result_block_status
 
 module Request_tool_search_tool_result_block =
   Schemas_messages.Request_tool_search_tool_result_block
@@ -604,7 +607,7 @@ module Signature_content_block_delta =
 
 module Skill_params = Schemas_messages_2.Skill_params
 module Skill_params_type = Schemas_messages_2.Skill_params_type
-module Speed = Schemas_messages.Speed
+module Speed = Schemas_messages_2.Speed
 module Stop_details = Schemas_messages_3.Stop_details
 module Stop_reason = Schemas_messages_3.Stop_reason
 module Succeeded_result = Schemas_messages_3.Succeeded_result
@@ -660,6 +663,7 @@ module Usage = Schemas_messages_3.Usage
 module Usage_service_tier = Schemas_6522d5bc.Usage_service_tier
 module User_input_message = Schemas_messages.User_input_message
 module User_location = Schemas_messages_2.User_location
+module Wait_tool_20261101 = Schemas_messages_2.Wait_tool_20261101
 module Web_fetch_tool_20250910 = Schemas_messages_2.Web_fetch_tool_20250910
 module Web_fetch_tool_20260209 = Schemas_messages_2.Web_fetch_tool_20260209
 module Web_fetch_tool_20260309 = Schemas_messages_2.Web_fetch_tool_20260309

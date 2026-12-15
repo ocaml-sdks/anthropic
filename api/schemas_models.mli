@@ -150,6 +150,8 @@ end
 @canonical Anthropic_api.Model_capabilities *)
 module Model_capabilities : sig
   type t = {
+    async_tools : Capability_support.t;
+        (** Whether the model accepts async tools: the [wait_20261101] tool, a [tool_result] whose [status] is [running], and later results for the same tool call. When [supported] is false, a request that uses any of them gets a 400 from this model. *)
     batch : Capability_support.t;
         (** Whether the model supports the Batch API. *)
     citations : Capability_support.t;
@@ -176,6 +178,7 @@ module Model_capabilities : sig
   (** JSON codec. *)
 
   val make :
+    async_tools:Capability_support.t ->
     batch:Capability_support.t ->
     citations:Capability_support.t ->
     code_execution:Capability_support.t ->

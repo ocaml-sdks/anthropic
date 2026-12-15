@@ -2,6 +2,42 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
+(** Type of the [delta] member of {!Anthropic_api.Content_block_delta_event.t}.
+
+@canonical Anthropic_api.Content_block_delta_event_delta *)
+module Content_block_delta_event_delta : sig
+  type case =
+    | Text_delta of Schemas_messages_3.Text_content_block_delta.t
+    | Input_json_delta of Schemas_messages_3.Input_json_content_block_delta.t
+    | Citations_delta of Schemas_messages_3.Citations_delta.t
+    | Thinking_delta of Schemas_messages_3.Thinking_content_block_delta.t
+    | Signature_delta of Schemas_messages_3.Signature_content_block_delta.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** ContentBlockDeltaEvent
+
+@canonical Anthropic_api.Content_block_delta_event *)
+module Content_block_delta_event : sig
+  type t = { delta : Content_block_delta_event_delta.t; index : int }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : delta:Content_block_delta_event_delta.t -> index:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** ContentBlockStopEvent
 
 @canonical Anthropic_api.Content_block_stop_event *)
@@ -22,7 +58,7 @@ module Message_stream_event : sig
     | Message_delta of Schemas_messages_3.Message_delta_event.t
     | Message_stop
     | Content_block_start of Schemas_messages_3.Content_block_start_event.t
-    | Content_block_delta of Schemas_messages_3.Content_block_delta_event.t
+    | Content_block_delta of Content_block_delta_event.t
     | Content_block_stop of Content_block_stop_event.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the

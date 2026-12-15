@@ -169,14 +169,39 @@ module Beta_compliance_review_policy_category = struct
 end
 
 module Beta_compliance_review_enforcement_action = struct
-  type t = { type_ : string }
+  type case = Refusal | Other of Jsont.json
+  type t = { type_ : case }
 
   let jsont =
+    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+    let known = [ "refusal" ] in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+    let case_Refusal =
+      Jsont.Object.Case.map (Stdlib.Option.Some "refusal")
+        (Jsont.Object.map ~kind:"refusal" ()
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+        ~dec:(fun () -> Refusal)
+    in
+    let case_other =
+      Jsont.Object.Case.map Stdlib.Option.None
+        (Jsont.Object.map Stdlib.Fun.id
+        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+        |> Jsont.Object.finish)
+        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+    in
     Jsont.Object.map ~kind:"Beta_compliance_review_enforcement_action"
       (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    |> Jsont.Object.case_mem "type"
+         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+         ~tag_compare
+         ~enc:(fun (r : t) -> r.type_)
+         ~enc_case:(function
+           | Refusal -> Jsont.Object.Case.value case_Refusal ()
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Openapi_runtime.Tagged.encode_other tagged j))
+         Jsont.Object.Case.[ make case_Refusal; make case_other ]
+    |> Jsont.Object.finish
 
   let make ~type_ () = { type_ }
 end

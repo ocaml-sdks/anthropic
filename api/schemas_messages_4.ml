@@ -2,6 +2,106 @@
 
 [@@@warning "-30"]
 
+module Content_block_delta_event_delta = struct
+  type case =
+    | Text_delta of Schemas_messages_3.Text_content_block_delta.t
+    | Input_json_delta of Schemas_messages_3.Input_json_content_block_delta.t
+    | Citations_delta of Schemas_messages_3.Citations_delta.t
+    | Thinking_delta of Schemas_messages_3.Thinking_content_block_delta.t
+    | Signature_delta of Schemas_messages_3.Signature_content_block_delta.t
+    | Other of Jsont.json
+
+  type t = { type_ : case }
+
+  let jsont =
+    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+    let known =
+      [
+        "text_delta";
+        "input_json_delta";
+        "citations_delta";
+        "thinking_delta";
+        "signature_delta";
+      ]
+    in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+    let case_Text_delta =
+      Jsont.Object.Case.map (Stdlib.Option.Some "text_delta")
+        Schemas_messages_3.Text_content_block_delta.jsont ~dec:(fun x ->
+          Text_delta x)
+    in
+    let case_Input_json_delta =
+      Jsont.Object.Case.map (Stdlib.Option.Some "input_json_delta")
+        Schemas_messages_3.Input_json_content_block_delta.jsont ~dec:(fun x ->
+          Input_json_delta x)
+    in
+    let case_Citations_delta =
+      Jsont.Object.Case.map (Stdlib.Option.Some "citations_delta")
+        Schemas_messages_3.Citations_delta.jsont ~dec:(fun x ->
+          Citations_delta x)
+    in
+    let case_Thinking_delta =
+      Jsont.Object.Case.map (Stdlib.Option.Some "thinking_delta")
+        Schemas_messages_3.Thinking_content_block_delta.jsont ~dec:(fun x ->
+          Thinking_delta x)
+    in
+    let case_Signature_delta =
+      Jsont.Object.Case.map (Stdlib.Option.Some "signature_delta")
+        Schemas_messages_3.Signature_content_block_delta.jsont ~dec:(fun x ->
+          Signature_delta x)
+    in
+    let case_other =
+      Jsont.Object.Case.map Stdlib.Option.None
+        (Jsont.Object.map Stdlib.Fun.id
+        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+        |> Jsont.Object.finish)
+        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+    in
+    Jsont.Object.map ~kind:"Content_block_delta_event_delta" (fun type_ ->
+        { type_ })
+    |> Jsont.Object.case_mem "type"
+         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+         ~tag_compare
+         ~enc:(fun (r : t) -> r.type_)
+         ~enc_case:(function
+           | Text_delta x -> Jsont.Object.Case.value case_Text_delta x
+           | Input_json_delta x ->
+               Jsont.Object.Case.value case_Input_json_delta x
+           | Citations_delta x -> Jsont.Object.Case.value case_Citations_delta x
+           | Thinking_delta x -> Jsont.Object.Case.value case_Thinking_delta x
+           | Signature_delta x -> Jsont.Object.Case.value case_Signature_delta x
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Openapi_runtime.Tagged.encode_other tagged j))
+         Jsont.Object.Case.
+           [
+             make case_Text_delta;
+             make case_Input_json_delta;
+             make case_Citations_delta;
+             make case_Thinking_delta;
+             make case_Signature_delta;
+             make case_other;
+           ]
+    |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
+end
+
+module Content_block_delta_event = struct
+  type t = { delta : Content_block_delta_event_delta.t; index : int }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Content_block_delta_event" (fun delta index ->
+        { delta; index })
+    |> Jsont.Object.mem "delta" Content_block_delta_event_delta.jsont
+         ~enc:(fun (r : t) -> r.delta)
+    |> Jsont.Object.mem "index" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.index)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~delta ~index () = { delta; index }
+end
+
 module Content_block_stop_event = struct
   type t = { index : int }
 
@@ -20,7 +120,7 @@ module Message_stream_event = struct
     | Message_delta of Schemas_messages_3.Message_delta_event.t
     | Message_stop
     | Content_block_start of Schemas_messages_3.Content_block_start_event.t
-    | Content_block_delta of Schemas_messages_3.Content_block_delta_event.t
+    | Content_block_delta of Content_block_delta_event.t
     | Content_block_stop of Content_block_stop_event.t
     | Other of Jsont.json
 
@@ -62,8 +162,7 @@ module Message_stream_event = struct
     in
     let case_Content_block_delta =
       Jsont.Object.Case.map (Stdlib.Option.Some "content_block_delta")
-        Schemas_messages_3.Content_block_delta_event.jsont ~dec:(fun x ->
-          Content_block_delta x)
+        Content_block_delta_event.jsont ~dec:(fun x -> Content_block_delta x)
     in
     let case_Content_block_stop =
       Jsont.Object.Case.map (Stdlib.Option.Some "content_block_stop")

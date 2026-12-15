@@ -396,129 +396,6 @@ module Beta_managed_agents_user_tool_result_event = struct
     { id; tool_use_id; content; is_error; processed_at; session_thread_id }
 end
 
-module Beta_managed_agents_agent_custom_tool_use_event = struct
-  type t = {
-    id : string;
-    name : string;
-    input : Jsont.json;
-    processed_at : Ptime.t option;
-    session_thread_id : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_agent_custom_tool_use_event"
-      (fun id name input processed_at session_thread_id ->
-        { id; name; input; processed_at; session_thread_id })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "input" Jsont.json ~enc:(fun (r : t) -> r.input)
-    |> Jsont.Object.mem "processed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.processed_at)
-    |> Jsont.Object.mem "session_thread_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_thread_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~id ~name ~input ?processed_at ?session_thread_id () =
-    { id; name; input; processed_at; session_thread_id }
-end
-
-module Beta_managed_agents_agent_message_content_block = struct
-  type case =
-    | Text of Schemas_c529298b.Beta_managed_agents_text_block.t
-    | Redacted
-    | Other of Jsont.json
-
-  type t = { type_ : case }
-
-  let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "text"; "redacted" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Text =
-      Jsont.Object.Case.map (Stdlib.Option.Some "text")
-        Schemas_c529298b.Beta_managed_agents_text_block.jsont ~dec:(fun x ->
-          Text x)
-    in
-    let case_Redacted =
-      Jsont.Object.Case.map (Stdlib.Option.Some "redacted")
-        (Jsont.Object.map ~kind:"redacted" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Redacted)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_agent_message_content_block"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Text x -> Jsont.Object.Case.value case_Text x
-           | Redacted -> Jsont.Object.Case.value case_Redacted ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Text; make case_Redacted; make case_other ]
-    |> Jsont.Object.finish
-
-  let make ~type_ () = { type_ }
-end
-
-module Beta_managed_agents_agent_message_event = struct
-  type t = {
-    id : string;
-    content : Beta_managed_agents_agent_message_content_block.t list;
-    processed_at : Ptime.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_agent_message_event"
-      (fun id content processed_at -> { id; content; processed_at })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "content"
-         (Openapi_runtime.lenient []
-            (Jsont.list Beta_managed_agents_agent_message_content_block.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "processed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.processed_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~id ~content ?processed_at () = { id; content; processed_at }
-end
-
-module Beta_managed_agents_agent_thinking_event = struct
-  type t = { id : string; processed_at : Ptime.t option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_agent_thinking_event"
-      (fun id processed_at -> { id; processed_at })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "processed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.processed_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~id ?processed_at () = { id; processed_at }
-end
-
 module Beta_managed_agents_agent_evaluated_permission = struct
   type t = Allow | Ask | Deny | Other of string
 
@@ -699,6 +576,165 @@ module Beta_managed_agents_agent_tool_evaluation = struct
     |> Jsont.Object.finish
 
   let make ~type_ () = { type_ }
+end
+
+module Beta_managed_agents_agent_custom_tool_use_event = struct
+  type t = {
+    id : string;
+    name : string;
+    input : Jsont.json;
+    processed_at : Ptime.t option;
+    session_thread_id : string option;
+    evaluated_permission :
+      Beta_managed_agents_agent_evaluated_permission.t option;
+    evaluation : Beta_managed_agents_agent_tool_evaluation.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_managed_agents_agent_custom_tool_use_event"
+      (fun
+        id
+        name
+        input
+        processed_at
+        session_thread_id
+        evaluated_permission
+        evaluation
+      ->
+        {
+          id;
+          name;
+          input;
+          processed_at;
+          session_thread_id;
+          evaluated_permission;
+          evaluation;
+        })
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "input" Jsont.json ~enc:(fun (r : t) -> r.input)
+    |> Jsont.Object.mem "processed_at"
+         (Openapi_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.processed_at)
+    |> Jsont.Object.mem "session_thread_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_thread_id)
+    |> Jsont.Object.mem "evaluated_permission"
+         (Jsont.option Beta_managed_agents_agent_evaluated_permission.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.evaluated_permission)
+    |> Jsont.Object.mem "evaluation"
+         (Jsont.option Beta_managed_agents_agent_tool_evaluation.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.evaluation)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~input ?processed_at ?session_thread_id
+      ?evaluated_permission ?evaluation () =
+    {
+      id;
+      name;
+      input;
+      processed_at;
+      session_thread_id;
+      evaluated_permission;
+      evaluation;
+    }
+end
+
+module Beta_managed_agents_agent_message_content_block = struct
+  type case =
+    | Text of Schemas_c529298b.Beta_managed_agents_text_block.t
+    | Redacted
+    | Other of Jsont.json
+
+  type t = { type_ : case }
+
+  let jsont =
+    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+    let known = [ "text"; "redacted" ] in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+    let case_Text =
+      Jsont.Object.Case.map (Stdlib.Option.Some "text")
+        Schemas_c529298b.Beta_managed_agents_text_block.jsont ~dec:(fun x ->
+          Text x)
+    in
+    let case_Redacted =
+      Jsont.Object.Case.map (Stdlib.Option.Some "redacted")
+        (Jsont.Object.map ~kind:"redacted" ()
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+        ~dec:(fun () -> Redacted)
+    in
+    let case_other =
+      Jsont.Object.Case.map Stdlib.Option.None
+        (Jsont.Object.map Stdlib.Fun.id
+        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+        |> Jsont.Object.finish)
+        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+    in
+    Jsont.Object.map ~kind:"Beta_managed_agents_agent_message_content_block"
+      (fun type_ -> { type_ })
+    |> Jsont.Object.case_mem "type"
+         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+         ~tag_compare
+         ~enc:(fun (r : t) -> r.type_)
+         ~enc_case:(function
+           | Text x -> Jsont.Object.Case.value case_Text x
+           | Redacted -> Jsont.Object.Case.value case_Redacted ()
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Openapi_runtime.Tagged.encode_other tagged j))
+         Jsont.Object.Case.
+           [ make case_Text; make case_Redacted; make case_other ]
+    |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
+end
+
+module Beta_managed_agents_agent_message_event = struct
+  type t = {
+    id : string;
+    content : Beta_managed_agents_agent_message_content_block.t list;
+    processed_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_managed_agents_agent_message_event"
+      (fun id content processed_at -> { id; content; processed_at })
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "content"
+         (Openapi_runtime.lenient []
+            (Jsont.list Beta_managed_agents_agent_message_content_block.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.content)
+    |> Jsont.Object.mem "processed_at"
+         (Openapi_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.processed_at)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~content ?processed_at () = { id; content; processed_at }
+end
+
+module Beta_managed_agents_agent_thinking_event = struct
+  type t = { id : string; processed_at : Ptime.t option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_managed_agents_agent_thinking_event"
+      (fun id processed_at -> { id; processed_at })
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "processed_at"
+         (Openapi_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.processed_at)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?processed_at () = { id; processed_at }
 end
 
 module Beta_managed_agents_agent_mcp_tool_use_event = struct
@@ -1192,6 +1228,7 @@ module Beta_managed_agents_session_stop_details_category = struct
     | Frontier_llm
     | Reasoning_extraction
     | General_harms
+    | Cryptanalysis
     | Other of string
 
   let of_string = function
@@ -1200,6 +1237,7 @@ module Beta_managed_agents_session_stop_details_category = struct
     | "frontier_llm" -> Frontier_llm
     | "reasoning_extraction" -> Reasoning_extraction
     | "general_harms" -> General_harms
+    | "cryptanalysis" -> Cryptanalysis
     | s -> Other s
 
   let to_string = function
@@ -1208,6 +1246,7 @@ module Beta_managed_agents_session_stop_details_category = struct
     | Frontier_llm -> "frontier_llm"
     | Reasoning_extraction -> "reasoning_extraction"
     | General_harms -> "general_harms"
+    | Cryptanalysis -> "cryptanalysis"
     | Other s -> s
 
   let jsont =

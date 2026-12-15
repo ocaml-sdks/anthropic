@@ -2194,6 +2194,41 @@ module Beta_mcp_toolset : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that [tools] does not change midway. A request must declare it once [messages] holds a [tool_result] whose [status] is [running], or a later result for the same call.
+
+The API does not wait. After a [wait] call, send your next request when a result is ready, or when any [timeout_seconds] in the [wait] call's input or your [max_wait_seconds] has passed. In that request, answer the [wait] call with a [tool_result] of its own, and send each ready result as a [tool_result] with the [tool_use_id] of the call that it belongs to.
+
+@canonical Anthropic_api.Beta_wait_tool_20261101 *)
+module Beta_wait_tool_20261101 : sig
+  type t = {
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
+        (** Create a cache control breakpoint at this content block.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
+    max_wait_seconds : int option;
+        (** The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait. *)
+    name : string;
+        (** Name of the tool.
+
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["wait"]: [make] sets it. *)
+    type_ : string;  (** Always ["wait_20261101"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?max_wait_seconds:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [definition] member of {!Anthropic_api.Beta_response_tool_change_tool_definition.t}.
 
 @canonical Anthropic_api.Beta_response_tool_union *)
@@ -2267,6 +2302,12 @@ See the {{:https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-ex
         (** Configuration for a group of tools from an MCP server.
 
 Allows configuring enabled status and defer_loading for all tools from an MCP server, with optional per-tool overrides. *)
+    | Beta_wait_tool_20261101 of Beta_wait_tool_20261101.t
+        (** The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that [tools] does not change midway. A request must declare it once [messages] holds a [tool_result] whose [status] is [running], or a later result for the same call.
+
+The API does not wait. After a [wait] call, send your next request when a result is ready, or when any [timeout_seconds] in the [wait] call's input or your [max_wait_seconds] has passed. In that request, answer the [wait] call with a [tool_result] of its own, and send each ready result as a [tool_result] with the [tool_use_id] of the call that it belongs to. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -3113,24 +3154,6 @@ See the {{:https://platform.claude.com/docs/en/build-with-claude/cache-diagnosti
 
 @canonical Anthropic_api.Beta_cache_miss_tools_changed *)
 module Beta_cache_miss_tools_changed : sig
-  type t = {
-    cache_missed_input_tokens : int;
-        (** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : cache_missed_input_tokens:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** A [cache_miss_reason] for a request whose [messages] differ from the previous request's in an earlier entry, instead of only having entries appended. The [model], [system], and [tools] match.
-
-See the {{:https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types} cache diagnostics guide} to learn what to change for each reason.
-
-@canonical Anthropic_api.Beta_cache_miss_messages_changed *)
-module Beta_cache_miss_messages_changed : sig
   type t = {
     cache_missed_input_tokens : int;
         (** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. *)

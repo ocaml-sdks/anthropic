@@ -118,7 +118,7 @@ module Beta_browser_zoom_config = Schemas_dc2badf7_2.Beta_browser_zoom_config
 module Beta_cache_creation = Schemas_5df9e350.Beta_cache_creation
 
 module Beta_cache_miss_messages_changed =
-  Schemas_dc2badf7_2.Beta_cache_miss_messages_changed
+  Schemas_dc2badf7_3.Beta_cache_miss_messages_changed
 
 module Beta_cache_miss_model_changed =
   Schemas_dc2badf7_2.Beta_cache_miss_model_changed
@@ -606,6 +606,7 @@ module Beta_tool_search_tool_result_error_code =
 
 module Beta_usage = Schemas_dc2badf7_2.Beta_usage
 module Beta_user_location = Schemas_dc2badf7_2.Beta_user_location
+module Beta_wait_tool_20261101 = Schemas_dc2badf7_2.Beta_wait_tool_20261101
 
 module Beta_web_fetch_tool_20250910 =
   Schemas_dc2badf7_2.Beta_web_fetch_tool_20250910

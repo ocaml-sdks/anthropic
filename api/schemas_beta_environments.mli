@@ -210,10 +210,16 @@ end
 @canonical Anthropic_api.Beta_environment_delete_response *)
 module Beta_environment_delete_response : sig
   type t = {
-    id : string;
+    environment_id : string;
         (** Environment identifier
 
 Example: [env_011CZkZ9X2dpNyB7HsEFoRfW]. *)
+    id : string;
+        (** Environment identifier
+
+Example: [env_011CZkZ9X2dpNyB7HsEFoRfW].
+
+{b Deprecated.} *)
     type_ : string;
         (** The type of response
 
@@ -225,7 +231,7 @@ Always ["environment_deleted"]: [make] sets it. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> unit -> t
+  val make : environment_id:string -> id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
