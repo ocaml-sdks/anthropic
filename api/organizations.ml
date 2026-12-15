@@ -148,6 +148,7 @@ module Api_key_service_account_actor =
   Schemas_organizations.Api_key_service_account_actor
 
 module Api_key_status = Schemas_a411d5b3.Api_key_status
+module Api_key_type = Schemas_organizations.Api_key_type
 module Api_key_update_params = Schemas_organizations.Api_key_update_params
 
 module Api_key_update_params_status =
@@ -162,13 +163,13 @@ module Approve_spend_limit_increase_request_params =
 module Approve_spend_limit_increase_request_response =
   Schemas_organizations.Approve_spend_limit_increase_request_response
 
-module Aws_external_key_config = Schemas_organizations.Aws_external_key_config
+module Aws_external_key_config = Schemas_organizations_2.Aws_external_key_config
 
 module Azure_external_key_config =
-  Schemas_organizations.Azure_external_key_config
+  Schemas_organizations_2.Azure_external_key_config
 
 module Azure_external_key_config_params =
-  Schemas_organizations.Azure_external_key_config_params
+  Schemas_organizations_2.Azure_external_key_config_params
 
 module Compliance_settings = Schemas_organizations.Compliance_settings
 
@@ -211,10 +212,10 @@ module Data_residency_create_params_allowed_inference_geos =
   Schemas_organizations_2.Data_residency_create_params_allowed_inference_geos
 
 module Data_residency_update_params =
-  Schemas_organizations_2.Data_residency_update_params
+  Schemas_organizations_3.Data_residency_update_params
 
 module Data_residency_update_params_allowed_inference_geos =
-  Schemas_organizations_2.Data_residency_update_params_allowed_inference_geos
+  Schemas_organizations_3.Data_residency_update_params_allowed_inference_geos
 
 module Delete_external_key_response =
   Schemas_organizations.Delete_external_key_response
@@ -232,20 +233,22 @@ module Delete_user_response = Schemas_organizations.Delete_user_response
 module Delete_workspace_member_response =
   Schemas_organizations.Delete_workspace_member_response
 
+module Deleted_api_key = Schemas_organizations.Deleted_api_key
+
 module Deny_spend_limit_increase_request_params =
   Schemas_organizations.Deny_spend_limit_increase_request_params
 
-module External_key = Schemas_organizations.External_key
+module External_key = Schemas_organizations_2.External_key
 module External_key_attachment = Schemas_organizations.External_key_attachment
 
 module External_key_create_params =
   Schemas_organizations_2.External_key_create_params
 
 module External_key_create_params_provider_config =
-  Schemas_organizations.External_key_create_params_provider_config
+  Schemas_organizations_2.External_key_create_params_provider_config
 
 module External_key_provider_config =
-  Schemas_organizations.External_key_provider_config
+  Schemas_organizations_2.External_key_provider_config
 
 module External_key_update_params =
   Schemas_organizations_2.External_key_update_params
@@ -282,7 +285,7 @@ module Federation_rule_update_params =
 module Federation_rule_workspace =
   Schemas_organizations_2.Federation_rule_workspace
 
-module Gcp_external_key_config = Schemas_organizations.Gcp_external_key_config
+module Gcp_external_key_config = Schemas_organizations_2.Gcp_external_key_config
 module Inference_geo = Schemas_organizations_2.Inference_geo
 module Invite_schema = Schemas_organizations_2.Invite_schema
 module Invite_status_schema = Schemas_organizations_2.Invite_status_schema
@@ -303,6 +306,71 @@ module Organization_role_schema =
   Schemas_organizations_2.Organization_role_schema
 
 module Organization_schema = Schemas_organizations_2.Organization_schema
+module Plugin = Schemas_organizations_2.Plugin
+module Plugin_actor = Schemas_organizations_2.Plugin_actor
+module Plugin_api_actor = Schemas_organizations_2.Plugin_api_actor
+module Plugin_component = Schemas_organizations_2.Plugin_component
+module Plugin_component_type = Schemas_organizations_2.Plugin_component_type
+module Plugin_content_scan = Schemas_organizations_2.Plugin_content_scan
+
+module Plugin_content_scan_assessment =
+  Schemas_organizations_2.Plugin_content_scan_assessment
+
+module Plugin_content_scan_reason =
+  Schemas_organizations_2.Plugin_content_scan_reason
+
+module Plugin_content_scan_status =
+  Schemas_organizations_2.Plugin_content_scan_status
+
+module Plugin_deleted = Schemas_organizations_2.Plugin_deleted
+
+module Plugin_installation_preference =
+  Schemas_organizations_2.Plugin_installation_preference
+
+module Plugin_installation_setting =
+  Schemas_organizations_2.Plugin_installation_setting
+
+module Plugin_installation_setting_deleted =
+  Schemas_organizations_2.Plugin_installation_setting_deleted
+
+module Plugin_installation_target =
+  Schemas_organizations_2.Plugin_installation_target
+
+module Plugin_marketplace = Schemas_organizations_2.Plugin_marketplace
+
+module Plugin_marketplace_source =
+  Schemas_organizations_2.Plugin_marketplace_source
+
+module Plugin_marketplace_sync_status =
+  Schemas_organizations_2.Plugin_marketplace_sync_status
+
+module Plugin_marketplace_validation_plugin_error =
+  Schemas_organizations_2.Plugin_marketplace_validation_plugin_error
+
+module Plugin_marketplace_validation_plugin_warning =
+  Schemas_organizations_2.Plugin_marketplace_validation_plugin_warning
+
+module Plugin_marketplace_validation_plugin_warnings =
+  Schemas_organizations_2.Plugin_marketplace_validation_plugin_warnings
+
+module Plugin_marketplace_validation_report =
+  Schemas_organizations_2.Plugin_marketplace_validation_report
+
+module Plugin_owner = Schemas_organizations_2.Plugin_owner
+module Plugin_owner_type = Schemas_organizations_2.Plugin_owner_type
+module Plugin_owner_user = Schemas_organizations_2.Plugin_owner_user
+module Plugin_reach = Schemas_organizations_2.Plugin_reach
+module Plugin_share = Schemas_organizations_2.Plugin_share
+module Plugin_share_target = Schemas_organizations_2.Plugin_share_target
+
+module Plugin_target_organization_member =
+  Schemas_organizations_2.Plugin_target_organization_member
+
+module Plugin_target_rbac_group =
+  Schemas_organizations_2.Plugin_target_rbac_group
+
+module Plugin_user_actor = Schemas_organizations_2.Plugin_user_actor
+module Plugin_version = Schemas_organizations_2.Plugin_version
 module Rate_limit = Schemas_organizations_2.Rate_limit
 module Rate_limit_group = Schemas_organizations_2.Rate_limit_group
 module Rate_limit_model_group = Schemas_organizations_2.Rate_limit_model_group
@@ -363,9 +431,22 @@ module Service_account_workspace_member_update_params =
   Schemas_organizations_2.Service_account_workspace_member_update_params
 
 module Spend_limit = Schemas_organizations.Spend_limit
+module Spend_limit_auto_raise = Schemas_organizations.Spend_limit_auto_raise
+
+module Spend_limit_auto_raise_reverts_to =
+  Schemas_organizations.Spend_limit_auto_raise_reverts_to
+
+module Spend_limit_auto_raise_reverts_to_amount =
+  Schemas_organizations.Spend_limit_auto_raise_reverts_to_amount
 
 module Spend_limit_increase_request_actor =
   Schemas_organizations.Spend_limit_increase_request_actor
+
+module Spend_limit_increase_request_auto_approval_resolution =
+  Schemas_organizations.Spend_limit_increase_request_auto_approval_resolution
+
+module Spend_limit_increase_request_resolution =
+  Schemas_organizations.Spend_limit_increase_request_resolution
 
 module Spend_limit_increase_request_resolved_by =
   Schemas_organizations.Spend_limit_increase_request_resolved_by
@@ -404,27 +485,27 @@ module Validate_external_key_response_status =
 
 module Workspace = Schemas_organizations_2.Workspace
 module Workspace_create_params = Schemas_organizations_2.Workspace_create_params
-module Workspace_member_schema = Schemas_organizations_2.Workspace_member_schema
-module Workspace_rate_limit = Schemas_organizations_2.Workspace_rate_limit
+module Workspace_member_schema = Schemas_organizations_3.Workspace_member_schema
+module Workspace_rate_limit = Schemas_organizations_3.Workspace_rate_limit
 
 module Workspace_rate_limit_update_params =
-  Schemas_organizations_2.Workspace_rate_limit_update_params
+  Schemas_organizations_3.Workspace_rate_limit_update_params
 
 module Workspace_rate_limit_update_value =
-  Schemas_organizations_2.Workspace_rate_limit_update_value
+  Schemas_organizations_3.Workspace_rate_limit_update_value
 
 module Workspace_rate_limit_update_value_type =
   Schemas_a411d5b3.Workspace_rate_limit_update_value_type
 
 module Workspace_rate_limit_value =
-  Schemas_organizations_2.Workspace_rate_limit_value
+  Schemas_organizations_3.Workspace_rate_limit_value
 
 module Workspace_rate_limit_value_source =
-  Schemas_organizations_2.Workspace_rate_limit_value_source
+  Schemas_organizations_3.Workspace_rate_limit_value_source
 
 module Workspace_role_schema = Schemas_organizations_2.Workspace_role_schema
 module Workspace_scope = Schemas_organizations.Workspace_scope
-module Workspace_update_params = Schemas_organizations_2.Workspace_update_params
+module Workspace_update_params = Schemas_organizations_3.Workspace_update_params
 
 module List_invites_statuses_item = struct
   type t = Accepted | Expired | Pending | Other of string
@@ -498,6 +579,156 @@ module Group_type = struct
 
   let jsont =
     Jsont.map ~kind:"Group_type" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Update_plugin_body = struct
+  type t = { served_version_id : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Update_plugin_body" (fun served_version_id ->
+        { served_version_id })
+    |> Jsont.Object.mem "served_version_id"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.served_version_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~served_version_id () = { served_version_id }
+end
+
+module List_plugin_installation_settings_target_type = struct
+  type t = Organization | Rbac_group | Other of string
+
+  let of_string = function
+    | "organization" -> Organization
+    | "rbac_group" -> Rbac_group
+    | s -> Other s
+
+  let to_string = function
+    | Organization -> "organization"
+    | Rbac_group -> "rbac_group"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"List_plugin_installation_settings_target_type"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module List_plugin_shares_target_type = struct
+  type t = Organization | Organization_member | Rbac_group | Other of string
+
+  let of_string = function
+    | "organization" -> Organization
+    | "organization_member" -> Organization_member
+    | "rbac_group" -> Rbac_group
+    | s -> Other s
+
+  let to_string = function
+    | Organization -> "organization"
+    | Organization_member -> "organization_member"
+    | Rbac_group -> "rbac_group"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"List_plugin_shares_target_type" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Validate_plugin_marketplace_repository_body = struct
+  type t = { ref : string option option; repository_url : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Validate_plugin_marketplace_repository_body"
+      (fun ref repository_url -> { ref; repository_url })
+    |> Jsont.Object.mem "ref" (Openapi_runtime.nullable Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ref)
+    |> Jsont.Object.mem "repository_url"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.repository_url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ref ~repository_url () =
+    { ref = Stdlib.Option.map Stdlib.Option.some ref; repository_url }
+end
+
+module Set_plugin_installation_setting_body = struct
+  type t = { installation_preference : Plugin_installation_preference.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Set_plugin_installation_setting_body"
+      (fun installation_preference -> { installation_preference })
+    |> Jsont.Object.mem "installation_preference"
+         Plugin_installation_preference.jsont ~enc:(fun (r : t) ->
+           r.installation_preference)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~installation_preference () = { installation_preference }
+end
+
+module Update_plugin_marketplace_body = struct
+  type t = {
+    default_installation_preference : Plugin_installation_preference.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Update_plugin_marketplace_body"
+      (fun default_installation_preference ->
+        { default_installation_preference })
+    |> Jsont.Object.mem "default_installation_preference"
+         Plugin_installation_preference.jsont ~enc:(fun (r : t) ->
+           r.default_installation_preference)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default_installation_preference () =
+    { default_installation_preference }
+end
+
+module Create_plugin_body = struct
+  type t = {
+    files : Openapi_runtime.Multipart.file list;
+    marketplace_id : string option;
+    release_notes : string option;
+  }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        (match r.marketplace_id with
+        | Some v -> [ Openapi_runtime.Multipart.text "marketplace_id" v ]
+        | None -> []);
+        (match r.release_notes with
+        | Some v -> [ Openapi_runtime.Multipart.text "release_notes" v ]
+        | None -> []);
+        Stdlib.List.map (fun v -> ("files", v)) r.files;
+      ]
+
+  let make ?(files = []) ?marketplace_id ?release_notes () =
+    { files; marketplace_id; release_notes }
+end
+
+module Create_plugin_version_body = struct
+  type t = {
+    files : Openapi_runtime.Multipart.file list;
+    release_notes : string option;
+  }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        (match r.release_notes with
+        | Some v -> [ Openapi_runtime.Multipart.text "release_notes" v ]
+        | None -> []);
+        Stdlib.List.map (fun v -> ("files", v)) r.files;
+      ]
+
+  let make ?(files = []) ?release_notes () = { files; release_notes }
+end
+
+module Validate_plugin_marketplace_archive_body = struct
+  type t = { archive : Openapi_runtime.Multipart.file }
+
+  let to_parts (r : t) = Stdlib.List.concat [ [ ("archive", r.archive) ] ]
+  let make ~archive () = { archive }
 end
 
 let list_invites ?before_id ?after_id ?limit ?statuses ?email ?roles () =
@@ -783,8 +1014,18 @@ let update_api_key ~api_key_id ~body () =
     ~body:(Openapi_runtime.Json_body (Api_key_update_params.jsont, body))
     ~response:(Openapi_runtime.Json Api_key.jsont) ()
 
+let delete_admin_api_key ~api_key_id () =
+  Openapi_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/api_keys/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id api_key_id);
+         ])
+    ~response:(Openapi_runtime.Json Deleted_api_key.jsont) ()
+
 let list_api_keys ?before_id ?after_id ?limit ?status ?workspace_id
-    ?created_by_user_id () =
+    ?created_by_user_id ?key_types ?principal_ids () =
   Openapi_runtime.make ~meth:`GET
     ~path:(Stdlib.String.concat "" [ "/v1/organizations/api_keys" ])
     ~query:
@@ -798,6 +1039,10 @@ let list_api_keys ?before_id ?after_id ?limit ?status ?workspace_id
            Openapi_runtime.Query.opt "workspace_id" Stdlib.Fun.id workspace_id;
            Openapi_runtime.Query.opt "created_by_user_id" Stdlib.Fun.id
              created_by_user_id;
+           Openapi_runtime.Query.opt_list "key_types[]" Api_key_type.to_string
+             key_types;
+           Openapi_runtime.Query.opt_list "principal_ids[]" Stdlib.Fun.id
+             principal_ids;
          ])
     ~paging:
       {
@@ -1648,6 +1893,346 @@ let list_rbac_role_permissions ~rbac_role_id ?limit ?page () =
          (Openapi_runtime.list_page_jsont ~items:"data" ~next:"next_page"
             Rbac_role_permission.jsont))
     ()
+
+let list_plugins ?limit ?page ?owner_type ?owner_user_id ?marketplace_id
+    ?created_at_gte ?created_at_gt ?created_at_lte ?created_at_lt
+    ?organization_id () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:(Stdlib.String.concat "" [ "/v1/organizations/plugins" ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
+           Openapi_runtime.Query.opt "owner_type" Plugin_owner_type.to_string
+             owner_type;
+           Openapi_runtime.Query.opt "owner_user_id" Stdlib.Fun.id owner_user_id;
+           Openapi_runtime.Query.opt "marketplace_id" Stdlib.Fun.id
+             marketplace_id;
+           Openapi_runtime.Query.opt "created_at[gte]"
+             Openapi_runtime.date_time_to_string created_at_gte;
+           Openapi_runtime.Query.opt "created_at[gt]"
+             Openapi_runtime.date_time_to_string created_at_gt;
+           Openapi_runtime.Query.opt "created_at[lte]"
+             Openapi_runtime.date_time_to_string created_at_lte;
+           Openapi_runtime.Query.opt "created_at[lt]"
+             Openapi_runtime.date_time_to_string created_at_lt;
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"next_page"
+            Plugin.jsont))
+    ()
+
+let create_plugin ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:(Stdlib.String.concat "" [ "/v1/organizations/plugins" ])
+    ~body:(Openapi_runtime.Multipart_body (Create_plugin_body.to_parts body))
+    ~response:(Openapi_runtime.Json Plugin.jsont) ()
+
+let get_plugin ~plugin_id ?organization_id () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/plugins/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id plugin_id);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~response:(Openapi_runtime.Json Plugin.jsont) ()
+
+let update_plugin ~plugin_id ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/plugins/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id plugin_id);
+         ])
+    ~body:(Openapi_runtime.Json_body (Update_plugin_body.jsont, body))
+    ~response:(Openapi_runtime.Json Plugin.jsont) ()
+
+let delete_plugin ~plugin_id () =
+  Openapi_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/plugins/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id plugin_id);
+         ])
+    ~response:(Openapi_runtime.Json Plugin_deleted.jsont) ()
+
+let list_plugin_installation_settings ~plugin_id ?limit ?page ?target_type
+    ?organization_id () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/plugins/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id plugin_id);
+           "/installation_settings";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
+           Openapi_runtime.Query.opt "target_type"
+             List_plugin_installation_settings_target_type.to_string target_type;
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"next_page"
+            Plugin_installation_setting.jsont))
+    ()
+
+let list_plugin_shares ~plugin_id ?limit ?page ?target_type ?organization_id ()
+    =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/plugins/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id plugin_id);
+           "/shares";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
+           Openapi_runtime.Query.opt "target_type"
+             List_plugin_shares_target_type.to_string target_type;
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"next_page"
+            Plugin_share.jsont))
+    ()
+
+let list_plugin_versions ~plugin_id ?limit ?page ?organization_id () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/plugins/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id plugin_id);
+           "/versions";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"next_page"
+            Plugin_version.jsont))
+    ()
+
+let create_plugin_version ~plugin_id ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/plugins/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id plugin_id);
+           "/versions";
+         ])
+    ~body:
+      (Openapi_runtime.Multipart_body (Create_plugin_version_body.to_parts body))
+    ~response:(Openapi_runtime.Json Plugin_version.jsont) ()
+
+let get_plugin_version ~plugin_id ~version ?organization_id () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/plugins/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id plugin_id);
+           "/versions/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id version);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~response:(Openapi_runtime.Json Plugin_version.jsont) ()
+
+let get_plugin_version_content ~plugin_id ~version ?organization_id () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/plugins/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id plugin_id);
+           "/versions/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id version);
+           "/content";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~response:Openapi_runtime.Text ()
+
+let validate_plugin_marketplace_repository ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [ "/v1/organizations/plugin_marketplaces/validate_repository" ])
+    ~body:
+      (Openapi_runtime.Json_body
+         (Validate_plugin_marketplace_repository_body.jsont, body))
+    ~response:(Openapi_runtime.Json Plugin_marketplace_validation_report.jsont)
+    ()
+
+let validate_plugin_marketplace_archive ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [ "/v1/organizations/plugin_marketplaces/validate_archive" ])
+    ~body:
+      (Openapi_runtime.Multipart_body
+         (Validate_plugin_marketplace_archive_body.to_parts body))
+    ~response:(Openapi_runtime.Json Plugin_marketplace_validation_report.jsont)
+    ()
+
+let set_plugin_installation_setting ~plugin_id ~target ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/plugins/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id plugin_id);
+           "/installation_settings/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id target);
+         ])
+    ~body:
+      (Openapi_runtime.Json_body
+         (Set_plugin_installation_setting_body.jsont, body))
+    ~response:(Openapi_runtime.Json Plugin_installation_setting.jsont) ()
+
+let remove_plugin_installation_setting ~plugin_id ~target () =
+  Openapi_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/plugins/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id plugin_id);
+           "/installation_settings/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id target);
+         ])
+    ~response:(Openapi_runtime.Json Plugin_installation_setting_deleted.jsont)
+    ()
+
+let list_plugin_marketplaces ?limit ?page ?owner_type ?source ?organization_id
+    () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:(Stdlib.String.concat "" [ "/v1/organizations/plugin_marketplaces" ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
+           Openapi_runtime.Query.opt "owner_type" Plugin_owner_type.to_string
+             owner_type;
+           Openapi_runtime.Query.opt "source"
+             Plugin_marketplace_source.to_string source;
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"next_page"
+            Plugin_marketplace.jsont))
+    ()
+
+let get_plugin_marketplace ~marketplace_id ?organization_id () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/plugin_marketplaces/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id marketplace_id);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~response:(Openapi_runtime.Json Plugin_marketplace.jsont) ()
+
+let update_plugin_marketplace ~marketplace_id ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/plugin_marketplaces/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id marketplace_id);
+         ])
+    ~body:
+      (Openapi_runtime.Json_body (Update_plugin_marketplace_body.jsont, body))
+    ~response:(Openapi_runtime.Json Plugin_marketplace.jsont) ()
 
 let get_summaries ~starting_date ?ending_date ?limit ?page ?filter () =
   Openapi_runtime.make ~meth:`GET

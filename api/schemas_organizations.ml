@@ -2310,6 +2310,32 @@ module Created_by = struct
   let make ~id ~type_ () = { id; type_ }
 end
 
+module Api_key_type = struct
+  type t =
+    | Legacy_admin
+    | Legacy_workspace
+    | Service_account
+    | User
+    | Other of string
+
+  let of_string = function
+    | "legacy_admin" -> Legacy_admin
+    | "legacy_workspace" -> Legacy_workspace
+    | "service_account" -> Service_account
+    | "user" -> User
+    | s -> Other s
+
+  let to_string = function
+    | Legacy_admin -> "legacy_admin"
+    | Legacy_workspace -> "legacy_workspace"
+    | Service_account -> "service_account"
+    | User -> "user"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Api_key_type" ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Api_key_user_actor = struct
   type t = { user_id : string }
 
@@ -2453,6 +2479,7 @@ module Api_key = struct
     created_by : Created_by.t option;
     expires_at : Ptime.t option;
     id : string;
+    key_type : Api_key_type.t;
     name : string;
     partial_key_hint : string option;
     principal : Api_key_principal.t option;
@@ -2468,6 +2495,7 @@ module Api_key = struct
         created_by
         expires_at
         id
+        key_type
         name
         partial_key_hint
         principal
@@ -2480,6 +2508,7 @@ module Api_key = struct
           created_by;
           expires_at;
           id;
+          key_type;
           name;
           partial_key_hint;
           principal;
@@ -2499,6 +2528,8 @@ module Api_key = struct
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "key_type" Api_key_type.jsont ~enc:(fun (r : t) ->
+        r.key_type)
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "partial_key_hint" (Jsont.option Jsont.string)
@@ -2513,13 +2544,14 @@ module Api_key = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ?created_by ?expires_at ~id ~name ?partial_key_hint
-      ?principal ~scope ~status () =
+  let make ?created_at ?created_by ?expires_at ~id ~key_type ~name
+      ?partial_key_hint ?principal ~scope ~status () =
     {
       created_at;
       created_by;
       expires_at;
       id;
+      key_type;
       name;
       partial_key_hint;
       principal;
@@ -2696,6 +2728,76 @@ module Spend_limit_increase_request_actor = struct
   let make ~type_ () = { type_ }
 end
 
+module Spend_limit_increase_request_auto_approval_resolution = struct
+  type t = { amount : string; currency : string; increase_amount : string }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Spend_limit_increase_request_auto_approval_resolution"
+      (fun amount currency increase_amount ->
+        { amount; currency; increase_amount })
+    |> Jsont.Object.mem "amount" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.amount)
+    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+    |> Jsont.Object.mem "increase_amount"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.increase_amount)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount ~currency ~increase_amount () =
+    { amount; currency; increase_amount }
+end
+
+module Spend_limit_increase_request_resolution = struct
+  type case =
+    | Decision
+    | Auto_approval of Spend_limit_increase_request_auto_approval_resolution.t
+    | Other of Jsont.json
+
+  type t = { type_ : case }
+
+  let jsont =
+    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+    let known = [ "decision"; "auto_approval" ] in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+    let case_Decision =
+      Jsont.Object.Case.map (Stdlib.Option.Some "decision")
+        (Jsont.Object.map ~kind:"decision" ()
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+        ~dec:(fun () -> Decision)
+    in
+    let case_Auto_approval =
+      Jsont.Object.Case.map (Stdlib.Option.Some "auto_approval")
+        Spend_limit_increase_request_auto_approval_resolution.jsont
+        ~dec:(fun x -> Auto_approval x)
+    in
+    let case_other =
+      Jsont.Object.Case.map Stdlib.Option.None
+        (Jsont.Object.map Stdlib.Fun.id
+        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+        |> Jsont.Object.finish)
+        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+    in
+    Jsont.Object.map ~kind:"Spend_limit_increase_request_resolution"
+      (fun type_ -> { type_ })
+    |> Jsont.Object.case_mem "type"
+         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+         ~tag_compare
+         ~enc:(fun (r : t) -> r.type_)
+         ~enc_case:(function
+           | Decision -> Jsont.Object.Case.value case_Decision ()
+           | Auto_approval x -> Jsont.Object.Case.value case_Auto_approval x
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Openapi_runtime.Tagged.encode_other tagged j))
+         Jsont.Object.Case.
+           [ make case_Decision; make case_Auto_approval; make case_other ]
+    |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
+end
+
 module Spend_limit_increase_request_resolved_by = struct
   type case =
     | User_actor of User_actor_schema.t
@@ -2745,6 +2847,93 @@ module Spend_limit_increase_request_resolved_by = struct
     |> Jsont.Object.finish
 
   let make ~type_ () = { type_ }
+end
+
+module Spend_limit_auto_raise_reverts_to_amount = struct
+  type t = { amount : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Spend_limit_auto_raise_reverts_to_amount"
+      (fun amount -> { amount })
+    |> Jsont.Object.mem "amount" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.amount)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount () = { amount }
+end
+
+module Spend_limit_auto_raise_reverts_to = struct
+  type case =
+    | Amount of Spend_limit_auto_raise_reverts_to_amount.t
+    | Inherited
+    | Other of Jsont.json
+
+  type t = { type_ : case }
+
+  let jsont =
+    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+    let known = [ "amount"; "inherited" ] in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+    let case_Amount =
+      Jsont.Object.Case.map (Stdlib.Option.Some "amount")
+        Spend_limit_auto_raise_reverts_to_amount.jsont ~dec:(fun x -> Amount x)
+    in
+    let case_Inherited =
+      Jsont.Object.Case.map (Stdlib.Option.Some "inherited")
+        (Jsont.Object.map ~kind:"inherited" ()
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+        ~dec:(fun () -> Inherited)
+    in
+    let case_other =
+      Jsont.Object.Case.map Stdlib.Option.None
+        (Jsont.Object.map Stdlib.Fun.id
+        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+        |> Jsont.Object.finish)
+        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+    in
+    Jsont.Object.map ~kind:"Spend_limit_auto_raise_reverts_to" (fun type_ ->
+        { type_ })
+    |> Jsont.Object.case_mem "type"
+         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+         ~tag_compare
+         ~enc:(fun (r : t) -> r.type_)
+         ~enc_case:(function
+           | Amount x -> Jsont.Object.Case.value case_Amount x
+           | Inherited -> Jsont.Object.Case.value case_Inherited ()
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Openapi_runtime.Tagged.encode_other tagged j))
+         Jsont.Object.Case.
+           [ make case_Amount; make case_Inherited; make case_other ]
+    |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
+end
+
+module Spend_limit_auto_raise = struct
+  type t = {
+    expires_at : Ptime.t option;
+    reverts_to : Spend_limit_auto_raise_reverts_to.t;
+    spend_limit_increase_request_id : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Spend_limit_auto_raise"
+      (fun expires_at reverts_to spend_limit_increase_request_id ->
+        { expires_at; reverts_to; spend_limit_increase_request_id })
+    |> Jsont.Object.mem "expires_at"
+         (Openapi_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_at)
+    |> Jsont.Object.mem "reverts_to" Spend_limit_auto_raise_reverts_to.jsont
+         ~enc:(fun (r : t) -> r.reverts_to)
+    |> Jsont.Object.mem "spend_limit_increase_request_id"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.spend_limit_increase_request_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expires_at ~reverts_to ~spend_limit_increase_request_id () =
+    { expires_at; reverts_to; spend_limit_increase_request_id }
 end
 
 module User_scope = struct
@@ -2912,6 +3101,7 @@ end
 module Spend_limit = struct
   type t = {
     amount : string option;
+    auto_raise : Spend_limit_auto_raise.t option;
     created_at : Ptime.t option;
     currency : string;
     id : string;
@@ -2926,6 +3116,7 @@ module Spend_limit = struct
     Jsont.Object.map ~kind:"Spend_limit"
       (fun
         amount
+        auto_raise
         created_at
         currency
         id
@@ -2937,6 +3128,7 @@ module Spend_limit = struct
       ->
         {
           amount;
+          auto_raise;
           created_at;
           currency;
           id;
@@ -2948,6 +3140,8 @@ module Spend_limit = struct
         })
     |> Jsont.Object.mem "amount" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
+    |> Jsont.Object.mem "auto_raise" (Jsont.option Spend_limit_auto_raise.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.auto_raise)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2970,10 +3164,11 @@ module Spend_limit = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?amount ?created_at ~currency ~id ~is_enabled ~period ~scope
-      ?updated_at () =
+  let make ?amount ?auto_raise ?created_at ~currency ~id ~is_enabled ~period
+      ~scope ?updated_at () =
     {
       amount;
+      auto_raise;
       created_at;
       currency;
       id;
@@ -3237,6 +3432,7 @@ module Spend_summary = struct
   type t = {
     actor : Spend_summary_actor.t;
     amount : string option;
+    auto_raise : Spend_limit_auto_raise.t option;
     currency : string;
     period : Spend_limit_period.t;
     period_to_date_spend : string;
@@ -3250,6 +3446,7 @@ module Spend_summary = struct
       (fun
         actor
         amount
+        auto_raise
         currency
         period
         period_to_date_spend
@@ -3260,6 +3457,7 @@ module Spend_summary = struct
         {
           actor;
           amount;
+          auto_raise;
           currency;
           period;
           period_to_date_spend;
@@ -3271,6 +3469,8 @@ module Spend_summary = struct
         r.actor)
     |> Jsont.Object.mem "amount" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
+    |> Jsont.Object.mem "auto_raise" (Jsont.option Spend_limit_auto_raise.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.auto_raise)
     |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
     |> Jsont.Object.mem "period" Spend_limit_period.jsont ~enc:(fun (r : t) ->
@@ -3287,11 +3487,12 @@ module Spend_summary = struct
          ~enc:(fun (r : t) -> r.spend_limit_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~actor ?amount ~currency ~period ~period_to_date_spend ~scope ~source
-      ~spend_limit_id () =
+  let make ~actor ?amount ?auto_raise ~currency ~period ~period_to_date_spend
+      ~scope ~source ~spend_limit_id () =
     {
       actor;
       amount;
+      auto_raise;
       currency;
       period;
       period_to_date_spend;
@@ -3327,6 +3528,7 @@ module Approve_spend_limit_increase_request_response = struct
     created_at : Ptime.t option;
     id : string;
     period : Spend_limit_period.t;
+    resolution : Spend_limit_increase_request_resolution.t option;
     resolved_at : Ptime.t option;
     resolved_by : Spend_limit_increase_request_resolved_by.t option;
     spend_limit : Spend_limit.t option;
@@ -3342,6 +3544,7 @@ module Approve_spend_limit_increase_request_response = struct
         created_at
         id
         period
+        resolution
         resolved_at
         resolved_by
         spend_limit
@@ -3354,6 +3557,7 @@ module Approve_spend_limit_increase_request_response = struct
           created_at;
           id;
           period;
+          resolution;
           resolved_at;
           resolved_by;
           spend_limit;
@@ -3371,6 +3575,9 @@ module Approve_spend_limit_increase_request_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "period" Spend_limit_period.jsont ~enc:(fun (r : t) ->
         r.period)
+    |> Jsont.Object.mem "resolution"
+         (Jsont.option Spend_limit_increase_request_resolution.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.resolution)
     |> Jsont.Object.mem "resolved_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -3388,13 +3595,14 @@ module Approve_spend_limit_increase_request_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~actor ?created_at ~id ~period ?resolved_at ?resolved_by ?spend_limit
-      ?spend_summary ~status () =
+  let make ~actor ?created_at ~id ~period ?resolution ?resolved_at ?resolved_by
+      ?spend_limit ?spend_summary ~status () =
     {
       actor;
       created_at;
       id;
       period;
+      resolution;
       resolved_at;
       resolved_by;
       spend_limit;
@@ -3604,33 +3812,39 @@ module Create_workspace_member_params = struct
 end
 
 module Delete_external_key_response = struct
-  type t = { id : string; type_ : string }
+  type t = { external_key_id : string; id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_external_key_response" (fun id type_ ->
-        { id; type_ })
+    Jsont.Object.map ~kind:"Delete_external_key_response"
+      (fun external_key_id id type_ -> { external_key_id; id; type_ })
+    |> Jsont.Object.mem "external_key_id"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.external_key_id)
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id () = { id; type_ = "external_key_deleted" }
+  let make ~external_key_id ~id () =
+    { external_key_id; id; type_ = "external_key_deleted" }
 end
 
 module Delete_invite_response = struct
-  type t = { id : string; type_ : string }
+  type t = { id : string; invite_id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_invite_response" (fun id type_ ->
-        { id; type_ })
+    Jsont.Object.map ~kind:"Delete_invite_response" (fun id invite_id type_ ->
+        { id; invite_id; type_ })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "invite_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.invite_id)
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id () = { id; type_ = "invite_deleted" }
+  let make ~id ~invite_id () = { id; invite_id; type_ = "invite_deleted" }
 end
 
 module Delete_rbac_group_member_response = struct
@@ -3653,33 +3867,39 @@ module Delete_rbac_group_member_response = struct
 end
 
 module Delete_rbac_group_response = struct
-  type t = { id : string; type_ : string }
+  type t = { id : string; rbac_group_id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_rbac_group_response" (fun id type_ ->
-        { id; type_ })
+    Jsont.Object.map ~kind:"Delete_rbac_group_response"
+      (fun id rbac_group_id type_ -> { id; rbac_group_id; type_ })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "rbac_group_id"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.rbac_group_id)
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id () = { id; type_ = "rbac_group_deleted" }
+  let make ~id ~rbac_group_id () =
+    { id; rbac_group_id; type_ = "rbac_group_deleted" }
 end
 
 module Delete_user_response = struct
-  type t = { id : string; type_ : string }
+  type t = { id : string; type_ : string; user_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_user_response" (fun id type_ ->
-        { id; type_ })
+    Jsont.Object.map ~kind:"Delete_user_response" (fun id type_ user_id ->
+        { id; type_; user_id })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id () = { id; type_ = "user_deleted" }
+  let make ~id ~user_id () = { id; type_ = "user_deleted"; user_id }
 end
 
 module Delete_workspace_member_response = struct
@@ -3698,6 +3918,21 @@ module Delete_workspace_member_response = struct
 
   let make ~user_id ~workspace_id () =
     { type_ = "workspace_member_deleted"; user_id; workspace_id }
+end
+
+module Deleted_api_key = struct
+  type t = { api_key_id : string; type_ : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Deleted_api_key" (fun api_key_id type_ ->
+        { api_key_id; type_ })
+    |> Jsont.Object.mem "api_key_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.api_key_id)
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~api_key_id () = { api_key_id; type_ = "api_key_deleted" }
 end
 
 module Deny_spend_limit_increase_request_params = struct
@@ -3754,286 +3989,6 @@ module External_key_attachment = struct
                  (Openapi_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Attached; make case_Unattached; make case_other ]
-    |> Jsont.Object.finish
-
-  let make ~type_ () = { type_ }
-end
-
-module Aws_external_key_config = struct
-  type t = {
-    kms_arn : string;
-    region : string option option;
-    role_arn : string option option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Aws_external_key_config"
-      (fun kms_arn region role_arn -> { kms_arn; region; role_arn })
-    |> Jsont.Object.mem "kms_arn" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kms_arn)
-    |> Jsont.Object.mem "region" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "role_arn" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role_arn)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~kms_arn ?region ?role_arn () =
-    {
-      kms_arn;
-      region = Stdlib.Option.map Stdlib.Option.some region;
-      role_arn = Stdlib.Option.map Stdlib.Option.some role_arn;
-    }
-end
-
-module Gcp_external_key_config = struct
-  type t = { key_name : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Gcp_external_key_config" (fun key_name ->
-        { key_name })
-    |> Jsont.Object.mem "key_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~key_name () = { key_name }
-end
-
-module Azure_external_key_config = struct
-  type t = {
-    client_id : string option;
-    key_name : string;
-    tenant_id : string;
-    vault_uri : string;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Azure_external_key_config"
-      (fun client_id key_name tenant_id vault_uri ->
-        { client_id; key_name; tenant_id; vault_uri })
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "key_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key_name)
-    |> Jsont.Object.mem "tenant_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tenant_id)
-    |> Jsont.Object.mem "vault_uri" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.vault_uri)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?client_id ~key_name ~tenant_id ~vault_uri () =
-    { client_id; key_name; tenant_id; vault_uri }
-end
-
-module External_key_provider_config = struct
-  type case =
-    | Aws of Aws_external_key_config.t
-    | Gcp of Gcp_external_key_config.t
-    | Azure of Azure_external_key_config.t
-    | Other of Jsont.json
-
-  type t = { type_ : case }
-
-  let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "aws"; "gcp"; "azure" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Aws =
-      Jsont.Object.Case.map (Stdlib.Option.Some "aws")
-        Aws_external_key_config.jsont ~dec:(fun x -> Aws x)
-    in
-    let case_Gcp =
-      Jsont.Object.Case.map (Stdlib.Option.Some "gcp")
-        Gcp_external_key_config.jsont ~dec:(fun x -> Gcp x)
-    in
-    let case_Azure =
-      Jsont.Object.Case.map (Stdlib.Option.Some "azure")
-        Azure_external_key_config.jsont ~dec:(fun x -> Azure x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"External_key_provider_config" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Aws x -> Jsont.Object.Case.value case_Aws x
-           | Gcp x -> Jsont.Object.Case.value case_Gcp x
-           | Azure x -> Jsont.Object.Case.value case_Azure x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Aws; make case_Gcp; make case_Azure; make case_other ]
-    |> Jsont.Object.finish
-
-  let make ~type_ () = { type_ }
-end
-
-module External_key = struct
-  type t = {
-    attachment : External_key_attachment.t;
-    created_at : Ptime.t option;
-    display_name : string option;
-    geo : string;
-    id : string;
-    provider_config : External_key_provider_config.t;
-    type_ : string;
-    updated_at : Ptime.t option;
-    user_profile_id : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"External_key"
-      (fun
-        attachment
-        created_at
-        display_name
-        geo
-        id
-        provider_config
-        type_
-        updated_at
-        user_profile_id
-      ->
-        {
-          attachment;
-          created_at;
-          display_name;
-          geo;
-          id;
-          provider_config;
-          type_;
-          updated_at;
-          user_profile_id;
-        })
-    |> Jsont.Object.mem "attachment" External_key_attachment.jsont
-         ~enc:(fun (r : t) -> r.attachment)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "geo" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.geo)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "provider_config" External_key_provider_config.jsont
-         ~enc:(fun (r : t) -> r.provider_config)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "user_profile_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user_profile_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~attachment ?created_at ?display_name ~geo ~id ~provider_config
-      ?updated_at ?user_profile_id () =
-    {
-      attachment;
-      created_at;
-      display_name;
-      geo;
-      id;
-      provider_config;
-      type_ = "external_key";
-      updated_at;
-      user_profile_id;
-    }
-end
-
-module Azure_external_key_config_params = struct
-  type t = {
-    client_id : string option option;
-    key_name : string;
-    tenant_id : string;
-    vault_uri : string;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Azure_external_key_config_params"
-      (fun client_id key_name tenant_id vault_uri ->
-        { client_id; key_name; tenant_id; vault_uri })
-    |> Jsont.Object.mem "client_id" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "key_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key_name)
-    |> Jsont.Object.mem "tenant_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tenant_id)
-    |> Jsont.Object.mem "vault_uri" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.vault_uri)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?client_id ~key_name ~tenant_id ~vault_uri () =
-    {
-      client_id = Stdlib.Option.map Stdlib.Option.some client_id;
-      key_name;
-      tenant_id;
-      vault_uri;
-    }
-end
-
-module External_key_create_params_provider_config = struct
-  type case =
-    | Aws of Aws_external_key_config.t
-    | Gcp of Gcp_external_key_config.t
-    | Azure of Azure_external_key_config_params.t
-    | Other of Jsont.json
-
-  type t = { type_ : case }
-
-  let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "aws"; "gcp"; "azure" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Aws =
-      Jsont.Object.Case.map (Stdlib.Option.Some "aws")
-        Aws_external_key_config.jsont ~dec:(fun x -> Aws x)
-    in
-    let case_Gcp =
-      Jsont.Object.Case.map (Stdlib.Option.Some "gcp")
-        Gcp_external_key_config.jsont ~dec:(fun x -> Gcp x)
-    in
-    let case_Azure =
-      Jsont.Object.Case.map (Stdlib.Option.Some "azure")
-        Azure_external_key_config_params.jsont ~dec:(fun x -> Azure x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"External_key_create_params_provider_config"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Aws x -> Jsont.Object.Case.value case_Aws x
-           | Gcp x -> Jsont.Object.Case.value case_Gcp x
-           | Azure x -> Jsont.Object.Case.value case_Azure x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Aws; make case_Gcp; make case_Azure; make case_other ]
     |> Jsont.Object.finish
 
   let make ~type_ () = { type_ }

@@ -1336,6 +1336,26 @@ module Beta_request_tool_result_block_content : sig
   (** JSON codec. *)
 end
 
+(** The state of the tool call after this result. [running] keeps the call open, so that later [user] messages can send more results for it. [running] works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the [wait_20261101] tool. [completed] and [failed] end the call, and [failed] means the same as [is_error: true]. [status] and [is_error] cannot be sent together. Without [status], the call ends as [failed] if [is_error] is true, and as [completed] otherwise.
+
+@canonical Anthropic_api.Beta_request_tool_result_block_status *)
+module Beta_request_tool_result_block_status : sig
+  type t =
+    | Running
+    | Completed
+    | Failed
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** RequestToolResultBlock
 
 @canonical Anthropic_api.Beta_request_tool_result_block *)
@@ -1347,6 +1367,8 @@ module Beta_request_tool_result_block : sig
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
     content : Beta_request_tool_result_block_content.t option;
     is_error : bool option;
+    status : Beta_request_tool_result_block_status.t option;
+        (** The state of the tool call after this result. [running] keeps the call open, so that later [user] messages can send more results for it. [running] works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the [wait_20261101] tool. [completed] and [failed] end the call, and [failed] means the same as [is_error: true]. [status] and [is_error] cannot be sent together. Without [status], the call ends as [failed] if [is_error] is true, and as [completed] otherwise. *)
     tool_use_id : string;
     toolset_name : string option option;
         (** For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -1361,6 +1383,7 @@ module Beta_request_tool_result_block : sig
     ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
     ?content:Beta_request_tool_result_block_content.t ->
     ?is_error:bool ->
+    ?status:Beta_request_tool_result_block_status.t ->
     tool_use_id:string ->
     ?toolset_name:string ->
     unit ->
@@ -2233,19 +2256,4 @@ module Beta_request_mcp_tool_use_block : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [content] member of {!Anthropic_api.Beta_request_mcp_tool_result_block.t}.
-
-@canonical Anthropic_api.Beta_request_mcp_tool_result_block_content *)
-module Beta_request_mcp_tool_result_block_content : sig
-  type t =
-    | String of string
-    | Beta_mcp_tool_result_block_param_content of
-        Beta_request_text_block_3.t list
-        (** beta_mcp_tool_result_block_param_content *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end

@@ -110,19 +110,22 @@ module Beta_compliance_review_policy_category : sig
   (** JSON codec. *)
 end
 
-(** An action that Anthropic took on the flagged traffic.
+(** An action that Anthropic took on the flagged traffic. New types can appear, so accept a type that you don't know.
 
 @canonical Anthropic_api.Beta_compliance_review_enforcement_action *)
 module Beta_compliance_review_enforcement_action : sig
-  type t = {
-    type_ : string;
-        (** The kind of action. New values can appear, so accept a value that you don't know. *)
-  }
+  type case =
+    | Refusal
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> unit -> t
+  val make : type_:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -166,7 +169,7 @@ Always ["compliance_review_case"]: [make] sets it. *)
     policy_categories : Beta_compliance_review_policy_category.t list;
         (** Anthropic's labels for why the messages were flagged, such as [cyber] or [fraud]. There is at least one. New values can appear, so accept a value that you don't know. *)
     enforcement_action : Beta_compliance_review_enforcement_action.t option;
-        (** The action that Anthropic took before it sent the case. Null when it took none. *)
+        (** The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time. *)
     transcripts : Beta_compliance_review_transcript.t list;
         (** The flagged messages. There is at least one, and the list isn't paginated. *)
   }

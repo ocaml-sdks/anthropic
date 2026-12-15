@@ -228,6 +228,9 @@ module Beta_managed_agents_file_document_source =
 module Beta_managed_agents_file_image_source =
   Schemas_c529298b.Beta_managed_agents_file_image_source
 
+module Beta_managed_agents_file_not_found_error =
+  Schemas_beta_sessions.Beta_managed_agents_file_not_found_error
+
 module Beta_managed_agents_file_resource =
   Schemas_beta_sessions.Beta_managed_agents_file_resource
 
@@ -263,6 +266,9 @@ module Beta_managed_agents_grep_tool_config_params =
 
 module Beta_managed_agents_image_block =
   Schemas_c529298b.Beta_managed_agents_image_block
+
+module Beta_managed_agents_image_dimensions_too_large_error =
+  Schemas_beta_sessions.Beta_managed_agents_image_dimensions_too_large_error
 
 module Beta_managed_agents_image_source =
   Schemas_c529298b.Beta_managed_agents_image_source
@@ -308,6 +314,15 @@ module Beta_managed_agents_mcp_toolset_default_config_params =
 
 module Beta_managed_agents_mcp_toolset_params =
   Schemas_3b44b98c.Beta_managed_agents_mcp_toolset_params
+
+module Beta_managed_agents_media_download_failed_error =
+  Schemas_beta_sessions.Beta_managed_agents_media_download_failed_error
+
+module Beta_managed_agents_media_processing_failed_error =
+  Schemas_beta_sessions.Beta_managed_agents_media_processing_failed_error
+
+module Beta_managed_agents_media_rejected_error =
+  Schemas_beta_sessions.Beta_managed_agents_media_rejected_error
 
 module Beta_managed_agents_memory_store_resource =
   Schemas_beta_sessions.Beta_managed_agents_memory_store_resource
@@ -415,6 +430,12 @@ module Beta_managed_agents_session_agent =
 
 module Beta_managed_agents_session_agent_update =
   Schemas_beta_sessions.Beta_managed_agents_session_agent_update
+
+module Beta_managed_agents_session_async_tools =
+  Schemas_f8dc708d.Beta_managed_agents_session_async_tools
+
+module Beta_managed_agents_session_async_tools_params =
+  Schemas_f8dc708d.Beta_managed_agents_session_async_tools_params
 
 module Beta_managed_agents_session_deleted_event =
   Schemas_2a576fa4.Beta_managed_agents_session_deleted_event

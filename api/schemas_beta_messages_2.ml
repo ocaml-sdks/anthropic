@@ -2,11 +2,41 @@
 
 [@@@warning "-30"]
 
+module Beta_request_mcp_tool_result_block_content = struct
+  type t =
+    | String of string
+    | Beta_mcp_tool_result_block_param_content of
+        Schemas_beta_messages.Beta_request_text_block_3.t list
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Openapi_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+            (Jsont.list Schemas_beta_messages.Beta_request_text_block_3.jsont)
+            (fun x -> Beta_mcp_tool_result_block_param_content x);
+        ]
+    in
+    let enc = function
+      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+      | Beta_mcp_tool_result_block_param_content x ->
+          Openapi_runtime.Untagged.encode
+            (Jsont.list Schemas_beta_messages.Beta_request_text_block_3.jsont)
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Beta_request_mcp_tool_result_block_content" ~dec ~enc
+      Jsont.json
+end
+
 module Beta_request_mcp_tool_result_block = struct
   type t = {
     cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
-    content :
-      Schemas_beta_messages.Beta_request_mcp_tool_result_block_content.t option;
+    content : Beta_request_mcp_tool_result_block_content.t option;
     is_error : bool option;
     tool_use_id : string;
   }
@@ -21,9 +51,7 @@ module Beta_request_mcp_tool_result_block = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
     |> Jsont.Object.mem "content"
-         (Jsont.option
-            Schemas_beta_messages.Beta_request_mcp_tool_result_block_content
-            .jsont)
+         (Jsont.option Beta_request_mcp_tool_result_block_content.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.mem "is_error" (Jsont.option Jsont.bool)
@@ -284,6 +312,7 @@ module Beta_tool_union = struct
     | Beta_tool_search_tool_regex_20251119 of
         Schemas_dc2badf7_2.Beta_tool_search_tool_regex_20251119.t
     | Beta_mcp_toolset of Schemas_dc2badf7_2.Beta_mcp_toolset.t
+    | Beta_wait_tool_20261101 of Schemas_dc2badf7_2.Beta_wait_tool_20261101.t
     | Other of Jsont.json
 
   let jsont =
@@ -708,6 +737,12 @@ module Beta_tool_union = struct
                  [ "mcp_server_name"; "type" ] ))
             Schemas_dc2badf7_2.Beta_mcp_toolset.jsont
             (fun x -> Beta_mcp_toolset x);
+          Openapi_runtime.Untagged.case
+            (Openapi_runtime.Untagged.Object
+               ( [ "cache_control"; "max_wait_seconds"; "name"; "type" ],
+                 [ "name"; "type" ] ))
+            Schemas_dc2badf7_2.Beta_wait_tool_20261101.jsont
+            (fun x -> Beta_wait_tool_20261101 x);
         ]
     in
     let enc = function
@@ -793,6 +828,9 @@ module Beta_tool_union = struct
       | Beta_mcp_toolset x ->
           Openapi_runtime.Untagged.encode
             Schemas_dc2badf7_2.Beta_mcp_toolset.jsont x
+      | Beta_wait_tool_20261101 x ->
+          Openapi_runtime.Untagged.encode
+            Schemas_dc2badf7_2.Beta_wait_tool_20261101.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Beta_tool_union" ~dec ~enc Jsont.json
@@ -2204,6 +2242,7 @@ module Beta_count_message_tokens_params_tools_item = struct
     | Beta_tool_search_tool_regex_20251119 of
         Schemas_dc2badf7_2.Beta_tool_search_tool_regex_20251119.t
     | Beta_mcp_toolset of Schemas_dc2badf7_2.Beta_mcp_toolset.t
+    | Beta_wait_tool_20261101 of Schemas_dc2badf7_2.Beta_wait_tool_20261101.t
     | Other of Jsont.json
 
   let jsont =
@@ -2628,6 +2667,12 @@ module Beta_count_message_tokens_params_tools_item = struct
                  [ "mcp_server_name"; "type" ] ))
             Schemas_dc2badf7_2.Beta_mcp_toolset.jsont
             (fun x -> Beta_mcp_toolset x);
+          Openapi_runtime.Untagged.case
+            (Openapi_runtime.Untagged.Object
+               ( [ "cache_control"; "max_wait_seconds"; "name"; "type" ],
+                 [ "name"; "type" ] ))
+            Schemas_dc2badf7_2.Beta_wait_tool_20261101.jsont
+            (fun x -> Beta_wait_tool_20261101 x);
         ]
     in
     let enc = function
@@ -2713,6 +2758,9 @@ module Beta_count_message_tokens_params_tools_item = struct
       | Beta_mcp_toolset x ->
           Openapi_runtime.Untagged.encode
             Schemas_dc2badf7_2.Beta_mcp_toolset.jsont x
+      | Beta_wait_tool_20261101 x ->
+          Openapi_runtime.Untagged.encode
+            Schemas_dc2badf7_2.Beta_wait_tool_20261101.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Beta_count_message_tokens_params_tools_item" ~dec ~enc
@@ -3562,18 +3610,22 @@ module Beta_create_message_batch_params = struct
 end
 
 module Beta_delete_message_batch_response = struct
-  type t = { id : string; type_ : string }
+  type t = { id : string; message_batch_id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_delete_message_batch_response" (fun id type_ ->
-        { id; type_ })
+    Jsont.Object.map ~kind:"Beta_delete_message_batch_response"
+      (fun id message_batch_id type_ -> { id; message_batch_id; type_ })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "message_batch_id"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.message_batch_id)
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id () = { id; type_ = "message_batch_deleted" }
+  let make ~id ~message_batch_id () =
+    { id; message_batch_id; type_ = "message_batch_deleted" }
 end
 
 module Beta_request_counts = struct
@@ -4736,17 +4788,4 @@ module Beta_content_block_delta_event = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~delta ~index () = { delta; index }
-end
-
-module Beta_content_block_stop_event = struct
-  type t = { index : int }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Beta_content_block_stop_event" (fun index ->
-        { index })
-    |> Jsont.Object.mem "index" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~index () = { index }
 end

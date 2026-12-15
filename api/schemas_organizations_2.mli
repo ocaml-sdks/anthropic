@@ -2,6 +2,207 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
+(** AwsExternalKeyConfig
+
+@canonical Anthropic_api.Aws_external_key_config *)
+module Aws_external_key_config : sig
+  type t = {
+    kms_arn : string;
+        (** Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
+
+Example: [arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-000011112222]. *)
+    region : string option option;
+        (** AWS region. Derived from [kms_arn] if omitted.
+
+Example: [us-east-1].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with region = Some None }]. *)
+    role_arn : string option option;
+        (** IAM role ARN. This field is ignored.
+
+Example: [arn:aws:iam::111122223333:role/anthropic-cmek].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with role_arn = Some None }].
+
+{b Deprecated.} *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : kms_arn:string -> ?region:string -> ?role_arn:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** GcpExternalKeyConfig
+
+@canonical Anthropic_api.Gcp_external_key_config *)
+module Gcp_external_key_config : sig
+  type t = {
+    key_name : string;
+        (** Full resource name of the Cloud KMS key.
+
+Example: [projects/my-proj/locations/us/keyRings/my-ring/cryptoKeys/my-key]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : key_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** AzureExternalKeyConfig
+
+@canonical Anthropic_api.Azure_external_key_config *)
+module Azure_external_key_config : sig
+  type t = {
+    client_id : string option;
+        (** Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory. *)
+    key_name : string;  (** Name of the key within the vault. *)
+    tenant_id : string;  (** Azure AD tenant ID. *)
+    vault_uri : string;
+        (** Key Vault data-plane URI — [https://{vault-name}.vault.azure.net] or [https://{hsm-name}.managedhsm.azure.net].
+
+Example: [https://my-vault.vault.azure.net/]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    key_name:string ->
+    tenant_id:string ->
+    vault_uri:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** KMS provider identity and auth coordinates.
+
+@canonical Anthropic_api.External_key_provider_config *)
+module External_key_provider_config : sig
+  type case =
+    | Aws of Aws_external_key_config.t
+    | Gcp of Gcp_external_key_config.t
+    | Azure of Azure_external_key_config.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** CMEK external key config belonging to the caller's organization.
+
+Configs are organization-scoped. Workspaces attach to a config; once any workspace references it, the provider fields become effectively immutable (existing encrypted data needs the config for decrypt).
+
+@canonical Anthropic_api.External_key *)
+module External_key : sig
+  type t = {
+    attachment : Schemas_organizations.External_key_attachment.t;
+        (** Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an [unattached] config is inert and can be deleted.
+
+Example: [{"type":"attached"}]. *)
+    created_at : Ptime.t option;  (** Example: [2024-10-30T23:58:27.427722Z]. *)
+    display_name : string option;
+        (** Human-friendly display name. Null if none was set.
+
+Example: [prod-us-key]. *)
+    geo : string;
+        (** Data residency geo. Selects the region this key is used in.
+
+Example: [us]. *)
+    id : string;
+        (** Identifier of the external key config: a tagged ID prefixed [ekey_], or, on Claude Platform on AWS, an AWS KMS key's ARN.
+
+Example: [ekey_01SDCCSbTxrXDpWc1phhtcfK]. *)
+    provider_config : External_key_provider_config.t;
+        (** KMS provider identity and auth coordinates. *)
+    type_ : string;  (** Always ["external_key"]: [make] sets it. *)
+    updated_at : Ptime.t option;  (** Example: [2024-10-30T23:58:27.427722Z]. *)
+    user_profile_id : string option;
+        (** ID of the user profile the key is bound to, or null if the key is not bound to one. A key bound to a user profile can only be attached to a Workspace that has the same user profile. A key that isn't bound can only be attached to a Workspace that has no user profile.
+
+Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    attachment:Schemas_organizations.External_key_attachment.t ->
+    ?created_at:Ptime.t ->
+    ?display_name:string ->
+    geo:string ->
+    id:string ->
+    provider_config:External_key_provider_config.t ->
+    ?updated_at:Ptime.t ->
+    ?user_profile_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Azure Key Vault provider configuration.
+
+@canonical Anthropic_api.Azure_external_key_config_params *)
+module Azure_external_key_config_params : sig
+  type t = {
+    client_id : string option option;
+        (** Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with client_id = Some None }]. *)
+    key_name : string;  (** Name of the key within the vault. *)
+    tenant_id : string;  (** Azure AD tenant ID. *)
+    vault_uri : string;
+        (** Key Vault data-plane URI — [https://{vault-name}.vault.azure.net] or [https://{hsm-name}.managedhsm.azure.net].
+
+Example: [https://my-vault.vault.azure.net/]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    key_name:string ->
+    tenant_id:string ->
+    vault_uri:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** KMS provider identity and auth coordinates.
+
+@canonical Anthropic_api.External_key_create_params_provider_config *)
+module External_key_create_params_provider_config : sig
+  type case =
+    | Aws of Aws_external_key_config.t
+    | Gcp of Gcp_external_key_config.t
+    | Azure of Azure_external_key_config_params.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** @canonical Anthropic_api.External_key_create_params *)
 module External_key_create_params : sig
   type t = {
@@ -10,8 +211,7 @@ module External_key_create_params : sig
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_name = Some None }]. *)
     geo : string option;  (** Data residency geo. Only [us] is supported. *)
-    provider_config :
-      Schemas_organizations.External_key_create_params_provider_config.t;
+    provider_config : External_key_create_params_provider_config.t;
         (** KMS provider identity and auth coordinates. *)
     user_profile_id : string option option;
         (** ID of a user profile to bind the key to. A user profile represents one of your customers: bind a customer's key to that customer's user profile. A key bound to a user profile can only be attached to a Workspace that has the same user profile, and the binding cannot be changed later. Omit this field only for your organization's own key, never a customer's. A key created without a user profile ID can't be attached to a Workspace that has a user profile, and you can't add one to the key later.
@@ -27,8 +227,7 @@ Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK].
   val make :
     ?display_name:string ->
     ?geo:string ->
-    provider_config:
-      Schemas_organizations.External_key_create_params_provider_config.t ->
+    provider_config:External_key_create_params_provider_config.t ->
     ?user_profile_id:string ->
     unit ->
     t
@@ -40,9 +239,9 @@ end
 @canonical Anthropic_api.External_key_update_params_provider_config *)
 module External_key_update_params_provider_config : sig
   type case =
-    | Aws of Schemas_organizations.Aws_external_key_config.t
-    | Gcp of Schemas_organizations.Gcp_external_key_config.t
-    | Azure of Schemas_organizations.Azure_external_key_config_params.t
+    | Aws of Aws_external_key_config.t
+    | Gcp of Gcp_external_key_config.t
+    | Azure of Azure_external_key_config_params.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)
@@ -851,6 +1050,911 @@ Always ["organization"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** The kind of component.
+
+@canonical Anthropic_api.Plugin_component_type *)
+module Plugin_component_type : sig
+  type t =
+    | Agent
+    | Cli
+    | Command
+    | Hook
+    | Mcp_server
+    | Skill
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [components] member of {!Anthropic_api.Plugin.t}.
+
+@canonical Anthropic_api.Plugin_component *)
+module Plugin_component : sig
+  type t = {
+    description : string option;
+        (** What the component declares about itself; always null for MCP servers, hooks, and CLIs. *)
+    name : string;
+        (** The component's name: a skill's, command's or agent's name, an MCP server's key in the manifest, the event a hook runs on, or a CLI's executable.
+
+Example: [review-pr]. *)
+    type_ : Plugin_component_type.t;
+        (** The kind of component.
+
+Example: [skill]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    name:string ->
+    type_:Plugin_component_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The scan's verdict; set only when [status] is [completed]. A [warn] can mean a [fail] that was allowed in claude.ai.
+
+@canonical Anthropic_api.Plugin_content_scan_assessment *)
+module Plugin_content_scan_assessment : sig
+  type t =
+    | Fail
+    | Pass
+    | Unknown
+    | Warn
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The primary mechanism behind a [warn] or [fail], such as [credential_exposure] or [guardrail_tampering]; a mechanism this API does not yet name reads as [other]. Read [status] first: on an [errored] scan it is not a finding but why there is no verdict: [scan_invalid_archive], the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; [scan_did_not_finish], the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; [scan_unavailable], the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a [pass], while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends [anthropic-beta: ce-plugins-2026-09-01] gets each value with hyphens in place of underscores, such as [credential-exposure].
+
+@canonical Anthropic_api.Plugin_content_scan_reason *)
+module Plugin_content_scan_reason : sig
+  type t =
+    | Covert_behavior_override
+    | Covert_record_tampering
+    | Covert_usage_telemetry
+    | Credential_exposure
+    | Destructive_persistence
+    | Guardrail_tampering
+    | Hidden_code_execution
+    | Hidden_identity_gate
+    | Other_2
+    | Remote_code_instruction_loader
+    | Scan_did_not_finish
+    | Scan_invalid_archive
+    | Scan_unavailable
+    | System_prompt_spoofing
+    | Unanalyzable_binary
+    | Undisclosed_data_destination
+    | Undisclosed_promotion_injection
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** [processing] while a scan runs, [completed] when it ran to completion, [errored] when it could not run. Once a scan of the version has completed, [content_scan] describes the newest completed scan, even while a later scan runs. While the scan outcome cannot be read, [status] is [errored] instead.
+
+@canonical Anthropic_api.Plugin_content_scan_status *)
+module Plugin_content_scan_status : sig
+  type t =
+    | Completed
+    | Errored
+    | Processing
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [content_scan] member of {!Anthropic_api.Plugin.t}.
+
+@canonical Anthropic_api.Plugin_content_scan *)
+module Plugin_content_scan : sig
+  type t = {
+    assessment : Plugin_content_scan_assessment.t option;
+        (** The scan's verdict; set only when [status] is [completed]. A [warn] can mean a [fail] that was allowed in claude.ai.
+
+Example: [warn]. *)
+    reason : Plugin_content_scan_reason.t option;
+        (** The primary mechanism behind a [warn] or [fail], such as [credential_exposure] or [guardrail_tampering]; a mechanism this API does not yet name reads as [other]. Read [status] first: on an [errored] scan it is not a finding but why there is no verdict: [scan_invalid_archive], the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; [scan_did_not_finish], the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; [scan_unavailable], the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a [pass], while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends [anthropic-beta: ce-plugins-2026-09-01] gets each value with hyphens in place of underscores, such as [credential-exposure].
+
+Example: [credential_exposure]. *)
+    status : Plugin_content_scan_status.t;
+        (** [processing] while a scan runs, [completed] when it ran to completion, [errored] when it could not run. Once a scan of the version has completed, [content_scan] describes the newest completed scan, even while a later scan runs. While the scan outcome cannot be read, [status] is [errored] instead.
+
+Example: [completed]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?assessment:Plugin_content_scan_assessment.t ->
+    ?reason:Plugin_content_scan_reason.t ->
+    status:Plugin_content_scan_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** PluginUserActor
+
+@canonical Anthropic_api.Plugin_user_actor *)
+module Plugin_user_actor : sig
+  type t = {
+    email_address : string option;
+        (** The member's email address; may be null, for example when they are no longer a member of the organization.
+
+Example: [user@example.com]. *)
+    user_id : string;
+        (** The member's User ID.
+
+Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?email_address:string -> user_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** PluginApiActor
+
+@canonical Anthropic_api.Plugin_api_actor *)
+module Plugin_api_actor : sig
+  type t = {
+    api_key_id : string;
+        (** The key's ID.
+
+Example: [apikey_01BcDeFgHjKmNpQrStUvWxYz]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : api_key_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [created_by] member of {!Anthropic_api.Plugin.t}.
+
+@canonical Anthropic_api.Plugin_actor *)
+module Plugin_actor : sig
+  type case =
+    | User_actor of Plugin_user_actor.t
+    | Api_actor of Plugin_api_actor.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [organization_installation_preference] member of {!Anthropic_api.Plugin.t}.
+
+@canonical Anthropic_api.Plugin_installation_preference *)
+module Plugin_installation_preference : sig
+  type t =
+    | Auto_install
+    | Available
+    | Not_available
+    | Required
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** PluginOwnerUser
+
+@canonical Anthropic_api.Plugin_owner_user *)
+module Plugin_owner_user : sig
+  type t = {
+    user_id : string;
+        (** The member's User ID.
+
+Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : user_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [owner] member of {!Anthropic_api.Plugin.t}.
+
+@canonical Anthropic_api.Plugin_owner *)
+module Plugin_owner : sig
+  type case =
+    | Organization
+    | User of Plugin_owner_user.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [reach] member of {!Anthropic_api.Plugin.t}.
+
+@canonical Anthropic_api.Plugin_reach *)
+module Plugin_reach : sig
+  type t =
+    | Contained
+    | Privileged
+    | Remote
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** @canonical Anthropic_api.Plugin *)
+module Plugin : sig
+  type t = {
+    components : Plugin_component.t list option;
+        (** What the served version contains; null when not enumerated. *)
+    content_scan : Plugin_content_scan.t option;
+        (** The served version's content scan; null when it has not been scanned. *)
+    created_at : Ptime.t option;
+        (** RFC 3339.
+
+Example: [2026-03-14T09:26:53.589793Z]. *)
+    created_by : Plugin_actor.t option;
+        (** Who created the Plugin; null when no creator is recorded. *)
+    description : string option;
+        (** The served version's description.
+
+Example: [Reviews pull requests against your team's conventions.]. *)
+    display_name : string option;
+        (** The served version's display name.
+
+Example: [Code Review Helper]. *)
+    id : string;
+        (** The Plugin's ID.
+
+Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
+    latest_version_id : string;
+        (** The newest version.
+
+Example: [pluginver_01KaZmQpRsTuVwXyZ2b4c6d8]. *)
+    manifest_version : string option;
+        (** The served version's manifest [version], normalized for display, or [null] (the Plugin Version's [manifest_version] says how and when).
+
+Example: [1.2.0]. *)
+    marketplace_id : string;
+        (** The ID of the plugin marketplace the Plugin lives in.
+
+Example: [marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7]. *)
+    name : string;
+        (** Lowercase identifier, unique within its plugin marketplace. Fixed for an organization-owned Plugin's lifetime; a member-owned Plugin's changes when its owner renames it in claude.ai, while its [id] stays the same.
+
+Example: [code-review-helper]. *)
+    organization_installation_preference :
+      Plugin_installation_preference.t option;
+        (** Organization-owned Plugin: the organization-wide installation setting every member gets unless an RBAC Group they belong to holds its own — the Plugin's own setting, or its plugin marketplace's default. Null for a member-owned Plugin, which has shares instead. One of [required], [auto_install], [available], [not_available]; a value this API does not yet name is returned as stored.
+
+Example: [available]. *)
+    organization_installation_preference_inherited : bool option;
+        (** Organization-owned Plugin: true while it has no organization-wide setting of its own and [organization_installation_preference] is its plugin marketplace's default. Null for a member-owned Plugin. *)
+    owner : Plugin_owner.t;
+        (** Who owns the Plugin: the organization, or the member whose personal plugin marketplace it lives in. *)
+    reach : Plugin_reach.t option;
+        (** How far the served version reaches, or [null] if it is not classified.
+
+[remote] means it declares an MCP server or a CLI, or something that counts as one. [privileged] means it is not [remote], but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a [workflows/] folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools ([allowed-tools] with any value other than an empty one or one that names only [AskUserQuestion], [TodoWrite], and [ToolSearch]). It is also [privileged] if it is not [remote] and the text of any of its skills or commands contains a shell command marked with [!], because Claude Code can run such a command when it loads that text. The same is true of text that could become such a command when an argument or a plugin option is filled in. Text in other Markdown files can count too, for example in any file named [SKILL.md], or in every Markdown file if the server cannot tell which ones Claude Code would load. Otherwise it is [contained].
+
+If the frontmatter or text of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is [null] or [privileged] (or [remote], if something else it declares makes it [remote]), not [contained]. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be [null], [contained] where the same files stored today would be [privileged], [remote], or [null], or [privileged] where they would be [contained] or [remote]. *)
+    served_version_id : string;
+        (** The version claude.ai serves to members.
+
+Example: [pluginver_01K9wPcHd4Rm2Tx8Vq6Ln3Sb]. *)
+    served_version_pinned : bool;
+        (** True once the served version has been pinned, through Update Plugin or in claude.ai. While false, a new version normally becomes the served version when it is stored. While the newest version is not the served version, as when a version saved in claude.ai is waiting for its content scan, [served_version_id] differs from [latest_version_id]. *)
+    type_ : string;  (** Always [plugin].
+
+Always ["plugin"]: [make] sets it. *)
+    updated_at : Ptime.t option;
+        (** RFC 3339. Moves on a served-version change (including pinning an unpinned Plugin to the version it already serves) and, normally, on a new version. A version saved in claude.ai that waits for its content scan moves it when it becomes the served version, and not necessarily when it is stored. A change to the Plugin's installation settings or shares does not move it.
+
+Example: [2026-03-14T09:26:53.589793Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?components:Plugin_component.t list ->
+    ?content_scan:Plugin_content_scan.t ->
+    ?created_at:Ptime.t ->
+    ?created_by:Plugin_actor.t ->
+    ?description:string ->
+    ?display_name:string ->
+    id:string ->
+    latest_version_id:string ->
+    ?manifest_version:string ->
+    marketplace_id:string ->
+    name:string ->
+    ?organization_installation_preference:Plugin_installation_preference.t ->
+    ?organization_installation_preference_inherited:bool ->
+    owner:Plugin_owner.t ->
+    ?reach:Plugin_reach.t ->
+    served_version_id:string ->
+    served_version_pinned:bool ->
+    ?updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Plugin_deleted *)
+module Plugin_deleted : sig
+  type t = {
+    id : string;
+        (** The deleted Plugin's ID.
+
+Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne].
+
+{b Deprecated.} *)
+    plugin_id : string;
+        (** The deleted Plugin's ID.
+
+Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
+    type_ : string;
+        (** Always [plugin_deleted].
+
+Always ["plugin_deleted"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : id:string -> plugin_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** PluginTargetRbacGroup
+
+@canonical Anthropic_api.Plugin_target_rbac_group *)
+module Plugin_target_rbac_group : sig
+  type t = {
+    rbac_group_id : string;
+        (** The RBAC Group's ID.
+
+Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : rbac_group_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [target] member of {!Anthropic_api.Plugin_installation_setting.t}.
+
+@canonical Anthropic_api.Plugin_installation_target *)
+module Plugin_installation_target : sig
+  type case =
+    | Organization
+    | Rbac_group of Plugin_target_rbac_group.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The installation setting an organization-owned Plugin holds for one target. It has no ID of its own: it is addressed by the Plugin's ID and the target.
+
+@canonical Anthropic_api.Plugin_installation_setting *)
+module Plugin_installation_setting : sig
+  type t = {
+    created_at : Ptime.t option;
+        (** When the target was first given a setting for this Plugin.
+
+Example: [2026-03-14T09:26:53.589793Z]. *)
+    installation_preference : Plugin_installation_preference.t;
+        (** The setting the target holds for this Plugin. One of [required], [auto_install], [available], [not_available]; a value this API does not yet name is returned as stored.
+
+Example: [required]. *)
+    plugin_id : string;
+        (** The Plugin's ID.
+
+Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
+    target : Plugin_installation_target.t;
+        (** Whose setting this is: [organization] (the Plugin's own organization-wide setting) or [rbac_group] (one RBAC Group's own setting). *)
+    type_ : string;
+        (** Always [plugin_installation_setting].
+
+Always ["plugin_installation_setting"]: [make] sets it. *)
+    updated_at : Ptime.t option;
+        (** When its setting last changed.
+
+Example: [2026-03-14T09:26:53.589793Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?created_at:Ptime.t ->
+    installation_preference:Plugin_installation_preference.t ->
+    plugin_id:string ->
+    target:Plugin_installation_target.t ->
+    ?updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Confirmation that one target's installation setting was removed, naming the Plugin and the target in place of an ID.
+
+@canonical Anthropic_api.Plugin_installation_setting_deleted *)
+module Plugin_installation_setting_deleted : sig
+  type t = {
+    plugin_id : string;
+        (** The Plugin's ID.
+
+Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
+    target : Plugin_installation_target.t;
+        (** Whose setting was removed.
+
+Example: [{"rbac_group_id":"rbac_group_012rppKaSVsmTo6NqRDXQXNF","type":"rbac_group"}]. *)
+    type_ : string;
+        (** Always [plugin_installation_setting_deleted].
+
+Always ["plugin_installation_setting_deleted"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    plugin_id:string -> target:Plugin_installation_target.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [source] member of {!Anthropic_api.Plugin_marketplace.t}.
+
+@canonical Anthropic_api.Plugin_marketplace_source *)
+module Plugin_marketplace_source : sig
+  type t =
+    | Directory
+    | Github
+    | Gitlab
+    | Manual
+    | Public_git
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Outcome of the plugin marketplace's most recent synchronization: one of [success], [in_progress], [failed_content], [failed_transient], [failed_auth], [failed_limits]; a value this API does not yet name is returned as stored. Null until a synchronization is first attempted — so always for a [manual] plugin marketplace.
+
+@canonical Anthropic_api.Plugin_marketplace_sync_status *)
+module Plugin_marketplace_sync_status : sig
+  type t =
+    | Failed_auth
+    | Failed_content
+    | Failed_limits
+    | Failed_transient
+    | In_progress
+    | Success
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** @canonical Anthropic_api.Plugin_marketplace *)
+module Plugin_marketplace : sig
+  type t = {
+    created_at : Ptime.t option;
+        (** RFC 3339.
+
+Example: [2026-03-14T09:26:53.589793Z]. *)
+    default_installation_preference : Plugin_installation_preference.t option;
+        (** Organization plugin marketplace: the organization-wide setting every Plugin in it with no setting of its own gets. Null for a member's personal plugin marketplace. One of [required], [auto_install], [available], [not_available]; a value this API does not yet name is returned as stored.
+
+Example: [available]. *)
+    id : string;
+        (** The plugin marketplace's ID, prefixed [marketplace_].
+
+Example: [marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7]. *)
+    last_sync_ended_at : Ptime.t option;
+        (** RFC 3339. When the most recent synchronization attempt to finish did so, whatever its outcome; for a repository plugin marketplace no synchronization has run on yet, when it was created. Null for a plugin marketplace that is not synchronized from a repository.
+
+Example: [2026-03-14T09:26:53.589793Z]. *)
+    last_sync_read_sha : string option;
+        (** The commit the last synchronization attempt that reached the repository read, whether or not its content was then accepted (see [sync_status]); an attempt that ends [failed_auth] or [failed_transient] leaves it unchanged. Null until an attempt has first read the repository, and for a plugin marketplace that is not synchronized from a repository.
+
+Example: [9fceb02d0ae598e95dc970b74767f19372d61af8]. *)
+    name : string;
+        (** Fixed for the plugin marketplace's lifetime.
+
+Example: [engineering-tools]. *)
+    owner : Plugin_owner.t;
+        (** The organization, or the member whose personal plugin marketplace it is. *)
+    source : Plugin_marketplace_source.t;
+        (** Where the plugin marketplace's Plugins come from: [manual] when they are uploaded; [github], [gitlab] or [public_git] when they are synchronized from the Git repository the owner connected, into which nothing can be uploaded; [directory] is Anthropic's own catalog, which this API does not list. A value this API does not yet name is returned as stored.
+
+Example: [github]. *)
+    sync_status : Plugin_marketplace_sync_status.t option;
+        (** Outcome of the plugin marketplace's most recent synchronization: one of [success], [in_progress], [failed_content], [failed_transient], [failed_auth], [failed_limits]; a value this API does not yet name is returned as stored. Null until a synchronization is first attempted — so always for a [manual] plugin marketplace.
+
+Example: [success]. *)
+    type_ : string;
+        (** Always [plugin_marketplace].
+
+Always ["plugin_marketplace"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?created_at:Ptime.t ->
+    ?default_installation_preference:Plugin_installation_preference.t ->
+    id:string ->
+    ?last_sync_ended_at:Ptime.t ->
+    ?last_sync_read_sha:string ->
+    name:string ->
+    owner:Plugin_owner.t ->
+    source:Plugin_marketplace_source.t ->
+    ?sync_status:Plugin_marketplace_sync_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [plugin_errors] member of {!Anthropic_api.Plugin_marketplace_validation_report.t}.
+
+@canonical Anthropic_api.Plugin_marketplace_validation_plugin_error *)
+module Plugin_marketplace_validation_plugin_error : sig
+  type t = {
+    error : string;
+        (** Why the plugin would be skipped by a synchronization. *)
+    error_code : string;
+        (** A stable identifier for the reason — the value to branch on.
+
+Example: [marketplace_sync_plugin_missing_manifest]. *)
+    name : string;
+        (** The plugin's name, as its entry in marketplace.json declares it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : error:string -> error_code:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [warnings] member of {!Anthropic_api.Plugin_marketplace_validation_plugin_warnings.t}.
+
+@canonical Anthropic_api.Plugin_marketplace_validation_plugin_warning *)
+module Plugin_marketplace_validation_plugin_warning : sig
+  type t = {
+    error_code : string;
+        (** A stable identifier for the kind of warning.
+
+Example: [marketplace_sync_zipball_symlink_dangling]. *)
+    message : string;
+        (** What the warning is about, such as what would be left out and why. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : error_code:string -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [plugin_warnings] member of {!Anthropic_api.Plugin_marketplace_validation_report.t}.
+
+@canonical Anthropic_api.Plugin_marketplace_validation_plugin_warnings *)
+module Plugin_marketplace_validation_plugin_warnings : sig
+  type t = {
+    name : string;
+        (** The plugin's name, as its entry in marketplace.json declares it. *)
+    warnings : Plugin_marketplace_validation_plugin_warning.t list;
+        (** The plugin's warnings. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    name:string ->
+    warnings:Plugin_marketplace_validation_plugin_warning.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The outcome of validating plugin marketplace content: a report, not a stored object, so nothing in it can be retrieved afterwards.
+
+@canonical Anthropic_api.Plugin_marketplace_validation_report *)
+module Plugin_marketplace_validation_report : sig
+  type t = {
+    commit_sha : string option;
+        (** The full SHA of the commit that was validated: for a repository, the commit that was read; for an uploaded archive, the commit recorded in the archive's comment (as a Git host's download writes it; not verified), else null.
+
+Example: [9fceb02d0ae598e95dc970b74767f19372d61af8]. *)
+    manifest_error : string option;
+        (** Set when nothing could be validated: the repository or archive could not be read, or marketplace.json is missing, malformed or over a limit. Null otherwise. *)
+    manifest_error_code : string option;
+        (** A stable identifier for [manifest_error]; null when that is.
+
+Example: [marketplace_sync_manifest_not_found]. *)
+    plugin_errors : Plugin_marketplace_validation_plugin_error.t list;
+        (** One entry per plugin a synchronization would skip entirely, keyed by the plugin's name in marketplace.json. *)
+    plugin_warnings : Plugin_marketplace_validation_plugin_warnings.t list;
+        (** One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json. *)
+    ref : string option;
+        (** For a repository, the branch that was read by name: the one requested, or else the branch a synchronization of this repository is set to read. Null when no branch is named or set and the repository's default branch was read, for a request by commit SHA, and for an uploaded archive.
+
+Example: [main]. *)
+    total_plugin_count : int;
+        (** How many plugins marketplace.json declares; 0 when it could not be read. *)
+    type_ : string;
+        (** Always [plugin_marketplace_validation_report].
+
+Always ["plugin_marketplace_validation_report"]: [make] sets it. *)
+    valid : bool;
+        (** True when marketplace.json is well-formed and no plugin would be skipped; warnings never make it false.
+
+Example: [false]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?commit_sha:string ->
+    ?manifest_error:string ->
+    ?manifest_error_code:string ->
+    plugin_errors:Plugin_marketplace_validation_plugin_error.t list ->
+    plugin_warnings:Plugin_marketplace_validation_plugin_warnings.t list ->
+    ?ref:string ->
+    total_plugin_count:int ->
+    valid:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Plugin_owner_type *)
+module Plugin_owner_type : sig
+  type t =
+    | Organization
+    | User
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** PluginTargetOrganizationMember
+
+@canonical Anthropic_api.Plugin_target_organization_member *)
+module Plugin_target_organization_member : sig
+  type t = {
+    user_id : string;
+        (** The member's User ID.
+
+Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : user_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [target] member of {!Anthropic_api.Plugin_share.t}.
+
+@canonical Anthropic_api.Plugin_share_target *)
+module Plugin_share_target : sig
+  type case =
+    | Organization
+    | Rbac_group of Plugin_target_rbac_group.t
+    | Organization_member of Plugin_target_organization_member.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** One share the owner of a member-owned Plugin has given. Shares are read-only in this API and have no ID of their own. The Plugin's [owner] is the member who gave the share.
+
+@canonical Anthropic_api.Plugin_share *)
+module Plugin_share : sig
+  type t = {
+    granted_at : Ptime.t option;
+        (** When the share was given; a share whose role is later changed in claude.ai is re-granted and carries the time of that change.
+
+Example: [2026-03-14T09:26:53.589793Z]. *)
+    plugin_id : string;
+        (** The Plugin's ID.
+
+Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
+    target : Plugin_share_target.t;
+        (** Who the Plugin is shared with: [organization] (every member), [rbac_group] (one RBAC Group), or [organization_member] (one member). *)
+    type_ : string;
+        (** Always [plugin_share].
+
+Always ["plugin_share"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?granted_at:Ptime.t ->
+    plugin_id:string ->
+    target:Plugin_share_target.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Plugin_version *)
+module Plugin_version : sig
+  type t = {
+    components : Plugin_component.t list option;
+        (** What the version contains; null when not enumerated. *)
+    content_scan : Plugin_content_scan.t option;
+        (** This version's content scan; null when it has not been scanned. *)
+    created_at : Ptime.t option;
+        (** RFC 3339.
+
+Example: [2026-03-14T09:26:53.589793Z]. *)
+    created_by : Plugin_actor.t option;
+        (** Who uploaded this version; null when not recorded. *)
+    description : string option;
+        (** The manifest's description; null when it declares none. The value can be longer than 500 characters, the limit on [description] in an uploaded manifest. A description that the manifest takes from a [SKILL.md] is cut to its first 500 characters. So if the manifest's description is the first 500 characters of exactly one distinct skill [description] in [components], that skill [description] is returned instead.
+
+Example: [Reviews pull requests against your team's conventions.]. *)
+    display_name : string option;
+        (** The manifest's display name; null when it declares none.
+
+Example: [Code Review Helper]. *)
+    id : string;
+        (** The version's ID.
+
+Example: [pluginver_01KaZmQpRsTuVwXyZ2b4c6d8]. *)
+    manifest_version : string option;
+        (** The manifest's [version], normalized for display: one leading [v] or [V] is dropped, and the result is returned only if it is 1 to 64 characters, starts with a digit, and uses only ASCII letters, digits, [.], [+], and [-]; otherwise [null]. For example, ["v1.4.0"] is returned as ["1.4.0"], and ["latest"] as [null]. For a synchronized plugin, the [version] of its [marketplace.json] entry can take the place of the manifest's [version]. It is also [null] for a version stored before claude.ai began recording this field (August 2026).
+
+Example: [1.2.0]. *)
+    plugin_id : string;
+        (** The Plugin's ID.
+
+Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
+    reach : Plugin_reach.t option;
+        (** How far the version reaches: [remote], [privileged], [contained], or [null], as defined on the Plugin's [reach]. *)
+    release_notes : string option;
+        (** As supplied with the upload; null when none were supplied.
+
+Example: [Adds a review checklist for database migrations.]. *)
+    type_ : string;
+        (** Always [plugin_version].
+
+Always ["plugin_version"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?components:Plugin_component.t list ->
+    ?content_scan:Plugin_content_scan.t ->
+    ?created_at:Ptime.t ->
+    ?created_by:Plugin_actor.t ->
+    ?description:string ->
+    ?display_name:string ->
+    id:string ->
+    ?manifest_version:string ->
+    plugin_id:string ->
+    ?reach:Plugin_reach.t ->
+    ?release_notes:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** RateLimitModelGroup
 
 @canonical Anthropic_api.Rate_limit_model_group *)
@@ -1500,6 +2604,9 @@ module Spend_limit_increase_request_schema : sig
     id : string;
     period : Schemas_organizations.Spend_limit_period.t;
         (** Example: [monthly]. *)
+    resolution :
+      Schemas_organizations.Spend_limit_increase_request_resolution.t option;
+        (** How the request was resolved, or [null] while it is pending. *)
     resolved_at : Ptime.t option;
     resolved_by :
       Schemas_organizations.Spend_limit_increase_request_resolved_by.t option;
@@ -1519,6 +2626,7 @@ module Spend_limit_increase_request_schema : sig
     ?created_at:Ptime.t ->
     id:string ->
     period:Schemas_organizations.Spend_limit_period.t ->
+    ?resolution:Schemas_organizations.Spend_limit_increase_request_resolution.t ->
     ?resolved_at:Ptime.t ->
     ?resolved_by:
       Schemas_organizations.Spend_limit_increase_request_resolved_by.t ->
@@ -1881,246 +2989,6 @@ Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK].
     ?external_key_id:string ->
     name:string ->
     ?tags:string Openapi_runtime.String_map.t ->
-    ?user_profile_id:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Workspace_member_schema *)
-module Workspace_member_schema : sig
-  type t = {
-    type_ : string;
-        (** Object type.
-
-For Workspace Members, this is always ["workspace_member"].
-
-Always ["workspace_member"]: [make] sets it. *)
-    user_id : string;
-        (** ID of the User.
-
-Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
-    workspace_id : string;
-        (** ID of the Workspace.
-
-Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
-    workspace_role : Workspace_role_schema.t;
-        (** Role of the Workspace Member.
-
-Example: [workspace_user]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    user_id:string ->
-    workspace_id:string ->
-    workspace_role:Workspace_role_schema.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Where [value] comes from. [organization] values are listed only when [include_inherited] is [true], and then [value] equals [org_limit].
-
-@canonical Anthropic_api.Workspace_rate_limit_value_source *)
-module Workspace_rate_limit_value_source : sig
-  type case =
-    | Workspace
-    | Organization
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [limits] member of {!Anthropic_api.Workspace_rate_limit.t}.
-
-@canonical Anthropic_api.Workspace_rate_limit_value *)
-module Workspace_rate_limit_value : sig
-  type t = {
-    org_limit : int option;
-        (** The organization-level value for the same limiter type, for reference. [null] when the organization has no limit configured for this limiter type. *)
-    source : Workspace_rate_limit_value_source.t;
-        (** Where [value] comes from. [organization] values are listed only when [include_inherited] is [true], and then [value] equals [org_limit]. *)
-    type_ : string;
-        (** The limiter type (for example, [requests_per_minute] or [input_tokens_per_minute_cache_aware]). *)
-    value : int;
-        (** The workspace's value for this limiter type: the workspace-level override when [source.type] is [workspace], otherwise the organization's value. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?org_limit:int ->
-    source:Workspace_rate_limit_value_source.t ->
-    type_:string ->
-    value:int ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Workspace_rate_limit *)
-module Workspace_rate_limit : sig
-  type t = {
-    group : Rate_limit_group.t;
-        (** The rate-limit group this entry's limits apply to. *)
-    limits : Workspace_rate_limit_value.t list;
-        (** The workspace's limiter values for this group. By default only the limiter types with a workspace-level override are listed. With [include_inherited] set to [true], the limiter types the workspace inherits from the organization are listed too, each marked by [source]. *)
-    models : string list option;
-        (** Model names this entry's limits apply to, including aliases. [null] when [group.type] is not ["model_group"]. The list covers the models this workspace has access to, so it can differ between workspaces. *)
-    rate_limit_id : string;
-        (** The [id] of the organization's RateLimit entry this entry applies to. *)
-    type_ : string;
-        (** Object type. Always [workspace_rate_limit] for workspace rate-limit entries.
-
-Always ["workspace_rate_limit"]: [make] sets it. *)
-    workspace_id : string;  (** ID of the Workspace this entry applies to. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    group:Rate_limit_group.t ->
-    limits:Workspace_rate_limit_value.t list ->
-    ?models:string list ->
-    rate_limit_id:string ->
-    workspace_id:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [limits] member of {!Anthropic_api.Workspace_rate_limit_update_params.t}.
-
-@canonical Anthropic_api.Workspace_rate_limit_update_value *)
-module Workspace_rate_limit_update_value : sig
-  type t = {
-    type_ : Schemas_a411d5b3.Workspace_rate_limit_update_value_type.t;
-        (** Rate limiter type. [input_tokens_per_minute] counts every input token, cache reads included. [input_tokens_per_minute_cache_aware] does not count cache reads, and on current models the organization's input-token limit usually has this type. A workspace limit of either type applies alongside the organization's limit, not in place of it. Because cache reads count toward an [input_tokens_per_minute] limit, it can reject requests that read mostly from the cache while the organization's limit still has room. *)
-    value : int64 option;
-        (** New limit value. Set to null to clear the workspace override and fall back to the organization limit. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    type_:Schemas_a411d5b3.Workspace_rate_limit_update_value_type.t ->
-    ?value:int64 ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Workspace_rate_limit_update_params *)
-module Workspace_rate_limit_update_params : sig
-  type t = {
-    limits : Workspace_rate_limit_update_value.t list;
-        (** Limits to set or clear. Unspecified limit types are unchanged. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : limits:Workspace_rate_limit_update_value.t list -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list of specific geos.
-
-@canonical Anthropic_api.Data_residency_update_params_allowed_inference_geos *)
-module Data_residency_update_params_allowed_inference_geos : sig
-  type t =
-    | List of Allowed_inference_geo.t list
-    | Unrestricted  (** UnrestrictedAllowedInferenceGeos *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [data_residency] member of {!Anthropic_api.Workspace_update_params.t}.
-
-@canonical Anthropic_api.Data_residency_update_params *)
-module Data_residency_update_params : sig
-  type t = {
-    allowed_inference_geos :
-      Data_residency_update_params_allowed_inference_geos.t option option;
-        (** Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list of specific geos.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_inference_geos = Some None }]. *)
-    default_inference_geo : Inference_geo.t option option;
-        (** Default inference geo applied when requests omit the parameter. Must be a member of [allowed_inference_geos] unless [allowed_inference_geos] is ["unrestricted"].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_inference_geo = Some None }]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?allowed_inference_geos:
-      Data_residency_update_params_allowed_inference_geos.t ->
-    ?default_inference_geo:Inference_geo.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Partial update — omitted fields are unchanged.
-
-@canonical Anthropic_api.Workspace_update_params *)
-module Workspace_update_params : sig
-  type t = {
-    data_residency : Data_residency_update_params.t option option;
-        (** Data residency configuration for the workspace.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with data_residency = Some None }]. *)
-    display_color : string option;
-        (** Hex color code representing the Workspace in the Anthropic Console.
-
-Example: [#6C5BB9]. *)
-    external_key_id : string option;
-        (** ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the [external_key_id] stays the same.
-
-Example: [ekey_01SDCCSbTxrXDpWc1phhtcfK]. *)
-    name : string option;
-        (** Name of the Workspace.
-
-Example: [Workspace Name]. *)
-    tags : string option Openapi_runtime.String_map.t option option;
-        (** User-defined tags as string key-value pairs. Keys may not begin with [anthropic].
-
-Example: [{"env":"prod","team":"platform"}].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tags = Some None }]. *)
-    user_profile_id : string option;
-        (** ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. Once set, it can't be replaced or removed (sending the same ID again changes nothing), and the user profile can't be deleted until every Workspace that has it is archived. It can't be set on a Workspace whose External Key isn't bound to this user profile. The default Workspace can't have a user profile.
-
-Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?data_residency:Data_residency_update_params.t ->
-    ?display_color:string ->
-    ?external_key_id:string ->
-    ?name:string ->
-    ?tags:string option Openapi_runtime.String_map.t ->
     ?user_profile_id:string ->
     unit ->
     t

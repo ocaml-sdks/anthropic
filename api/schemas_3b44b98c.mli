@@ -567,6 +567,8 @@ module Beta_managed_agents_custom_tool : sig
     description : string;
     input_schema : Beta_managed_agents_custom_tool_input_schema.t;
         (** JSON Schema for custom tool input parameters. *)
+    permission_policy : Beta_managed_agents_permission_policy.t option;
+        (** Permission policy for this tool. Can be absent when none was set, which means always_allow. *)
   }
 
   val jsont : t Jsont.t
@@ -576,6 +578,7 @@ module Beta_managed_agents_custom_tool : sig
     name:string ->
     description:string ->
     input_schema:Beta_managed_agents_custom_tool_input_schema.t ->
+    ?permission_policy:Beta_managed_agents_permission_policy.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1204,7 +1207,7 @@ module Beta_managed_agents_mcp_toolset_params : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** A custom tool that is executed by the API client rather than the agent. When the agent calls this tool, an [agent.custom_tool_use] event is emitted and the session goes idle, waiting for the client to provide the result via a [user.custom_tool_result] event.
+(** A custom tool that the API client runs rather than the agent. Calls reach the client as [agent.custom_tool_use] events, and each event says what the client does next. The tool's [permission_policy] sets how the server decides each call: it allows the call ([always_allow]), asks for a [user.tool_confirmation] first ([always_ask]), or judges each call and can allow it, ask or refuse it ([auto]).
 
 @canonical Anthropic_api.Beta_managed_agents_custom_tool_params *)
 module Beta_managed_agents_custom_tool_params : sig
@@ -1215,6 +1218,10 @@ module Beta_managed_agents_custom_tool_params : sig
         (** Description of what the tool does, shown to the agent to help it decide when to use the tool. *)
     input_schema : Beta_managed_agents_custom_tool_input_schema.t;
         (** JSON Schema defining the expected input parameters for the tool. *)
+    permission_policy : Beta_managed_agents_permission_policy.t option option;
+        (** Permission policy for this tool, evaluated by the server for each call. The decision is in [evaluated_permission] on the call's [agent.custom_tool_use] event. On allow the client runs the tool and sends [user.custom_tool_result]. On ask the client first answers with [user.tool_confirmation] naming the event id and, if it allowed the call, runs the tool and sends [user.custom_tool_result] for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with permission_policy = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1224,6 +1231,7 @@ module Beta_managed_agents_custom_tool_params : sig
     name:string ->
     description:string ->
     input_schema:Beta_managed_agents_custom_tool_input_schema.t ->
+    ?permission_policy:Beta_managed_agents_permission_policy.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

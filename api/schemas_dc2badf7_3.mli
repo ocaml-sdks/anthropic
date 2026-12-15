@@ -2,6 +2,24 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
+(** A [cache_miss_reason] for a request whose [messages] differ from the previous request's in an earlier entry, instead of only having entries appended. The [model], [system], and [tools] match.
+
+See the {{:https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types} cache diagnostics guide} to learn what to change for each reason.
+
+@canonical Anthropic_api.Beta_cache_miss_messages_changed *)
+module Beta_cache_miss_messages_changed : sig
+  type t = {
+    cache_missed_input_tokens : int;
+        (** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : cache_missed_input_tokens:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [cache_miss_reason] member of {!Anthropic_api.Beta_diagnostics.t}.
 
 @canonical Anthropic_api.Beta_cache_miss_reason *)
@@ -10,7 +28,7 @@ module Beta_cache_miss_reason : sig
     | Model_changed of Schemas_dc2badf7_2.Beta_cache_miss_model_changed.t
     | System_changed of Schemas_dc2badf7_2.Beta_cache_miss_system_changed.t
     | Tools_changed of Schemas_dc2badf7_2.Beta_cache_miss_tools_changed.t
-    | Messages_changed of Schemas_dc2badf7_2.Beta_cache_miss_messages_changed.t
+    | Messages_changed of Beta_cache_miss_messages_changed.t
     | Previous_message_not_found
     | Unavailable
     | Other of Jsont.json

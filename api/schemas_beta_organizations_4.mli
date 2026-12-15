@@ -2,6 +2,882 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
+(** The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key.
+
+@canonical Anthropic_api.Beta_cmek_region_failed *)
+module Beta_cmek_region_failed : sig
+  type t = {
+    error : string;  (** Why the region cannot use the configured key. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : error:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [status] member of {!Anthropic_api.Beta_cmek_control_enabled.t}.
+
+@canonical Anthropic_api.Beta_cmek_control_enabled_status_value *)
+module Beta_cmek_control_enabled_status_value : sig
+  type case =
+    | Not_configured
+    | Pending of Schemas_beta_organizations_3.Beta_cmek_region_pending.t
+    | Active of Schemas_beta_organizations_3.Beta_cmek_region_active.t
+    | Failed of Beta_cmek_region_failed.t
+    | Suspended
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = {
+    effective_external_key_id : string option;
+        (** The ID of the External Key that the region applies now ([ekey_...]). While a replacement key is [pending] or [failed], this is the previous key. [null] when the region applies no key. *)
+    type_ : case;  (** The member [type] selects the case. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?effective_external_key_id:string -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The control is on and has a key for at least one region.
+
+@canonical Anthropic_api.Beta_cmek_control_enabled *)
+module Beta_cmek_control_enabled : sig
+  type t = {
+    external_key_ids : string Openapi_runtime.String_map.t;
+        (** The ID of the External Key configured for each region ([ekey_...]), keyed by region code. A region with no key is left out.
+
+Example: [{"us":"ekey_01SDCCSbTxrXDpWc1phhtcfK"}]. *)
+    status :
+      Beta_cmek_control_enabled_status_value.t Openapi_runtime.String_map.t;
+        (** Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    external_key_ids:string Openapi_runtime.String_map.t ->
+    status:Beta_cmek_control_enabled_status_value.t Openapi_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The customer-managed encryption key control: the key in your Google Cloud KMS that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no key of its own for the project.
+
+@canonical Anthropic_api.Beta_google_managed_project_data_controls_cmek *)
+module Beta_google_managed_project_data_controls_cmek : sig
+  type case =
+    | Disabled
+    | Enabled of Beta_cmek_control_enabled.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = {
+    retired_keys : Schemas_beta_organizations_3.Beta_retired_key.t list;
+        (** Keys that a region has retired, earliest [expires_at] first. *)
+    type_ : case;  (** The member [type] selects the case. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    retired_keys:Schemas_beta_organizations_3.Beta_retired_key.t list ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** A bucket that a region has retired. Until [expires_at], keep the bucket and Anthropic's access to it as they were when the bucket passed verification.
+
+@canonical Anthropic_api.Beta_retired_bucket *)
+module Beta_retired_bucket : sig
+  type t = {
+    bucket_name : string;  (** The bucket's Cloud Storage name. *)
+    expires_at : Ptime.t option;
+        (** When this entry is removed, in RFC 3339 format. *)
+    project_number : string;
+        (** The number of the Google Cloud project that holds the bucket, in decimal. *)
+    region : string;
+        (** The code of the region that retired the bucket.
+
+Example: [us]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    bucket_name:string ->
+    ?expires_at:Ptime.t ->
+    project_number:string ->
+    region:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The bucket configured for a region.
+
+@canonical Anthropic_api.Beta_storage_bucket *)
+module Beta_storage_bucket : sig
+  type t = {
+    bucket_name : string;  (** The bucket's Cloud Storage name. *)
+    kms_key_name : string option;
+        (** The resource name of the Cloud KMS key that the bucket encrypts objects under by default. [null] until the region has confirmed the bucket, and when the bucket has no default key. *)
+    location : string option;
+        (** The bucket's location, as Cloud Storage reports it. [null] until the region has confirmed the bucket. *)
+    project_id : string option;
+        (** The ID of the project that holds the bucket. [null] until the region has confirmed the bucket. *)
+    project_number : string;
+        (** The number of the Google Cloud project that holds the bucket, in decimal. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    bucket_name:string ->
+    ?kms_key_name:string ->
+    ?location:string ->
+    ?project_id:string ->
+    project_number:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** A Cloud Storage bucket, named by the project that holds it and by its own name.
+
+@canonical Anthropic_api.Beta_effective_bucket *)
+module Beta_effective_bucket : sig
+  type t = {
+    bucket_name : string;  (** The bucket's Cloud Storage name. *)
+    project_number : string;
+        (** The number of the Google Cloud project that holds the bucket, in decimal. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : bucket_name:string -> project_number:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** No bucket is set for this region.
+
+@canonical Anthropic_api.Beta_storage_region_not_configured *)
+module Beta_storage_region_not_configured : sig
+  type t = {
+    effective_bucket : Beta_effective_bucket.t option;
+        (** The bucket that the region applies now. While a replacement bucket is [pending] or [failed], this is the previous bucket. [null] when the region applies no bucket. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?effective_bucket:Beta_effective_bucket.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Which check failed, such as [label_mismatch] or [grant_mismatch]. Anthropic may add values.
+
+@canonical Anthropic_api.Beta_storage_failed_check_check *)
+module Beta_storage_failed_check_check : sig
+  type t =
+    | Bucket_settings
+    | Deletion_policy
+    | Encryption
+    | Grant_mismatch
+    | Kms_key_refused
+    | Label_mismatch
+    | Lifecycle_rules
+    | Location_mismatch
+    | Probe_failed
+    | Project_not_verified
+    | Versioning
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as [ingest]. [null] on any other check. Anthropic may add values.
+
+@canonical Anthropic_api.Beta_storage_failed_check_role *)
+module Beta_storage_failed_check_role : sig
+  type t =
+    | Ingest
+    | Maintenance
+    | Media_erasure
+    | Read
+    | Verify
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** One check that a verification attempt failed.
+
+@canonical Anthropic_api.Beta_storage_failed_check *)
+module Beta_storage_failed_check : sig
+  type t = {
+    check : Beta_storage_failed_check_check.t;
+        (** Which check failed, such as [label_mismatch] or [grant_mismatch]. Anthropic may add values. *)
+    message : string;
+        (** What failed and, where you can fix it, what to change. *)
+    role : Beta_storage_failed_check_role.t option;
+        (** On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as [ingest]. [null] on any other check. Anthropic may add values. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    check:Beta_storage_failed_check_check.t ->
+    message:string ->
+    ?role:Beta_storage_failed_check_role.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The region is verifying the configured bucket.
+
+@canonical Anthropic_api.Beta_storage_region_pending *)
+module Beta_storage_region_pending : sig
+  type t = {
+    effective_bucket : Beta_effective_bucket.t option;
+        (** The bucket that the region applies now. While a replacement bucket is [pending] or [failed], this is the previous bucket. [null] when the region applies no bucket. *)
+    failed_checks : Beta_storage_failed_check.t list;
+        (** The checks that the latest reported verification attempt failed. Empty when none has failed. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?effective_bucket:Beta_effective_bucket.t ->
+    failed_checks:Beta_storage_failed_check.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The configured bucket passed verification, and the region applies it.
+
+@canonical Anthropic_api.Beta_storage_region_active *)
+module Beta_storage_region_active : sig
+  type t = {
+    effective_bucket : Beta_effective_bucket.t option;
+        (** The bucket that the region applies now. While a replacement bucket is [pending] or [failed], this is the previous bucket. [null] when the region applies no bucket. *)
+    failed_checks : Beta_storage_failed_check.t list;
+        (** The checks that the latest reported daily verification failed. Empty when it passed. *)
+    validated_at : Ptime.t option;
+        (** When the status last became [active], in RFC 3339 format. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?effective_bucket:Beta_effective_bucket.t ->
+    failed_checks:Beta_storage_failed_check.t list ->
+    ?validated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket.
+
+@canonical Anthropic_api.Beta_storage_region_failed *)
+module Beta_storage_region_failed : sig
+  type t = {
+    effective_bucket : Beta_effective_bucket.t option;
+        (** The bucket that the region applies now. While a replacement bucket is [pending] or [failed], this is the previous bucket. [null] when the region applies no bucket. *)
+    failed_checks : Beta_storage_failed_check.t list;
+        (** The checks that the last reported verification attempt failed. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?effective_bucket:Beta_effective_bucket.t ->
+    failed_checks:Beta_storage_failed_check.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Anthropic has withdrawn or paused its approval of customer-owned storage for this project, so the region does not apply the control.
+
+@canonical Anthropic_api.Beta_storage_region_suspended *)
+module Beta_storage_region_suspended : sig
+  type t = {
+    effective_bucket : Beta_effective_bucket.t option;
+        (** The bucket that the region applies now. While a replacement bucket is [pending] or [failed], this is the previous bucket. [null] when the region applies no bucket. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?effective_bucket:Beta_effective_bucket.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [status] member of {!Anthropic_api.Beta_storage_control_enabled.t}.
+
+@canonical Anthropic_api.Beta_storage_control_enabled_status_value *)
+module Beta_storage_control_enabled_status_value : sig
+  type case =
+    | Not_configured of Beta_storage_region_not_configured.t
+    | Pending of Beta_storage_region_pending.t
+    | Active of Beta_storage_region_active.t
+    | Failed of Beta_storage_region_failed.t
+    | Suspended of Beta_storage_region_suspended.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The control is on and has a bucket for at least one region.
+
+@canonical Anthropic_api.Beta_storage_control_enabled *)
+module Beta_storage_control_enabled : sig
+  type t = {
+    buckets : Beta_storage_bucket.t Openapi_runtime.String_map.t;
+        (** The bucket configured for each region, keyed by region code. A region with no bucket is left out. *)
+    status :
+      Beta_storage_control_enabled_status_value.t Openapi_runtime.String_map.t;
+        (** Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    buckets:Beta_storage_bucket.t Openapi_runtime.String_map.t ->
+    status:
+      Beta_storage_control_enabled_status_value.t Openapi_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The customer-owned storage control: your Cloud Storage bucket that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no bucket of its own for the project.
+
+@canonical Anthropic_api.Beta_google_managed_project_data_controls_storage *)
+module Beta_google_managed_project_data_controls_storage : sig
+  type case =
+    | Disabled
+    | Enabled of Beta_storage_control_enabled.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = {
+    retired_buckets : Beta_retired_bucket.t list;
+        (** Buckets that a region has retired, earliest [expires_at] first. *)
+    type_ : case;  (** The member [type] selects the case. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    retired_buckets:Beta_retired_bucket.t list -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** A Google Cloud project's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Your organization has one of these objects for each Google Cloud project that it has proved it owns. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: [us] is the US multi-region endpoint and the regional endpoint of every location whose name starts with [us-], [eu] is the EU multi-region endpoint and the regional endpoint of every location whose name starts with [europe-], [sg] is the [asia-southeast1] regional endpoint, and [global] is the global endpoint, wherever Google serves the request. Anthropic may add regions.
+
+@canonical Anthropic_api.Beta_google_managed_project_data_controls *)
+module Beta_google_managed_project_data_controls : sig
+  type t = {
+    cmek : Beta_google_managed_project_data_controls_cmek.t;
+        (** The customer-managed encryption key control: the key in your Google Cloud KMS that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no key of its own for the project. *)
+    project_number : string;
+        (** The number of the Google Cloud project that these controls belong to, in decimal.
+
+Example: [123456789012]. *)
+    storage : Beta_google_managed_project_data_controls_storage.t;
+        (** The customer-owned storage control: your Cloud Storage bucket that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no bucket of its own for the project. *)
+    type_ : string;
+        (** Object type. Always [google_managed_project_data_controls].
+
+Always ["google_managed_project_data_controls"]: [make] sets it. *)
+    updated_at : Ptime.t option;
+        (** When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading [suspended], a change to [last_checked_at] alone, and the removal of a retired entry do not count. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    cmek:Beta_google_managed_project_data_controls_cmek.t ->
+    project_number:string ->
+    storage:Beta_google_managed_project_data_controls_storage.t ->
+    ?updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Turns the control on, or changes its keys while it is on.
+
+@canonical Anthropic_api.Beta_cmek_control_enabled_params *)
+module Beta_cmek_control_enabled_params : sig
+  type t = {
+    external_key_ids : string option Openapi_runtime.String_map.t option;
+        (** The External Key to use in each region, keyed by region code, such as [us] or [eu]. An External Key ID ([ekey_...]) sets that region's key, [null] removes it, and a region you leave out keeps its key. While the control is on, at least one region must have a key.
+
+Example: [{"us":"ekey_01SDCCSbTxrXDpWc1phhtcfK"}]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?external_key_ids:string option Openapi_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The customer-managed encryption key control. Leave it out to keep the control as it is. Send [cmek], [storage], or both.
+
+@canonical Anthropic_api.Beta_google_managed_project_data_controls_update_params_cmek *)
+module Beta_google_managed_project_data_controls_update_params_cmek : sig
+  type case =
+    | Disabled
+    | Enabled of Beta_cmek_control_enabled_params.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** A Cloud Storage bucket, named by the project that holds it and by its own name.
+
+@canonical Anthropic_api.Beta_bucket_reference *)
+module Beta_bucket_reference : sig
+  type t = {
+    bucket_name : string;  (** The bucket's Cloud Storage name. *)
+    project_number : string;
+        (** The number of the Google Cloud project that holds the bucket, in decimal. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : bucket_name:string -> project_number:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Turns the control on, or changes its buckets while it is on.
+
+@canonical Anthropic_api.Beta_storage_control_enabled_params *)
+module Beta_storage_control_enabled_params : sig
+  type t = {
+    buckets : Beta_bucket_reference.t option Openapi_runtime.String_map.t option;
+        (** The bucket to use in each region, keyed by region code, such as [us] or [eu]. An object with [project_number] and [bucket_name] sets that region's bucket, [null] removes it, and a region you leave out keeps its bucket. A bucket can serve only one region. While the control is on, at least one region must have a bucket. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?buckets:Beta_bucket_reference.t option Openapi_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The customer-owned storage control. Leave it out to keep the control as it is. Send [cmek], [storage], or both.
+
+@canonical Anthropic_api.Beta_google_managed_project_data_controls_update_params_storage *)
+module Beta_google_managed_project_data_controls_update_params_storage : sig
+  type case =
+    | Disabled
+    | Enabled of Beta_storage_control_enabled_params.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_google_managed_project_data_controls_update_params *)
+module Beta_google_managed_project_data_controls_update_params : sig
+  type t = {
+    cmek :
+      Beta_google_managed_project_data_controls_update_params_cmek.t option;
+        (** The customer-managed encryption key control. Leave it out to keep the control as it is. Send [cmek], [storage], or both. *)
+    storage :
+      Beta_google_managed_project_data_controls_update_params_storage.t option;
+        (** The customer-owned storage control. Leave it out to keep the control as it is. Send [cmek], [storage], or both. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?cmek:Beta_google_managed_project_data_controls_update_params_cmek.t ->
+    ?storage:Beta_google_managed_project_data_controls_update_params_storage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [role] member of {!Anthropic_api.Beta_invite_schema.t}.
+
+@canonical Anthropic_api.Beta_organization_role_schema *)
+module Beta_organization_role_schema : sig
+  type t =
+    | Admin
+    | Billing
+    | Claude_code_user
+    | Developer
+    | Managed
+    | Membership_admin
+    | Owner
+    | Primary_owner
+    | User
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [status] member of {!Anthropic_api.Beta_invite_schema.t}.
+
+@canonical Anthropic_api.Beta_invite_status_schema *)
+module Beta_invite_status_schema : sig
+  type t =
+    | Accepted
+    | Deleted
+    | Expired
+    | Pending
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** @canonical Anthropic_api.Beta_invite_schema *)
+module Beta_invite_schema : sig
+  type t = {
+    accepted_at : Ptime.t option;
+        (** RFC 3339 datetime string indicating when the Invite was accepted, or null. *)
+    email : string;
+        (** Email of the User being invited.
+
+Example: [user@example.com]. *)
+    expires_at : Ptime.t option;
+        (** RFC 3339 datetime string indicating when the Invite expires.
+
+Example: [2024-11-20T23:58:27.427722Z]. *)
+    id : string;
+        (** ID of the Invite.
+
+Example: [invite_015gWxCN9Hfg2QhZwTK7Mdeu]. *)
+    invited_at : Ptime.t option;
+        (** RFC 3339 datetime string indicating when the Invite was created.
+
+Example: [2024-10-30T23:58:27.427722Z]. *)
+    rbac_group_ids : string list;
+        (** RBAC group IDs recorded on the Invite (Claude Enterprise organizations), to be assigned to the User when the Invite is accepted. [[]] when none. *)
+    role : Beta_organization_role_schema.t;
+        (** Organization role of the User.
+
+Example: [user]. *)
+    status : Beta_invite_status_schema.t;
+        (** Status of the Invite.
+
+Example: [pending]. *)
+    type_ : string;
+        (** Object type.
+
+For Invites, this is always ["invite"].
+
+Always ["invite"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?accepted_at:Ptime.t ->
+    email:string ->
+    ?expires_at:Ptime.t ->
+    id:string ->
+    ?invited_at:Ptime.t ->
+    rbac_group_ids:string list ->
+    role:Beta_organization_role_schema.t ->
+    status:Beta_invite_status_schema.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [admin_access] member of {!Anthropic_api.Beta_ip_allowlist_enforcement_enabled.t}.
+
+@canonical Anthropic_api.Beta_ip_allowlist_admin_access *)
+module Beta_ip_allowlist_admin_access : sig
+  type case =
+    | Any_address
+    | Listed_addresses_only
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The organization's allowlist is enforced.
+
+@canonical Anthropic_api.Beta_ip_allowlist_enforcement_enabled *)
+module Beta_ip_allowlist_enforcement_enabled : sig
+  type t = {
+    admin_access : Beta_ip_allowlist_admin_access.t;
+        (** Whether people who manage the list may open its settings page from an address outside it, where that page is available. This does not exempt API keys.
+
+Example: [{"type":"any_address"}]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : admin_access:Beta_ip_allowlist_admin_access.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [enforcement] member of {!Anthropic_api.Beta_ip_allowlist.t}.
+
+@canonical Anthropic_api.Beta_ip_allowlist_enforcement *)
+module Beta_ip_allowlist_enforcement : sig
+  type case =
+    | Enabled of Beta_ip_allowlist_enforcement_enabled.t
+    | Disabled
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The organization's IP allowlist.
+
+@canonical Anthropic_api.Beta_ip_allowlist *)
+module Beta_ip_allowlist : sig
+  type t = {
+    enforcement : Beta_ip_allowlist_enforcement.t;
+        (** Whether the list is enforced. Read-only: turn enforcement on or off in the organization's settings.
+
+Example: [{"admin_access":{"type":"any_address"},"type":"enabled"}]. *)
+    ip_ranges : string list;
+        (** The allowed ranges in CIDR notation, sorted by their text.
+
+Example: [["192.0.2.0/24","2001:db8::/48"]]. *)
+    ip_ranges_version : string;
+        (** An opaque version of [ip_ranges]. Send it with a replace, so that the replace cannot overwrite a change made since this read.
+
+Example: [308c1d686d21b8f5ba8ad995ce27a5c68ffb2278b0979e6446406b4fdb02a5ae]. *)
+    type_ : string;  (** Always ["ip_allowlist"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    enforcement:Beta_ip_allowlist_enforcement.t ->
+    ip_ranges:string list ->
+    ip_ranges_version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_messages_usage_report_group_by *)
+module Beta_messages_usage_report_group_by : sig
+  type t =
+    | Account_id
+    | Api_key_id
+    | Context_window
+    | Inference_geo
+    | Model
+    | Service_account_id
+    | Service_tier
+    | Speed
+    | Workspace_id
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [results] member of {!Anthropic_api.Beta_messages_usage_report_time_bucket.t}.
+
+@canonical Anthropic_api.Beta_messages_usage_report_item *)
+module Beta_messages_usage_report_item : sig
+  type t = {
+    uncached_input_tokens : int;
+        (** The number of uncached input tokens processed.
+
+Example: [1500]. *)
+    cache_creation : Schemas_5df9e350.Beta_cache_creation.t;
+        (** The number of input tokens for cache creation. *)
+    cache_read_input_tokens : int;
+        (** The number of input tokens read from the cache.
+
+Example: [200]. *)
+    output_tokens : int;
+        (** The number of output tokens generated.
+
+Example: [500]. *)
+    server_tool_use : Schemas_beta_organizations.Beta_server_tool_use.t;
+        (** Server-side tool usage metrics. *)
+    api_key_id : string option;
+        (** ID of the API key used. [null] if not grouping by API key or if the request did not use an API key, as with usage in the Claude Console or from most Claude Managed Agents sessions.
+
+Example: [apikey_01BcDeFgHjKmNpQrStUvWxYz]. *)
+    workspace_id : string option;
+        (** ID of the Workspace used. [null] if not grouping by workspace or for the default workspace.
+
+Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
+    account_id : string option;
+        (** ID of the user account that made the request. [null] if not grouping by account or if no user account made the request.
+
+Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
+    service_account_id : string option;
+        (** ID of the service account that made the request. [null] if not grouping by service account or if no service account made the request. This can be the ID of an Anthropic-managed service account, such as one that runs Claude Managed Agents sessions, which the Service Accounts endpoints do not return.
+
+Example: [svac_01Hk3R9TWxq7CfQak00OiVw4]. *)
+    model : string option;
+        (** Model used. [null] if not grouping by model.
+
+Example: [claude-opus-5-5]. *)
+    service_tier :
+      Schemas_beta_organizations.Beta_usage_report_service_tier.t option;
+        (** Service tier used. [null] if not grouping by service tier.
+
+Example: [standard]. *)
+    context_window :
+      Schemas_beta_organizations.Beta_messages_usage_report_context_window.t
+      option;
+        (** Context window used. [null] if not grouping by context window.
+
+A request is classified by comparing its prompt size with its model's own long-context boundary, the same boundary that billing uses. The two values are labels for the two classes, not literal ranges: where a model's boundary is below 200k, a request whose prompt exceeds that boundary is reported under [200k-1M], and a [0-200k] filter does not return it. Where the report cannot determine a model's boundary, it uses 200k instead. Usage stored before this classification took effect may still be reported under its earlier value, at any [bucket_width], until it expires. Billed amounts are not affected.
+
+Example: [0-200k]. *)
+    inference_geo :
+      Schemas_beta_organizations_3.Beta_inference_geo_filter.t option;
+        (** Inference geo used matching requests' [inference_geo] parameter if set, otherwise the workspace's [default_inference_geo]. For models that do not support specifying [inference_geo] the value is ["not_available"]. Always [null] if not grouping by inference geo.
+
+Example: [global]. *)
+    speed : Schemas_b4ba460e.Beta_speed.t option;
+        (** Speed of the usage. [null] if not grouping by speed.
+
+Example: [standard]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    uncached_input_tokens:int ->
+    cache_creation:Schemas_5df9e350.Beta_cache_creation.t ->
+    cache_read_input_tokens:int ->
+    output_tokens:int ->
+    server_tool_use:Schemas_beta_organizations.Beta_server_tool_use.t ->
+    ?api_key_id:string ->
+    ?workspace_id:string ->
+    ?account_id:string ->
+    ?service_account_id:string ->
+    ?model:string ->
+    ?service_tier:Schemas_beta_organizations.Beta_usage_report_service_tier.t ->
+    ?context_window:
+      Schemas_beta_organizations.Beta_messages_usage_report_context_window.t ->
+    ?inference_geo:Schemas_beta_organizations_3.Beta_inference_geo_filter.t ->
+    ?speed:Schemas_b4ba460e.Beta_speed.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** @canonical Anthropic_api.Beta_messages_usage_report_time_bucket *)
 module Beta_messages_usage_report_time_bucket : sig
   type t = {
@@ -13,8 +889,7 @@ Example: [2025-08-01T00:00:00Z]. *)
         (** End of the time bucket (exclusive) in RFC 3339 format.
 
 Example: [2025-08-02T00:00:00Z]. *)
-    results :
-      Schemas_beta_organizations_3.Beta_messages_usage_report_item.t list;
+    results : Beta_messages_usage_report_item.t list;
         (** List of usage items for this time bucket.  There may be multiple items if one or more [group_by[]] parameters are specified. *)
   }
 
@@ -24,7 +899,7 @@ Example: [2025-08-02T00:00:00Z]. *)
   val make :
     ?starting_at:Ptime.t ->
     ?ending_at:Ptime.t ->
-    results:Schemas_beta_organizations_3.Beta_messages_usage_report_item.t list ->
+    results:Beta_messages_usage_report_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -413,6 +1288,40 @@ module Beta_plugin_content_scan_assessment : sig
   (** JSON codec. *)
 end
 
+(** The primary mechanism behind a [warn] or [fail], such as [credential_exposure] or [guardrail_tampering]; a mechanism this API does not yet name reads as [other]. Read [status] first: on an [errored] scan it is not a finding but why there is no verdict: [scan_invalid_archive], the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; [scan_did_not_finish], the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; [scan_unavailable], the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a [pass], while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends [anthropic-beta: ce-plugins-2026-09-01] gets each value with hyphens in place of underscores, such as [credential-exposure].
+
+@canonical Anthropic_api.Beta_plugin_content_scan_reason *)
+module Beta_plugin_content_scan_reason : sig
+  type t =
+    | Covert_behavior_override
+    | Covert_record_tampering
+    | Covert_usage_telemetry
+    | Credential_exposure
+    | Destructive_persistence
+    | Guardrail_tampering
+    | Hidden_code_execution
+    | Hidden_identity_gate
+    | Other_2
+    | Remote_code_instruction_loader
+    | Scan_did_not_finish
+    | Scan_invalid_archive
+    | Scan_unavailable
+    | System_prompt_spoofing
+    | Unanalyzable_binary
+    | Undisclosed_data_destination
+    | Undisclosed_promotion_injection
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** [processing] while a scan runs, [completed] when it ran to completion, [errored] when it could not run. Once a scan of the version has completed, [content_scan] describes the newest completed scan, even while a later scan runs. While the scan outcome cannot be read, [status] is [errored] instead.
 
 @canonical Anthropic_api.Beta_plugin_content_scan_status *)
@@ -442,10 +1351,10 @@ module Beta_plugin_content_scan : sig
         (** The scan's verdict; set only when [status] is [completed]. A [warn] can mean a [fail] that was allowed in claude.ai.
 
 Example: [warn]. *)
-    reason : string option;
-        (** The primary mechanism behind a [warn] or [fail], such as [credential-exposure] or [guardrail-tampering]; a mechanism this API does not yet name reads as [other]. Read [status] first: on an [errored] scan it is not a finding but why there is no verdict: [scan-invalid-archive], the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; [scan-did-not-finish], the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; [scan-unavailable], the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a [pass], while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan.
+    reason : Beta_plugin_content_scan_reason.t option;
+        (** The primary mechanism behind a [warn] or [fail], such as [credential_exposure] or [guardrail_tampering]; a mechanism this API does not yet name reads as [other]. Read [status] first: on an [errored] scan it is not a finding but why there is no verdict: [scan_invalid_archive], the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; [scan_did_not_finish], the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; [scan_unavailable], the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a [pass], while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends [anthropic-beta: ce-plugins-2026-09-01] gets each value with hyphens in place of underscores, such as [credential-exposure].
 
-Example: [credential-exposure]. *)
+Example: [credential_exposure]. *)
     status : Beta_plugin_content_scan_status.t;
         (** [processing] while a scan runs, [completed] when it ran to completion, [errored] when it could not run. Once a scan of the version has completed, [content_scan] describes the newest completed scan, even while a later scan runs. While the scan outcome cannot be read, [status] is [errored] instead.
 
@@ -457,7 +1366,7 @@ Example: [completed]. *)
 
   val make :
     ?assessment:Beta_plugin_content_scan_assessment.t ->
-    ?reason:string ->
+    ?reason:Beta_plugin_content_scan_reason.t ->
     status:Beta_plugin_content_scan_status.t ->
     unit ->
     t
@@ -504,10 +1413,10 @@ Example: [apikey_01BcDeFgHjKmNpQrStUvWxYz]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Who created the Plugin; null when no creator is recorded.
+(** Type of the [created_by] member of {!Anthropic_api.Beta_plugin.t}.
 
-@canonical Anthropic_api.Beta_plugin_created_by *)
-module Beta_plugin_created_by : sig
+@canonical Anthropic_api.Beta_plugin_actor *)
+module Beta_plugin_actor : sig
   type case =
     | User_actor of Beta_plugin_user_actor.t
     | Api_actor of Beta_plugin_api_actor.t
@@ -524,10 +1433,10 @@ module Beta_plugin_created_by : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Organization-owned Plugin: the organization-wide installation setting every member gets unless an RBAC Group they belong to holds its own — the Plugin's own setting, or its plugin marketplace's default. Null for a member-owned Plugin, which has shares instead. One of [required], [auto_install], [available], [not_available]; a value this API does not yet name is returned as stored.
+(** Type of the [organization_installation_preference] member of {!Anthropic_api.Beta_plugin.t}.
 
-@canonical Anthropic_api.Beta_plugin_organization_installation_preference *)
-module Beta_plugin_organization_installation_preference : sig
+@canonical Anthropic_api.Beta_plugin_installation_preference *)
+module Beta_plugin_installation_preference : sig
   type t =
     | Auto_install
     | Available
@@ -563,7 +1472,7 @@ Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Who owns the Plugin: the organization, or the member whose personal plugin marketplace it lives in.
+(** Type of the [owner] member of {!Anthropic_api.Beta_plugin.t}.
 
 @canonical Anthropic_api.Beta_plugin_owner *)
 module Beta_plugin_owner : sig
@@ -583,11 +1492,7 @@ module Beta_plugin_owner : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** How far the served version reaches, or [null] if it is not classified.
-
-[remote] means it declares an MCP server or a CLI, or something that counts as one. [privileged] means it is not [remote], but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a [workflows/] folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools ([allowed-tools] with any value other than an empty one or one that names only [AskUserQuestion], [TodoWrite], and [ToolSearch]). Otherwise it is [contained].
-
-If the frontmatter of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is [null] or [privileged] (or [remote], if something else it declares makes it [remote]), not [contained]. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be [null], [contained] where the same files stored today would be [privileged], [remote], or [null], or [privileged] where they would be [remote].
+(** Type of the [reach] member of {!Anthropic_api.Beta_plugin.t}.
 
 @canonical Anthropic_api.Beta_plugin_reach *)
 module Beta_plugin_reach : sig
@@ -618,7 +1523,7 @@ module Beta_plugin : sig
         (** RFC 3339.
 
 Example: [2026-03-14T09:26:53.589793Z]. *)
-    created_by : Beta_plugin_created_by.t option;
+    created_by : Beta_plugin_actor.t option;
         (** Who created the Plugin; null when no creator is recorded. *)
     description : string option;
         (** The served version's description.
@@ -649,7 +1554,7 @@ Example: [marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7]. *)
 
 Example: [code-review-helper]. *)
     organization_installation_preference :
-      Beta_plugin_organization_installation_preference.t option;
+      Beta_plugin_installation_preference.t option;
         (** Organization-owned Plugin: the organization-wide installation setting every member gets unless an RBAC Group they belong to holds its own — the Plugin's own setting, or its plugin marketplace's default. Null for a member-owned Plugin, which has shares instead. One of [required], [auto_install], [available], [not_available]; a value this API does not yet name is returned as stored.
 
 Example: [available]. *)
@@ -660,9 +1565,9 @@ Example: [available]. *)
     reach : Beta_plugin_reach.t option;
         (** How far the served version reaches, or [null] if it is not classified.
 
-[remote] means it declares an MCP server or a CLI, or something that counts as one. [privileged] means it is not [remote], but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a [workflows/] folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools ([allowed-tools] with any value other than an empty one or one that names only [AskUserQuestion], [TodoWrite], and [ToolSearch]). Otherwise it is [contained].
+[remote] means it declares an MCP server or a CLI, or something that counts as one. [privileged] means it is not [remote], but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a [workflows/] folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools ([allowed-tools] with any value other than an empty one or one that names only [AskUserQuestion], [TodoWrite], and [ToolSearch]). It is also [privileged] if it is not [remote] and the text of any of its skills or commands contains a shell command marked with [!], because Claude Code can run such a command when it loads that text. The same is true of text that could become such a command when an argument or a plugin option is filled in. Text in other Markdown files can count too, for example in any file named [SKILL.md], or in every Markdown file if the server cannot tell which ones Claude Code would load. Otherwise it is [contained].
 
-If the frontmatter of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is [null] or [privileged] (or [remote], if something else it declares makes it [remote]), not [contained]. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be [null], [contained] where the same files stored today would be [privileged], [remote], or [null], or [privileged] where they would be [remote]. *)
+If the frontmatter or text of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is [null] or [privileged] (or [remote], if something else it declares makes it [remote]), not [contained]. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be [null], [contained] where the same files stored today would be [privileged], [remote], or [null], or [privileged] where they would be [contained] or [remote]. *)
     served_version_id : string;
         (** The version claude.ai serves to members.
 
@@ -685,7 +1590,7 @@ Example: [2026-03-14T09:26:53.589793Z]. *)
     ?components:Beta_plugin_component.t list ->
     ?content_scan:Beta_plugin_content_scan.t ->
     ?created_at:Ptime.t ->
-    ?created_by:Beta_plugin_created_by.t ->
+    ?created_by:Beta_plugin_actor.t ->
     ?description:string ->
     ?display_name:string ->
     id:string ->
@@ -693,8 +1598,7 @@ Example: [2026-03-14T09:26:53.589793Z]. *)
     ?manifest_version:string ->
     marketplace_id:string ->
     name:string ->
-    ?organization_installation_preference:
-      Beta_plugin_organization_installation_preference.t ->
+    ?organization_installation_preference:Beta_plugin_installation_preference.t ->
     ?organization_installation_preference_inherited:bool ->
     owner:Beta_plugin_owner.t ->
     ?reach:Beta_plugin_reach.t ->
@@ -712,6 +1616,12 @@ module Beta_plugin_deleted : sig
     id : string;
         (** The deleted Plugin's ID.
 
+Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne].
+
+{b Deprecated.} *)
+    plugin_id : string;
+        (** The deleted Plugin's ID.
+
 Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
     type_ : string;
         (** Always [plugin_deleted].
@@ -722,29 +1632,8 @@ Always ["plugin_deleted"]: [make] sets it. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> unit -> t
+  val make : id:string -> plugin_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
-end
-
-(** The setting the target holds for this Plugin. One of [required], [auto_install], [available], [not_available]; a value this API does not yet name is returned as stored.
-
-@canonical Anthropic_api.Beta_plugin_installation_setting_installation_preference *)
-module Beta_plugin_installation_setting_installation_preference : sig
-  type t =
-    | Auto_install
-    | Available
-    | Not_available
-    | Required
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end
 
 (** PluginTargetRbacGroup
@@ -765,32 +1654,13 @@ Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** PluginTargetOrganizationMember
+(** Type of the [target] member of {!Anthropic_api.Beta_plugin_installation_setting.t}.
 
-@canonical Anthropic_api.Beta_plugin_target_organization_member *)
-module Beta_plugin_target_organization_member : sig
-  type t = {
-    user_id : string;
-        (** The member's User ID.
-
-Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : user_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Whose setting this is: [organization] (the Plugin's own organization-wide setting) or [rbac_group] (one RBAC Group's own setting); [organization_member] does not occur here.
-
-@canonical Anthropic_api.Beta_plugin_installation_setting_target *)
-module Beta_plugin_installation_setting_target : sig
+@canonical Anthropic_api.Beta_plugin_installation_target *)
+module Beta_plugin_installation_target : sig
   type case =
     | Organization
     | Rbac_group of Beta_plugin_target_rbac_group.t
-    | Organization_member of Beta_plugin_target_organization_member.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)
@@ -813,8 +1683,7 @@ module Beta_plugin_installation_setting : sig
         (** When the target was first given a setting for this Plugin.
 
 Example: [2026-03-14T09:26:53.589793Z]. *)
-    installation_preference :
-      Beta_plugin_installation_setting_installation_preference.t;
+    installation_preference : Beta_plugin_installation_preference.t;
         (** The setting the target holds for this Plugin. One of [required], [auto_install], [available], [not_available]; a value this API does not yet name is returned as stored.
 
 Example: [required]. *)
@@ -822,8 +1691,8 @@ Example: [required]. *)
         (** The Plugin's ID.
 
 Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
-    target : Beta_plugin_installation_setting_target.t;
-        (** Whose setting this is: [organization] (the Plugin's own organization-wide setting) or [rbac_group] (one RBAC Group's own setting); [organization_member] does not occur here. *)
+    target : Beta_plugin_installation_target.t;
+        (** Whose setting this is: [organization] (the Plugin's own organization-wide setting) or [rbac_group] (one RBAC Group's own setting). *)
     type_ : string;
         (** Always [plugin_installation_setting].
 
@@ -839,34 +1708,12 @@ Example: [2026-03-14T09:26:53.589793Z]. *)
 
   val make :
     ?created_at:Ptime.t ->
-    installation_preference:
-      Beta_plugin_installation_setting_installation_preference.t ->
+    installation_preference:Beta_plugin_installation_preference.t ->
     plugin_id:string ->
-    target:Beta_plugin_installation_setting_target.t ->
+    target:Beta_plugin_installation_target.t ->
     ?updated_at:Ptime.t ->
     unit ->
     t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Whose setting was removed.
-
-@canonical Anthropic_api.Beta_plugin_installation_setting_deleted_target *)
-module Beta_plugin_installation_setting_deleted_target : sig
-  type case =
-    | Organization
-    | Rbac_group of Beta_plugin_target_rbac_group.t
-    | Organization_member of Beta_plugin_target_organization_member.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -879,7 +1726,7 @@ module Beta_plugin_installation_setting_deleted : sig
         (** The Plugin's ID.
 
 Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
-    target : Beta_plugin_installation_setting_deleted_target.t;
+    target : Beta_plugin_installation_target.t;
         (** Whose setting was removed.
 
 Example: [{"rbac_group_id":"rbac_group_012rppKaSVsmTo6NqRDXQXNF","type":"rbac_group"}]. *)
@@ -893,55 +1740,11 @@ Always ["plugin_installation_setting_deleted"]: [make] sets it. *)
   (** JSON codec. *)
 
   val make :
-    plugin_id:string ->
-    target:Beta_plugin_installation_setting_deleted_target.t ->
-    unit ->
-    t
+    plugin_id:string -> target:Beta_plugin_installation_target.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Organization plugin marketplace: the organization-wide setting every Plugin in it with no setting of its own gets. Null for a member's personal plugin marketplace. One of [required], [auto_install], [available], [not_available]; a value this API does not yet name is returned as stored.
-
-@canonical Anthropic_api.Beta_plugin_marketplace_default_installation_preference *)
-module Beta_plugin_marketplace_default_installation_preference : sig
-  type t =
-    | Auto_install
-    | Available
-    | Not_available
-    | Required
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The organization, or the member whose personal plugin marketplace it is.
-
-@canonical Anthropic_api.Beta_plugin_marketplace_owner *)
-module Beta_plugin_marketplace_owner : sig
-  type case =
-    | Organization
-    | User of Beta_plugin_owner_user.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Where the plugin marketplace's Plugins come from: [manual] when they are uploaded; [github], [gitlab] or [public_git] when they are synchronized from the Git repository the owner connected, into which nothing can be uploaded; [directory] is Anthropic's own catalog, which this API does not list. A value this API does not yet name is returned as stored.
+(** Type of the [source] member of {!Anthropic_api.Beta_plugin_marketplace.t}.
 
 @canonical Anthropic_api.Beta_plugin_marketplace_source *)
 module Beta_plugin_marketplace_source : sig
@@ -994,7 +1797,7 @@ module Beta_plugin_marketplace : sig
 
 Example: [2026-03-14T09:26:53.589793Z]. *)
     default_installation_preference :
-      Beta_plugin_marketplace_default_installation_preference.t option;
+      Beta_plugin_installation_preference.t option;
         (** Organization plugin marketplace: the organization-wide setting every Plugin in it with no setting of its own gets. Null for a member's personal plugin marketplace. One of [required], [auto_install], [available], [not_available]; a value this API does not yet name is returned as stored.
 
 Example: [available]. *)
@@ -1014,7 +1817,7 @@ Example: [9fceb02d0ae598e95dc970b74767f19372d61af8]. *)
         (** Fixed for the plugin marketplace's lifetime.
 
 Example: [engineering-tools]. *)
-    owner : Beta_plugin_marketplace_owner.t;
+    owner : Beta_plugin_owner.t;
         (** The organization, or the member whose personal plugin marketplace it is. *)
     source : Beta_plugin_marketplace_source.t;
         (** Where the plugin marketplace's Plugins come from: [manual] when they are uploaded; [github], [gitlab] or [public_git] when they are synchronized from the Git repository the owner connected, into which nothing can be uploaded; [directory] is Anthropic's own catalog, which this API does not list. A value this API does not yet name is returned as stored.
@@ -1035,13 +1838,12 @@ Always ["plugin_marketplace"]: [make] sets it. *)
 
   val make :
     ?created_at:Ptime.t ->
-    ?default_installation_preference:
-      Beta_plugin_marketplace_default_installation_preference.t ->
+    ?default_installation_preference:Beta_plugin_installation_preference.t ->
     id:string ->
     ?last_sync_ended_at:Ptime.t ->
     ?last_sync_read_sha:string ->
     name:string ->
-    owner:Beta_plugin_marketplace_owner.t ->
+    owner:Beta_plugin_owner.t ->
     source:Beta_plugin_marketplace_source.t ->
     ?sync_status:Beta_plugin_marketplace_sync_status.t ->
     unit ->
@@ -1080,7 +1882,8 @@ module Beta_plugin_marketplace_validation_plugin_warning : sig
         (** A stable identifier for the kind of warning.
 
 Example: [marketplace_sync_zipball_symlink_dangling]. *)
-    message : string;  (** What would be left out, and why. *)
+    message : string;
+        (** What the warning is about, such as what would be left out and why. *)
   }
 
   val jsont : t Jsont.t
@@ -1098,7 +1901,7 @@ module Beta_plugin_marketplace_validation_plugin_warnings : sig
     name : string;
         (** The plugin's name, as its entry in marketplace.json declares it. *)
     warnings : Beta_plugin_marketplace_validation_plugin_warning.t list;
-        (** The parts of the plugin a synchronization would leave out. *)
+        (** The plugin's warnings. *)
   }
 
   val jsont : t Jsont.t
@@ -1130,7 +1933,7 @@ Example: [marketplace_sync_manifest_not_found]. *)
     plugin_errors : Beta_plugin_marketplace_validation_plugin_error.t list;
         (** One entry per plugin a synchronization would skip entirely, keyed by the plugin's name in marketplace.json. *)
     plugin_warnings : Beta_plugin_marketplace_validation_plugin_warnings.t list;
-        (** One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json. *)
+        (** One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json. *)
     ref : string option;
         (** For a repository, the branch that was read by name: the one requested, or else the branch a synchronization of this repository is set to read. Null when no branch is named or set and the repository's default branch was read, for a request by commit SHA, and for an uploaded archive.
 
@@ -1164,7 +1967,42 @@ Example: [false]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Who the Plugin is shared with: [organization] (every member), [rbac_group] (one RBAC Group), or [organization_member] (one member).
+(** @canonical Anthropic_api.Beta_plugin_owner_type *)
+module Beta_plugin_owner_type : sig
+  type t =
+    | Organization
+    | User
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** PluginTargetOrganizationMember
+
+@canonical Anthropic_api.Beta_plugin_target_organization_member *)
+module Beta_plugin_target_organization_member : sig
+  type t = {
+    user_id : string;
+        (** The member's User ID.
+
+Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : user_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [target] member of {!Anthropic_api.Beta_plugin_share.t}.
 
 @canonical Anthropic_api.Beta_plugin_share_target *)
 module Beta_plugin_share_target : sig
@@ -1218,46 +2056,6 @@ Always ["plugin_share"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Who uploaded this version; null when not recorded.
-
-@canonical Anthropic_api.Beta_plugin_version_created_by *)
-module Beta_plugin_version_created_by : sig
-  type case =
-    | User_actor of Beta_plugin_user_actor.t
-    | Api_actor of Beta_plugin_api_actor.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** How far the version reaches: [remote], [privileged], [contained], or [null], as defined on the Plugin's [reach].
-
-@canonical Anthropic_api.Beta_plugin_version_reach *)
-module Beta_plugin_version_reach : sig
-  type t =
-    | Contained
-    | Privileged
-    | Remote
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** @canonical Anthropic_api.Beta_plugin_version *)
 module Beta_plugin_version : sig
   type t = {
@@ -1269,7 +2067,7 @@ module Beta_plugin_version : sig
         (** RFC 3339.
 
 Example: [2026-03-14T09:26:53.589793Z]. *)
-    created_by : Beta_plugin_version_created_by.t option;
+    created_by : Beta_plugin_actor.t option;
         (** Who uploaded this version; null when not recorded. *)
     description : string option;
         (** The manifest's description; null when it declares none. The value can be longer than 500 characters, the limit on [description] in an uploaded manifest. A description that the manifest takes from a [SKILL.md] is cut to its first 500 characters. So if the manifest's description is the first 500 characters of exactly one distinct skill [description] in [components], that skill [description] is returned instead.
@@ -1291,7 +2089,7 @@ Example: [1.2.0]. *)
         (** The Plugin's ID.
 
 Example: [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]. *)
-    reach : Beta_plugin_version_reach.t option;
+    reach : Beta_plugin_reach.t option;
         (** How far the version reaches: [remote], [privileged], [contained], or [null], as defined on the Plugin's [reach]. *)
     release_notes : string option;
         (** As supplied with the upload; null when none were supplied.
@@ -1310,14 +2108,108 @@ Always ["plugin_version"]: [make] sets it. *)
     ?components:Beta_plugin_component.t list ->
     ?content_scan:Beta_plugin_content_scan.t ->
     ?created_at:Ptime.t ->
-    ?created_by:Beta_plugin_version_created_by.t ->
+    ?created_by:Beta_plugin_actor.t ->
     ?description:string ->
     ?display_name:string ->
     id:string ->
     ?manifest_version:string ->
     plugin_id:string ->
-    ?reach:Beta_plugin_version_reach.t ->
+    ?reach:Beta_plugin_reach.t ->
     ?release_notes:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** One tag key the organization defined in claude.ai.
+
+@canonical Anthropic_api.Beta_project_tag_key_schema *)
+module Beta_project_tag_key_schema : sig
+  type t = {
+    allow_any_value : bool;
+        (** Whether a project can be given a value that is not on the key's list. If [true], it can be given any valid value except the key's archived listed values. If [false], it can be given only the key's active listed values. *)
+    allow_on_chats_and_sessions : bool;
+        (** Whether the tag key is also allowed on chats and sessions. Always [false] while the key is archived. *)
+    archived_at : Ptime.t option;
+        (** RFC 3339 datetime at which the tag key was archived, or [null] while it is active. *)
+    created_at : Ptime.t option;
+        (** RFC 3339 datetime at which the tag key was created. *)
+    id : string;  (** ID of the tag key (prefixed [tkey_]). *)
+    key : string;  (** The key's name, as it appears in a project's [tags]. *)
+    type_ : string;
+        (** Object type. Always [project_tag_key].
+
+Always ["project_tag_key"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    allow_any_value:bool ->
+    allow_on_chats_and_sessions:bool ->
+    ?archived_at:Ptime.t ->
+    ?created_at:Ptime.t ->
+    id:string ->
+    key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** One of a tag key's listed values.
+
+@canonical Anthropic_api.Beta_project_tag_value_schema *)
+module Beta_project_tag_value_schema : sig
+  type t = {
+    archived_at : Ptime.t option;
+        (** RFC 3339 datetime at which the value was archived, or [null] while it is active. *)
+    created_at : Ptime.t option;
+        (** RFC 3339 datetime at which the tag key first had this value, whether it was added to the list or set on a project. *)
+    project_tag_key_id : string;
+        (** ID of the tag key the value belongs to (prefixed [tkey_]). *)
+    type_ : string;
+        (** Object type. Always [project_tag_value].
+
+Always ["project_tag_value"]: [make] sets it. *)
+    value : string;
+        (** The value's text. Unique within its tag key and matched exactly, including letter case. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?archived_at:Ptime.t ->
+    ?created_at:Ptime.t ->
+    project_tag_key_id:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** A project's tags.
+
+@canonical Anthropic_api.Beta_project_tags_schema *)
+module Beta_project_tags_schema : sig
+  type t = {
+    claude_project_id : string;
+        (** The project's ID. Treat it as an opaque string. *)
+    tags : string Openapi_runtime.String_map.t;
+        (** The project's tags. Each name is a tag key's [key], and each value is the project's value for that key. Archived keys are included. A key with no value is absent, and the object is empty when the project has no tags. *)
+    type_ : string;
+        (** Object type. Always [project_tags].
+
+Always ["project_tags"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    claude_project_id:string ->
+    tags:string Openapi_runtime.String_map.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1899,834 +2791,6 @@ module Beta_service_account_workspace_member : sig
     service_account_id:string ->
     workspace_id:string ->
     workspace_role:Beta_workspace_role_schema.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_service_account_workspace_member_create_from_sa_params *)
-module Beta_service_account_workspace_member_create_from_sa_params : sig
-  type t = {
-    workspace_id : string;
-        (** Tagged workspace ID to add the service account to. *)
-    workspace_role :
-      Schemas_beta_organizations_3.Beta_no_billing_workspace_role_schema.t;
-        (** Role to assign to the service account in this workspace. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    workspace_id:string ->
-    workspace_role:
-      Schemas_beta_organizations_3.Beta_no_billing_workspace_role_schema.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_service_account_workspace_member_create_params *)
-module Beta_service_account_workspace_member_create_params : sig
-  type t = {
-    service_account_id : string;
-        (** Tagged service account ID to add.
-
-Example: [svac_01SDCCSbTxrXDpWc1phhtcfK]. *)
-    workspace_role :
-      Schemas_beta_organizations_3.Beta_no_billing_workspace_role_schema.t;
-        (** Role to assign to the service account in this workspace. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    service_account_id:string ->
-    workspace_role:
-      Schemas_beta_organizations_3.Beta_no_billing_workspace_role_schema.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_service_account_workspace_member_delete_response *)
-module Beta_service_account_workspace_member_delete_response : sig
-  type t = {
-    service_account_id : string;
-        (** Tagged service account ID ([svac_...]) named in the delete request. Removal is idempotent; see the endpoint description for the implicit-membership no-op. *)
-    type_ : string;
-        (** Always ["service_account_workspace_member_deleted"]: [make] sets it. *)
-    workspace_id : string;
-        (** Tagged workspace ID ([wrkspc_...]) named in the delete request. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : service_account_id:string -> workspace_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_service_account_workspace_member_update_params *)
-module Beta_service_account_workspace_member_update_params : sig
-  type t = {
-    workspace_role :
-      Schemas_beta_organizations_3.Beta_no_billing_workspace_role_schema.t;
-        (** New role for the service account in this workspace. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    workspace_role:
-      Schemas_beta_organizations_3.Beta_no_billing_workspace_role_schema.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** What the limit applies to. Claude Enterprise organizations set [user] limits. Claude Console organizations set [organization] and [workspace] limits. Any other combination returns 400. Setting [organization] and [workspace] limits through the API is in an early access preview. To request access, contact your Anthropic account team.
-
-@canonical Anthropic_api.Beta_set_spend_limit_params_scope *)
-module Beta_set_spend_limit_params_scope : sig
-  type case =
-    | User of Schemas_beta_organizations_2.Beta_user_scope.t
-    | Organization
-    | Workspace of Schemas_beta_organizations_2.Beta_workspace_scope.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_set_spend_limit_params *)
-module Beta_set_spend_limit_params : sig
-  type t = {
-    amount : string option;
-        (** Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00. [null] sets an explicit no-limit override for this scope and [period] only — each period resolves independently, so caps for other periods still apply.
-
-Example: [50000]. *)
-    period : Schemas_beta_organizations_2.Beta_spend_limit_period.t option;
-        (** Example: [monthly]. *)
-    scope : Beta_set_spend_limit_params_scope.t;
-        (** What the limit applies to. Claude Enterprise organizations set [user] limits. Claude Console organizations set [organization] and [workspace] limits. Any other combination returns 400. Setting [organization] and [workspace] limits through the API is in an early access preview. To request access, contact your Anthropic account team. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?amount:string ->
-    ?period:Schemas_beta_organizations_2.Beta_spend_limit_period.t ->
-    scope:Beta_set_spend_limit_params_scope.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_spend_limit_increase_request_schema *)
-module Beta_spend_limit_increase_request_schema : sig
-  type t = {
-    actor :
-      Schemas_beta_organizations_2.Beta_spend_limit_increase_request_actor.t;
-        (** Who submitted the increase request. *)
-    created_at : Ptime.t option;
-    id : string;
-    period : Schemas_beta_organizations_2.Beta_spend_limit_period.t;
-        (** Example: [monthly]. *)
-    resolved_at : Ptime.t option;
-    resolved_by :
-      Schemas_beta_organizations_2.Beta_spend_limit_increase_request_resolved_by
-      .t
-      option;
-        (** Who approved or denied the increase request. *)
-    spend_summary : Schemas_beta_organizations_2.Beta_spend_summary.t option;
-        (** Per-member effective-limit report row ([GET /spend_limits/effective]). *)
-    status :
-      Schemas_beta_organizations_2.Beta_spend_limit_increase_request_status.t;
-    type_ : string;
-        (** Always ["spend_limit_increase_request"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    actor:Schemas_beta_organizations_2.Beta_spend_limit_increase_request_actor.t ->
-    ?created_at:Ptime.t ->
-    id:string ->
-    period:Schemas_beta_organizations_2.Beta_spend_limit_period.t ->
-    ?resolved_at:Ptime.t ->
-    ?resolved_by:
-      Schemas_beta_organizations_2.Beta_spend_limit_increase_request_resolved_by
-      .t ->
-    ?spend_summary:Schemas_beta_organizations_2.Beta_spend_summary.t ->
-    status:
-      Schemas_beta_organizations_2.Beta_spend_limit_increase_request_status.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_update_rbac_group_params *)
-module Beta_update_rbac_group_params : sig
-  type t = {
-    name : string option option;
-        (** Name of the RBAC Group. Not uniqueness-enforced.
-
-Example: [Engineering].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?name:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_update_user_params *)
-module Beta_update_user_params : sig
-  type t = {
-    role : Schemas_a411d5b3.Update_user_params_role.t;
-        (** New role for the User.
-
-The accepted values depend on the organization type. Console and API organizations accept [user], [developer], [billing], and [claude_code_user]; [admin] cannot be assigned through the API. Claude Enterprise organizations accept [user] and [managed]; changing a User's role to [managed] requires the [write:rbac_groups] scope in addition to [write:members].
-
-Example: [user]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : role:Schemas_a411d5b3.Update_user_params_role.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_update_workspace_member_params *)
-module Beta_update_workspace_member_params : sig
-  type t = {
-    workspace_role : Beta_workspace_role_schema.t;
-        (** New workspace role for the User. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : workspace_role:Beta_workspace_role_schema.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_user *)
-module Beta_user : sig
-  type t = {
-    added_at : Ptime.t option;
-        (** RFC 3339 datetime string indicating when the User joined the Organization.
-
-Example: [2024-10-30T23:58:27.427722Z]. *)
-    email : string;  (** Email of the User.
-
-Example: [user@example.com]. *)
-    id : string;
-        (** ID of the User.
-
-Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
-    name : string;  (** Name of the User.
-
-Example: [Jane Doe]. *)
-    role : Schemas_beta_organizations_3.Beta_organization_role_schema.t;
-        (** Organization role of the User.
-
-Example: [user]. *)
-    type_ : string;
-        (** Object type.
-
-For Users, this is always ["user"].
-
-Always ["user"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?added_at:Ptime.t ->
-    email:string ->
-    id:string ->
-    name:string ->
-    role:Schemas_beta_organizations_3.Beta_organization_role_schema.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Result of a validation roundtrip against the customer's KMS.
-
-HTTP 200 for both outcomes — the operation completed; [status] says whether the key works.
-
-@canonical Anthropic_api.Beta_validate_external_key_response *)
-module Beta_validate_external_key_response : sig
-  type t = {
-    error : string option;
-        (** Error message when status is [failure]. Null otherwise. *)
-    status : Schemas_a411d5b3.Validate_external_key_response_status.t;
-        (** [success] — encrypt/decrypt roundtrip succeeded. [failure] — the roundtrip failed or timed out; see [error]. *)
-    type_ : string;  (** Always ["external_key_validation"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?error:string ->
-    status:Schemas_a411d5b3.Validate_external_key_response_status.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** An alternative of {!Anthropic_api.Beta_data_residency_allowed_inference_geos.t}.
-
-@canonical Anthropic_api.Beta_allowed_inference_geo *)
-module Beta_allowed_inference_geo : sig
-  type t =
-    | Global
-    | Us
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Permitted inference geo values. 'unrestricted' means all geos are allowed.
-
-@canonical Anthropic_api.Beta_data_residency_allowed_inference_geos *)
-module Beta_data_residency_allowed_inference_geos : sig
-  type t =
-    | List of Beta_allowed_inference_geo.t list
-    | Unrestricted  (** UnrestrictedAllowedInferenceGeos *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [data_residency] member of {!Anthropic_api.Beta_workspace.t}.
-
-@canonical Anthropic_api.Beta_data_residency *)
-module Beta_data_residency : sig
-  type t = {
-    allowed_inference_geos : Beta_data_residency_allowed_inference_geos.t;
-        (** Permitted inference geo values. 'unrestricted' means all geos are allowed. *)
-    default_inference_geo : Schemas_beta_organizations.Beta_inference_geo.t;
-        (** Default inference geo applied when requests omit the parameter. *)
-    workspace_geo : string;
-        (** Geographic region for workspace data storage. Immutable after creation.
-
-Always ["us"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    allowed_inference_geos:Beta_data_residency_allowed_inference_geos.t ->
-    default_inference_geo:Schemas_beta_organizations.Beta_inference_geo.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The Workspace's human review setting.
-
-@canonical Anthropic_api.Beta_human_review *)
-module Beta_human_review : sig
-  type t = { type_ : Schemas_beta_organizations_2.Beta_human_review_type.t }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    type_:Schemas_beta_organizations_2.Beta_human_review_type.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The organization's External Storage that [external_storage_id] names.
-
-@canonical Anthropic_api.Beta_external_storage_member *)
-module Beta_external_storage_member : sig
-  type t = {
-    external_storage_id : string;
-        (** The External Storage ID, which starts with [estrg_]. Through Claude Platform on AWS, storage whose [provider_config.type] is [aws] has its bucket ARN as its ID instead: [arn:<partition>:s3:::<bucket_name>], where [<partition>] is the partition of the bucket's region. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : external_storage_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [safeguards_storage] member of {!Anthropic_api.Beta_inference_data_privacy.t}.
-
-@canonical Anthropic_api.Beta_storage_member *)
-module Beta_storage_member : sig
-  type case =
-    | Internal
-    | External of Beta_external_storage_member.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [inference_data_privacy] member of {!Anthropic_api.Beta_workspace.t}.
-
-@canonical Anthropic_api.Beta_inference_data_privacy *)
-module Beta_inference_data_privacy : sig
-  type t = {
-    human_review : Beta_human_review.t option;
-        (** The Workspace's human review setting. Human review is off only while this is [disabled] and Anthropic's approval stands. *)
-    safeguards_storage : Beta_storage_member.t option;
-        (** Where the data Anthropic's safeguards systems retain for the Workspace goes. [external] sends it to the External Storage that [external_storage_id] names. [internal] means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. A recent change may not have taken effect yet. *)
-    transcripts_storage : Beta_storage_member.t option;
-        (** Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. [external] sends them to the External Storage that [external_storage_id] names. [internal] means no External Storage, so no copies are made. A recent change may not have taken effect yet. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?human_review:Beta_human_review.t ->
-    ?safeguards_storage:Beta_storage_member.t ->
-    ?transcripts_storage:Beta_storage_member.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_workspace *)
-module Beta_workspace : sig
-  type t = {
-    archived_at : Ptime.t option;
-        (** RFC 3339 datetime string indicating when the Workspace was archived, or [null] if the Workspace is not archived.
-
-Example: [2024-11-01T23:59:27.427722Z]. *)
-    compartment_id : string;
-        (** Identifier for this Workspace's encryption compartment. When you configure an AWS KMS customer-managed encryption key (CMEK) that isn't bound to a user profile, reference this value in your KMS key-policy condition so the key is scoped to this compartment. On GCP and Azure, Anthropic enforces the compartment binding automatically; you do not need to reference this value in your key configuration. See the CMEK integration guide for the required key configuration; unless your organization is on Claude Platform on AWS, it includes a separate value used during key validation. On Claude Platform on AWS there is no separate validation value: your organization's own key is validated against this Workspace's own value when it is attached, so if its key policy uses the compartment condition, add this value to it before attaching the key.
-
-Example: [f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c]. *)
-    created_at : Ptime.t option;
-        (** RFC 3339 datetime string indicating when the Workspace was created.
-
-Example: [2024-10-30T23:58:27.427722Z]. *)
-    data_residency : Beta_data_residency.t;
-        (** Data residency configuration. *)
-    display_color : string;
-        (** Hex color code representing the Workspace in the Anthropic Console.
-
-Example: [#6C5BB9]. *)
-    external_key_id : string option;
-        (** ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the [external_key_id] stays the same.
-
-Example: [ekey_01SDCCSbTxrXDpWc1phhtcfK]. *)
-    id : string;
-        (** ID of the Workspace.
-
-Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
-    inference_data_privacy : Beta_inference_data_privacy.t option;
-        (** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the [efs-2026-10-01] [anthropic-beta] value, and each member only to organizations enabled for it. *)
-    name : string;  (** Name of the Workspace.
-
-Example: [Workspace Name]. *)
-    tags : string Openapi_runtime.String_map.t;
-        (** User-defined tags as string key-value pairs. Keys may not begin with [anthropic].
-
-Example: [{"env":"prod","team":"platform"}]. *)
-    type_ : string;
-        (** Object type.
-
-For Workspaces, this is always ["workspace"].
-
-Always ["workspace"]: [make] sets it. *)
-    user_profile_id : string option;
-        (** ID of the user profile attached to the Workspace, or null if it has none. Every inference request through a Workspace that has a user profile must name that profile.
-
-Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?archived_at:Ptime.t ->
-    compartment_id:string ->
-    ?created_at:Ptime.t ->
-    data_residency:Beta_data_residency.t ->
-    display_color:string ->
-    ?external_key_id:string ->
-    id:string ->
-    ?inference_data_privacy:Beta_inference_data_privacy.t ->
-    name:string ->
-    tags:string Openapi_runtime.String_map.t ->
-    ?user_profile_id:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
-
-@canonical Anthropic_api.Beta_data_residency_create_params_allowed_inference_geos *)
-module Beta_data_residency_create_params_allowed_inference_geos : sig
-  type t =
-    | List of Beta_allowed_inference_geo.t list
-    | Unrestricted  (** UnrestrictedAllowedInferenceGeos *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [data_residency] member of {!Anthropic_api.Beta_workspace_create_params.t}.
-
-@canonical Anthropic_api.Beta_data_residency_create_params *)
-module Beta_data_residency_create_params : sig
-  type t = {
-    allowed_inference_geos :
-      Beta_data_residency_create_params_allowed_inference_geos.t option option;
-        (** Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_inference_geos = Some None }]. *)
-    default_inference_geo :
-      Schemas_beta_organizations.Beta_inference_geo.t option option;
-        (** Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of [allowed_inference_geos] unless [allowed_inference_geos] is ["unrestricted"].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_inference_geo = Some None }]. *)
-    workspace_geo : string option option;
-        (** Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if omitted.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with workspace_geo = Some None }]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?allowed_inference_geos:
-      Beta_data_residency_create_params_allowed_inference_geos.t ->
-    ?default_inference_geo:Schemas_beta_organizations.Beta_inference_geo.t ->
-    ?workspace_geo:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [type] member of {!Anthropic_api.Beta_human_review_params.t}.
-
-@canonical Anthropic_api.Beta_human_review_params_type *)
-module Beta_human_review_params_type : sig
-  type t =
-    | Disabled
-    | Enabled
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Whether Anthropic's human review applies to the Workspace's inference data.
-
-@canonical Anthropic_api.Beta_human_review_params *)
-module Beta_human_review_params : sig
-  type t = { type_ : Beta_human_review_params_type.t }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:Beta_human_review_params_type.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The organization's External Storage that [external_storage_id] names.
-
-@canonical Anthropic_api.Beta_external_storage_member_params *)
-module Beta_external_storage_member_params : sig
-  type t = {
-    external_storage_id : string;
-        (** The External Storage ID, which starts with [estrg_]. Through Claude Platform on AWS, storage whose [provider_config.type] is [aws] has its bucket ARN as its ID instead: [arn:<partition>:s3:::<bucket_name>], where [<partition>] is the partition of the bucket's region. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : external_storage_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [safeguards_storage] member of {!Anthropic_api.Beta_inference_data_privacy_create_params.t}.
-
-@canonical Anthropic_api.Beta_storage_member_params *)
-module Beta_storage_member_params : sig
-  type case =
-    | Internal
-    | External of Beta_external_storage_member_params.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. A member cannot be null; omit it instead.
-
-@canonical Anthropic_api.Beta_inference_data_privacy_create_params *)
-module Beta_inference_data_privacy_create_params : sig
-  type t = {
-    human_review : Beta_human_review_params.t option;
-        (** Whether Anthropic's human review applies to the Workspace. [disabled] needs Anthropic's approval. When omitted, [enabled]. Cannot be null. *)
-    safeguards_storage : Beta_storage_member_params.t option;
-        (** Where the data Anthropic's safeguards systems retain for the Workspace goes. [external] sends it, once the attach takes effect, to the External Storage that [external_storage_id] names. [internal] means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. When omitted, [internal]. Cannot be null. *)
-    transcripts_storage : Beta_storage_member_params.t option;
-        (** Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. [external] sends them, once the attach takes effect, to the External Storage that [external_storage_id] names. [internal] means no External Storage, so no copies are made. When omitted, [internal]. Cannot be null. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?human_review:Beta_human_review_params.t ->
-    ?safeguards_storage:Beta_storage_member_params.t ->
-    ?transcripts_storage:Beta_storage_member_params.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_workspace_create_params *)
-module Beta_workspace_create_params : sig
-  type t = {
-    data_residency : Beta_data_residency_create_params.t option option;
-        (** Data residency configuration for the workspace. If omitted, defaults to [workspace_geo: "us"], [allowed_inference_geos: "unrestricted"], and [default_inference_geo: "global"].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with data_residency = Some None }]. *)
-    display_color : string option option;
-        (** Hex color code representing the Workspace in the Anthropic Console.
-
-Example: [#6C5BB9].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_color = Some None }]. *)
-    external_key_id : string option option;
-        (** ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the [external_key_id] stays the same.
-
-Example: [ekey_01SDCCSbTxrXDpWc1phhtcfK].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with external_key_id = Some None }]. *)
-    inference_data_privacy :
-      Beta_inference_data_privacy_create_params.t option option;
-        (** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires the [efs-2026-10-01] [anthropic-beta] value. When omitted, [safeguards_storage] and [transcripts_storage] are [internal] and [human_review] is [enabled]. Cannot be null. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with inference_data_privacy = Some None }]. *)
-    name : string;  (** Name of the Workspace.
-
-Example: [Workspace Name]. *)
-    tags : string Openapi_runtime.String_map.t option option;
-        (** User-defined tags as string key-value pairs. Keys may not begin with [anthropic].
-
-Example: [{"env":"prod","team":"platform"}].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tags = Some None }]. *)
-    user_profile_id : string option option;
-        (** ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
-
-Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with user_profile_id = Some None }]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?data_residency:Beta_data_residency_create_params.t ->
-    ?display_color:string ->
-    ?external_key_id:string ->
-    ?inference_data_privacy:Beta_inference_data_privacy_create_params.t ->
-    name:string ->
-    ?tags:string Openapi_runtime.String_map.t ->
-    ?user_profile_id:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_workspace_member_schema *)
-module Beta_workspace_member_schema : sig
-  type t = {
-    type_ : string;
-        (** Object type.
-
-For Workspace Members, this is always ["workspace_member"].
-
-Always ["workspace_member"]: [make] sets it. *)
-    user_id : string;
-        (** ID of the User.
-
-Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
-    workspace_id : string;
-        (** ID of the Workspace.
-
-Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
-    workspace_role : Beta_workspace_role_schema.t;
-        (** Role of the Workspace Member.
-
-Example: [workspace_user]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    user_id:string ->
-    workspace_id:string ->
-    workspace_role:Beta_workspace_role_schema.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Where [value] comes from. [organization] values are listed only when [include_inherited] is [true], and then [value] equals [org_limit].
-
-@canonical Anthropic_api.Beta_workspace_rate_limit_value_source *)
-module Beta_workspace_rate_limit_value_source : sig
-  type case =
-    | Workspace
-    | Organization
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [limits] member of {!Anthropic_api.Beta_workspace_rate_limit.t}.
-
-@canonical Anthropic_api.Beta_workspace_rate_limit_value *)
-module Beta_workspace_rate_limit_value : sig
-  type t = {
-    org_limit : int option;
-        (** The organization-level value for the same limiter type, for reference. [null] when the organization has no limit configured for this limiter type. *)
-    source : Beta_workspace_rate_limit_value_source.t;
-        (** Where [value] comes from. [organization] values are listed only when [include_inherited] is [true], and then [value] equals [org_limit]. *)
-    type_ : string;
-        (** The limiter type (for example, [requests_per_minute] or [input_tokens_per_minute_cache_aware]). *)
-    value : int;
-        (** The workspace's value for this limiter type: the workspace-level override when [source.type] is [workspace], otherwise the organization's value. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?org_limit:int ->
-    source:Beta_workspace_rate_limit_value_source.t ->
-    type_:string ->
-    value:int ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_workspace_rate_limit *)
-module Beta_workspace_rate_limit : sig
-  type t = {
-    group : Beta_rate_limit_group.t;
-        (** The rate-limit group this entry's limits apply to. *)
-    limits : Beta_workspace_rate_limit_value.t list;
-        (** The workspace's limiter values for this group. By default only the limiter types with a workspace-level override are listed. With [include_inherited] set to [true], the limiter types the workspace inherits from the organization are listed too, each marked by [source]. *)
-    models : string list option;
-        (** Model names this entry's limits apply to, including aliases. [null] when [group.type] is not ["model_group"]. The list covers the models this workspace has access to, so it can differ between workspaces. *)
-    rate_limit_id : string;
-        (** The [id] of the organization's RateLimit entry this entry applies to. *)
-    type_ : string;
-        (** Object type. Always [workspace_rate_limit] for workspace rate-limit entries.
-
-Always ["workspace_rate_limit"]: [make] sets it. *)
-    workspace_id : string;  (** ID of the Workspace this entry applies to. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    group:Beta_rate_limit_group.t ->
-    limits:Beta_workspace_rate_limit_value.t list ->
-    ?models:string list ->
-    rate_limit_id:string ->
-    workspace_id:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [limits] member of {!Anthropic_api.Beta_workspace_rate_limit_update_params.t}.
-
-@canonical Anthropic_api.Beta_workspace_rate_limit_update_value *)
-module Beta_workspace_rate_limit_update_value : sig
-  type t = {
-    type_ : Schemas_a411d5b3.Workspace_rate_limit_update_value_type.t;
-        (** Rate limiter type. [input_tokens_per_minute] counts every input token, cache reads included. [input_tokens_per_minute_cache_aware] does not count cache reads, and on current models the organization's input-token limit usually has this type. A workspace limit of either type applies alongside the organization's limit, not in place of it. Because cache reads count toward an [input_tokens_per_minute] limit, it can reject requests that read mostly from the cache while the organization's limit still has room. *)
-    value : int64 option;
-        (** New limit value. Set to null to clear the workspace override and fall back to the organization limit. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    type_:Schemas_a411d5b3.Workspace_rate_limit_update_value_type.t ->
-    ?value:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

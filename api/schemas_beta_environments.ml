@@ -287,18 +287,22 @@ module Beta_environment = struct
 end
 
 module Beta_environment_delete_response = struct
-  type t = { id : string; type_ : string }
+  type t = { environment_id : string; id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_environment_delete_response" (fun id type_ ->
-        { id; type_ })
+    Jsont.Object.map ~kind:"Beta_environment_delete_response"
+      (fun environment_id id type_ -> { environment_id; id; type_ })
+    |> Jsont.Object.mem "environment_id"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.environment_id)
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id () = { id; type_ = "environment_deleted" }
+  let make ~environment_id ~id () =
+    { environment_id; id; type_ = "environment_deleted" }
 end
 
 module Beta_limited_network_params = struct

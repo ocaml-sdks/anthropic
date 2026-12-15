@@ -563,7 +563,7 @@ module Beta_managed_agents_bedrock_user_tool_confirmation_event : sig
   type t = {
     id : string;  (** Unique identifier for this event. *)
     tool_use_id : string;
-        (** The id of the [agent.tool_use] or [agent.mcp_tool_use] event this result corresponds to, which can be found in the last [session.status_idle] event's [stop_reason.event_ids] field. *)
+        (** The id of the [agent.tool_use], [agent.mcp_tool_use] or [agent.custom_tool_use] event this confirmation answers. That event has [evaluated_permission] [ask]. A [session.status_idle] event's [stop_reason.event_ids] field can also list the id, but that event can come much later, or never. *)
     result :
       Schemas_2a576fa4.Beta_managed_agents_user_tool_confirmation_result.t;
         (** The confirmation result: 'allow' or 'deny'. *)
@@ -602,7 +602,7 @@ module Beta_managed_agents_bedrock_user_custom_tool_result_event : sig
   type t = {
     id : string;  (** Unique identifier for this event. *)
     custom_tool_use_id : string;
-        (** The id of the [agent.custom_tool_use] event this result corresponds to. It is also listed in the last [session.status_idle] event's [stop_reason.event_ids] field. *)
+        (** The id of the [agent.custom_tool_use] event this result corresponds to. A [session.status_idle] event's [stop_reason.event_ids] field can also list the id, but that event can come much later, or never. *)
     content :
       Schemas_2a576fa4.Beta_managed_agents_tool_result_content_block.t list
       option;

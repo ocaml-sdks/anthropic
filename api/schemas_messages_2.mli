@@ -2,6 +2,25 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
+(** Type of the [speed] member of {!Anthropic_api.Count_message_tokens_params.t}.
+
+@canonical Anthropic_api.Speed *)
+module Speed : sig
+  type t =
+    | Standard
+    | Fast
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** System prompt.
 
 A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our {{:https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role} guide to system prompts}.
@@ -2704,6 +2723,41 @@ Always ["tool_search_tool_regex"]: [make] sets it. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that [tools] does not change midway. A request must declare it once [messages] holds a [tool_result] whose [status] is [running], or a later result for the same call.
+
+The API does not wait. After a [wait] call, send your next request when a result is ready, or when any [timeout_seconds] in the [wait] call's input or your [max_wait_seconds] has passed. In that request, answer the [wait] call with a [tool_result] of its own, and send each ready result as a [tool_result] with the [tool_use_id] of the call that it belongs to.
+
+@canonical Anthropic_api.Wait_tool_20261101 *)
+module Wait_tool_20261101 : sig
+  type t = {
+    cache_control : Schemas_messages.Tool_cache_control.t option option;
+        (** Create a cache control breakpoint at this content block.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
+    max_wait_seconds : int option;
+        (** The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait. *)
+    name : string;
+        (** Name of the tool.
+
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["wait"]: [make] sets it. *)
+    type_ : string;  (** Always ["wait_20261101"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?cache_control:Schemas_messages.Tool_cache_control.t ->
+    ?max_wait_seconds:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [tools] member of {!Anthropic_api.Count_message_tokens_params.t}.
 
 @canonical Anthropic_api.Create_message_params_tools_item *)
@@ -2749,6 +2803,12 @@ See the {{:https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-ex
         (** ToolSearchToolBM25_20251119 *)
     | Tool_search_tool_regex_20251119 of Tool_search_tool_regex_20251119.t
         (** ToolSearchToolRegex_20251119 *)
+    | Wait_tool_20261101 of Wait_tool_20261101.t
+        (** The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that [tools] does not change midway. A request must declare it once [messages] holds a [tool_result] whose [status] is [running], or a later result for the same call.
+
+The API does not wait. After a [wait] call, send your next request when a result is ready, or when any [timeout_seconds] in the [wait] call's input or your [max_wait_seconds] has passed. In that request, answer the [wait] call with a [tool_result] of its own, and send each ready result as a [tool_result] with the [tool_use_id] of the call that it belongs to. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -2818,7 +2878,7 @@ There is a limit of 100,000 messages in a single request. *)
 See {{:https://docs.anthropic.com/en/docs/models-overview} models} for additional details and options. *)
     output_config : Schemas_messages.Output_config.t option;
         (** Configuration options for the model's output, such as the output format. *)
-    speed : Schemas_messages.Speed.t option option;
+    speed : Speed.t option option;
         (** The inference speed mode for this request. ["fast"] enables high output-tokens-per-second inference.
 
 Some models require the [fast-mode-2026-02-01] beta header when [speed] is ["fast"]. See {{:https://platform.claude.com/docs/en/build-with-claude/fast-mode} fast mode} for which models.
@@ -2913,7 +2973,7 @@ See our {{:https://platform.claude.com/docs/en/agents-and-tools/tool-use/overvie
     messages:Schemas_messages.Input_message_union.t list ->
     model:string ->
     ?output_config:Schemas_messages.Output_config.t ->
-    ?speed:Schemas_messages.Speed.t ->
+    ?speed:Speed.t ->
     ?system:Count_message_tokens_params_system.t ->
     ?thinking:Thinking_config_param.t ->
     ?tool_choice:Tool_choice.t ->
@@ -3036,41 +3096,4 @@ module Diagnostics_param : sig
 
   val make : ?previous_message_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [metadata] member of {!Anthropic_api.Create_message_params.t}.
-
-@canonical Anthropic_api.Metadata *)
-module Metadata : sig
-  type t = {
-    user_id : string option option;
-        (** An external identifier for the user who is associated with the request.
-
-This should be a uuid, hash value, or other opaque identifier. Anthropic may use this id to help detect abuse. Do not include any identifying information such as name, email address, or phone number.
-
-Example: [13803d75-b4b5-4c3e-b2a2-6f21399b021b].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with user_id = Some None }]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?user_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** System prompt.
-
-A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our {{:https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role} guide to system prompts}.
-
-@canonical Anthropic_api.Create_message_params_system *)
-module Create_message_params_system : sig
-  type t =
-    | String of string
-    | List of Schemas_messages.Request_text_block_3.t list
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end

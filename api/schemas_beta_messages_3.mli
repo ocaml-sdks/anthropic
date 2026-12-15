@@ -2,6 +2,19 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
+(** ContentBlockStopEvent
+
+@canonical Anthropic_api.Beta_content_block_stop_event *)
+module Beta_content_block_stop_event : sig
+  type t = { index : int }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : index:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** @canonical Anthropic_api.Beta_message_stream_event *)
 module Beta_message_stream_event : sig
   type case =
@@ -12,8 +25,7 @@ module Beta_message_stream_event : sig
         Schemas_beta_messages_2.Beta_content_block_start_event.t
     | Content_block_delta of
         Schemas_beta_messages_2.Beta_content_block_delta_event.t
-    | Content_block_stop of
-        Schemas_beta_messages_2.Beta_content_block_stop_event.t
+    | Content_block_stop of Beta_content_block_stop_event.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)

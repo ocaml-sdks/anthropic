@@ -2,6 +2,22 @@
 
 [@@@warning "-30"]
 
+module Speed = struct
+  type t = Standard | Fast | Other of string
+
+  let of_string = function
+    | "standard" -> Standard
+    | "fast" -> Fast
+    | s -> Other s
+
+  let to_string = function
+    | Standard -> "standard"
+    | Fast -> "fast"
+    | Other s -> s
+
+  let jsont = Jsont.map ~kind:"Speed" ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Count_message_tokens_params_system = struct
   type t =
     | String of string
@@ -3565,6 +3581,40 @@ module Tool_search_tool_regex_20251119 = struct
     }
 end
 
+module Wait_tool_20261101 = struct
+  type t = {
+    cache_control : Schemas_messages.Tool_cache_control.t option option;
+    max_wait_seconds : int option;
+    name : string;
+    type_ : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Wait_tool_20261101"
+      (fun cache_control max_wait_seconds name type_ ->
+        { cache_control; max_wait_seconds; name; type_ })
+    |> Jsont.Object.mem "cache_control"
+         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache_control)
+    |> Jsont.Object.mem "max_wait_seconds" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_wait_seconds)
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cache_control ?max_wait_seconds () =
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      max_wait_seconds;
+      name = "wait";
+      type_ = "wait_20261101";
+    }
+end
+
 module Create_message_params_tools_item = struct
   type t =
     | Tool of Tool.t
@@ -3588,6 +3638,7 @@ module Create_message_params_tools_item = struct
     | Web_fetch_tool_20260318 of Web_fetch_tool_20260318.t
     | Tool_search_tool_bm25_20251119 of Tool_search_tool_bm25_20251119.t
     | Tool_search_tool_regex_20251119 of Tool_search_tool_regex_20251119.t
+    | Wait_tool_20261101 of Wait_tool_20261101.t
     | Other of Jsont.json
 
   let jsont =
@@ -3902,6 +3953,12 @@ module Create_message_params_tools_item = struct
                  [ "name"; "type" ] ))
             Tool_search_tool_regex_20251119.jsont
             (fun x -> Tool_search_tool_regex_20251119 x);
+          Openapi_runtime.Untagged.case
+            (Openapi_runtime.Untagged.Object
+               ( [ "cache_control"; "max_wait_seconds"; "name"; "type" ],
+                 [ "name"; "type" ] ))
+            Wait_tool_20261101.jsont
+            (fun x -> Wait_tool_20261101 x);
         ]
     in
     let enc = function
@@ -3947,6 +4004,8 @@ module Create_message_params_tools_item = struct
       | Tool_search_tool_regex_20251119 x ->
           Openapi_runtime.Untagged.encode Tool_search_tool_regex_20251119.jsont
             x
+      | Wait_tool_20261101 x ->
+          Openapi_runtime.Untagged.encode Wait_tool_20261101.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Create_message_params_tools_item" ~dec ~enc Jsont.json
@@ -3959,7 +4018,7 @@ module Count_message_tokens_params = struct
     messages : Schemas_messages.Input_message_union.t list;
     model : string;
     output_config : Schemas_messages.Output_config.t option;
-    speed : Schemas_messages.Speed.t option option;
+    speed : Speed.t option option;
     system : Count_message_tokens_params_system.t option;
     thinking : Thinking_config_param.t option;
     tool_choice : Tool_choice.t option;
@@ -4006,8 +4065,7 @@ module Count_message_tokens_params = struct
          (Jsont.option Schemas_messages.Output_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.output_config)
-    |> Jsont.Object.mem "speed"
-         (Openapi_runtime.nullable Schemas_messages.Speed.jsont)
+    |> Jsont.Object.mem "speed" (Openapi_runtime.nullable Speed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.speed)
     |> Jsont.Object.mem "system"
@@ -4163,47 +4221,4 @@ module Diagnostics_param = struct
       previous_message_id =
         Stdlib.Option.map Stdlib.Option.some previous_message_id;
     }
-end
-
-module Metadata = struct
-  type t = { user_id : string option option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Metadata" (fun user_id -> { user_id })
-    |> Jsont.Object.mem "user_id" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?user_id () =
-    { user_id = Stdlib.Option.map Stdlib.Option.some user_id }
-end
-
-module Create_message_params_system = struct
-  type t =
-    | String of string
-    | List of Schemas_messages.Request_text_block_3.t list
-    | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Schemas_messages.Request_text_block_3.jsont) (fun x ->
-              List x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | List x ->
-          Openapi_runtime.Untagged.encode
-            (Jsont.list Schemas_messages.Request_text_block_3.jsont)
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_message_params_system" ~dec ~enc Jsont.json
 end
