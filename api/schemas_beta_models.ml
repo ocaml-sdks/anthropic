@@ -175,6 +175,7 @@ end
 
 module Beta_model_capabilities = struct
   type t = {
+    async_tools : Beta_capability_support.t;
     batch : Beta_capability_support.t;
     citations : Beta_capability_support.t;
     code_execution : Beta_capability_support.t;
@@ -191,6 +192,7 @@ module Beta_model_capabilities = struct
   let jsont =
     Jsont.Object.map ~kind:"Beta_model_capabilities"
       (fun
+        async_tools
         batch
         citations
         code_execution
@@ -204,6 +206,7 @@ module Beta_model_capabilities = struct
         thinking
       ->
         {
+          async_tools;
           batch;
           citations;
           code_execution;
@@ -216,6 +219,8 @@ module Beta_model_capabilities = struct
           structured_outputs;
           thinking;
         })
+    |> Jsont.Object.mem "async_tools" Beta_capability_support.jsont
+         ~enc:(fun (r : t) -> r.async_tools)
     |> Jsont.Object.mem "batch" Beta_capability_support.jsont
          ~enc:(fun (r : t) -> r.batch)
     |> Jsont.Object.mem "citations" Beta_capability_support.jsont
@@ -242,10 +247,11 @@ module Beta_model_capabilities = struct
          ~enc:(fun (r : t) -> r.thinking)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~batch ~citations ~code_execution ?compaction ~context_management
-      ~effort ~image_input ~pdf_input ~server_tools ~structured_outputs
-      ~thinking () =
+  let make ~async_tools ~batch ~citations ~code_execution ?compaction
+      ~context_management ~effort ~image_input ~pdf_input ~server_tools
+      ~structured_outputs ~thinking () =
     {
+      async_tools;
       batch;
       citations;
       code_execution;

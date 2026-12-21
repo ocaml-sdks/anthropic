@@ -563,7 +563,7 @@ module Beta_managed_agents_bedrock_user_tool_confirmation_event : sig
   type t = {
     id : string;  (** Unique identifier for this event. *)
     tool_use_id : string;
-        (** The id of the [agent.tool_use] or [agent.mcp_tool_use] event this result corresponds to, which can be found in the last [session.status_idle] event's [stop_reason.event_ids] field. *)
+        (** The id of the [agent.tool_use], [agent.mcp_tool_use] or [agent.custom_tool_use] event this confirmation answers. That event has [evaluated_permission] [ask]. A [session.status_idle] event's [stop_reason.event_ids] field can also list the id, but that event can come much later, or never. *)
     result :
       Schemas_2a576fa4.Beta_managed_agents_user_tool_confirmation_result.t;
         (** The confirmation result: 'allow' or 'deny'. *)
@@ -602,7 +602,7 @@ module Beta_managed_agents_bedrock_user_custom_tool_result_event : sig
   type t = {
     id : string;  (** Unique identifier for this event. *)
     custom_tool_use_id : string;
-        (** The id of the [agent.custom_tool_use] event this result corresponds to. It is also listed in the last [session.status_idle] event's [stop_reason.event_ids] field. *)
+        (** The id of the [agent.custom_tool_use] event this result corresponds to. A [session.status_idle] event's [stop_reason.event_ids] field can also list the id, but that event can come much later, or never. *)
     content :
       Schemas_2a576fa4.Beta_managed_agents_tool_result_content_block.t list
       option;
@@ -747,7 +747,7 @@ module Beta_managed_agents_bedrock_agent_mcp_tool_result_event : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Event representing the result of an agent tool execution.
+(** The result of a tool call that the service ran or ended itself, such as a memory tool call, or a built-in tool call that was interrupted or denied. A call that goes to the sandbox normally gets a [user.tool_result] event instead, even when the sandbox does not start or stops answering. Clients cannot send either event.
 
 @canonical Anthropic_api.Beta_managed_agents_bedrock_agent_tool_result_event *)
 module Beta_managed_agents_bedrock_agent_tool_result_event : sig
@@ -840,7 +840,7 @@ module Beta_managed_agents_s3_mount_error : sig
   type t = {
     message : string;  (** Human-readable error description. *)
     retry_status : Schemas_2a576fa4.Beta_managed_agents_retry_status.t;
-        (** What the client should do next. Always [exhausted]. Fix the cause, if there is one, before trying again. This error can end a running turn with the stop reason [retries_exhausted]. To retry, send a new message, which tries the mounts and copies again. Messages the session already accepted are kept, so do not send them again. If the session is already idle, it keeps its stop reason, and no [session.status_idle] event follows. *)
+        (** What the client should do next. Always [exhausted]. Fix the cause, if there is one, before trying again. This error can end a running turn with the stop reason [retries_exhausted]. To retry, send a new message, which tries the mounts and copies again. Messages the session already accepted are kept, so do not send them again. If the session is already idle, it keeps its stop reason, and no [session.status_idle] event follows. If the sandbox stopped while a tool call was running and the retry fails too, create a new session. *)
     path : string option;
         (** The [mount_path] of the entry that failed. Null when it could not be identified. *)
   }
@@ -1530,7 +1530,7 @@ module Beta_managed_agents_bedrock_agent_with_overrides_params : sig
       Schemas_3f6ab6ce.Beta_managed_agents_bedrock_agent_tool_params.t list
       option
       option;
-        (** Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send an empty array or null to clear; omit to preserve the agent's tools. Maximum 128. [web_fetch] and [web_search] are not supported on Amazon Bedrock: a [configs] entry that names either fails with a 400 error.
+        (** Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send an empty array or null to clear; omit to preserve the agent's tools. Maximum 256. [web_fetch] and [web_search] are not supported on Amazon Bedrock: a [configs] entry that names either fails with a 400 error.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tools = Some None }]. *)
     mcp_servers :
@@ -1606,7 +1606,7 @@ module Beta_managed_agents_s3_mount_resource_params_mount_as : sig
   (** JSON codec. *)
 end
 
-(** An S3 folder to mount into the session's sandbox. It is mounted each time the sandbox starts. S3 folders and files must be turned on for your account (ask your AWS contact), or the create-session request fails with a 400 error. The session's [environment_id] must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with [s3_mount_error]. The session's agent must have the [read] tool enabled.
+(** An S3 folder to mount into the session's sandbox. It is mounted each time the sandbox starts. If S3 folders and files are not turned on for your account, the create-session request fails with a 400 error: ask your AWS contact. The session's [environment_id] must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with [s3_mount_error]. The session's agent must have the [read] tool enabled.
 
 @canonical Anthropic_api.Beta_managed_agents_s3_mount_resource_params *)
 module Beta_managed_agents_s3_mount_resource_params : sig
@@ -1665,7 +1665,7 @@ Example: [Cite the file and page for every fact you take from these.].
   (** A {!type-t}, from its fields. *)
 end
 
-(** One S3 object to copy into the session's sandbox. It is copied when the sandbox first starts, and again at a later start only if the copy is gone. To keep a changed file, have the agent save it in an [s3_mount] folder mounted [read_write]. An object can be up to 100 MB, and the objects of one session up to 250 MB in all, where 1 MB is 1,000,000 bytes. S3 folders and files must be turned on for your account (ask your AWS contact), or the create-session request fails with a 400 error. The session's [environment_id] must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with [s3_copy_error]. The session's agent must have the [read] tool enabled. The runtime's execution role must be able to read the object. That role is not the one in [execution_identity].
+(** One S3 object to copy into the session's sandbox. It is copied when the sandbox first starts, and again at a later start only if the copy is gone. To keep a changed file, have the agent save it in an [s3_mount] folder mounted [read_write]. An object can be up to 100 MB, and the objects of one session up to 250 MB in all, where 1 MB is 1,000,000 bytes. If S3 folders and files are not turned on for your account, the create-session request fails with a 400 error: ask your AWS contact. The session's [environment_id] must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must support S3 folders and files (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with [s3_copy_error]. The session's agent must have the [read] tool enabled. The sandbox's execution role must be able to read the object. That role is not the one in [execution_identity].
 
 @canonical Anthropic_api.Beta_managed_agents_s3_object_resource_params *)
 module Beta_managed_agents_s3_object_resource_params : sig
@@ -1675,11 +1675,9 @@ module Beta_managed_agents_s3_object_resource_params : sig
 
 Each folder name must begin with an ASCII letter or digit and hold only ASCII letters, digits, [.], [_] and [-].
 
-The object's own name can hold spaces and letters of any script, as in [Q3 report.xlsx]. It cannot hold a control character, a double quote, a backtick, a backslash, braces, square or angle brackets, or any of [#], [$], [%], [*], [?], [^], [|] and [~]. It cannot begin with [-], begin or end with a space, or be [.] or [..]. Some invisible or unassigned characters also fail with a 400 error. Write the name as S3 stores it: a space stays a space, not [%20].
+The object's own name is accepted if it follows the same rule. Other names can fail with a 400 error, as [Q3 report.xlsx] does, and a retry does not help. Copy the object to a name that follows the rule, and send that name. For more on object names, see the Claude Managed Agents for Amazon Bedrock guide.
 
-If the service does not support spaces or other such characters in the object's name, the request fails with a 400 error, and a retry does not help. Copy the object to a name that begins with an ASCII letter or digit and holds only ASCII letters, digits, [.], [_] and [-], and send that name.
-
-Any name after the bucket can be exactly the template variable [{session_id}], with no other text in that name. Send those characters as written: the service replaces them with the session's ID when the session is created.
+Any name after the bucket can instead be exactly the template variable [{session_id}], with no other text in that name. Send those characters as written: the service replaces them with the session's ID when the session is created.
 
 Example: [s3://acme-agents/templates/report.xlsx]. *)
     region : string;
@@ -1835,7 +1833,7 @@ module Beta_managed_agents_bedrock_document_source : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF.
+(** Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF, with [media_type] set to [application/pdf].
 
 @canonical Anthropic_api.Beta_managed_agents_bedrock_document_block *)
 module Beta_managed_agents_bedrock_document_block : sig
@@ -1955,7 +1953,7 @@ Example: [[{"type":"user.message","content":[{"type":"text","text":"Summarize cl
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with initial_events = Some None }]. *)
     budget : Schemas_c529298b.Beta_managed_agents_budget.t option;
-        (** Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run (the agent's model and the model of each agent in its [multiagent] roster) must have a list price, or the request fails with a 400 error. If the service does not support this field, the request fails with a 400 error that says [budget] is an unknown field, and the session is not created. A retry does not help. A session created without this field has no spend ceiling, so send the request again without it only if you accept that. *)
+        (** Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run (the agent's model and the model of each agent in its [multiagent] roster) must have a list price, or the request fails with a 400 error. If the service does not support this field, the request fails with a 400 error that names [budget], and the session is not created. A retry does not help. A session created without this field has no spend ceiling, so send the request again without it only if you accept that. *)
     execution_identity :
       Schemas_3f6ab6ce.Beta_managed_agents_bedrock_execution_identity_params.t
       option;
@@ -2365,7 +2363,7 @@ end
 module Beta_managed_agents_update_bedrock_session_params : sig
   type t = {
     title : string option option;
-        (** Human-readable session title.
+        (** Human-readable session title. Null leaves the title unchanged.
 
 Example: [Claim 2291].
 
@@ -2379,7 +2377,7 @@ Example: [Claim 2291].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with agent = Some None }]. *)
     budget : Schemas_c529298b.Beta_managed_agents_budget.t option option;
-        (** Enforced spend ceiling for the session. Set an object to replace the budget of a session that was created with one, or [null] to remove it; omit this field to keep the budget. A budget cannot be added to a session created without one, and a removed budget cannot be re-added. You can change the budget until the session is terminated. An object fails with a 400 error if its [max_list_cost] is at or below the session's consumed list cost, or if the session has used a model that has no list price. [null] skips those two checks, and changes nothing on a session that has no budget. A change restarts the work that the budget stopped, with no new event from the client. In a session that has an [s3_mount] or [s3_object] resource, restarting the work also starts the sandbox if none is running. If the sandbox does not start, the update still succeeds. In such a session, [session.error] events report a failed mount or copy, or a [working_directory] that cannot be created, and can report other causes. If the service does not support this field, the request fails, even with [null], with a 400 error that says [budget] is an unknown field, and nothing is saved. A retry does not help. To make the other changes, send the request again without this field. The session's budget then stays as it was.
+        (** Enforced spend ceiling for the session. Set an object to replace the budget of a session that was created with one, or [null] to remove it; omit this field to keep the budget. A budget cannot be added to a session created without one, and a removed budget cannot be re-added. You can change the budget until the session is terminated. An object fails with a 400 error if its [max_list_cost] is at or below the session's consumed list cost, or if the session has used a model that has no list price. [null] skips those two checks, and changes nothing on a session that has no budget. A change restarts the work that the budget stopped, with no new event from the client. In a session that has an [s3_mount] or [s3_object] resource, restarting the work also starts the sandbox if none is running. If the sandbox does not start, the update still succeeds. In such a session, [session.error] events report a failed mount or copy, or a [working_directory] that cannot be created, and can report other causes. If the service does not support this field, the request fails with a 400 error that names [budget], even with [null], and nothing is saved. A retry does not help. To make the other changes, send the request again without this field. The session's budget then stays as it was.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with budget = Some None }]. *)
   }

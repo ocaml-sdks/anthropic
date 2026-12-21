@@ -187,6 +187,9 @@ Example: [Order #1234 inquiry].
 Example: [[{"type":"user.message","content":[{"type":"text","text":"Where is my order #1234?"}]}]]. *)
     budget : Schemas_c529298b.Beta_managed_agents_budget.t option;
         (** Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run — the agent's model and each callable agent's model — must have a public list price, or the request is rejected with reason [model_not_budgetable]. *)
+    async_tools :
+      Schemas_f8dc708d.Beta_managed_agents_session_async_tools_params.t option;
+        (** Whether the agent can keep working and respond to messages while its tool calls run. Defaults to disabled. Supported on select models; with [enabled], session creation fails with an error if the model does not support async tools. *)
   }
 
   val jsont : t Jsont.t
@@ -202,6 +205,8 @@ Example: [[{"type":"user.message","content":[{"type":"text","text":"Where is my 
     ?vault_ids:string list ->
     ?initial_events:Beta_managed_agents_session_initial_event_params.t list ->
     ?budget:Schemas_c529298b.Beta_managed_agents_budget.t ->
+    ?async_tools:
+      Schemas_f8dc708d.Beta_managed_agents_session_async_tools_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -425,7 +430,7 @@ module Beta_managed_agents_user_tool_confirmation_event : sig
   type t = {
     id : string;  (** Unique identifier for this event. *)
     tool_use_id : string;
-        (** The id of the [agent.tool_use] or [agent.mcp_tool_use] event this result corresponds to, which can be found in the last [session.status_idle] {{:https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids} event's} [stop_reason.event_ids] field. *)
+        (** The id of the [agent.tool_use], [agent.mcp_tool_use] or [agent.custom_tool_use] event this confirmation answers. That event has [evaluated_permission] [ask]. A [session.status_idle] {{:https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids} event's} [stop_reason.event_ids] field can also list the id, but that event can come much later, or never. *)
     result :
       Schemas_2a576fa4.Beta_managed_agents_user_tool_confirmation_result.t;
         (** The confirmation result: 'allow' or 'deny'. *)
@@ -459,7 +464,7 @@ module Beta_managed_agents_user_custom_tool_result_event : sig
   type t = {
     id : string;  (** Unique identifier for this event. *)
     custom_tool_use_id : string;
-        (** The id of the [agent.custom_tool_use] event this result corresponds to. It is also listed in the last [session.status_idle] {{:https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids} event's} [stop_reason.event_ids] field. *)
+        (** The id of the [agent.custom_tool_use] event this result corresponds to. A [session.status_idle] {{:https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids} event's} [stop_reason.event_ids] field can also list the id, but that event can come much later, or never. *)
     content :
       Schemas_2a576fa4.Beta_managed_agents_tool_result_content_block.t list
       option;
@@ -607,7 +612,7 @@ end
 module Beta_managed_agents_user_tool_result_event_params : sig
   type t = {
     tool_use_id : string;
-        (** The id of the [agent.tool_use] event this result corresponds to, which can be found in the last [session.status_idle] {{:https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids} event's} [stop_reason.event_ids] field. *)
+        (** The id of the [agent.tool_use] event this result corresponds to, which can be found in the last [session.status_idle] {{:https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids} event's} [stop_reason.event_ids] field. If the session has [async_tools] enabled, the session may never enter the idle state, so watch for [agent.tool_use] events and not session status. Run a call only if its [evaluated_permission] is [allow], or after a [user.tool_confirmation] allows it. *)
     content :
       Schemas_2a576fa4.Beta_managed_agents_tool_result_content_block.t list
       option;
@@ -1074,6 +1079,10 @@ Example: [null]. *)
         (** The session's enforced spend ceiling, or null when no budget is set.
 
 Example: [null]. *)
+    async_tools : Schemas_f8dc708d.Beta_managed_agents_session_async_tools.t;
+        (** Whether the agent can keep working and respond to messages while its tool calls run.
+
+Example: [{"type":"disabled"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -1097,6 +1106,7 @@ Example: [null]. *)
     ?archived_at:Ptime.t ->
     ?deployment_id:string ->
     ?budget:Schemas_c529298b.Beta_managed_agents_budget.t ->
+    async_tools:Schemas_f8dc708d.Beta_managed_agents_session_async_tools.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1370,6 +1380,186 @@ Example: [https://github.com/example-org/example-repo]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** The agent went on without an image or document, because its URL could not be downloaded.
+
+@canonical Anthropic_api.Beta_managed_agents_media_download_failed_error *)
+module Beta_managed_agents_media_download_failed_error : sig
+  type t = {
+    message : string;
+        (** Human-readable error description.
+
+Example: [The agent went on without an image or document that could not be downloaded.]. *)
+    retry_status : Schemas_2a576fa4.Beta_managed_agents_retry_status.t;
+        (** What the client should do next. Always [retrying]: the session keeps running without the content block.
+
+Example: [{"type":"retrying"}]. *)
+    event_id : string option;
+        (** The [id] of the event whose [content] holds the block. Null when the event is not known.
+
+Example: [sevt_011CZkZXy8kGbPEW7fRoP1vU]. *)
+    content_index : int option;
+        (** The block's zero-based position in that event's [content]. Null when the position is not known.
+
+Example: [1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    message:string ->
+    retry_status:Schemas_2a576fa4.Beta_managed_agents_retry_status.t ->
+    ?event_id:string ->
+    ?content_index:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The agent went on without an image or document, because its content could not be read.
+
+@canonical Anthropic_api.Beta_managed_agents_media_processing_failed_error *)
+module Beta_managed_agents_media_processing_failed_error : sig
+  type t = {
+    message : string;
+        (** Human-readable error description.
+
+Example: [The agent went on without an image or document that could not be read.]. *)
+    retry_status : Schemas_2a576fa4.Beta_managed_agents_retry_status.t;
+        (** What the client should do next. Always [retrying]: the session keeps running without the content block.
+
+Example: [{"type":"retrying"}]. *)
+    event_id : string option;
+        (** The [id] of the event whose [content] holds the block. Null when the event is not known.
+
+Example: [sevt_011CZkZXy8kGbPEW7fRoP1vU]. *)
+    content_index : int option;
+        (** The block's zero-based position in that event's [content]. Null when the position is not known.
+
+Example: [1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    message:string ->
+    retry_status:Schemas_2a576fa4.Beta_managed_agents_retry_status.t ->
+    ?event_id:string ->
+    ?content_index:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The agent went on without an image, because its width or height is over the limit. The limit is lower on a model request with many images.
+
+@canonical Anthropic_api.Beta_managed_agents_image_dimensions_too_large_error *)
+module Beta_managed_agents_image_dimensions_too_large_error : sig
+  type t = {
+    message : string;
+        (** Human-readable error description.
+
+Example: [The agent went on without an image that is over the limit on its width or height.]. *)
+    retry_status : Schemas_2a576fa4.Beta_managed_agents_retry_status.t;
+        (** What the client should do next. Always [retrying]: the session keeps running without the content block.
+
+Example: [{"type":"retrying"}]. *)
+    event_id : string option;
+        (** The [id] of the event whose [content] holds the block. Null when the event is not known.
+
+Example: [sevt_011CZkZXy8kGbPEW7fRoP1vU]. *)
+    content_index : int option;
+        (** The block's zero-based position in that event's [content]. Null when the position is not known.
+
+Example: [1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    message:string ->
+    retry_status:Schemas_2a576fa4.Beta_managed_agents_retry_status.t ->
+    ?event_id:string ->
+    ?content_index:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The agent went on without an image or document, because its File no longer exists or the session cannot access it.
+
+@canonical Anthropic_api.Beta_managed_agents_file_not_found_error *)
+module Beta_managed_agents_file_not_found_error : sig
+  type t = {
+    message : string;
+        (** Human-readable error description.
+
+Example: [The agent went on without an image or document whose File no longer exists or cannot be accessed.]. *)
+    retry_status : Schemas_2a576fa4.Beta_managed_agents_retry_status.t;
+        (** What the client should do next. Always [retrying]: the session keeps running without the content block.
+
+Example: [{"type":"retrying"}]. *)
+    event_id : string option;
+        (** The [id] of the event whose [content] holds the block. Null when the event is not known.
+
+Example: [sevt_011CZkZXy8kGbPEW7fRoP1vU]. *)
+    content_index : int option;
+        (** The block's zero-based position in that event's [content]. Null when the position is not known.
+
+Example: [1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    message:string ->
+    retry_status:Schemas_2a576fa4.Beta_managed_agents_retry_status.t ->
+    ?event_id:string ->
+    ?content_index:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The agent went on without an image or document, because a model request was rejected for a cause that has no type of its own. The image or document may be fine.
+
+@canonical Anthropic_api.Beta_managed_agents_media_rejected_error *)
+module Beta_managed_agents_media_rejected_error : sig
+  type t = {
+    message : string;
+        (** Human-readable error description.
+
+Example: [The agent went on without an image or document after a model request was rejected. The image or document may be fine.]. *)
+    retry_status : Schemas_2a576fa4.Beta_managed_agents_retry_status.t;
+        (** What the client should do next. Always [retrying]: the session keeps running without the content block.
+
+Example: [{"type":"retrying"}]. *)
+    event_id : string option;
+        (** The [id] of the event whose [content] holds the block. Null when the event is not known.
+
+Example: [sevt_011CZkZXy8kGbPEW7fRoP1vU]. *)
+    content_index : int option;
+        (** The block's zero-based position in that event's [content]. Null when the position is not known.
+
+Example: [1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    message:string ->
+    retry_status:Schemas_2a576fa4.Beta_managed_agents_retry_status.t ->
+    ?event_id:string ->
+    ?content_index:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [error] member of {!Anthropic_api.Beta_managed_agents_session_error_event.t}.
 
 @canonical Anthropic_api.Beta_managed_agents_session_error_event_error *)
@@ -1402,6 +1592,14 @@ module Beta_managed_agents_session_error_event_error : sig
     | Repository_checkout_error of
         Beta_managed_agents_repository_checkout_error.t
     | Repository_clone_error of Beta_managed_agents_repository_clone_error.t
+    | Media_download_failed_error of
+        Beta_managed_agents_media_download_failed_error.t
+    | Media_processing_failed_error of
+        Beta_managed_agents_media_processing_failed_error.t
+    | Image_dimensions_too_large_error of
+        Beta_managed_agents_image_dimensions_too_large_error.t
+    | File_not_found_error of Beta_managed_agents_file_not_found_error.t
+    | Media_rejected_error of Beta_managed_agents_media_rejected_error.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)

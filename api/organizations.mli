@@ -10,7 +10,7 @@ module Add_federation_rule_workspace_params =
 module Add_rbac_group_member_params =
   Schemas_organizations.Add_rbac_group_member_params
 
-module Allowed_inference_geo = Schemas_organizations_2.Allowed_inference_geo
+module Allowed_inference_geo = Schemas_organizations_3.Allowed_inference_geo
 
 module Analytics_artifact_activity =
   Schemas_organizations.Analytics_artifact_activity
@@ -150,6 +150,7 @@ module Api_key_service_account_actor =
   Schemas_organizations.Api_key_service_account_actor
 
 module Api_key_status = Schemas_a411d5b3.Api_key_status
+module Api_key_type = Schemas_organizations.Api_key_type
 module Api_key_update_params = Schemas_organizations.Api_key_update_params
 
 module Api_key_update_params_status =
@@ -162,26 +163,26 @@ module Approve_spend_limit_increase_request_params =
   Schemas_organizations.Approve_spend_limit_increase_request_params
 
 module Approve_spend_limit_increase_request_response =
-  Schemas_organizations.Approve_spend_limit_increase_request_response
+  Schemas_organizations_2.Approve_spend_limit_increase_request_response
 
-module Aws_external_key_config = Schemas_organizations.Aws_external_key_config
+module Aws_external_key_config = Schemas_organizations_2.Aws_external_key_config
 
 module Azure_external_key_config =
-  Schemas_organizations.Azure_external_key_config
+  Schemas_organizations_2.Azure_external_key_config
 
 module Azure_external_key_config_params =
-  Schemas_organizations.Azure_external_key_config_params
+  Schemas_organizations_2.Azure_external_key_config_params
 
-module Compliance_settings = Schemas_organizations.Compliance_settings
+module Compliance_settings = Schemas_organizations_2.Compliance_settings
 
 module Compliance_settings_state =
-  Schemas_organizations.Compliance_settings_state
+  Schemas_organizations_2.Compliance_settings_state
 
 module Compliance_settings_state_params =
-  Schemas_organizations.Compliance_settings_state_params
+  Schemas_organizations_2.Compliance_settings_state_params
 
 module Compliance_settings_update_params =
-  Schemas_organizations.Compliance_settings_update_params
+  Schemas_organizations_2.Compliance_settings_update_params
 
 module Connector_permission_resource =
   Schemas_organizations_2.Connector_permission_resource
@@ -192,62 +193,75 @@ module Connector_scope_permission_resource =
 module Connector_tool_permission_resource =
   Schemas_organizations_2.Connector_tool_permission_resource
 
-module Create_invite_params = Schemas_organizations.Create_invite_params
+module Create_invite_params = Schemas_organizations_2.Create_invite_params
 module Create_invite_params_role = Schemas_a411d5b3.Create_invite_params_role
-module Create_rbac_group_params = Schemas_organizations.Create_rbac_group_params
+
+module Create_rbac_group_params =
+  Schemas_organizations_2.Create_rbac_group_params
+
+module Create_telemetry_destination_request =
+  Schemas_organizations.Create_telemetry_destination_request
 
 module Create_workspace_member_params =
-  Schemas_organizations.Create_workspace_member_params
+  Schemas_organizations_2.Create_workspace_member_params
 
 module Created_by = Schemas_organizations.Created_by
 module Created_by_type = Schemas_a411d5b3.Created_by_type
-module Data_residency = Schemas_organizations_2.Data_residency
+module Data_residency = Schemas_organizations_3.Data_residency
 
 module Data_residency_allowed_inference_geos =
-  Schemas_organizations_2.Data_residency_allowed_inference_geos
+  Schemas_organizations_3.Data_residency_allowed_inference_geos
 
 module Data_residency_create_params =
-  Schemas_organizations_2.Data_residency_create_params
+  Schemas_organizations_3.Data_residency_create_params
 
 module Data_residency_create_params_allowed_inference_geos =
-  Schemas_organizations_2.Data_residency_create_params_allowed_inference_geos
+  Schemas_organizations_3.Data_residency_create_params_allowed_inference_geos
 
 module Data_residency_update_params =
-  Schemas_organizations_2.Data_residency_update_params
+  Schemas_organizations_3.Data_residency_update_params
 
 module Data_residency_update_params_allowed_inference_geos =
-  Schemas_organizations_2.Data_residency_update_params_allowed_inference_geos
+  Schemas_organizations_3.Data_residency_update_params_allowed_inference_geos
 
 module Delete_external_key_response =
-  Schemas_organizations.Delete_external_key_response
+  Schemas_organizations_2.Delete_external_key_response
 
-module Delete_invite_response = Schemas_organizations.Delete_invite_response
+module Delete_invite_response = Schemas_organizations_2.Delete_invite_response
 
 module Delete_rbac_group_member_response =
-  Schemas_organizations.Delete_rbac_group_member_response
+  Schemas_organizations_2.Delete_rbac_group_member_response
 
 module Delete_rbac_group_response =
-  Schemas_organizations.Delete_rbac_group_response
+  Schemas_organizations_2.Delete_rbac_group_response
 
-module Delete_user_response = Schemas_organizations.Delete_user_response
+module Delete_user_response = Schemas_organizations_2.Delete_user_response
 
 module Delete_workspace_member_response =
-  Schemas_organizations.Delete_workspace_member_response
+  Schemas_organizations_2.Delete_workspace_member_response
+
+module Deleted_api_key = Schemas_organizations_2.Deleted_api_key
+
+module Deleted_telemetry_destination =
+  Schemas_organizations.Deleted_telemetry_destination
+
+module Deleted_telemetry_destination_workspace =
+  Schemas_organizations.Deleted_telemetry_destination_workspace
 
 module Deny_spend_limit_increase_request_params =
-  Schemas_organizations.Deny_spend_limit_increase_request_params
+  Schemas_organizations_2.Deny_spend_limit_increase_request_params
 
-module External_key = Schemas_organizations.External_key
-module External_key_attachment = Schemas_organizations.External_key_attachment
+module External_key = Schemas_organizations_2.External_key
+module External_key_attachment = Schemas_organizations_2.External_key_attachment
 
 module External_key_create_params =
   Schemas_organizations_2.External_key_create_params
 
 module External_key_create_params_provider_config =
-  Schemas_organizations.External_key_create_params_provider_config
+  Schemas_organizations_2.External_key_create_params_provider_config
 
 module External_key_provider_config =
-  Schemas_organizations.External_key_provider_config
+  Schemas_organizations_2.External_key_provider_config
 
 module External_key_update_params =
   Schemas_organizations_2.External_key_update_params
@@ -284,8 +298,8 @@ module Federation_rule_update_params =
 module Federation_rule_workspace =
   Schemas_organizations_2.Federation_rule_workspace
 
-module Gcp_external_key_config = Schemas_organizations.Gcp_external_key_config
-module Inference_geo = Schemas_organizations_2.Inference_geo
+module Gcp_external_key_config = Schemas_organizations_2.Gcp_external_key_config
+module Inference_geo = Schemas_organizations_3.Inference_geo
 module Invite_schema = Schemas_organizations_2.Invite_schema
 module Invite_status_schema = Schemas_organizations_2.Invite_status_schema
 module Issuer_poll_status = Schemas_organizations_2.Issuer_poll_status
@@ -294,7 +308,7 @@ module Jwks_explicit_url = Schemas_organizations_2.Jwks_explicit_url
 module Jwks_inline = Schemas_organizations_2.Jwks_inline
 
 module No_billing_workspace_role_schema =
-  Schemas_organizations.No_billing_workspace_role_schema
+  Schemas_organizations_2.No_billing_workspace_role_schema
 
 module Org_service_scope = Schemas_organizations.Org_service_scope
 
@@ -305,6 +319,71 @@ module Organization_role_schema =
   Schemas_organizations_2.Organization_role_schema
 
 module Organization_schema = Schemas_organizations_2.Organization_schema
+module Plugin = Schemas_organizations_2.Plugin
+module Plugin_actor = Schemas_organizations_2.Plugin_actor
+module Plugin_api_actor = Schemas_organizations_2.Plugin_api_actor
+module Plugin_component = Schemas_organizations_2.Plugin_component
+module Plugin_component_type = Schemas_organizations_2.Plugin_component_type
+module Plugin_content_scan = Schemas_organizations_2.Plugin_content_scan
+
+module Plugin_content_scan_assessment =
+  Schemas_organizations_2.Plugin_content_scan_assessment
+
+module Plugin_content_scan_reason =
+  Schemas_organizations_2.Plugin_content_scan_reason
+
+module Plugin_content_scan_status =
+  Schemas_organizations_2.Plugin_content_scan_status
+
+module Plugin_deleted = Schemas_organizations_2.Plugin_deleted
+
+module Plugin_installation_preference =
+  Schemas_organizations_2.Plugin_installation_preference
+
+module Plugin_installation_setting =
+  Schemas_organizations_2.Plugin_installation_setting
+
+module Plugin_installation_setting_deleted =
+  Schemas_organizations_2.Plugin_installation_setting_deleted
+
+module Plugin_installation_target =
+  Schemas_organizations_2.Plugin_installation_target
+
+module Plugin_marketplace = Schemas_organizations_2.Plugin_marketplace
+
+module Plugin_marketplace_source =
+  Schemas_organizations_2.Plugin_marketplace_source
+
+module Plugin_marketplace_sync_status =
+  Schemas_organizations_2.Plugin_marketplace_sync_status
+
+module Plugin_marketplace_validation_plugin_error =
+  Schemas_organizations_2.Plugin_marketplace_validation_plugin_error
+
+module Plugin_marketplace_validation_plugin_warning =
+  Schemas_organizations_2.Plugin_marketplace_validation_plugin_warning
+
+module Plugin_marketplace_validation_plugin_warnings =
+  Schemas_organizations_2.Plugin_marketplace_validation_plugin_warnings
+
+module Plugin_marketplace_validation_report =
+  Schemas_organizations_2.Plugin_marketplace_validation_report
+
+module Plugin_owner = Schemas_organizations_2.Plugin_owner
+module Plugin_owner_type = Schemas_organizations_2.Plugin_owner_type
+module Plugin_owner_user = Schemas_organizations_2.Plugin_owner_user
+module Plugin_reach = Schemas_organizations_2.Plugin_reach
+module Plugin_share = Schemas_organizations_2.Plugin_share
+module Plugin_share_target = Schemas_organizations_2.Plugin_share_target
+
+module Plugin_target_organization_member =
+  Schemas_organizations_2.Plugin_target_organization_member
+
+module Plugin_target_rbac_group =
+  Schemas_organizations_2.Plugin_target_rbac_group
+
+module Plugin_user_actor = Schemas_organizations_2.Plugin_user_actor
+module Plugin_version = Schemas_organizations_2.Plugin_version
 module Rate_limit = Schemas_organizations_2.Rate_limit
 module Rate_limit_group = Schemas_organizations_2.Rate_limit_group
 module Rate_limit_model_group = Schemas_organizations_2.Rate_limit_model_group
@@ -333,7 +412,7 @@ module Seat_tier_scope = Schemas_organizations.Seat_tier_scope
 module Service_account = Schemas_organizations_2.Service_account
 
 module Service_account_create_params =
-  Schemas_organizations_2.Service_account_create_params
+  Schemas_organizations_3.Service_account_create_params
 
 module Service_account_create_params_organization_role =
   Schemas_a411d5b3.Service_account_create_params_organization_role
@@ -344,89 +423,157 @@ module Service_account_organization_role =
 module Service_account_target = Schemas_organizations_2.Service_account_target
 
 module Service_account_update_params =
-  Schemas_organizations_2.Service_account_update_params
+  Schemas_organizations_3.Service_account_update_params
 
 module Service_account_update_params_organization_role =
   Schemas_a411d5b3.Service_account_update_params_organization_role
 
 module Service_account_workspace_member =
-  Schemas_organizations_2.Service_account_workspace_member
+  Schemas_organizations_3.Service_account_workspace_member
 
 module Service_account_workspace_member_create_from_sa_params =
-  Schemas_organizations_2.Service_account_workspace_member_create_from_sa_params
+  Schemas_organizations_3.Service_account_workspace_member_create_from_sa_params
 
 module Service_account_workspace_member_create_params =
-  Schemas_organizations_2.Service_account_workspace_member_create_params
+  Schemas_organizations_3.Service_account_workspace_member_create_params
 
 module Service_account_workspace_member_delete_response =
-  Schemas_organizations_2.Service_account_workspace_member_delete_response
+  Schemas_organizations_3.Service_account_workspace_member_delete_response
 
 module Service_account_workspace_member_update_params =
-  Schemas_organizations_2.Service_account_workspace_member_update_params
+  Schemas_organizations_3.Service_account_workspace_member_update_params
 
 module Spend_limit = Schemas_organizations.Spend_limit
+module Spend_limit_auto_raise = Schemas_organizations.Spend_limit_auto_raise
+
+module Spend_limit_auto_raise_reverts_to =
+  Schemas_organizations.Spend_limit_auto_raise_reverts_to
+
+module Spend_limit_auto_raise_reverts_to_amount =
+  Schemas_organizations.Spend_limit_auto_raise_reverts_to_amount
 
 module Spend_limit_increase_request_actor =
   Schemas_organizations.Spend_limit_increase_request_actor
+
+module Spend_limit_increase_request_auto_approval_resolution =
+  Schemas_organizations.Spend_limit_increase_request_auto_approval_resolution
+
+module Spend_limit_increase_request_resolution =
+  Schemas_organizations.Spend_limit_increase_request_resolution
 
 module Spend_limit_increase_request_resolved_by =
   Schemas_organizations.Spend_limit_increase_request_resolved_by
 
 module Spend_limit_increase_request_schema =
-  Schemas_organizations_2.Spend_limit_increase_request_schema
+  Schemas_organizations_3.Spend_limit_increase_request_schema
 
 module Spend_limit_increase_request_status =
-  Schemas_organizations.Spend_limit_increase_request_status
+  Schemas_organizations_2.Spend_limit_increase_request_status
 
 module Spend_limit_period = Schemas_organizations.Spend_limit_period
 module Spend_limit_scope = Schemas_organizations.Spend_limit_scope
-module Spend_summary = Schemas_organizations.Spend_summary
+module Spend_summary = Schemas_organizations_2.Spend_summary
 module Spend_summary_actor = Schemas_organizations.Spend_summary_actor
-module Spend_summary_scope = Schemas_organizations.Spend_summary_scope
-module Spend_summary_source = Schemas_organizations.Spend_summary_source
+module Spend_summary_scope = Schemas_organizations_2.Spend_summary_scope
+module Spend_summary_source = Schemas_organizations_2.Spend_summary_source
+module Telemetry_destination = Schemas_organizations.Telemetry_destination
+
+module Telemetry_destination_content_mode =
+  Schemas_organizations.Telemetry_destination_content_mode
+
+module Telemetry_destination_delivery_health =
+  Schemas_organizations.Telemetry_destination_delivery_health
+
+module Telemetry_destination_disabled_reason =
+  Schemas_organizations.Telemetry_destination_disabled_reason
+
+module Telemetry_destination_signal_delivery_health =
+  Schemas_organizations.Telemetry_destination_signal_delivery_health
+
+module Telemetry_destination_state =
+  Schemas_organizations.Telemetry_destination_state
+
+module Telemetry_destination_state_disabled =
+  Schemas_organizations.Telemetry_destination_state_disabled
+
+module Telemetry_destination_state_params =
+  Schemas_organizations.Telemetry_destination_state_params
+
+module Telemetry_destination_test =
+  Schemas_organizations.Telemetry_destination_test
+
+module Telemetry_destination_test_failure =
+  Schemas_organizations.Telemetry_destination_test_failure
+
+module Telemetry_destination_test_result =
+  Schemas_organizations.Telemetry_destination_test_result
+
+module Telemetry_destination_traces =
+  Schemas_organizations.Telemetry_destination_traces
+
+module Telemetry_destination_traces_params =
+  Schemas_organizations.Telemetry_destination_traces_params
+
+module Telemetry_destination_workspace =
+  Schemas_organizations.Telemetry_destination_workspace
+
+module Telemetry_destination_workspaces =
+  Schemas_organizations.Telemetry_destination_workspaces
+
+module Telemetry_destination_workspaces_exclude_params =
+  Schemas_organizations.Telemetry_destination_workspaces_exclude_params
+
+module Telemetry_destination_workspaces_include_params =
+  Schemas_organizations.Telemetry_destination_workspaces_include_params
+
+module Telemetry_destination_workspaces_params =
+  Schemas_organizations.Telemetry_destination_workspaces_params
 
 module Update_rbac_group_params =
-  Schemas_organizations_2.Update_rbac_group_params
+  Schemas_organizations_3.Update_rbac_group_params
 
-module Update_user_params = Schemas_organizations_2.Update_user_params
+module Update_telemetry_destination_request_body =
+  Schemas_organizations.Update_telemetry_destination_request_body
+
+module Update_user_params = Schemas_organizations_3.Update_user_params
 module Update_user_params_role = Schemas_a411d5b3.Update_user_params_role
 
 module Update_workspace_member_params =
-  Schemas_organizations_2.Update_workspace_member_params
+  Schemas_organizations_3.Update_workspace_member_params
 
-module User = Schemas_organizations_2.User
+module User = Schemas_organizations_3.User
 module User_actor_schema = Schemas_organizations.User_actor_schema
 module User_scope = Schemas_organizations.User_scope
 
 module Validate_external_key_response =
-  Schemas_organizations_2.Validate_external_key_response
+  Schemas_organizations_3.Validate_external_key_response
 
 module Validate_external_key_response_status =
   Schemas_a411d5b3.Validate_external_key_response_status
 
-module Workspace = Schemas_organizations_2.Workspace
-module Workspace_create_params = Schemas_organizations_2.Workspace_create_params
-module Workspace_member_schema = Schemas_organizations_2.Workspace_member_schema
-module Workspace_rate_limit = Schemas_organizations_2.Workspace_rate_limit
+module Workspace = Schemas_organizations_3.Workspace
+module Workspace_create_params = Schemas_organizations_3.Workspace_create_params
+module Workspace_member_schema = Schemas_organizations_3.Workspace_member_schema
+module Workspace_rate_limit = Schemas_organizations_3.Workspace_rate_limit
 
 module Workspace_rate_limit_update_params =
-  Schemas_organizations_2.Workspace_rate_limit_update_params
+  Schemas_organizations_3.Workspace_rate_limit_update_params
 
 module Workspace_rate_limit_update_value =
-  Schemas_organizations_2.Workspace_rate_limit_update_value
+  Schemas_organizations_3.Workspace_rate_limit_update_value
 
 module Workspace_rate_limit_update_value_type =
   Schemas_a411d5b3.Workspace_rate_limit_update_value_type
 
 module Workspace_rate_limit_value =
-  Schemas_organizations_2.Workspace_rate_limit_value
+  Schemas_organizations_3.Workspace_rate_limit_value
 
 module Workspace_rate_limit_value_source =
-  Schemas_organizations_2.Workspace_rate_limit_value_source
+  Schemas_organizations_3.Workspace_rate_limit_value_source
 
-module Workspace_role_schema = Schemas_organizations_2.Workspace_role_schema
+module Workspace_role_schema = Schemas_organizations_3.Workspace_role_schema
 module Workspace_scope = Schemas_organizations.Workspace_scope
-module Workspace_update_params = Schemas_organizations_2.Workspace_update_params
+module Workspace_update_params = Schemas_organizations_3.Workspace_update_params
 
 (** Type of the [statuses[]] parameter of {!val-list_invites}. *)
 module List_invites_statuses_item : sig
@@ -486,9 +633,352 @@ module Group_type : sig
   (** JSON codec. *)
 end
 
+(** Serve one of the Plugin's stored versions and pin the served version to it. [served_version_id] is required and cannot be [null]. *)
+module Update_plugin_body : sig
+  type t = {
+    served_version_id : string;
+        (** Serve this version of the Plugin (prefixed [pluginver_]) and pin the served version to it; [latest] is not accepted.
+
+Example: [pluginver_01KaZmQpRsTuVwXyZ2b4c6d8]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : served_version_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Only settings for this kind of target: [organization] (the organization-wide setting) or [rbac_group] (an RBAC Group's). *)
+module List_plugin_installation_settings_target_type : sig
+  type t =
+    | Organization
+    | Rbac_group
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Only shares with this kind of target: [organization] (every member), [rbac_group] (one RBAC Group), or [organization_member] (one member). *)
+module List_plugin_shares_target_type : sig
+  type t =
+    | Organization
+    | Organization_member
+    | Rbac_group
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The repository to validate: its URL, and optionally the branch or commit to read. [repository_url] is required and any other field is refused; a [repository_url] or [ref] that fails the checks listed on its field is a 400, and a repository, branch, or commit that cannot be read is reported in the response, not refused. *)
+module Validate_plugin_marketplace_repository_body : sig
+  type t = {
+    ref : string option option;
+        (** The branch to validate the tip of, or the full 40-character SHA of the commit to validate. When omitted, the branch a synchronization would read (usually the repository's default branch); if that is not the default branch, the report's [ref] says which branch was read. An empty string, a value longer than 255 characters, or one that contains [..] or a character other than ASCII letters, digits, [.], [_], [-], [+], and [/], is a 400. Any other value that is not a 40-character SHA is read as a branch name; if the repository has no such branch, the response is a report with [valid: false], not a 400.
+
+Example: [main].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with ref = Some None }]. *)
+    repository_url : string;
+        (** The [https://] URL of a public repository on github.com that holds the marketplace. A URL longer than 2,048 characters, on any other host or scheme, with a port other than 443 or 80, with credentials in it, or that does not name exactly [owner/repo] (a trailing [.git] or [/] is accepted) is a 400. A private or missing repository is reported in the response, not refused.
+
+Example: [https://github.com/example-org/example-marketplace]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?ref:string -> repository_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The installation setting one target is to hold for the Plugin: one of the four values. [null] and any other field are refused. *)
+module Set_plugin_installation_setting_body : sig
+  type t = {
+    installation_preference : Plugin_installation_preference.t;
+        (** The installation setting the target is to hold for this Plugin: one of [required], [auto_install], [available], [not_available].
+
+Example: [required]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    installation_preference:Plugin_installation_preference.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The plugin marketplace's default installation setting: its one settable field. Once a marketplace has a default it keeps one, so [null] is refused. *)
+module Update_plugin_marketplace_body : sig
+  type t = {
+    default_installation_preference : Plugin_installation_preference.t;
+        (** The organization-wide installation setting every Plugin in the marketplace without one of its own gets: one of [required], [auto_install], [available], [not_available]. Once set it can be changed but not removed.
+
+Example: [available]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    default_installation_preference:Plugin_installation_preference.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-create_plugin}.
+
+Sent as [multipart/form-data]: one part per field, named after it (unless stated otherwise), text and JSON parts before files; an absent optional field sends no part, an empty list none. *)
+module Create_plugin_body : sig
+  type t = {
+    files : Openapi_runtime.Multipart.file list;
+        (** File parts, one per file, all named [files].
+
+The version's files: one part per file, the part's filename being the file's path within the Plugin (for example [skills/review-pr/SKILL.md]), or a single [.zip] or [.plugin] archive holding them all. On the wire each part is named [files[]], and a part named plain [files] is not read; with cURL, [-F 'files[]=@SKILL.md;filename=skills/review-pr/SKILL.md']. The files must include the manifest, [.claude-plugin/plugin.json]. *)
+    marketplace_id : string option;
+        (** Text part [marketplace_id].
+
+ID of the organization-owned plugin marketplace to create the Plugin in (prefixed [marketplace_]). It must be a [manual] marketplace, one whose Plugins are uploaded rather than synchronized from a repository. When omitted, the Plugin is created in the organization's library marketplace, an organization-owned [manual] marketplace created on first use. *)
+    release_notes : string option;
+        (** Text part [release_notes].
+
+Release notes stored with the version and shown in its version history in claude.ai; up to 5,000 characters. *)
+  }
+
+  val to_parts : t -> Openapi_runtime.Multipart.part list
+  (** The parts: text and JSON parts first, then files. *)
+
+  val make :
+    ?files:Openapi_runtime.Multipart.file list ->
+    ?marketplace_id:string ->
+    ?release_notes:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-create_plugin_version}.
+
+Sent as [multipart/form-data]: one part per field, named after it (unless stated otherwise), text and JSON parts before files; an absent optional field sends no part, an empty list none. *)
+module Create_plugin_version_body : sig
+  type t = {
+    files : Openapi_runtime.Multipart.file list;
+        (** File parts, one per file, all named [files].
+
+The version's files: one part per file, the part's filename being the file's path within the Plugin (for example [skills/review-pr/SKILL.md]), or a single [.zip] or [.plugin] archive holding them all. On the wire each part is named [files[]], and a part named plain [files] is not read; with cURL, [-F 'files[]=@SKILL.md;filename=skills/review-pr/SKILL.md']. The files must include the manifest, [.claude-plugin/plugin.json]. *)
+    release_notes : string option;
+        (** Text part [release_notes].
+
+Release notes stored with the version and shown in its version history in claude.ai; up to 5,000 characters. *)
+  }
+
+  val to_parts : t -> Openapi_runtime.Multipart.part list
+  (** The parts: text and JSON parts first, then files. *)
+
+  val make :
+    ?files:Openapi_runtime.Multipart.file list ->
+    ?release_notes:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-validate_plugin_marketplace_archive}.
+
+Sent as [multipart/form-data]: one part per field, named after it (unless stated otherwise), text and JSON parts before files; an absent optional field sends no part, an empty list none. *)
+module Validate_plugin_marketplace_archive_body : sig
+  type t = {
+    archive : Openapi_runtime.Multipart.file;
+        (** File part [archive].
+
+A .zip of the marketplace directory (its contents at the root, or wrapped in one folder as a Git host's download produces), sent as a file part with a filename; DEFLATE- or STORE-compressed, at most 32 MB. A part sent without a filename, a second archive part, or any other form field is a 400; a larger archive is a 413. *)
+  }
+
+  val to_parts : t -> Openapi_runtime.Multipart.part list
+  (** The parts: text and JSON parts first, then files. *)
+
+  val make : archive:Openapi_runtime.Multipart.file -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val list_telemetry_destinations :
+  ?limit:int ->
+  ?page:string ->
+  ?workspace_ids:string list ->
+  unit ->
+  Telemetry_destination.t Openapi_runtime.page Openapi_runtime.op
+(** List Telemetry Destinations.
+
+List the organization's destinations, newest first, optionally only those that cover given workspaces.
+
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api} OpenTelemetry export guide} to learn more about destinations.
+
+{b Request:} [GET /v1/organizations/telemetry_destinations]
+
+@param limit Number of destinations to return per page, between 1 and 1,000. Defaults to 20.
+
+@param page Opaque cursor from a previous response's [next_page]. Leave it out to get the first page.
+
+@param workspace_ids Return only the destinations that cover at least one of these workspaces ([wrkspc_...]).
+
+Send at most 100 IDs, as [workspace_ids[]]. A destination covers a workspace when its [workspaces.type] is [all], when its [include] list has the workspace, or when its [exclude] list doesn't have it. Destinations in either state can match. An ID that isn't the ID of one of the organization's workspaces doesn't match any destination, not even one whose type is [all]. *)
+
+val create_telemetry_destination :
+  body:Create_telemetry_destination_request.t ->
+  unit ->
+  Telemetry_destination.t Openapi_runtime.op
+(** Create a Telemetry Destination.
+
+Register an OpenTelemetry destination for the organization.
+
+The destination starts in state [enabled]. An organization can have at most 10 destinations, including disabled ones.
+
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination} OpenTelemetry export guide} to learn more about adding a destination.
+
+{b Request:} [POST /v1/organizations/telemetry_destinations] *)
+
+val get_telemetry_destination :
+  destination_id:string -> unit -> Telemetry_destination.t Openapi_runtime.op
+(** Retrieve a Telemetry Destination.
+
+Read a destination's configuration, state, and most recent delivery results.
+
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health} OpenTelemetry export guide} to learn how the API delivers spans and when it disables a destination.
+
+{b Request:} [GET /v1/organizations/telemetry_destinations/{destination_id}]
+
+@param destination_id ID of the destination ([tdst_...]). *)
+
+val update_telemetry_destination :
+  destination_id:string ->
+  body:Update_telemetry_destination_request_body.t ->
+  unit ->
+  Telemetry_destination.t Openapi_runtime.op
+(** Update a Telemetry Destination.
+
+Change a telemetry destination's settings, its state, or which workspaces it covers.
+
+Send at least one field. Omitted fields keep their stored values, except the registered headers, which a change of the endpoint's hostname or port removes. Only [display_name], [traces], [traces.endpoint_url], [traces.content_mode], [traces.max_content_bytes], and individual [headers] values accept [null].
+
+If another request changes the destination while the update runs, the API returns a 409 [conflict_error]. Read the destination again, then retry the update.
+
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health} OpenTelemetry export guide} to learn more about changing a destination.
+
+{b Request:} [POST /v1/organizations/telemetry_destinations/{destination_id}]
+
+@param destination_id ID of the destination ([tdst_...]). *)
+
+val delete_telemetry_destination :
+  destination_id:string ->
+  unit ->
+  Deleted_telemetry_destination.t Openapi_runtime.op
+(** Delete a Telemetry Destination.
+
+Delete a destination and its workspace list.
+
+The API stops sending spans to the destination. The spans of the workspaces it covered still go to the other destinations that cover them. A deleted destination can't be read, listed, or restored.
+
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health} OpenTelemetry export guide} to learn more about managing a destination.
+
+{b Request:} [DELETE /v1/organizations/telemetry_destinations/{destination_id}]
+
+@param destination_id ID of the destination ([tdst_...]). *)
+
+val list_telemetry_destination_workspaces :
+  destination_id:string ->
+  ?limit:int ->
+  ?page:string ->
+  unit ->
+  Telemetry_destination_workspace.t Openapi_runtime.page Openapi_runtime.op
+(** List Telemetry Destination Workspaces.
+
+List the workspaces on a destination's workspace list, newest entry first.
+
+A destination whose [workspaces.type] is [all] doesn't have a list, so its page is empty. The list includes archived workspaces.
+
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination} OpenTelemetry export guide} to learn more about choosing the workspaces of a destination.
+
+{b Request:} [GET /v1/organizations/telemetry_destinations/{destination_id}/workspaces]
+
+@param destination_id ID of the destination ([tdst_...]).
+
+@param limit Number of entries to return per page, between 1 and 1,000. Defaults to 20.
+
+@param page Opaque cursor from a previous response's [next_page]. Leave it out to get the first page. *)
+
+val add_telemetry_destination_workspace :
+  destination_id:string ->
+  workspace_id:string ->
+  unit ->
+  Telemetry_destination_workspace.t Openapi_runtime.op
+(** Add a Telemetry Destination Workspace.
+
+Add one workspace to a destination's workspace list.
+
+Under [include] the workspace's spans start going to the destination. Under [exclude] they stop. A list holds at most 1,000 workspaces.
+
+Adding a workspace that is already on the list changes nothing and returns the existing entry. An archived workspace that isn't on the list yet can't be added. A destination whose [workspaces.type] is [all] doesn't have a list, so the API returns 400. To change which workspaces such a destination covers, update its [workspaces].
+
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination} OpenTelemetry export guide} to learn more about choosing the workspaces of a destination.
+
+{b Request:} [POST /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}]
+
+@param destination_id ID of the destination ([tdst_...]).
+
+@param workspace_id ID of the workspace to add ([wrkspc_...]). *)
+
+val remove_telemetry_destination_workspace :
+  destination_id:string ->
+  workspace_id:string ->
+  unit ->
+  Deleted_telemetry_destination_workspace.t Openapi_runtime.op
+(** Remove a Telemetry Destination Workspace.
+
+Remove one workspace from a destination's workspace list.
+
+Under [include] the workspace's spans stop going to the destination. Under [exclude] they start. An archived workspace can be removed too.
+
+The API returns 404 when the workspace isn't on the list. A destination whose [workspaces.type] is [all] doesn't have a list, so the API returns 400.
+
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination} OpenTelemetry export guide} to learn more about choosing the workspaces of a destination.
+
+{b Request:} [DELETE /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}]
+
+@param destination_id ID of the destination ([tdst_...]).
+
+@param workspace_id ID of the workspace to remove ([wrkspc_...]). *)
+
+val test_telemetry_destination :
+  destination_id:string ->
+  unit ->
+  Telemetry_destination_test.t Openapi_runtime.op
+(** Test a Telemetry Destination.
+
+Send one test span, named [anthropic.test], to the destination with its registered headers, once and without retries, and report the destination's answer. The response is 200 whether or not the destination answered with a 2xx status: its [result] has the type [success], or the type [failure] and the reason in [error]. The destination's configuration, [state] and [delivery_health] do not change. A disabled destination can be tested too. Wait 10 seconds between tests of one destination; a request that comes sooner may be answered with status 429.
+
+{b Request:} [POST /v1/organizations/telemetry_destinations/{destination_id}/test]
+
+@param destination_id ID of the destination to test (starts with [tdst_]). *)
 
 val list_invites :
   ?before_id:string ->
@@ -759,6 +1249,18 @@ val update_api_key :
 
 @param api_key_id ID of the API key. *)
 
+val delete_admin_api_key :
+  api_key_id:string -> unit -> Deleted_api_key.t Openapi_runtime.op
+(** Delete Admin API Key.
+
+Only an Admin API key can be deleted. Archive any other API key instead.
+
+Requires an API key that acts as a user or service account.
+
+{b Request:} [DELETE /v1/organizations/api_keys/{api_key_id}]
+
+@param api_key_id ID of the API key. *)
+
 val list_api_keys :
   ?before_id:string ->
   ?after_id:string ->
@@ -766,6 +1268,8 @@ val list_api_keys :
   ?status:List_api_keys_status.t ->
   ?workspace_id:string ->
   ?created_by_user_id:string ->
+  ?key_types:Api_key_type.t list ->
+  ?principal_ids:string list ->
   unit ->
   Api_key.t Openapi_runtime.page Openapi_runtime.op
 (** List API Keys.
@@ -784,7 +1288,11 @@ Defaults to [20]. Ranges from [1] to [1000].
 
 @param workspace_id Filter by Workspace ID.
 
-@param created_by_user_id Filter by the ID of the User who created the object. *)
+@param created_by_user_id Filter by the ID of the User who created the object.
+
+@param key_types Filter by type of API key. Admin API keys are listed only if you ask for them.
+
+@param principal_ids Filter by the ID of the user or service account that the API key acts as. An empty value matches the API keys that act as neither. *)
 
 val get_current : unit -> Organization_schema.t Openapi_runtime.op
 (** Get Current Organization.
@@ -890,7 +1398,9 @@ Update your organization's Compliance Settings.
 
 Setting [state] to [enabled] turns on the Compliance API and begins capturing organization activity events. Setting it to [disabled] turns both off. Access Transparency events are an exception: they are still captured while the Compliance API is disabled, and the Compliance API activity feed returns them once it is enabled again. [state] reflects whether the Compliance API is enabled.
 
-A request that sets [state] to its current value succeeds and leaves the resource unchanged. A [disabled] request stays in effect until a later [enabled] request or the organization's next provisioning action that enables Access Transparency: enabling Access Transparency also enables the Compliance API, which serves its activity events, so such provisioning (including re-runs) re-enables the Compliance API even after a [disabled] request. Automated provisioning never disables compliance settings.
+A request that sets [state] to its current value succeeds and leaves the resource unchanged. Automated provisioning never disables compliance settings.
+
+A [disabled] request that would turn the Compliance API off can be refused with a 400 error ([error_code] [compliance_api_in_use]) if the organization has a feature that requires it. The error message says which feature.
 
 {b Request:} [POST /v1/organizations/compliance_settings] *)
 
@@ -1691,6 +2201,500 @@ Defaults to [20]. Ranges from [1] to [1000].
 
 @param page Optionally set to the [next_page] token from the previous response. *)
 
+val list_plugins :
+  ?limit:int ->
+  ?page:string ->
+  ?owner_type:Plugin_owner_type.t ->
+  ?owner_user_id:string ->
+  ?marketplace_id:string ->
+  ?created_at_gte:Ptime.t ->
+  ?created_at_gt:Ptime.t ->
+  ?created_at_lte:Ptime.t ->
+  ?created_at_lt:Ptime.t ->
+  ?organization_id:string ->
+  unit ->
+  Plugin.t Openapi_runtime.page Openapi_runtime.op
+(** List Plugins.
+
+List the Plugins created under the organization, newest first: those in the organization's own plugin marketplaces and those in members' personal plugin marketplaces.
+
+Plugins in members' personal marketplaces are listed with the same detail as the organization's own, and their files can be downloaded through the version archive endpoint. Those downloads can be recorded on the Compliance API activity feed; the version archive endpoint says when.
+
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/plugins]
+
+@param limit Number of items to return per page.
+
+Defaults to [20]. Ranges from [1] to [100].
+
+@param page Optionally set to the [next_page] token from the previous response.
+
+@param owner_type [organization] for Plugins in the organization's plugin marketplaces, [user] for Plugins in members' personal plugin marketplaces.
+
+@param owner_user_id Only Plugins in this member's personal plugin marketplaces (prefixed [user_]); a removed member's ID is accepted.
+
+@param marketplace_id Only Plugins in this plugin marketplace (prefixed [marketplace_]).
+
+@param created_at_gte RFC 3339 timestamp bound; combine \[gte\], \[gt\], \[lte\], \[lt\].
+
+@param created_at_gt RFC 3339 timestamp bound; combine \[gte\], \[gt\], \[lte\], \[lt\].
+
+@param created_at_lte RFC 3339 timestamp bound; combine \[gte\], \[gt\], \[lte\], \[lt\].
+
+@param created_at_lt RFC 3339 timestamp bound; combine \[gte\], \[gt\], \[lte\], \[lt\].
+
+@param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id]. *)
+
+val create_plugin :
+  body:Create_plugin_body.t -> unit -> Plugin.t Openapi_runtime.op
+(** Create Plugin.
+
+Create an organization-owned Plugin and its first version by uploading the version's files.
+
+The upload is [multipart/form-data]: the version's files ([files], each part sent as [files[]]), with an optional [marketplace_id] and [release_notes]. The manifest's [name] becomes the Plugin's [name], and [display_name], [description] and [manifest_version] come from the manifest too.
+
+[name] may contain lowercase letters (from any alphabet), digits, and hyphens, up to 64 characters. Uppercase letters, spaces, underscores, and other punctuation are rejected.
+
+The [name] must be unique within the marketplace: a name already taken returns a 409 with [error_code] [plugin_name_taken] and, when a Plugin holds it, that Plugin's ID in [details.plugin_id]. A Plugin going into the organization's library marketplace is also refused with a 409 when one of its skills has the name of an organization skill that this API does not list: [error_code] [skill_name_taken], with that name in [details.skill_name]; rename the skill, or remove the organization skill in claude.ai. A 503 with [error_code] [registration_pending] means the Plugin and its version were stored (their IDs are in [details]) but are not yet usable in claude.ai: do not retry the create (the retry would return [plugin_name_taken]); create a version on the stored Plugin instead, which completes it.
+
+For a worked example, see {{:/docs/en/manage-claude/plugins-api#create-a-plugin} Create a plugin} in the Plugins API guide.
+
+{b Accepted credentials:} an Admin API key with the [write:plugins] scope.
+
+{b Rate limit:} 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [POST /v1/organizations/plugins] *)
+
+val get_plugin :
+  plugin_id:string ->
+  ?organization_id:string ->
+  unit ->
+  Plugin.t Openapi_runtime.op
+(** Get Plugin.
+
+Retrieve a Plugin by ID.
+
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/plugins/{plugin_id}]
+
+@param plugin_id ID of the Plugin (prefixed [plugin_]).
+
+@param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id]. *)
+
+val update_plugin :
+  plugin_id:string ->
+  body:Update_plugin_body.t ->
+  unit ->
+  Plugin.t Openapi_runtime.op
+(** Update Plugin.
+
+Change which stored version of an organization-owned Plugin is served to members, for example to roll back to an earlier one. This pins the served version: later uploads through this API are stored but no longer change what is served, and pinning cannot currently be undone, here or in claude.ai.
+
+A version from claude.ai might still change what is served: see {{:/docs/en/manage-claude/plugins-api#versions-and-the-served-version} Versions and the served version} in the Plugins API guide.
+
+Pass the version as [served_version_id]: an earlier one to roll back, a later one to start serving a version that was stored without being served, or the one already served to pin it without changing what is served. No new version is created.
+
+When the organization has content scanning enabled, a version whose [content_scan.status] is [processing] is refused with a 409 ([error_code] [scan_pending]; retry once the scan finishes). A version whose [content_scan.status] is [errored], or whose [content_scan.assessment] is [fail] or [unknown], is refused with a 400 ([error_code] [scan_failed]); a [warn] is accepted. If the scan outcome cannot be read at that moment, the request fails with a retryable 503 instead. When the Plugin is in the organization's library marketplace, a version other than the one served is also refused with a 409 when it would add a skill with the name of an organization skill that this API does not list: [error_code] [skill_name_taken], with that name in [details.skill_name]. A member-owned Plugin cannot be updated here (403).
+
+This endpoint does not write installation settings; they are written at [/v1/organizations/plugins/{plugin_id}/installation_settings/{target}].
+
+{b Accepted credentials:} an Admin API key with the [write:plugins] scope.
+
+{b Rate limit:} 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [POST /v1/organizations/plugins/{plugin_id}]
+
+@param plugin_id ID of the Plugin (prefixed [plugin_]). *)
+
+val delete_plugin :
+  plugin_id:string -> unit -> Plugin_deleted.t Openapi_runtime.op
+(** Delete Plugin.
+
+Permanently delete a Plugin and every version it holds, exactly as when an administrator deletes it in claude.ai. The Plugin may belong to the organization or to a member, including a member who has since left the organization. Do not delete a Plugin only because your pipeline did not create it: a member or an administrator might have added it in claude.ai.
+
+An organization-owned Plugin's installation settings go with it; a member-owned Plugin's shares are withdrawn and its owner no longer has it.
+
+To take an organization-owned Plugin out of use reversibly, set its organization-wide installation setting to [not_available] instead (and remove or change any group settings, which override it for their members). Only a Plugin in a [manual] marketplace can be deleted here; one synchronized from a repository is removed by removing it from the repository (400).
+
+{b Accepted credentials:} an Admin API key with the [write:plugins] scope.
+
+{b Rate limit:} 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [DELETE /v1/organizations/plugins/{plugin_id}]
+
+@param plugin_id ID of the Plugin (prefixed [plugin_]). *)
+
+val list_plugin_installation_settings :
+  plugin_id:string ->
+  ?limit:int ->
+  ?page:string ->
+  ?target_type:List_plugin_installation_settings_target_type.t ->
+  ?organization_id:string ->
+  unit ->
+  Plugin_installation_setting.t Openapi_runtime.page Openapi_runtime.op
+(** List Plugin Installation Settings.
+
+List an organization-owned Plugin's installation settings, which say which members it is for, most recently created first.
+
+The list holds the Plugin's own organization-wide setting (absent while the Plugin inherits its marketplace's default) and each RBAC Group's own setting. A member-owned Plugin has shares instead, so this path returns 404 for one.
+
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/plugins/{plugin_id}/installation_settings]
+
+@param plugin_id ID of the Plugin (prefixed [plugin_]).
+
+@param limit Number of items to return per page.
+
+Defaults to [20]. Ranges from [1] to [100].
+
+@param page Optionally set to the [next_page] token from the previous response.
+
+@param target_type Only settings for this kind of target: [organization] (the organization-wide setting) or [rbac_group] (an RBAC Group's).
+
+@param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id]. *)
+
+val list_plugin_shares :
+  plugin_id:string ->
+  ?limit:int ->
+  ?page:string ->
+  ?target_type:List_plugin_shares_target_type.t ->
+  ?organization_id:string ->
+  unit ->
+  Plugin_share.t Openapi_runtime.page Openapi_runtime.op
+(** List Plugin Shares.
+
+List the shares the owner of a member-owned Plugin has given — to every member of the organization, to an RBAC Group, or to one member — most recently granted first.
+
+Shares are read-only in this API: members give and withdraw them in claude.ai. The Plugin's [owner] gave each share listed. An organization-owned Plugin has installation settings instead of shares, so this path returns 404 for one.
+
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/plugins/{plugin_id}/shares]
+
+@param plugin_id ID of the Plugin (prefixed [plugin_]).
+
+@param limit Number of items to return per page.
+
+Defaults to [20]. Ranges from [1] to [100].
+
+@param page Optionally set to the [next_page] token from the previous response.
+
+@param target_type Only shares with this kind of target: [organization] (every member), [rbac_group] (one RBAC Group), or [organization_member] (one member).
+
+@param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id]. *)
+
+val list_plugin_versions :
+  plugin_id:string ->
+  ?limit:int ->
+  ?page:string ->
+  ?organization_id:string ->
+  unit ->
+  Plugin_version.t Openapi_runtime.page Openapi_runtime.op
+(** List Plugin Versions.
+
+List a Plugin's versions, newest first.
+
+The first item of the first page is the version the Plugin's [latest_version_id] refers to.
+
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/plugins/{plugin_id}/versions]
+
+@param plugin_id ID of the Plugin (prefixed [plugin_]).
+
+@param limit Number of items to return per page.
+
+Defaults to [20]. Ranges from [1] to [1000].
+
+@param page Optionally set to the [next_page] token from the previous response.
+
+@param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id]. *)
+
+val create_plugin_version :
+  plugin_id:string ->
+  body:Create_plugin_version_body.t ->
+  unit ->
+  Plugin_version.t Openapi_runtime.op
+(** Create Plugin Version.
+
+Add a version to an organization-owned Plugin by uploading the new version's files; it becomes the version served to members unless the Plugin's served version has been pinned.
+
+The upload is the same [multipart/form-data] as creating a Plugin: the version's files ([files], each part sent as [files[]]) and optional [release_notes]. The uploaded manifest's [name] must equal the Plugin's [name]. Returns the stored version; read the Plugin back to see which version it serves.
+
+Only a Plugin in a [manual] marketplace takes uploads; a Plugin synchronized from a repository gets its versions from the repository. When the Plugin is in the organization's library marketplace, a version that adds a skill with the name of an organization skill that this API does not list is refused with a 409: [error_code] [skill_name_taken], with that name in [details.skill_name]. A 503 with [error_code] [registration_pending] means the version was stored but is not yet usable; a later version create on the Plugin completes it.
+
+For a worked example, see {{:/docs/en/manage-claude/plugins-api#create-a-version} Create a version} in the Plugins API guide.
+
+{b Accepted credentials:} an Admin API key with the [write:plugins] scope.
+
+{b Rate limit:} 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [POST /v1/organizations/plugins/{plugin_id}/versions]
+
+@param plugin_id ID of the Plugin (prefixed [plugin_]). *)
+
+val get_plugin_version :
+  plugin_id:string ->
+  version:string ->
+  ?organization_id:string ->
+  unit ->
+  Plugin_version.t Openapi_runtime.op
+(** Get Plugin Version.
+
+Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
+
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/plugins/{plugin_id}/versions/{version}]
+
+@param plugin_id ID of the Plugin (prefixed [plugin_]).
+
+@param version ID of the Plugin Version (prefixed [pluginver_]), or [latest] for the newest one.
+
+@param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id]. *)
+
+val get_plugin_version_content :
+  plugin_id:string ->
+  version:string ->
+  ?organization_id:string ->
+  unit ->
+  string Openapi_runtime.op
+(** Download Plugin Version Archive.
+
+Download one version's [.zip] archive, exactly as stored. Downloads of Plugins from members' personal plugin marketplaces can be recorded on the Compliance API activity feed.
+
+The response body is the archive ([Content-Type: application/zip]), sent as an attachment whose filename is derived from the Plugin's name; name saved files from the IDs in the request path, since that filename is not unique.
+
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+Every read scope above ([read:plugins], [read:org_audit], and [read:compliance_org_data]) can download the files of plugins in members' personal marketplaces, including files that claude.ai's admin settings do not show, and a [read:org_audit] or [read:compliance_org_data] key created for all of your parent organization's linked organizations can do this in any organization under it that has access to this API, by passing [organization_id]. The Compliance API activity feed can record such a download as a [claude_plugin_archive_accessed] event, which identifies the key, the plugin, the version, and the member. It does so only while activity events are captured for the plugin's organization, and a record is not guaranteed even then. The files are served whether or not the download is recorded. Downloads of organization-owned plugins are not recorded.
+
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/plugins/{plugin_id}/versions/{version}/content]
+
+@param plugin_id ID of the Plugin (prefixed [plugin_]).
+
+@param version ID of the Plugin Version (prefixed [pluginver_]). [latest] is not accepted here.
+
+@param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id]. *)
+
+val validate_plugin_marketplace_repository :
+  body:Validate_plugin_marketplace_repository_body.t ->
+  unit ->
+  Plugin_marketplace_validation_report.t Openapi_runtime.op
+(** Validate Plugin Marketplace Repository.
+
+Check whether a plugin marketplace held in a public GitHub repository would synchronize into claude.ai, without connecting or storing it.
+
+To check a [.zip] of the marketplace directory instead, use Validate Plugin Marketplace Archive.
+
+The report says whether [marketplace.json] is well-formed, which plugins a synchronization would skip and why, and which plugins have warnings. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with [valid: false]. Plugin sources outside the marketplace are fetched anonymously from GitHub, so a private one is reported as not found or as needing a GitHub sign-in; a source on any other host is not fetched here, and the report notes that it will be checked when the marketplace actually synchronizes.
+
+Nothing is recorded on the Compliance API activity feed.
+
+For a worked example, see {{:/docs/en/manage-claude/plugins-api#validate-marketplace-content} Validate marketplace content} in the Plugins API guide.
+
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [write:plugins] scope; [read:org_audit] and [read:compliance_org_data] do not grant it.
+
+{b Rate limit:} 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API [GET] requests share.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [POST /v1/organizations/plugin_marketplaces/validate_repository] *)
+
+val validate_plugin_marketplace_archive :
+  body:Validate_plugin_marketplace_archive_body.t ->
+  unit ->
+  Plugin_marketplace_validation_report.t Openapi_runtime.op
+(** Validate Plugin Marketplace Archive.
+
+Check whether a plugin marketplace, uploaded as a [.zip] of the marketplace directory, would synchronize into claude.ai, without connecting or storing it.
+
+To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.
+
+The report says whether [marketplace.json] is well-formed, which plugins a synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with [valid: false]. Plugin sources outside the marketplace are fetched anonymously from GitHub, so a private one is reported as not found or as needing a GitHub sign-in; a source on any other host is not fetched here, and the report notes that it will be checked when the marketplace actually synchronizes.
+
+Nothing is recorded on the Compliance API activity feed.
+
+For a worked example, see {{:/docs/en/manage-claude/plugins-api#validate-marketplace-content} Validate marketplace content} in the Plugins API guide.
+
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [write:plugins] scope; [read:org_audit] and [read:compliance_org_data] do not grant it.
+
+{b Rate limit:} 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API [GET] requests share.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [POST /v1/organizations/plugin_marketplaces/validate_archive] *)
+
+val set_plugin_installation_setting :
+  plugin_id:string ->
+  target:string ->
+  body:Set_plugin_installation_setting_body.t ->
+  unit ->
+  Plugin_installation_setting.t Openapi_runtime.op
+(** Set Plugin Installation Setting.
+
+Set or change an organization-owned Plugin's installation setting for the whole organization or for one RBAC Group.
+
+Writing the value a target already holds of its own changes nothing.
+
+A member-owned Plugin has shares instead of installation settings, so this path returns 404 for one.
+
+Send a Plugin's installation-setting writes one at a time. If several writes for the same Plugin arrive at the same time, the server handles them one after another and can answer some of them with [503] instead of applying them. That [503] carries [x-should-retry: true], and the write is safe to repeat: wait a second or two, then send it again.
+
+{b Accepted credentials:} an Admin API key with the [write:plugins] scope.
+
+{b Rate limit:} 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [POST /v1/organizations/plugins/{plugin_id}/installation_settings/{target}]
+
+@param plugin_id ID of the Plugin (prefixed [plugin_]).
+
+@param target The target whose setting is written: the literal [organization] for the Plugin's organization-wide setting, or an RBAC Group's ID (prefixed [rbac_group_]) for that group's own setting. Writing the [organization] target stops the Plugin from inheriting its marketplace's default, even when the value written equals that default. *)
+
+val remove_plugin_installation_setting :
+  plugin_id:string ->
+  target:string ->
+  unit ->
+  Plugin_installation_setting_deleted.t Openapi_runtime.op
+(** Remove Plugin Installation Setting.
+
+Remove an organization-owned Plugin's own installation setting for the whole organization or for one RBAC Group.
+
+Removing the [organization] target returns the Plugin to its marketplace's default installation setting and leaves the groups' settings in place. Removing a group's setting makes the group's members fall back to the Plugin's organization-wide setting or to the settings of their other groups.
+
+A target that holds no setting of its own returns 404 (a Plugin that already inherits its marketplace's default holds no [organization] setting), and so does a member-owned Plugin.
+
+A removal counts as one of the Plugin's installation-setting writes: send all of those writes one at a time. If several arrive for the same Plugin at the same time, the server handles them one after another and can answer some of them with [503] and [x-should-retry: true] instead of applying them; wait a second or two and send the removal again. A [404] on the repeat means the setting is already gone.
+
+{b Accepted credentials:} an Admin API key with the [write:plugins] scope.
+
+{b Rate limit:} 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [DELETE /v1/organizations/plugins/{plugin_id}/installation_settings/{target}]
+
+@param plugin_id ID of the Plugin (prefixed [plugin_]).
+
+@param target The target whose own setting is removed: the literal [organization] for the Plugin's organization-wide setting, or an RBAC Group's ID (prefixed [rbac_group_]) for that group's own setting. Removing the [organization] setting returns the Plugin to its marketplace's default. *)
+
+val list_plugin_marketplaces :
+  ?limit:int ->
+  ?page:string ->
+  ?owner_type:Plugin_owner_type.t ->
+  ?source:Plugin_marketplace_source.t ->
+  ?organization_id:string ->
+  unit ->
+  Plugin_marketplace.t Openapi_runtime.page Openapi_runtime.op
+(** List Plugin Marketplaces.
+
+List the plugin marketplaces Plugins live in, newest first: the organization's own and its members' personal ones.
+
+Plugin marketplaces are created, connected to a repository and deleted in claude.ai, not through this API. The organization's library marketplace, the organization-owned [manual] marketplace that uploads go to when no marketplace is named, is created the first time something is put in it and is listed from then on.
+
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/plugin_marketplaces]
+
+@param limit Number of items to return per page.
+
+Defaults to [20]. Ranges from [1] to [1000].
+
+@param page Optionally set to the [next_page] token from the previous response.
+
+@param owner_type [organization] for the organization's plugin marketplaces, [user] for members' personal plugin marketplaces.
+
+@param source Only plugin marketplaces with this [source]: [manual] for those whose Plugins are uploaded; [github], [gitlab] or [public_git] for those synchronized from a Git repository. [directory] (Anthropic's catalog) is never listed here.
+
+@param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id]. *)
+
+val get_plugin_marketplace :
+  marketplace_id:string ->
+  ?organization_id:string ->
+  unit ->
+  Plugin_marketplace.t Openapi_runtime.op
+(** Get Plugin Marketplace.
+
+Retrieve a plugin marketplace by ID.
+
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/plugin_marketplaces/{marketplace_id}]
+
+@param marketplace_id ID of the plugin marketplace (prefixed [marketplace_]).
+
+@param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id]. *)
+
+val update_plugin_marketplace :
+  marketplace_id:string ->
+  body:Update_plugin_marketplace_body.t ->
+  unit ->
+  Plugin_marketplace.t Openapi_runtime.op
+(** Update Plugin Marketplace.
+
+Set the default installation setting of one of the organization's own plugin marketplaces. Every Plugin in it without a setting of its own gets this default as its organization-wide setting, including Plugins added later.
+
+Pass it as [default_installation_preference]. A member's personal marketplace cannot be updated here (403).
+
+{b Accepted credentials:} an Admin API key with the [write:plugins] scope.
+
+{b Rate limit:} 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [POST /v1/organizations/plugin_marketplaces/{marketplace_id}]
+
+@param marketplace_id ID of the plugin marketplace (prefixed [marketplace_]). *)
+
 val get_summaries :
   starting_date:Ptime.date ->
   ?ending_date:Ptime.date ->
@@ -1740,7 +2744,7 @@ Returns activity metrics for each user in the organization, sorted by email addr
 
 @param date UTC date in YYYY-MM-DD format. The day to get user activity for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
-@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 @param ending_date UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with [starting_date]. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today — which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after [starting_date].
 
@@ -1752,7 +2756,7 @@ Returns activity metrics for each user in the organization, sorted by email addr
 
 @param filter Filters as [dimension:value], e.g. [filter[]=rbac_group_id:{id}]. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: [project_id], [rbac_group_id], [user_id]. Value forms: [project_id] takes a tagged project id ([claude_proj_...]); [rbac_group_id] takes the tagged id ([rbac_group_...], as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); [user_id] takes a tagged user id ([user_...]), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. A [project_id] filter limits each member's row to their claude.ai chat activity in that project and cannot be combined with [group_by[]] or an [rbac_group_id] filter. On these rows, every count in [chat_cowork_unified_metrics.sessions] is 0, because sessions are not measured per project. On any day a member sent a chat message in Chat and Cowork unified, all of that member's project activity for the day is counted in [chat_cowork_unified_metrics.chat] instead of [chat_metrics].
 
-@param order_by Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+@param order_by Sort field. Supported on this endpoint: [email_address], [chat_cowork_unified_metrics.chat.message_count], [chat_cowork_unified_metrics.sessions.action_count], [chat_cowork_unified_metrics.sessions.artifacts_created_count], [chat_cowork_unified_metrics.sessions.file_edit_count], [chat_cowork_unified_metrics.sessions.message_count], [chat_metrics.distinct_skills_used_count], [chat_metrics.message_count], [claude_code_metrics.core_metrics.artifacts_created_count], [claude_code_metrics.core_metrics.commit_count], [claude_code_metrics.core_metrics.distinct_session_count], [claude_code_metrics.core_metrics.lines_of_code.added_count], [claude_code_metrics.core_metrics.lines_of_code.removed_count], [claude_code_metrics.core_metrics.pull_request_count], [cowork_metrics.action_count], [cowork_metrics.artifacts_created_count], [cowork_metrics.distinct_connectors_used_count], [cowork_metrics.distinct_plugins_used_count], [cowork_metrics.distinct_session_count], [cowork_metrics.file_edit_count], [cowork_metrics.message_count], [design_metrics.distinct_projects_used_count], [design_metrics.distinct_session_count], [design_metrics.message_count], [last_activity_date], [office_metrics.excel.distinct_session_count], [office_metrics.excel.message_count], [office_metrics.outlook.distinct_session_count], [office_metrics.outlook.message_count], [office_metrics.powerpoint.distinct_session_count], [office_metrics.powerpoint.message_count], [office_metrics.word.distinct_session_count], [office_metrics.word.message_count], [web_search_count]. An unsupported value returns 400. The default is [email_address]. Sending it, or [order] without [order_by], returns 400 if the request also has [group_by[]]. [last_activity_date] can be used only with [starting_date]. The [chat_cowork_unified_metrics] values can be used only where Chat and Cowork unified is available. With a [project_id] filter, the only metrics supported are [chat_metrics.message_count], [chat_cowork_unified_metrics.chat.message_count], and [last_activity_date].
 
 @param order Sort direction: [asc] or [desc]. Defaults to [asc] for the endpoint's sort column and to [desc] when [order_by] names a metric (a top-N ranking). Applies to [order_by], or to the endpoint's default sort field when [order_by] is omitted. *)
 
@@ -1778,7 +2782,7 @@ Returns activity metrics for each project in the organization, sorted by project
 
 @param date UTC date in YYYY-MM-DD format. The day to get project activity for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
-@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 @param ending_date UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with [starting_date]. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today — which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after [starting_date].
 
@@ -1790,7 +2794,7 @@ Returns activity metrics for each project in the organization, sorted by project
 
 @param filter Filters as [dimension:value], e.g. [filter[]=rbac_group_id:{id}]. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: [project_id], [rbac_group_id], [user_id]. Value forms: [project_id] takes a tagged project id ([claude_proj_...]); [rbac_group_id] takes the tagged id ([rbac_group_...], as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); [user_id] takes a tagged user id ([user_...]), as emitted in responses. An unsupported dimension returns 400. At most 100 entries.
 
-@param order_by Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+@param order_by Sort field. Supported on this endpoint: [project_id]. An unsupported value returns 400. The default is [project_id]. Sending it, or [order] without [order_by], returns 400 if the request also has [group_by[]] or a filter on [rbac_group_id] or [user_id].
 
 @param order Sort direction: [asc] or [desc]. Defaults to [asc] for the endpoint's sort column and to [desc] when [order_by] names a metric (a top-N ranking). Applies to [order_by], or to the endpoint's default sort field when [order_by] is omitted. *)
 
@@ -1816,7 +2820,7 @@ Returns skill usage metrics for the organization, sorted by skill name. Use [gro
 
 @param date UTC date in YYYY-MM-DD format. The day to get skill usage for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
-@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 @param ending_date UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with [starting_date]. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today — which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after [starting_date].
 
@@ -1828,7 +2832,7 @@ Returns skill usage metrics for the organization, sorted by skill name. Use [gro
 
 @param filter Filters as [dimension:value], e.g. [filter[]=rbac_group_id:{id}]. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: [product], [rbac_group_id], [share_status], [skill_name], [user_id]. Value forms: [product] is one of [chat_cowork_unified], [chat], [claude_code], [cowork], or [office_agent]; [rbac_group_id] takes the tagged id ([rbac_group_...], as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); [share_status] is one of [organization], [private], or [public]; [skill_name] matches case-insensitively; [user_id] takes a tagged user id ([user_...]), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. [chat_cowork_unified] is accepted as a [product] value only where Chat and Cowork unified is available.
 
-@param order_by Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+@param order_by Sort field. Supported on this endpoint: [skill_name], [attributed_list_price], [distinct_user_count], [estimated_overage_spend], [invocation_count]. An unsupported value returns 400. The default is [skill_name]. Sending it, or [order] without [order_by], returns 400 if the request also has [group_by[]] or a filter on [product], [rbac_group_id], or [user_id].
 
 @param order Sort direction: [asc] or [desc]. Defaults to [asc] for the endpoint's sort column and to [desc] when [order_by] names a metric (a top-N ranking). Applies to [order_by], or to the endpoint's default sort field when [order_by] is omitted. *)
 
@@ -1854,7 +2858,7 @@ Returns connector usage metrics for the organization, sorted by connector name. 
 
 @param date UTC date in YYYY-MM-DD format. The day to get connector usage for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
-@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 @param ending_date UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with [starting_date]. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today — which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after [starting_date].
 
@@ -1866,7 +2870,7 @@ Returns connector usage metrics for the organization, sorted by connector name. 
 
 @param filter Filters as [dimension:value], e.g. [filter[]=rbac_group_id:{id}]. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: [connector_name], [product], [rbac_group_id], [user_id]. Value forms: [connector_name] matches case-insensitively, a display name such as 'GitHub MCP' also matches its normalized stored form ('github'), and for rows whose [connector_name] is an opaque connector id the connector's display name ([connector_display_name]) also matches; [product] is one of [chat_cowork_unified], [chat], [claude_code], [cowork], or [office_agent]; [rbac_group_id] takes the tagged id ([rbac_group_...], as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); [user_id] takes a tagged user id ([user_...]), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. [chat_cowork_unified] is accepted as a [product] value only where Chat and Cowork unified is available.
 
-@param order_by Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+@param order_by Sort field. Supported on this endpoint: [connector_name], [distinct_user_count], [read_call_count], [unclassified_call_count], [write_call_count]. An unsupported value returns 400. The default is [connector_name]. Sending it, or [order] without [order_by], returns 400 if the request also has [group_by[]] or a filter on [product], [rbac_group_id], or [user_id]. [read_call_count], [write_call_count], and [unclassified_call_count] return 400 when the requested dates include a day before 2026-05-29.
 
 @param order Sort direction: [asc] or [desc]. Defaults to [asc] for the endpoint's sort column and to [desc] when [order_by] names a metric (a top-N ranking). Applies to [order_by], or to the endpoint's default sort field when [order_by] is omitted. *)
 
@@ -1886,13 +2890,19 @@ val get_plugins :
 
 Get per-plugin install + invocation usage for a given day, with pagination.
 
-Returns plugin usage metrics for the organization across Cowork and Claude Code, sorted by plugin name. The [plugin_name] value [third-party] is an aggregate bucket, not a plugin: it collects plugin activity, from either surface, for which the reporting client did not provide a plugin name — so an organization's own plugins can contribute both to their own named rows and to this bucket. Use [group_by[]] to break usage out per member, per RBAC group, or per product surface (Cowork / Claude Code), and [filter[]] to scope results; the parameter descriptions list the supported dimensions. Requires an API key with the [read:analytics] scope. [starting_date] / [ending_date] select range-rollup mode like [/skills].
+Returns plugin usage metrics for the organization across Claude Code, Cowork, and Chat and Cowork unified (Cowork's features inside claude.ai chat), sorted by plugin name. The [plugin_name] value [third-party] is an aggregate bucket, not a plugin: it collects plugin activity, from any surface, for which the reporting client did not provide a plugin name — so an organization's own plugins can contribute both to their own named rows and to this bucket.
+
+The [plugin_name] value [anthropic-skills] is usually not a plugin that members installed. It collects use of skills that the Claude desktop app adds to some of the Cowork and Claude Code sessions it runs, such as Anthropic's built-in skills and skills enabled on a member's account. Skills used in chat or in cloud sessions almost never add to this row. So it can fall even when skill use does not, for example when work moves to chat or cloud sessions after Chat and Cowork unified is turned on.
+
+Skill use recorded without any plugin is in no [/plugins] row. [third-party] does not collect it, because that row is for plugins whose name was not provided. Outside those desktop sessions, this can include skills enabled on a member's account. Use [/skills] to track skill use.
+
+Use [group_by[]] to break usage out per member, per RBAC group, or per product surface, and [filter[]] to scope results; the parameter descriptions list the supported dimensions. Requires an API key with the [read:analytics] scope. [starting_date] / [ending_date] select range-rollup mode like [/skills].
 
 {b Request:} [GET /v1/organizations/analytics/plugins]
 
 @param date UTC date in YYYY-MM-DD format. The day to get plugin usage for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
-@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 @param ending_date UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with [starting_date]. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today — which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after [starting_date].
 
@@ -1904,7 +2914,7 @@ Returns plugin usage metrics for the organization across Cowork and Claude Code,
 
 @param filter Filters as [dimension:value], e.g. [filter[]=rbac_group_id:{id}]. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: [plugin_name], [product], [rbac_group_id], [user_id]. Value forms: [plugin_name] matches case-insensitively; [product] is [chat_cowork_unified], [claude_code], or [cowork] (the only surfaces with plugin attribution); [rbac_group_id] takes the tagged id ([rbac_group_...], as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); [user_id] takes a tagged user id ([user_...]), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. [chat_cowork_unified] is accepted as a [product] value only where Chat and Cowork unified is available.
 
-@param order_by Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+@param order_by Sort field. Supported on this endpoint: [plugin_name], [distinct_user_count], [install_count], [invocation_count]. An unsupported value returns 400. The default is [plugin_name]. Sending it, or [order] without [order_by], returns 400 if the request also has [group_by[]] or a filter on [product], [rbac_group_id], or [user_id].
 
 @param order Sort direction: [asc] or [desc]. Defaults to [asc] for the endpoint's sort column and to [desc] when [order_by] names a metric (a top-N ranking). Applies to [order_by], or to the endpoint's default sort field when [order_by] is omitted. *)
 

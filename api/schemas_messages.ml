@@ -445,7 +445,7 @@ end
 module Base64_image_source = struct
   type t = {
     data : string;
-    media_type : Schemas_fb39c401.Base64_image_source_media_type.t;
+    media_type : Schemas_6522d5bc.Base64_image_source_media_type.t;
   }
 
   let jsont =
@@ -454,7 +454,7 @@ module Base64_image_source = struct
     |> Jsont.Object.mem "data" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "media_type"
-         Schemas_fb39c401.Base64_image_source_media_type.jsont
+         Schemas_6522d5bc.Base64_image_source_media_type.jsont
          ~enc:(fun (r : t) -> r.media_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -1556,19 +1556,40 @@ module Request_tool_result_block_content = struct
     Jsont.map ~kind:"Request_tool_result_block_content" ~dec ~enc Jsont.json
 end
 
+module Request_tool_result_block_status = struct
+  type t = Running | Completed | Failed | Other of string
+
+  let of_string = function
+    | "running" -> Running
+    | "completed" -> Completed
+    | "failed" -> Failed
+    | s -> Other s
+
+  let to_string = function
+    | Running -> "running"
+    | Completed -> "completed"
+    | Failed -> "failed"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Request_tool_result_block_status" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
 module Request_tool_result_block = struct
   type t = {
     cache_control : Tool_cache_control.t option option;
     content : Request_tool_result_block_content.t option;
     is_error : bool option;
+    status : Request_tool_result_block_status.t option;
     tool_use_id : string;
     toolset_name : string option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Request_tool_result_block"
-      (fun cache_control content is_error tool_use_id toolset_name ->
-        { cache_control; content; is_error; tool_use_id; toolset_name })
+      (fun cache_control content is_error status tool_use_id toolset_name ->
+        { cache_control; content; is_error; status; tool_use_id; toolset_name })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable Tool_cache_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1580,6 +1601,10 @@ module Request_tool_result_block = struct
     |> Jsont.Object.mem "is_error" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_error)
+    |> Jsont.Object.mem "status"
+         (Jsont.option Request_tool_result_block_status.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "tool_use_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tool_use_id)
     |> Jsont.Object.mem "toolset_name" (Openapi_runtime.nullable Jsont.string)
@@ -1587,11 +1612,13 @@ module Request_tool_result_block = struct
          ~enc:(fun (r : t) -> r.toolset_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cache_control ?content ?is_error ~tool_use_id ?toolset_name () =
+  let make ?cache_control ?content ?is_error ?status ~tool_use_id ?toolset_name
+      () =
     {
       cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
       content;
       is_error;
+      status;
       tool_use_id;
       toolset_name = Stdlib.Option.map Stdlib.Option.some toolset_name;
     }
@@ -3387,20 +3414,4 @@ module Output_config = struct
       effort = Stdlib.Option.map Stdlib.Option.some effort;
       format = Stdlib.Option.map Stdlib.Option.some format;
     }
-end
-
-module Speed = struct
-  type t = Standard | Fast | Other of string
-
-  let of_string = function
-    | "standard" -> Standard
-    | "fast" -> Fast
-    | s -> Other s
-
-  let to_string = function
-    | Standard -> "standard"
-    | Fast -> "fast"
-    | Other s -> s
-
-  let jsont = Jsont.map ~kind:"Speed" ~dec:of_string ~enc:to_string Jsont.string
 end

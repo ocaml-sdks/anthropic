@@ -2,6 +2,49 @@
 
 [@@@warning "-30"]
 
+module Metadata = struct
+  type t = { user_id : string option option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Metadata" (fun user_id -> { user_id })
+    |> Jsont.Object.mem "user_id" (Openapi_runtime.nullable Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.user_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?user_id () =
+    { user_id = Stdlib.Option.map Stdlib.Option.some user_id }
+end
+
+module Create_message_params_system = struct
+  type t =
+    | String of string
+    | List of Schemas_messages.Request_text_block_3.t list
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Openapi_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+            (Jsont.list Schemas_messages.Request_text_block_3.jsont) (fun x ->
+              List x);
+        ]
+    in
+    let enc = function
+      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+      | List x ->
+          Openapi_runtime.Untagged.encode
+            (Jsont.list Schemas_messages.Request_text_block_3.jsont)
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_message_params_system" ~dec ~enc Jsont.json
+end
+
 module Create_message_params = struct
   type t = {
     model : string;
@@ -13,13 +56,13 @@ module Create_message_params = struct
     diagnostics : Schemas_messages_2.Diagnostics_param.t option option;
     inference_geo : string option option;
     max_tokens : int;
-    metadata : Schemas_messages_2.Metadata.t option;
+    metadata : Metadata.t option;
     output_config : Schemas_messages.Output_config.t option;
     service_tier : Schemas_fb39c401.Create_message_params_service_tier.t option;
-    speed : Schemas_messages.Speed.t option option;
+    speed : Schemas_messages_2.Speed.t option option;
     stop_sequences : string list option;
     stream : bool option;
-    system : Schemas_messages_2.Create_message_params_system.t option;
+    system : Create_message_params_system.t option;
     thinking : Schemas_messages_2.Thinking_config_param.t option;
     tool_choice : Schemas_messages_2.Tool_choice.t option;
     tools : Schemas_messages_2.Create_message_params_tools_item.t list option;
@@ -91,8 +134,7 @@ module Create_message_params = struct
          ~enc:(fun (r : t) -> r.inference_geo)
     |> Jsont.Object.mem "max_tokens" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.max_tokens)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option Schemas_messages_2.Metadata.jsont)
+    |> Jsont.Object.mem "metadata" (Jsont.option Metadata.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "output_config"
@@ -104,7 +146,7 @@ module Create_message_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.service_tier)
     |> Jsont.Object.mem "speed"
-         (Openapi_runtime.nullable Schemas_messages.Speed.jsont)
+         (Openapi_runtime.nullable Schemas_messages_2.Speed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.speed)
     |> Jsont.Object.mem "stop_sequences"
@@ -115,7 +157,7 @@ module Create_message_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stream)
     |> Jsont.Object.mem "system"
-         (Jsont.option Schemas_messages_2.Create_message_params_system.jsont)
+         (Jsont.option Create_message_params_system.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.system)
     |> Jsont.Object.mem "thinking"
@@ -190,18 +232,22 @@ module Create_message_batch_params = struct
 end
 
 module Delete_message_batch_response = struct
-  type t = { id : string; type_ : string }
+  type t = { id : string; message_batch_id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_message_batch_response" (fun id type_ ->
-        { id; type_ })
+    Jsont.Object.map ~kind:"Delete_message_batch_response"
+      (fun id message_batch_id type_ -> { id; message_batch_id; type_ })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "message_batch_id"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.message_batch_id)
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id () = { id; type_ = "message_batch_deleted" }
+  let make ~id ~message_batch_id () =
+    { id; message_batch_id; type_ = "message_batch_deleted" }
 end
 
 module Response_char_location_citation = struct
@@ -2058,7 +2104,7 @@ module Usage = struct
     output_tokens_details : Output_tokens_details.t option;
     server_tool_use : Server_tool_usage.t option;
     service_tier : Schemas_6522d5bc.Usage_service_tier.t option;
-    speed : Schemas_messages.Speed.t option;
+    speed : Schemas_messages_2.Speed.t option;
   }
 
   let jsont =
@@ -2110,7 +2156,7 @@ module Usage = struct
     |> Jsont.Object.mem "service_tier"
          (Jsont.option Schemas_6522d5bc.Usage_service_tier.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.service_tier)
-    |> Jsont.Object.mem "speed" (Jsont.option Schemas_messages.Speed.jsont)
+    |> Jsont.Object.mem "speed" (Jsont.option Schemas_messages_2.Speed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.speed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -3353,99 +3399,4 @@ module Signature_content_block_delta = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~signature () = { signature }
-end
-
-module Content_block_delta_event_delta = struct
-  type case =
-    | Text_delta of Text_content_block_delta.t
-    | Input_json_delta of Input_json_content_block_delta.t
-    | Citations_delta of Citations_delta.t
-    | Thinking_delta of Thinking_content_block_delta.t
-    | Signature_delta of Signature_content_block_delta.t
-    | Other of Jsont.json
-
-  type t = { type_ : case }
-
-  let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known =
-      [
-        "text_delta";
-        "input_json_delta";
-        "citations_delta";
-        "thinking_delta";
-        "signature_delta";
-      ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Text_delta =
-      Jsont.Object.Case.map (Stdlib.Option.Some "text_delta")
-        Text_content_block_delta.jsont ~dec:(fun x -> Text_delta x)
-    in
-    let case_Input_json_delta =
-      Jsont.Object.Case.map (Stdlib.Option.Some "input_json_delta")
-        Input_json_content_block_delta.jsont ~dec:(fun x -> Input_json_delta x)
-    in
-    let case_Citations_delta =
-      Jsont.Object.Case.map (Stdlib.Option.Some "citations_delta")
-        Citations_delta.jsont ~dec:(fun x -> Citations_delta x)
-    in
-    let case_Thinking_delta =
-      Jsont.Object.Case.map (Stdlib.Option.Some "thinking_delta")
-        Thinking_content_block_delta.jsont ~dec:(fun x -> Thinking_delta x)
-    in
-    let case_Signature_delta =
-      Jsont.Object.Case.map (Stdlib.Option.Some "signature_delta")
-        Signature_content_block_delta.jsont ~dec:(fun x -> Signature_delta x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Content_block_delta_event_delta" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Text_delta x -> Jsont.Object.Case.value case_Text_delta x
-           | Input_json_delta x ->
-               Jsont.Object.Case.value case_Input_json_delta x
-           | Citations_delta x -> Jsont.Object.Case.value case_Citations_delta x
-           | Thinking_delta x -> Jsont.Object.Case.value case_Thinking_delta x
-           | Signature_delta x -> Jsont.Object.Case.value case_Signature_delta x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Text_delta;
-             make case_Input_json_delta;
-             make case_Citations_delta;
-             make case_Thinking_delta;
-             make case_Signature_delta;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
-
-  let make ~type_ () = { type_ }
-end
-
-module Content_block_delta_event = struct
-  type t = { delta : Content_block_delta_event_delta.t; index : int }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Content_block_delta_event" (fun delta index ->
-        { delta; index })
-    |> Jsont.Object.mem "delta" Content_block_delta_event_delta.jsont
-         ~enc:(fun (r : t) -> r.delta)
-    |> Jsont.Object.mem "index" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.index)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~delta ~index () = { delta; index }
 end

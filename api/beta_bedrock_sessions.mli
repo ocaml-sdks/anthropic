@@ -361,6 +361,9 @@ module Beta_managed_agents_grep_tool_config =
 module Beta_managed_agents_grep_tool_config_params =
   Schemas_3b44b98c.Beta_managed_agents_grep_tool_config_params
 
+module Beta_managed_agents_iam_user_actor =
+  Schemas_3d5b1f76.Beta_managed_agents_iam_user_actor
+
 module Beta_managed_agents_image_block =
   Schemas_c529298b.Beta_managed_agents_image_block
 
@@ -453,6 +456,9 @@ module Beta_managed_agents_retry_status =
 
 module Beta_managed_agents_role_actor =
   Schemas_3d5b1f76.Beta_managed_agents_role_actor
+
+module Beta_managed_agents_root_user_actor =
+  Schemas_3d5b1f76.Beta_managed_agents_root_user_actor
 
 module Beta_managed_agents_rubric = Schemas_c529298b.Beta_managed_agents_rubric
 
@@ -812,7 +818,7 @@ val create :
   Beta_managed_agents_bedrock_session.t Openapi_runtime.op
 (** Create Session.
 
-Creates a session. In a session that has an [s3_mount] or [s3_object] resource, [initial_events] start the sandbox, and the request does not wait for it: if the sandbox does not start, the session is still created. In such a session, [session.error] events report a failed mount or copy, or a [working_directory] that cannot be created, and can report other causes. Messages the session accepted in [initial_events] are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, a request with [initial_events] can wait for the sandbox and fail if it does not start.
+Creates a session. In a session that has an [s3_mount] or [s3_object] resource, a request with [initial_events] tries to start the sandbox and does not wait for it: if the sandbox does not start, the session is still created. In such a session, [session.error] events report a failed mount or copy, or a [working_directory] that cannot be created, and can report other causes. Messages the session accepted in [initial_events] are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, a request with [initial_events] can wait for the sandbox and fail if it does not start.
 
 {b Request:} [POST /v1/sessions?beta=true&bedrock=true]
 
@@ -882,6 +888,8 @@ val list_events :
   Openapi_runtime.op
 (** List Events.
 
+Lists the session's events. The result of a built-in tool call can be a [user.tool_result] event or an [agent.tool_result] event, so handle both.
+
 {b Request:} [GET /v1/sessions/{session_id}/events?beta=true&bedrock=true]
 
 {b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
@@ -914,7 +922,7 @@ val send_events :
   Beta_managed_agents_send_bedrock_session_events_response.t Openapi_runtime.op
 (** Send Events.
 
-Sends events to the session. Unless it holds only [user.interrupt] events, the request starts the session's sandbox if none is running. In a session that has an [s3_mount] or [s3_object] resource, the request does not wait for the sandbox: if the sandbox does not start, the request still succeeds. In such a session, [session.error] events report a failed mount or copy, or a [working_directory] that cannot be created, and can report other causes. Messages the session accepted are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, the request can wait for the sandbox and fail if it does not start.
+Sends events to the session. Unless it holds only [user.interrupt] events, the request tries to start the session's sandbox if none is running. In a session that has an [s3_mount] or [s3_object] resource, the request does not wait for the sandbox: if the sandbox does not start, the request still succeeds. In such a session, [session.error] events report a failed mount or copy, or a [working_directory] that cannot be created, and can report other causes. Messages the session accepted are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, the request can wait for the sandbox and fail if it does not start.
 
 {b Request:} [POST /v1/sessions/{session_id}/events?beta=true&bedrock=true]
 
@@ -932,6 +940,8 @@ val stream_events :
   Beta_managed_agents_stream_bedrock_session_events_response.t
   Openapi_runtime.op
 (** Stream Events.
+
+Streams the session's events. The result of a built-in tool call can be a [user.tool_result] event or an [agent.tool_result] event, so handle both.
 
 {b Request:} [GET /v1/sessions/{session_id}/events/stream?beta=true&bedrock=true]
 
@@ -1009,6 +1019,8 @@ val list_thread_events :
   Openapi_runtime.op
 (** List Session Thread Events.
 
+Lists the thread's events. The result of a built-in tool call can be a [user.tool_result] event or an [agent.tool_result] event, so handle both.
+
 {b Request:} [GET /v1/sessions/{session_id}/threads/{thread_id}/events?beta=true&bedrock=true]
 
 {b Sends:} [anthropic-beta: managed-agents-2026-04-01], followed by the values of [anthropic_beta].
@@ -1032,6 +1044,8 @@ val stream_thread_events :
   Beta_managed_agents_stream_bedrock_session_thread_events_response.t
   Openapi_runtime.op
 (** Stream Session Thread Events.
+
+Streams the thread's events. The result of a built-in tool call can be a [user.tool_result] event or an [agent.tool_result] event, so handle both.
 
 {b Request:} [GET /v1/sessions/{session_id}/threads/{thread_id}/stream?beta=true&bedrock=true]
 

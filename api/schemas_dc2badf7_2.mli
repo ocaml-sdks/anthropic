@@ -2,6 +2,50 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
+(** [new_tab]'s config overrides.
+
+@canonical Anthropic_api.Beta_browser_new_tab_config *)
+module Beta_browser_new_tab_config : sig
+  type t = {
+    defer_loading : bool option option;
+        (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
+    enabled : bool option option;
+        (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** [read_console]'s config overrides.
+
+@canonical Anthropic_api.Beta_browser_read_console_config *)
+module Beta_browser_read_console_config : sig
+  type t = {
+    defer_loading : bool option option;
+        (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
+    enabled : bool option option;
+        (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** [read_network]'s config overrides.
 
 @canonical Anthropic_api.Beta_browser_read_network_config *)
@@ -332,12 +376,11 @@ module Beta_browser_toolset_configs : sig
         (** [navigate]'s config overrides.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with navigate = Some None }]. *)
-    new_tab : Schemas_dc2badf7.Beta_browser_new_tab_config.t option option;
+    new_tab : Beta_browser_new_tab_config.t option option;
         (** [new_tab]'s config overrides.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with new_tab = Some None }]. *)
-    read_console :
-      Schemas_dc2badf7.Beta_browser_read_console_config.t option option;
+    read_console : Beta_browser_read_console_config.t option option;
         (** [read_console]'s config overrides.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with read_console = Some None }]. *)
@@ -409,8 +452,8 @@ module Beta_browser_toolset_configs : sig
     ?middle_click:Schemas_dc2badf7.Beta_browser_middle_click_config.t ->
     ?mouse_move:Schemas_dc2badf7.Beta_browser_mouse_move_config.t ->
     ?navigate:Schemas_dc2badf7.Beta_browser_navigate_config.t ->
-    ?new_tab:Schemas_dc2badf7.Beta_browser_new_tab_config.t ->
-    ?read_console:Schemas_dc2badf7.Beta_browser_read_console_config.t ->
+    ?new_tab:Beta_browser_new_tab_config.t ->
+    ?read_console:Beta_browser_read_console_config.t ->
     ?read_network:Beta_browser_read_network_config.t ->
     ?read_page:Beta_browser_read_page_config.t ->
     ?right_click:Beta_browser_right_click_config.t ->
@@ -2194,6 +2237,41 @@ module Beta_mcp_toolset : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that [tools] does not change midway. A request must declare it once [messages] holds a [tool_result] whose [status] is [running], or a later result for the same call.
+
+The API does not wait. After a [wait] call, send your next request when a result is ready, or when any [timeout_seconds] in the [wait] call's input or your [max_wait_seconds] has passed. In that request, answer the [wait] call with a [tool_result] of its own, and send each ready result as a [tool_result] with the [tool_use_id] of the call that it belongs to.
+
+@canonical Anthropic_api.Beta_wait_tool_20261101 *)
+module Beta_wait_tool_20261101 : sig
+  type t = {
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
+        (** Create a cache control breakpoint at this content block.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
+    max_wait_seconds : int option;
+        (** The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait. *)
+    name : string;
+        (** Name of the tool.
+
+This is how the tool will be called by the model and in [tool_use] blocks.
+
+Always ["wait"]: [make] sets it. *)
+    type_ : string;  (** Always ["wait_20261101"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
+    ?max_wait_seconds:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [definition] member of {!Anthropic_api.Beta_response_tool_change_tool_definition.t}.
 
 @canonical Anthropic_api.Beta_response_tool_union *)
@@ -2267,6 +2345,12 @@ See the {{:https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-ex
         (** Configuration for a group of tools from an MCP server.
 
 Allows configuring enabled status and defer_loading for all tools from an MCP server, with optional per-tool overrides. *)
+    | Beta_wait_tool_20261101 of Beta_wait_tool_20261101.t
+        (** The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that [tools] does not change midway. A request must declare it once [messages] holds a [tool_result] whose [status] is [running], or a later result for the same call.
+
+The API does not wait. After a [wait] call, send your next request when a result is ready, or when any [timeout_seconds] in the [wait] call's input or your [max_wait_seconds] has passed. In that request, answer the [wait] call with a [tool_result] of its own, and send each ready result as a [tool_result] with the [tool_use_id] of the call that it belongs to. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -2387,22 +2471,22 @@ module Beta_response_compaction_block_tool_changes_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** A compaction block returned when autocompact is triggered.
+(** A summary that stands in for the messages it summarizes.
 
-When content is None, it indicates the compaction failed to produce a valid summary (e.g., malformed output from the model). Clients may round-trip compaction blocks with null content; the server treats them as no-ops.
+A block that carries a [signature] (the compact-2026-09-04 beta) never has null content. A block without a [signature] has null content when no summary was produced. A block with null content can be sent back as returned, and the server ignores it.
 
 @canonical Anthropic_api.Beta_response_compaction_block *)
 module Beta_response_compaction_block : sig
   type t = {
     content : string option;
-        (** Summary of compacted content, or null if compaction failed *)
+        (** The summary text, or null when no summary was produced. Never null on a block that carries a [signature]. *)
     encrypted_content : string option;
         (** Opaque metadata from prior compaction, to be round-tripped verbatim *)
     signature : string option;
         (** Signature over the summary, to be sent back with the block verbatim *)
     tool_changes :
       Beta_response_compaction_block_tool_changes_item.t list option;
-        (** The tool changes of the compacted range: the [tool_addition] and [tool_removal] blocks that take the request's [tools] to the tool set in effect at the end of the range, or [[]] when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged. *)
+        (** Under compact-2026-09-04, the [tool_addition] and [tool_removal] blocks that take the request's [tools] to the tool set in effect when the summarized messages end. Absent, never [[]], when those messages held no tool block or the server did not record the changes. The request's [tools] then apply after the summary, and a caller that still needs the changes sends them itself in a [role: "system"] message after the block. Send the block back unchanged. [null] and [[]] sent back mean absent. *)
   }
 
   val jsont : t Jsont.t
@@ -3077,60 +3161,6 @@ See the {{:https://platform.claude.com/docs/en/build-with-claude/cache-diagnosti
 
 @canonical Anthropic_api.Beta_cache_miss_model_changed *)
 module Beta_cache_miss_model_changed : sig
-  type t = {
-    cache_missed_input_tokens : int;
-        (** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : cache_missed_input_tokens:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** A [cache_miss_reason] for a request whose [system] differs from the previous request's.
-
-See the {{:https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types} cache diagnostics guide} to learn what to change for each reason.
-
-@canonical Anthropic_api.Beta_cache_miss_system_changed *)
-module Beta_cache_miss_system_changed : sig
-  type t = {
-    cache_missed_input_tokens : int;
-        (** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : cache_missed_input_tokens:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** A [cache_miss_reason] for a request whose [tools] differ from the previous request's, for example because tools were added, removed, or reordered.
-
-See the {{:https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types} cache diagnostics guide} to learn what to change for each reason.
-
-@canonical Anthropic_api.Beta_cache_miss_tools_changed *)
-module Beta_cache_miss_tools_changed : sig
-  type t = {
-    cache_missed_input_tokens : int;
-        (** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : cache_missed_input_tokens:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** A [cache_miss_reason] for a request whose [messages] differ from the previous request's in an earlier entry, instead of only having entries appended. The [model], [system], and [tools] match.
-
-See the {{:https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types} cache diagnostics guide} to learn what to change for each reason.
-
-@canonical Anthropic_api.Beta_cache_miss_messages_changed *)
-module Beta_cache_miss_messages_changed : sig
   type t = {
     cache_missed_input_tokens : int;
         (** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. *)

@@ -132,6 +132,9 @@ module Beta_managed_agents_grep_tool_config =
 module Beta_managed_agents_grep_tool_config_params =
   Schemas_3b44b98c.Beta_managed_agents_grep_tool_config_params
 
+module Beta_managed_agents_iam_user_actor =
+  Schemas_3d5b1f76.Beta_managed_agents_iam_user_actor
+
 module Beta_managed_agents_mcp_tool_config =
   Schemas_3b44b98c.Beta_managed_agents_mcp_tool_config
 
@@ -185,6 +188,9 @@ module Beta_managed_agents_read_tool_config_params =
 
 module Beta_managed_agents_role_actor =
   Schemas_3d5b1f76.Beta_managed_agents_role_actor
+
+module Beta_managed_agents_root_user_actor =
+  Schemas_3d5b1f76.Beta_managed_agents_root_user_actor
 
 module Beta_managed_agents_s3_mount_skill =
   Schemas_3f6ab6ce.Beta_managed_agents_s3_mount_skill

@@ -2,27 +2,6 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
-(** Type of the [media_type] member of {!Anthropic_api.Beta_base64_image_source.t}.
-
-@canonical Anthropic_api.Base64_image_source_media_type *)
-module Base64_image_source_media_type : sig
-  type t =
-    | Image_jpeg
-    | Image_png
-    | Image_gif
-    | Image_webp
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** What the server does when this image exceeds the model's maximum image size. ["downsize"] (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. ["error"] instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
 
 @canonical Anthropic_api.Request_image_transformations_oversized_image *)

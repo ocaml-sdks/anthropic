@@ -2,6 +2,48 @@
 
 [@@@warning "-30"]
 
+module Beta_browser_new_tab_config = struct
+  type t = { defer_loading : bool option option; enabled : bool option option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_browser_new_tab_config"
+      (fun defer_loading enabled -> { defer_loading; enabled })
+    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.defer_loading)
+    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
+end
+
+module Beta_browser_read_console_config = struct
+  type t = { defer_loading : bool option option; enabled : bool option option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_browser_read_console_config"
+      (fun defer_loading enabled -> { defer_loading; enabled })
+    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.defer_loading)
+    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?defer_loading ?enabled () =
+    {
+      defer_loading = Stdlib.Option.map Stdlib.Option.some defer_loading;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
+end
+
 module Beta_browser_read_network_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
@@ -264,9 +306,8 @@ module Beta_browser_toolset_configs = struct
     mouse_move :
       Schemas_dc2badf7.Beta_browser_mouse_move_config.t option option;
     navigate : Schemas_dc2badf7.Beta_browser_navigate_config.t option option;
-    new_tab : Schemas_dc2badf7.Beta_browser_new_tab_config.t option option;
-    read_console :
-      Schemas_dc2badf7.Beta_browser_read_console_config.t option option;
+    new_tab : Beta_browser_new_tab_config.t option option;
+    read_console : Beta_browser_read_console_config.t option option;
     read_network : Beta_browser_read_network_config.t option option;
     read_page : Beta_browser_read_page_config.t option option;
     right_click : Beta_browser_right_click_config.t option option;
@@ -439,13 +480,11 @@ module Beta_browser_toolset_configs = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.navigate)
     |> Jsont.Object.mem "new_tab"
-         (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_browser_new_tab_config.jsont)
+         (Openapi_runtime.nullable Beta_browser_new_tab_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.new_tab)
     |> Jsont.Object.mem "read_console"
-         (Openapi_runtime.nullable
-            Schemas_dc2badf7.Beta_browser_read_console_config.jsont)
+         (Openapi_runtime.nullable Beta_browser_read_console_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.read_console)
     |> Jsont.Object.mem "read_network"
@@ -3149,6 +3188,41 @@ module Beta_mcp_toolset = struct
     }
 end
 
+module Beta_wait_tool_20261101 = struct
+  type t = {
+    cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
+    max_wait_seconds : int option;
+    name : string;
+    type_ : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_wait_tool_20261101"
+      (fun cache_control max_wait_seconds name type_ ->
+        { cache_control; max_wait_seconds; name; type_ })
+    |> Jsont.Object.mem "cache_control"
+         (Openapi_runtime.nullable
+            Schemas_dc2badf7.Beta_tool_cache_control.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache_control)
+    |> Jsont.Object.mem "max_wait_seconds" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_wait_seconds)
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cache_control ?max_wait_seconds () =
+    {
+      cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
+      max_wait_seconds;
+      name = "wait";
+      type_ = "wait_20261101";
+    }
+end
+
 module Beta_response_tool_union = struct
   type t =
     | Beta_response_tool of Schemas_dc2badf7.Beta_response_tool.t
@@ -3185,6 +3259,7 @@ module Beta_response_tool_union = struct
     | Beta_tool_search_tool_regex_20251119 of
         Beta_tool_search_tool_regex_20251119.t
     | Beta_mcp_toolset of Beta_mcp_toolset.t
+    | Beta_wait_tool_20261101 of Beta_wait_tool_20261101.t
     | Other of Jsont.json
 
   let jsont =
@@ -3608,6 +3683,12 @@ module Beta_response_tool_union = struct
                  [ "mcp_server_name"; "type" ] ))
             Beta_mcp_toolset.jsont
             (fun x -> Beta_mcp_toolset x);
+          Openapi_runtime.Untagged.case
+            (Openapi_runtime.Untagged.Object
+               ( [ "cache_control"; "max_wait_seconds"; "name"; "type" ],
+                 [ "name"; "type" ] ))
+            Beta_wait_tool_20261101.jsont
+            (fun x -> Beta_wait_tool_20261101 x);
         ]
     in
     let enc = function
@@ -3679,6 +3760,8 @@ module Beta_response_tool_union = struct
             Beta_tool_search_tool_regex_20251119.jsont x
       | Beta_mcp_toolset x ->
           Openapi_runtime.Untagged.encode Beta_mcp_toolset.jsont x
+      | Beta_wait_tool_20261101 x ->
+          Openapi_runtime.Untagged.encode Beta_wait_tool_20261101.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Beta_response_tool_union" ~dec ~enc Jsont.json
@@ -4955,48 +5038,6 @@ module Beta_cache_miss_model_changed = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_cache_miss_model_changed"
-      (fun cache_missed_input_tokens -> { cache_missed_input_tokens })
-    |> Jsont.Object.mem "cache_missed_input_tokens"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.cache_missed_input_tokens)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~cache_missed_input_tokens () = { cache_missed_input_tokens }
-end
-
-module Beta_cache_miss_system_changed = struct
-  type t = { cache_missed_input_tokens : int }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Beta_cache_miss_system_changed"
-      (fun cache_missed_input_tokens -> { cache_missed_input_tokens })
-    |> Jsont.Object.mem "cache_missed_input_tokens"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.cache_missed_input_tokens)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~cache_missed_input_tokens () = { cache_missed_input_tokens }
-end
-
-module Beta_cache_miss_tools_changed = struct
-  type t = { cache_missed_input_tokens : int }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Beta_cache_miss_tools_changed"
-      (fun cache_missed_input_tokens -> { cache_missed_input_tokens })
-    |> Jsont.Object.mem "cache_missed_input_tokens"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.cache_missed_input_tokens)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~cache_missed_input_tokens () = { cache_missed_input_tokens }
-end
-
-module Beta_cache_miss_messages_changed = struct
-  type t = { cache_missed_input_tokens : int }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Beta_cache_miss_messages_changed"
       (fun cache_missed_input_tokens -> { cache_missed_input_tokens })
     |> Jsont.Object.mem "cache_missed_input_tokens"
          (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0

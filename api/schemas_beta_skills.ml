@@ -3,32 +3,39 @@
 [@@@warning "-30"]
 
 module Beta_deleted_skill = struct
-  type t = { id : string; type_ : string }
+  type t = { id : string; skill_id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_deleted_skill" (fun id type_ -> { id; type_ })
+    Jsont.Object.map ~kind:"Beta_deleted_skill" (fun id skill_id type_ ->
+        { id; skill_id; type_ })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "skill_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id () = { id; type_ = "skill_deleted" }
+  let make ~id ~skill_id () = { id; skill_id; type_ = "skill_deleted" }
 end
 
 module Beta_deleted_skill_version = struct
-  type t = { id : string; type_ : string }
+  type t = { id : string; skill_version_id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_deleted_skill_version" (fun id type_ ->
-        { id; type_ })
+    Jsont.Object.map ~kind:"Beta_deleted_skill_version"
+      (fun id skill_version_id type_ -> { id; skill_version_id; type_ })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "skill_version_id"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.skill_version_id)
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id () = { id; type_ = "skill_version_deleted" }
+  let make ~id ~skill_version_id () =
+    { id; skill_version_id; type_ = "skill_version_deleted" }
 end
 
 module Beta_skill_source = struct

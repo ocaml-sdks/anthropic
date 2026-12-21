@@ -2,6 +2,68 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
+(** An image from an MCP tool's result, sent back from an earlier response.
+
+@canonical Anthropic_api.Beta_request_mcp_image_block *)
+module Beta_request_mcp_image_block : sig
+  type t = {
+    source : Schemas_dc2badf7.Beta_request_mcp_image_block_source.t;
+        (** The image's media type and base64 data. *)
+    transformations :
+      Schemas_beta_messages.Beta_request_image_transformations.t option option;
+        (** Configures the transformations the server applies to this image before the model observes it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with transformations = Some None }]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    source:Schemas_dc2badf7.Beta_request_mcp_image_block_source.t ->
+    ?transformations:Schemas_beta_messages.Beta_request_image_transformations.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An alternative of {!Anthropic_api.Beta_request_mcp_tool_result_block_content.t}.
+
+@canonical Anthropic_api.Beta_request_mcp_tool_result_block_content_beta_mcp_tool_result_block_param_content_item *)
+module
+  Beta_request_mcp_tool_result_block_content_beta_mcp_tool_result_block_param_content_item : sig
+  type case =
+    | Text of Schemas_beta_messages.Beta_request_text_block.t
+    | Image of Beta_request_mcp_image_block.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [content] member of {!Anthropic_api.Beta_request_mcp_tool_result_block.t}.
+
+@canonical Anthropic_api.Beta_request_mcp_tool_result_block_content *)
+module Beta_request_mcp_tool_result_block_content : sig
+  type t =
+    | String of string
+    | Beta_mcp_tool_result_block_param_content of
+        Beta_request_mcp_tool_result_block_content_beta_mcp_tool_result_block_param_content_item
+        .t
+        list  (** beta_mcp_tool_result_block_param_content *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** RequestMCPToolResultBlock
 
 @canonical Anthropic_api.Beta_request_mcp_tool_result_block *)
@@ -11,8 +73,7 @@ module Beta_request_mcp_tool_result_block : sig
         (** Create a cache control breakpoint at this content block.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cache_control = Some None }]. *)
-    content :
-      Schemas_beta_messages.Beta_request_mcp_tool_result_block_content.t option;
+    content : Beta_request_mcp_tool_result_block_content.t option;
     is_error : bool option;
     tool_use_id : string;
   }
@@ -22,7 +83,7 @@ module Beta_request_mcp_tool_result_block : sig
 
   val make :
     ?cache_control:Schemas_dc2badf7.Beta_tool_cache_control.t ->
-    ?content:Schemas_beta_messages.Beta_request_mcp_tool_result_block_content.t ->
+    ?content:Beta_request_mcp_tool_result_block_content.t ->
     ?is_error:bool ->
     tool_use_id:string ->
     unit ->
@@ -257,13 +318,19 @@ See the {{:https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-ex
         (** Configuration for a group of tools from an MCP server.
 
 Allows configuring enabled status and defer_loading for all tools from an MCP server, with optional per-tool overrides. *)
+    | Beta_wait_tool_20261101 of Schemas_dc2badf7_2.Beta_wait_tool_20261101.t
+        (** The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that [tools] does not change midway. A request must declare it once [messages] holds a [tool_result] whose [status] is [running], or a later result for the same call.
+
+The API does not wait. After a [wait] call, send your next request when a result is ready, or when any [timeout_seconds] in the [wait] call's input or your [max_wait_seconds] has passed. In that request, answer the [wait] call with a [tool_result] of its own, and send each ready result as a [tool_result] with the [tool_use_id] of the call that it belongs to. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-(** A tool defined by value: [definition] is a [tools] entry (any kind [tools] accepts, an MCP toolset included). An [mcp_toolset] given here also requires the [mcp-client-2026-09-15] beta.
+(** A tool defined by value: [definition] is a [tools] entry (any kind [tools] accepts, an MCP toolset included). An [mcp_toolset] given here also requires [mcp-client-2026-09-15] or a later MCP beta.
 
 @canonical Anthropic_api.Beta_tool_change_tool_definition *)
 module Beta_tool_change_tool_definition : sig
@@ -300,7 +367,7 @@ end
 
 (** Mid-conversation directive to make a tool available.
 
-[tool] is a reference to a tool (or MCP toolset) declared in the request's [tools]. Under the [inline-tools-2026-09-15] beta it may instead be a reference to a tool defined earlier in [messages], or a [tool_definition] object that carries an inline tool definition in [definition] (the same object a [tools] entry holds). An [mcp_toolset] definition also requires the [mcp-client-2026-09-15] beta. The tool is offered to the model from this point in the conversation onward.
+[tool] is a reference to a tool (or MCP toolset) declared in the request's [tools]. Under the [inline-tools-2026-09-15] beta it may instead be a reference to a tool defined earlier in [messages], or a [tool_definition] object that carries an inline tool definition in [definition] (the same object a [tools] entry holds). An [mcp_toolset] definition also requires [mcp-client-2026-09-15] or a later MCP beta. The tool is offered to the model from this point in the conversation onward.
 
 @canonical Anthropic_api.Beta_request_tool_addition_block *)
 module Beta_request_tool_addition_block : sig
@@ -427,7 +494,7 @@ end
 
 (** Mid-conversation directive to make a tool available.
 
-[tool] is a reference to a tool (or MCP toolset) declared in the request's [tools]. Under the [inline-tools-2026-09-15] beta it may instead be a reference to a tool defined earlier in [messages], or a [tool_definition] object that carries an inline tool definition in [definition] (the same object a [tools] entry holds). An [mcp_toolset] definition also requires the [mcp-client-2026-09-15] beta. The tool is offered to the model from this point in the conversation onward.
+[tool] is a reference to a tool (or MCP toolset) declared in the request's [tools]. Under the [inline-tools-2026-09-15] beta it may instead be a reference to a tool defined earlier in [messages], or a [tool_definition] object that carries an inline tool definition in [definition] (the same object a [tools] entry holds). An [mcp_toolset] definition also requires [mcp-client-2026-09-15] or a later MCP beta. The tool is offered to the model from this point in the conversation onward.
 
 @canonical Anthropic_api.Beta_request_tool_addition_block_2 *)
 module Beta_request_tool_addition_block_2 : sig
@@ -1200,6 +1267,12 @@ See the {{:https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-ex
         (** Configuration for a group of tools from an MCP server.
 
 Allows configuring enabled status and defer_loading for all tools from an MCP server, with optional per-tool overrides. *)
+    | Beta_wait_tool_20261101 of Schemas_dc2badf7_2.Beta_wait_tool_20261101.t
+        (** The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that [tools] does not change midway. A request must declare it once [messages] holds a [tool_result] whose [status] is [running], or a later result for the same call.
+
+The API does not wait. After a [wait] call, send your next request when a result is ready, or when any [timeout_seconds] in the [wait] call's input or your [max_wait_seconds] has passed. In that request, answer the [wait] call with a [tool_result] of its own, and send each ready result as a [tool_result] with the [tool_use_id] of the call that it belongs to. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -1291,9 +1364,7 @@ See {{:https://docs.anthropic.com/en/docs/models-overview} models} for additiona
     output_config : Beta_output_config.t option;
         (** Configuration options for the model's output, such as the output format. *)
     output_format : Beta_json_output_format.t option option;
-        (** Deprecated: Use [output_config.format] instead. See {{:https://platform.claude.com/docs/en/build-with-claude/structured-outputs} structured outputs}
-
-A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+        (** A schema to specify Claude's output format in responses. [output_config.format] replaces this parameter. See {{:https://platform.claude.com/docs/en/build-with-claude/structured-outputs} structured outputs}
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with output_format = Some None }].
 
@@ -1894,9 +1965,7 @@ Example: [1024]. *)
     output_config : Beta_output_config.t option;
         (** Configuration options for the model's output, such as the output format. *)
     output_format : Beta_json_output_format.t option option;
-        (** Deprecated: Use [output_config.format] instead. See {{:https://platform.claude.com/docs/en/build-with-claude/structured-outputs} structured outputs}
-
-A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+        (** A schema to specify Claude's output format in responses. [output_config.format] replaces this parameter. See {{:https://platform.claude.com/docs/en/build-with-claude/structured-outputs} structured outputs}
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with output_format = Some None }].
 
@@ -2092,6 +2161,12 @@ module Beta_delete_message_batch_response : sig
     id : string;
         (** ID of the Message Batch.
 
+Example: [msgbatch_013Zva2CMHLNnXjNJJKqJ2EF].
+
+{b Deprecated.} *)
+    message_batch_id : string;
+        (** ID of the Message Batch.
+
 Example: [msgbatch_013Zva2CMHLNnXjNJJKqJ2EF]. *)
     type_ : string;
         (** Deleted object type.
@@ -2104,7 +2179,7 @@ Always ["message_batch_deleted"]: [make] sets it. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> unit -> t
+  val make : id:string -> message_batch_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2807,7 +2882,7 @@ end
 module Beta_thinking_content_block_delta : sig
   type t = {
     estimated_tokens : int option;
-        (** Per-frame increment of a coarse, running estimate of the tokens this thinking block has produced so far. Present whenever the [thinking-token-count-2026-05-13] beta is set; [null] unless [thinking.display] resolves to ["omitted"] and a count is due this frame. Sum the increments across [thinking_delta] frames on this block for a progress indicator. Each increment is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; [usage.output_tokens] remains authoritative. *)
+        (** Estimated number of thinking tokens generated since the previous count in this response. Sum the values across the response's [thinking_delta] events for a progress indicator. Present whenever the [thinking-token-count-2026-05-13] beta is set; [null] unless thinking text is being withheld (for example, when [thinking.display] is ["omitted"]) and a count is due. Each count is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; [usage.output_tokens] remains authoritative. *)
     thinking : string;
         (** The incremental [thinking] text for this content block. Concatenate the [thinking] values of successive [thinking_delta] events to assemble the block's full [thinking] value. *)
   }
@@ -2849,56 +2924,5 @@ module Beta_compaction_content_block_delta : sig
   (** JSON codec. *)
 
   val make : ?content:string -> ?encrypted_content:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [delta] member of {!Anthropic_api.Beta_content_block_delta_event.t}.
-
-@canonical Anthropic_api.Beta_content_block_delta_event_delta *)
-module Beta_content_block_delta_event_delta : sig
-  type case =
-    | Text_delta of Beta_text_content_block_delta.t
-    | Input_json_delta of Beta_input_json_content_block_delta.t
-    | Citations_delta of Beta_citations_delta.t
-    | Thinking_delta of Beta_thinking_content_block_delta.t
-    | Signature_delta of Beta_signature_content_block_delta.t
-    | Compaction_delta of Beta_compaction_content_block_delta.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** ContentBlockDeltaEvent
-
-@canonical Anthropic_api.Beta_content_block_delta_event *)
-module Beta_content_block_delta_event : sig
-  type t = { delta : Beta_content_block_delta_event_delta.t; index : int }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    delta:Beta_content_block_delta_event_delta.t -> index:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** ContentBlockStopEvent
-
-@canonical Anthropic_api.Beta_content_block_stop_event *)
-module Beta_content_block_stop_event : sig
-  type t = { index : int }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : index:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

@@ -36,6 +36,9 @@ module Beta_managed_agents_deleted_memory =
 module Beta_managed_agents_deleted_memory_store =
   Schemas_beta_bedrock_memory_stores.Beta_managed_agents_deleted_memory_store
 
+module Beta_managed_agents_iam_user_actor =
+  Schemas_3d5b1f76.Beta_managed_agents_iam_user_actor
+
 module Beta_managed_agents_memory = Schemas_60cf4e9b.Beta_managed_agents_memory
 
 module Beta_managed_agents_memory_2 =
@@ -64,6 +67,9 @@ module Beta_managed_agents_precondition =
 
 module Beta_managed_agents_role_actor =
   Schemas_3d5b1f76.Beta_managed_agents_role_actor
+
+module Beta_managed_agents_root_user_actor =
+  Schemas_3d5b1f76.Beta_managed_agents_root_user_actor
 
 module Beta_managed_agents_update_memory_params =
   Schemas_60cf4e9b.Beta_managed_agents_update_memory_params

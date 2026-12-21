@@ -120,7 +120,7 @@ Example: [null]. *)
 Example: [{"type":"role_actor","role_id":"AROAEXAMPLEID","arn":"arn:aws:iam::111122223333:role/ExampleRole"}]. *)
     execution_identity :
       Schemas_3f6ab6ce.Beta_managed_agents_bedrock_execution_identity.t option;
-        (** The IAM role that a session of this agent can take when its create-session request names no role (see the text of [execution_identity] on create session), as an object: [{"type": "aws_role", "role_arn": "<role ARN>"}]. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
+        (** The IAM role that a session of this agent can take when its create-session request names no role (see the text of [execution_identity] on create session), as an object: [{"type": "aws_role", "role_arn": "<role ARN>"}]. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
 
 Example: [{"type":"aws_role","role_arn":"arn:aws:iam::111122223333:role/ExampleAgentRole"}]. *)
   }
@@ -305,7 +305,7 @@ Example: [A general-purpose starter agent.].
       Schemas_3f6ab6ce.Beta_managed_agents_bedrock_agent_tool_params.t list
       option
       option;
-        (** Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. [web_fetch] and [web_search] are not supported on Amazon Bedrock: a [configs] entry that names either fails with a 400 error.
+        (** Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. [web_fetch] and [web_search] are not supported on Amazon Bedrock: a [configs] entry that names either fails with a 400 error.
 
 Example: [[{"type":"agent_toolset_20260401"}]].
 
@@ -335,7 +335,7 @@ Example: [{"foo":"bar"}]. *)
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with multiagent = Some None }]. *)
     execution_identity :
       Schemas_3f6ab6ce.Beta_managed_agents_bedrock_execution_identity_params.t;
-        (** The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of [execution_identity] on create session), as an object: [{"type": "aws_role", "role_arn": "<role ARN>"}]. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+        (** The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of [execution_identity] on create session), as an object: [{"type": "aws_role", "role_arn": "<role ARN>"}]. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
 
 Example: [{"type":"aws_role","role_arn":"arn:aws:iam::111122223333:role/ExampleAgentRole"}]. *)
   }
@@ -388,7 +388,7 @@ Example: [1].
       Schemas_3f6ab6ce.Beta_managed_agents_bedrock_agent_tool_params.t list
       option
       option;
-        (** Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 128. [web_fetch] and [web_search] are not supported on Amazon Bedrock: a [configs] entry that names either fails with a 400 error.
+        (** Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 256. [web_fetch] and [web_search] are not supported on Amazon Bedrock: a [configs] entry that names either fails with a 400 error.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tools = Some None }]. *)
     mcp_servers :

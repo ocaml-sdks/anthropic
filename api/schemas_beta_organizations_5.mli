@@ -2,22 +2,876 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
-(** @canonical Anthropic_api.Beta_workspace_rate_limit_update_params *)
-module Beta_workspace_rate_limit_update_params : sig
+(** @canonical Anthropic_api.Beta_service_account_workspace_member_create_from_sa_params *)
+module Beta_service_account_workspace_member_create_from_sa_params : sig
   type t = {
-    limits :
-      Schemas_beta_organizations_4.Beta_workspace_rate_limit_update_value.t list;
-        (** Limits to set or clear. Unspecified limit types are unchanged. *)
+    workspace_id : string;
+        (** Tagged workspace ID to add the service account to. *)
+    workspace_role :
+      Schemas_beta_organizations_3.Beta_no_billing_workspace_role_schema.t;
+        (** Role to assign to the service account in this workspace. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    limits:
-      Schemas_beta_organizations_4.Beta_workspace_rate_limit_update_value.t list ->
+    workspace_id:string ->
+    workspace_role:
+      Schemas_beta_organizations_3.Beta_no_billing_workspace_role_schema.t ->
     unit ->
     t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_service_account_workspace_member_create_params *)
+module Beta_service_account_workspace_member_create_params : sig
+  type t = {
+    service_account_id : string;
+        (** Tagged service account ID to add.
+
+Example: [svac_01SDCCSbTxrXDpWc1phhtcfK]. *)
+    workspace_role :
+      Schemas_beta_organizations_3.Beta_no_billing_workspace_role_schema.t;
+        (** Role to assign to the service account in this workspace. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    service_account_id:string ->
+    workspace_role:
+      Schemas_beta_organizations_3.Beta_no_billing_workspace_role_schema.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_service_account_workspace_member_delete_response *)
+module Beta_service_account_workspace_member_delete_response : sig
+  type t = {
+    service_account_id : string;
+        (** Tagged service account ID ([svac_...]) named in the delete request. Removal is idempotent; see the endpoint description for the implicit-membership no-op. *)
+    type_ : string;
+        (** Always ["service_account_workspace_member_deleted"]: [make] sets it. *)
+    workspace_id : string;
+        (** Tagged workspace ID ([wrkspc_...]) named in the delete request. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : service_account_id:string -> workspace_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_service_account_workspace_member_update_params *)
+module Beta_service_account_workspace_member_update_params : sig
+  type t = {
+    workspace_role :
+      Schemas_beta_organizations_3.Beta_no_billing_workspace_role_schema.t;
+        (** New role for the service account in this workspace. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    workspace_role:
+      Schemas_beta_organizations_3.Beta_no_billing_workspace_role_schema.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** What the limit applies to. Claude Enterprise organizations set [user] limits. Claude Console organizations set [organization] and [workspace] limits. Any other combination returns 400. Setting [organization] and [workspace] limits through the API is in an early access preview. To request access, contact your Anthropic account team.
+
+@canonical Anthropic_api.Beta_set_spend_limit_params_scope *)
+module Beta_set_spend_limit_params_scope : sig
+  type case =
+    | User of Schemas_beta_organizations_2.Beta_user_scope.t
+    | Organization
+    | Workspace of Schemas_beta_organizations_2.Beta_workspace_scope.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_set_spend_limit_params *)
+module Beta_set_spend_limit_params : sig
+  type t = {
+    amount : string option;
+        (** Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00. [null] sets an explicit no-limit override for this scope and [period] only — each period resolves independently, so caps for other periods still apply.
+
+Example: [50000]. *)
+    period : Schemas_beta_organizations_2.Beta_spend_limit_period.t option;
+        (** Example: [monthly]. *)
+    scope : Beta_set_spend_limit_params_scope.t;
+        (** What the limit applies to. Claude Enterprise organizations set [user] limits. Claude Console organizations set [organization] and [workspace] limits. Any other combination returns 400. Setting [organization] and [workspace] limits through the API is in an early access preview. To request access, contact your Anthropic account team. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?amount:string ->
+    ?period:Schemas_beta_organizations_2.Beta_spend_limit_period.t ->
+    scope:Beta_set_spend_limit_params_scope.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_spend_limit_increase_request_schema *)
+module Beta_spend_limit_increase_request_schema : sig
+  type t = {
+    actor :
+      Schemas_beta_organizations_2.Beta_spend_limit_increase_request_actor.t;
+        (** Who submitted the increase request. *)
+    created_at : Ptime.t option;
+    id : string;
+    period : Schemas_beta_organizations_2.Beta_spend_limit_period.t;
+        (** Example: [monthly]. *)
+    resolution :
+      Schemas_beta_organizations_2.Beta_spend_limit_increase_request_resolution
+      .t
+      option;
+        (** How the request was resolved, or [null] while it is pending. *)
+    resolved_at : Ptime.t option;
+    resolved_by :
+      Schemas_beta_organizations_2.Beta_spend_limit_increase_request_resolved_by
+      .t
+      option;
+        (** Who approved or denied the increase request. *)
+    spend_summary : Schemas_beta_organizations_2.Beta_spend_summary.t option;
+        (** Per-member effective-limit report row ([GET /spend_limits/effective]). *)
+    status :
+      Schemas_beta_organizations_2.Beta_spend_limit_increase_request_status.t;
+    type_ : string;
+        (** Always ["spend_limit_increase_request"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    actor:Schemas_beta_organizations_2.Beta_spend_limit_increase_request_actor.t ->
+    ?created_at:Ptime.t ->
+    id:string ->
+    period:Schemas_beta_organizations_2.Beta_spend_limit_period.t ->
+    ?resolution:
+      Schemas_beta_organizations_2.Beta_spend_limit_increase_request_resolution
+      .t ->
+    ?resolved_at:Ptime.t ->
+    ?resolved_by:
+      Schemas_beta_organizations_2.Beta_spend_limit_increase_request_resolved_by
+      .t ->
+    ?spend_summary:Schemas_beta_organizations_2.Beta_spend_summary.t ->
+    status:
+      Schemas_beta_organizations_2.Beta_spend_limit_increase_request_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_update_rbac_group_params *)
+module Beta_update_rbac_group_params : sig
+  type t = {
+    name : string option option;
+        (** Name of the RBAC Group. Not uniqueness-enforced.
+
+Example: [Engineering].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_update_user_params *)
+module Beta_update_user_params : sig
+  type t = {
+    role : Schemas_a411d5b3.Update_user_params_role.t;
+        (** New role for the User.
+
+The accepted values depend on the organization type. Console and API organizations accept [user], [developer], [billing], and [claude_code_user]; [admin] cannot be assigned through the API. Claude Enterprise organizations accept [user] and [managed]; changing a User's role to [managed] requires the [write:rbac_groups] scope in addition to [write:members].
+
+Example: [user]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : role:Schemas_a411d5b3.Update_user_params_role.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_update_workspace_member_params *)
+module Beta_update_workspace_member_params : sig
+  type t = {
+    workspace_role : Schemas_beta_organizations_4.Beta_workspace_role_schema.t;
+        (** New workspace role for the User. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    workspace_role:Schemas_beta_organizations_4.Beta_workspace_role_schema.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_user *)
+module Beta_user : sig
+  type t = {
+    added_at : Ptime.t option;
+        (** RFC 3339 datetime string indicating when the User joined the Organization.
+
+Example: [2024-10-30T23:58:27.427722Z]. *)
+    email : string;  (** Email of the User.
+
+Example: [user@example.com]. *)
+    id : string;
+        (** ID of the User.
+
+Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
+    name : string;  (** Name of the User.
+
+Example: [Jane Doe]. *)
+    role : Schemas_beta_organizations_4.Beta_organization_role_schema.t;
+        (** Organization role of the User.
+
+Example: [user]. *)
+    type_ : string;
+        (** Object type.
+
+For Users, this is always ["user"].
+
+Always ["user"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?added_at:Ptime.t ->
+    email:string ->
+    id:string ->
+    name:string ->
+    role:Schemas_beta_organizations_4.Beta_organization_role_schema.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Result of a validation roundtrip against the customer's KMS.
+
+HTTP 200 for both outcomes — the operation completed; [status] says whether the key works.
+
+@canonical Anthropic_api.Beta_validate_external_key_response *)
+module Beta_validate_external_key_response : sig
+  type t = {
+    error : string option;
+        (** Error message when status is [failure]. Null otherwise. *)
+    status : Schemas_a411d5b3.Validate_external_key_response_status.t;
+        (** [success] — encrypt/decrypt roundtrip succeeded. [failure] — the roundtrip failed or timed out; see [error]. *)
+    type_ : string;  (** Always ["external_key_validation"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?error:string ->
+    status:Schemas_a411d5b3.Validate_external_key_response_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An alternative of {!Anthropic_api.Beta_data_residency_allowed_inference_geos.t}.
+
+@canonical Anthropic_api.Beta_allowed_inference_geo *)
+module Beta_allowed_inference_geo : sig
+  type t =
+    | Global
+    | Us
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Permitted inference geo values. 'unrestricted' means all geos are allowed.
+
+@canonical Anthropic_api.Beta_data_residency_allowed_inference_geos *)
+module Beta_data_residency_allowed_inference_geos : sig
+  type t =
+    | List of Beta_allowed_inference_geo.t list
+    | Unrestricted  (** UnrestrictedAllowedInferenceGeos *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [data_residency] member of {!Anthropic_api.Beta_workspace.t}.
+
+@canonical Anthropic_api.Beta_data_residency *)
+module Beta_data_residency : sig
+  type t = {
+    allowed_inference_geos : Beta_data_residency_allowed_inference_geos.t;
+        (** Permitted inference geo values. 'unrestricted' means all geos are allowed. *)
+    default_inference_geo : Schemas_beta_organizations.Beta_inference_geo.t;
+        (** Default inference geo applied when requests omit the parameter. *)
+    workspace_geo : string;
+        (** Geographic region for workspace data storage. Immutable after creation.
+
+Always ["us"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    allowed_inference_geos:Beta_data_residency_allowed_inference_geos.t ->
+    default_inference_geo:Schemas_beta_organizations.Beta_inference_geo.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [type] member of {!Anthropic_api.Beta_human_review.t}.
+
+@canonical Anthropic_api.Beta_human_review_type *)
+module Beta_human_review_type : sig
+  type t =
+    | Disabled
+    | Enabled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The Workspace's human review setting.
+
+@canonical Anthropic_api.Beta_human_review *)
+module Beta_human_review : sig
+  type t = { type_ : Beta_human_review_type.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:Beta_human_review_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The organization's External Storage that [external_storage_id] names.
+
+@canonical Anthropic_api.Beta_external_storage_member *)
+module Beta_external_storage_member : sig
+  type t = {
+    external_storage_id : string;
+        (** The External Storage ID, which starts with [estrg_]. Through Claude Platform on AWS, storage whose [provider_config.type] is [aws] has its bucket ARN as its ID instead: [arn:<partition>:s3:::<bucket_name>], where [<partition>] is the partition of the bucket's region. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : external_storage_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [safeguards_storage] member of {!Anthropic_api.Beta_inference_data_privacy.t}.
+
+@canonical Anthropic_api.Beta_storage_member *)
+module Beta_storage_member : sig
+  type case =
+    | Internal
+    | External of Beta_external_storage_member.t
+    | None
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [inference_data_privacy] member of {!Anthropic_api.Beta_workspace.t}.
+
+@canonical Anthropic_api.Beta_inference_data_privacy *)
+module Beta_inference_data_privacy : sig
+  type t = {
+    human_review : Beta_human_review.t option;
+        (** The Workspace's human review setting. Human review is off only while this is [disabled] and Anthropic's approval stands. *)
+    safeguards_storage : Beta_storage_member.t option;
+        (** Where the data Anthropic's safeguards systems retain for the Workspace goes. [external] sends it to the External Storage that [external_storage_id] names. [internal] means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. [none] means that the organization's zero data retention applies. A recent change may not have taken effect yet. *)
+    transcripts_storage : Beta_storage_member.t option;
+        (** Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. [external] sends them to the External Storage that [external_storage_id] names. [internal] means no External Storage, so no copies are made. A recent change may not have taken effect yet. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?human_review:Beta_human_review.t ->
+    ?safeguards_storage:Beta_storage_member.t ->
+    ?transcripts_storage:Beta_storage_member.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_workspace *)
+module Beta_workspace : sig
+  type t = {
+    archived_at : Ptime.t option;
+        (** RFC 3339 datetime string indicating when the Workspace was archived, or [null] if the Workspace is not archived.
+
+Example: [2024-11-01T23:59:27.427722Z]. *)
+    compartment_id : string;
+        (** Identifier for this Workspace's encryption compartment. When you configure an AWS KMS customer-managed encryption key (CMEK) that isn't bound to a user profile, reference this value in your KMS key-policy condition so the key is scoped to this compartment. On GCP and Azure, Anthropic enforces the compartment binding automatically; you do not need to reference this value in your key configuration. See the CMEK integration guide for the required key configuration; unless your organization is on Claude Platform on AWS, it includes a separate value used during key validation. On Claude Platform on AWS there is no separate validation value: your organization's own key is validated against this Workspace's own value when it is attached, so if its key policy uses the compartment condition, add this value to it before attaching the key.
+
+Example: [f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c]. *)
+    created_at : Ptime.t option;
+        (** RFC 3339 datetime string indicating when the Workspace was created.
+
+Example: [2024-10-30T23:58:27.427722Z]. *)
+    data_residency : Beta_data_residency.t;
+        (** Data residency configuration. *)
+    display_color : string;
+        (** Hex color code representing the Workspace in the Anthropic Console.
+
+Example: [#6C5BB9]. *)
+    external_key_id : string option;
+        (** ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the [external_key_id] stays the same.
+
+Example: [ekey_01SDCCSbTxrXDpWc1phhtcfK]. *)
+    id : string;
+        (** ID of the Workspace.
+
+Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
+    inference_data_privacy : Beta_inference_data_privacy.t option;
+        (** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the [efs-2026-10-01] [anthropic-beta] value, and each member only to organizations enabled for it. *)
+    name : string;  (** Name of the Workspace.
+
+Example: [Workspace Name]. *)
+    tags : string Openapi_runtime.String_map.t;
+        (** User-defined tags as string key-value pairs. Keys may not begin with [anthropic].
+
+Example: [{"env":"prod","team":"platform"}]. *)
+    type_ : string;
+        (** Object type.
+
+For Workspaces, this is always ["workspace"].
+
+Always ["workspace"]: [make] sets it. *)
+    user_profile_id : string option;
+        (** ID of the user profile attached to the Workspace, or null if it has none. Every inference request through a Workspace that has a user profile must name that profile.
+
+Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?archived_at:Ptime.t ->
+    compartment_id:string ->
+    ?created_at:Ptime.t ->
+    data_residency:Beta_data_residency.t ->
+    display_color:string ->
+    ?external_key_id:string ->
+    id:string ->
+    ?inference_data_privacy:Beta_inference_data_privacy.t ->
+    name:string ->
+    tags:string Openapi_runtime.String_map.t ->
+    ?user_profile_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
+
+@canonical Anthropic_api.Beta_data_residency_create_params_allowed_inference_geos *)
+module Beta_data_residency_create_params_allowed_inference_geos : sig
+  type t =
+    | List of Beta_allowed_inference_geo.t list
+    | Unrestricted  (** UnrestrictedAllowedInferenceGeos *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [data_residency] member of {!Anthropic_api.Beta_workspace_create_params.t}.
+
+@canonical Anthropic_api.Beta_data_residency_create_params *)
+module Beta_data_residency_create_params : sig
+  type t = {
+    allowed_inference_geos :
+      Beta_data_residency_create_params_allowed_inference_geos.t option option;
+        (** Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_inference_geos = Some None }]. *)
+    default_inference_geo :
+      Schemas_beta_organizations.Beta_inference_geo.t option option;
+        (** Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of [allowed_inference_geos] unless [allowed_inference_geos] is ["unrestricted"].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_inference_geo = Some None }]. *)
+    workspace_geo : string option option;
+        (** Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if omitted.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with workspace_geo = Some None }]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?allowed_inference_geos:
+      Beta_data_residency_create_params_allowed_inference_geos.t ->
+    ?default_inference_geo:Schemas_beta_organizations.Beta_inference_geo.t ->
+    ?workspace_geo:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [type] member of {!Anthropic_api.Beta_human_review_params.t}.
+
+@canonical Anthropic_api.Beta_human_review_params_type *)
+module Beta_human_review_params_type : sig
+  type t =
+    | Disabled
+    | Enabled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Whether Anthropic's human review applies to the Workspace's inference data.
+
+@canonical Anthropic_api.Beta_human_review_params *)
+module Beta_human_review_params : sig
+  type t = { type_ : Beta_human_review_params_type.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:Beta_human_review_params_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The organization's External Storage that [external_storage_id] names.
+
+@canonical Anthropic_api.Beta_external_storage_member_params *)
+module Beta_external_storage_member_params : sig
+  type t = {
+    external_storage_id : string;
+        (** The External Storage ID, which starts with [estrg_]. Through Claude Platform on AWS, storage whose [provider_config.type] is [aws] has its bucket ARN as its ID instead: [arn:<partition>:s3:::<bucket_name>], where [<partition>] is the partition of the bucket's region. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : external_storage_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [safeguards_storage] member of {!Anthropic_api.Beta_inference_data_privacy_create_params.t}.
+
+@canonical Anthropic_api.Beta_storage_member_params *)
+module Beta_storage_member_params : sig
+  type case =
+    | Internal
+    | External of Beta_external_storage_member_params.t
+    | None
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. A member cannot be null; omit it instead.
+
+@canonical Anthropic_api.Beta_inference_data_privacy_create_params *)
+module Beta_inference_data_privacy_create_params : sig
+  type t = {
+    human_review : Beta_human_review_params.t option;
+        (** Whether Anthropic's human review applies to the Workspace. [disabled] needs Anthropic's approval. When omitted, [enabled]. Cannot be null. *)
+    safeguards_storage : Beta_storage_member_params.t option;
+        (** Where the data Anthropic's safeguards systems retain for the Workspace goes. [external] sends it, once the attach takes effect, to the External Storage that [external_storage_id] names. [internal] means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. Organizations with zero data retention must use the Console to change to [internal]. For these organizations, [none] turns retention off and detaches this field's External Storage, while changing to [external] turns retention on. If an existing Workspace can't change to [external], create a new one with that storage. When omitted, [internal], or [none] with zero data retention. Cannot be null. *)
+    transcripts_storage : Beta_storage_member_params.t option;
+        (** Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. [external] sends them, once the attach takes effect, to the External Storage that [external_storage_id] names. [internal] means no External Storage, so no copies are made. When omitted, [internal]. Cannot be null. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?human_review:Beta_human_review_params.t ->
+    ?safeguards_storage:Beta_storage_member_params.t ->
+    ?transcripts_storage:Beta_storage_member_params.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_workspace_create_params *)
+module Beta_workspace_create_params : sig
+  type t = {
+    data_residency : Beta_data_residency_create_params.t option option;
+        (** Data residency configuration for the workspace. If omitted, defaults to [workspace_geo: "us"], [allowed_inference_geos: "unrestricted"], and [default_inference_geo: "global"].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with data_residency = Some None }]. *)
+    display_color : string option option;
+        (** Hex color code representing the Workspace in the Anthropic Console.
+
+Example: [#6C5BB9].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_color = Some None }]. *)
+    external_key_id : string option option;
+        (** ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the [external_key_id] stays the same.
+
+Example: [ekey_01SDCCSbTxrXDpWc1phhtcfK].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with external_key_id = Some None }]. *)
+    inference_data_privacy :
+      Beta_inference_data_privacy_create_params.t option option;
+        (** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires [efs-2026-10-01] in the [anthropic-beta] header. The field can't be null. If you omit it, [human_review] defaults to [enabled], and both [safeguards_storage] and [transcripts_storage] default to [internal]. With zero data retention, [safeguards_storage] defaults to [none] instead. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with inference_data_privacy = Some None }]. *)
+    name : string;  (** Name of the Workspace.
+
+Example: [Workspace Name]. *)
+    tags : string Openapi_runtime.String_map.t option option;
+        (** User-defined tags as string key-value pairs. Keys may not begin with [anthropic].
+
+Example: [{"env":"prod","team":"platform"}].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tags = Some None }]. *)
+    user_profile_id : string option option;
+        (** ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
+
+Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with user_profile_id = Some None }]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?data_residency:Beta_data_residency_create_params.t ->
+    ?display_color:string ->
+    ?external_key_id:string ->
+    ?inference_data_privacy:Beta_inference_data_privacy_create_params.t ->
+    name:string ->
+    ?tags:string Openapi_runtime.String_map.t ->
+    ?user_profile_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_workspace_member_schema *)
+module Beta_workspace_member_schema : sig
+  type t = {
+    type_ : string;
+        (** Object type.
+
+For Workspace Members, this is always ["workspace_member"].
+
+Always ["workspace_member"]: [make] sets it. *)
+    user_id : string;
+        (** ID of the User.
+
+Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
+    workspace_id : string;
+        (** ID of the Workspace.
+
+Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
+    workspace_role : Schemas_beta_organizations_4.Beta_workspace_role_schema.t;
+        (** Role of the Workspace Member.
+
+Example: [workspace_user]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    user_id:string ->
+    workspace_id:string ->
+    workspace_role:Schemas_beta_organizations_4.Beta_workspace_role_schema.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Where [value] comes from. [organization] values are listed only when [include_inherited] is [true], and then [value] equals [org_limit].
+
+@canonical Anthropic_api.Beta_workspace_rate_limit_value_source *)
+module Beta_workspace_rate_limit_value_source : sig
+  type case =
+    | Workspace
+    | Organization
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [limits] member of {!Anthropic_api.Beta_workspace_rate_limit.t}.
+
+@canonical Anthropic_api.Beta_workspace_rate_limit_value *)
+module Beta_workspace_rate_limit_value : sig
+  type t = {
+    org_limit : int option;
+        (** The organization-level value for the same limiter type, for reference. [null] when the organization has no limit configured for this limiter type. *)
+    source : Beta_workspace_rate_limit_value_source.t;
+        (** Where [value] comes from. [organization] values are listed only when [include_inherited] is [true], and then [value] equals [org_limit]. *)
+    type_ : string;
+        (** The limiter type (for example, [requests_per_minute] or [input_tokens_per_minute_cache_aware]). *)
+    value : int;
+        (** The workspace's value for this limiter type: the workspace-level override when [source.type] is [workspace], otherwise the organization's value. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?org_limit:int ->
+    source:Beta_workspace_rate_limit_value_source.t ->
+    type_:string ->
+    value:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_workspace_rate_limit *)
+module Beta_workspace_rate_limit : sig
+  type t = {
+    group : Schemas_beta_organizations_4.Beta_rate_limit_group.t;
+        (** The rate-limit group this entry's limits apply to. *)
+    limits : Beta_workspace_rate_limit_value.t list;
+        (** The workspace's limiter values for this group. By default only the limiter types with a workspace-level override are listed. With [include_inherited] set to [true], the limiter types the workspace inherits from the organization are listed too, each marked by [source]. *)
+    models : string list option;
+        (** Model names this entry's limits apply to, including aliases. [null] when [group.type] is not ["model_group"]. The list covers the models this workspace has access to, so it can differ between workspaces. *)
+    rate_limit_id : string;
+        (** The [id] of the organization's RateLimit entry this entry applies to. *)
+    type_ : string;
+        (** Object type. Always [workspace_rate_limit] for workspace rate-limit entries.
+
+Always ["workspace_rate_limit"]: [make] sets it. *)
+    workspace_id : string;  (** ID of the Workspace this entry applies to. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    group:Schemas_beta_organizations_4.Beta_rate_limit_group.t ->
+    limits:Beta_workspace_rate_limit_value.t list ->
+    ?models:string list ->
+    rate_limit_id:string ->
+    workspace_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [limits] member of {!Anthropic_api.Beta_workspace_rate_limit_update_params.t}.
+
+@canonical Anthropic_api.Beta_workspace_rate_limit_update_value *)
+module Beta_workspace_rate_limit_update_value : sig
+  type t = {
+    type_ : Schemas_a411d5b3.Workspace_rate_limit_update_value_type.t;
+        (** Rate limiter type. [input_tokens_per_minute] counts every input token, cache reads included. [input_tokens_per_minute_cache_aware] does not count cache reads, and on current models the organization's input-token limit usually has this type. A workspace limit of either type applies alongside the organization's limit, not in place of it. Because cache reads count toward an [input_tokens_per_minute] limit, it can reject requests that read mostly from the cache while the organization's limit still has room. *)
+    value : int64 option;
+        (** New limit value. Set to null to clear the workspace override and fall back to the organization limit. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    type_:Schemas_a411d5b3.Workspace_rate_limit_update_value_type.t ->
+    ?value:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_workspace_rate_limit_update_params *)
+module Beta_workspace_rate_limit_update_params : sig
+  type t = {
+    limits : Beta_workspace_rate_limit_update_value.t list;
+        (** Limits to set or clear. Unspecified limit types are unchanged. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : limits:Beta_workspace_rate_limit_update_value.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -26,7 +880,7 @@ end
 @canonical Anthropic_api.Beta_data_residency_update_params_allowed_inference_geos *)
 module Beta_data_residency_update_params_allowed_inference_geos : sig
   type t =
-    | List of Schemas_beta_organizations_4.Beta_allowed_inference_geo.t list
+    | List of Beta_allowed_inference_geo.t list
     | Unrestricted  (** UnrestrictedAllowedInferenceGeos *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -68,14 +922,11 @@ end
 @canonical Anthropic_api.Beta_inference_data_privacy_update_params *)
 module Beta_inference_data_privacy_update_params : sig
   type t = {
-    human_review :
-      Schemas_beta_organizations_4.Beta_human_review_params.t option;
+    human_review : Beta_human_review_params.t option;
         (** Whether Anthropic's human review applies to the Workspace from now on. [disabled] needs Anthropic's approval. When omitted, unchanged. Cannot be null. *)
-    safeguards_storage :
-      Schemas_beta_organizations_4.Beta_storage_member_params.t option;
-        (** Where the data Anthropic's safeguards systems retain for the Workspace goes once the change takes effect. [external] sends it to the External Storage that [external_storage_id] names. [internal] means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. When omitted, unchanged. Cannot be null. *)
-    transcripts_storage :
-      Schemas_beta_organizations_4.Beta_storage_member_params.t option;
+    safeguards_storage : Beta_storage_member_params.t option;
+        (** Where the data Anthropic's safeguards systems retain for the Workspace goes once the change takes effect. [external] sends it to the External Storage that [external_storage_id] names. [internal] means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. Organizations with zero data retention must use the Console to change to [internal]. For these organizations, [none] turns retention off and detaches this field's External Storage, while changing to [external] turns retention on. If an existing Workspace can't change to [external], create a new one with that storage. When omitted, unchanged. Cannot be null. *)
+    transcripts_storage : Beta_storage_member_params.t option;
         (** Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go once the change takes effect. [external] sends them to the External Storage that [external_storage_id] names. [internal] means no External Storage, so no more copies are made. When omitted, unchanged. Cannot be null. *)
   }
 
@@ -83,11 +934,9 @@ module Beta_inference_data_privacy_update_params : sig
   (** JSON codec. *)
 
   val make :
-    ?human_review:Schemas_beta_organizations_4.Beta_human_review_params.t ->
-    ?safeguards_storage:
-      Schemas_beta_organizations_4.Beta_storage_member_params.t ->
-    ?transcripts_storage:
-      Schemas_beta_organizations_4.Beta_storage_member_params.t ->
+    ?human_review:Beta_human_review_params.t ->
+    ?safeguards_storage:Beta_storage_member_params.t ->
+    ?transcripts_storage:Beta_storage_member_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

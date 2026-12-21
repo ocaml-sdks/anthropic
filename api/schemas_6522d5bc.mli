@@ -22,6 +22,27 @@ module Request_text_editor_code_execution_view_result_block_file_type : sig
   (** JSON codec. *)
 end
 
+(** Type of the [media_type] member of {!Anthropic_api.Beta_request_mcp_image_block_source.t}.
+
+@canonical Anthropic_api.Base64_image_source_media_type *)
+module Base64_image_source_media_type : sig
+  type t =
+    | Image_jpeg
+    | Image_png
+    | Image_gif
+    | Image_webp
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The time-to-live for the cache control breakpoint.
 
 This may be one the following values:

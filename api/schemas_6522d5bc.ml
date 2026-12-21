@@ -23,6 +23,28 @@ module Request_text_editor_code_execution_view_result_block_file_type = struct
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
+module Base64_image_source_media_type = struct
+  type t = Image_jpeg | Image_png | Image_gif | Image_webp | Other of string
+
+  let of_string = function
+    | "image/jpeg" -> Image_jpeg
+    | "image/png" -> Image_png
+    | "image/gif" -> Image_gif
+    | "image/webp" -> Image_webp
+    | s -> Other s
+
+  let to_string = function
+    | Image_jpeg -> "image/jpeg"
+    | Image_png -> "image/png"
+    | Image_gif -> "image/gif"
+    | Image_webp -> "image/webp"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Base64_image_source_media_type" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
 module Request_text_block_cache_control_ttl = struct
   type t = M5m | M1h | Other of string
 

@@ -15,6 +15,9 @@ module Api_key_update_params_status =
 module Beta_access_transparency =
   Schemas_beta_organizations_3.Beta_access_transparency
 
+module Beta_access_transparency_type =
+  Schemas_beta_organizations_3.Beta_access_transparency_type
+
 module Beta_active_external_storage_status =
   Schemas_beta_organizations_3.Beta_active_external_storage_status
 
@@ -25,7 +28,7 @@ module Beta_add_rbac_group_member_params =
   Schemas_beta_organizations.Beta_add_rbac_group_member_params
 
 module Beta_allowed_inference_geo =
-  Schemas_beta_organizations_4.Beta_allowed_inference_geo
+  Schemas_beta_organizations_5.Beta_allowed_inference_geo
 
 module Beta_analytics_actor_type =
   Schemas_beta_organizations.Beta_analytics_actor_type
@@ -100,9 +103,6 @@ module Beta_analytics_core_code_metrics =
 module Beta_analytics_cost_bucketed_result =
   Schemas_beta_organizations.Beta_analytics_cost_bucketed_result
 
-module Beta_analytics_cost_group_by =
-  Schemas_beta_organizations.Beta_analytics_cost_group_by
-
 module Beta_analytics_cost_report_time_bucket =
   Schemas_beta_organizations.Beta_analytics_cost_report_time_bucket
 
@@ -161,13 +161,13 @@ module Beta_analytics_flat_group =
   Schemas_beta_organizations.Beta_analytics_flat_group
 
 module Beta_analytics_flat_usage_item =
-  Schemas_beta_organizations.Beta_analytics_flat_usage_item
+  Schemas_beta_organizations_2.Beta_analytics_flat_usage_item
 
 module Beta_analytics_flat_usage_metrics =
-  Schemas_beta_organizations.Beta_analytics_flat_usage_metrics
+  Schemas_beta_organizations_2.Beta_analytics_flat_usage_metrics
 
 module Beta_analytics_flat_usage_order_by =
-  Schemas_beta_organizations.Beta_analytics_flat_usage_order_by
+  Schemas_beta_organizations_2.Beta_analytics_flat_usage_order_by
 
 module Beta_analytics_lines_of_code =
   Schemas_beta_organizations_2.Beta_analytics_lines_of_code
@@ -178,7 +178,7 @@ module Beta_analytics_office_metrics =
 module Beta_analytics_office_product_metrics =
   Schemas_beta_organizations_2.Beta_analytics_office_product_metrics
 
-module Beta_analytics_order = Schemas_beta_organizations.Beta_analytics_order
+module Beta_analytics_order = Schemas_beta_organizations_2.Beta_analytics_order
 
 module Beta_analytics_plugin_activity =
   Schemas_beta_organizations_2.Beta_analytics_plugin_activity
@@ -293,9 +293,6 @@ module Beta_analytics_usage_cost_product_filter =
 module Beta_analytics_usage_cost_sort_order =
   Schemas_beta_organizations_2.Beta_analytics_usage_cost_sort_order
 
-module Beta_analytics_usage_group_by =
-  Schemas_beta_organizations_2.Beta_analytics_usage_group_by
-
 module Beta_analytics_usage_report_time_bucket =
   Schemas_beta_organizations_2.Beta_analytics_usage_report_time_bucket
 
@@ -310,6 +307,9 @@ module Beta_analytics_user = Schemas_beta_organizations_2.Beta_analytics_user
 module Beta_analytics_user_activity =
   Schemas_beta_organizations_2.Beta_analytics_user_activity
 
+module Beta_api_actor_schema =
+  Schemas_beta_organizations_3.Beta_api_actor_schema
+
 module Beta_api_key = Schemas_beta_organizations_2.Beta_api_key
 
 module Beta_api_key_principal =
@@ -319,6 +319,8 @@ module Beta_api_key_scope = Schemas_beta_organizations_2.Beta_api_key_scope
 
 module Beta_api_key_service_account_actor =
   Schemas_beta_organizations_2.Beta_api_key_service_account_actor
+
+module Beta_api_key_type = Schemas_beta_organizations_2.Beta_api_key_type
 
 module Beta_api_key_update_params =
   Schemas_beta_organizations_2.Beta_api_key_update_params
@@ -330,7 +332,7 @@ module Beta_api_key_workspace_scope =
   Schemas_beta_organizations_2.Beta_api_key_workspace_scope
 
 module Beta_approval_metrics =
-  Schemas_beta_organizations_2.Beta_approval_metrics
+  Schemas_beta_organizations_3.Beta_approval_metrics
 
 module Beta_approve_spend_limit_increase_request_params =
   Schemas_beta_organizations_2.Beta_approve_spend_limit_increase_request_params
@@ -358,7 +360,7 @@ module Beta_azure_external_key_config_params =
   Schemas_beta_organizations_3.Beta_azure_external_key_config_params
 
 module Beta_bucket_reference =
-  Schemas_beta_organizations_3.Beta_bucket_reference
+  Schemas_beta_organizations_4.Beta_bucket_reference
 
 module Beta_cache_creation = Schemas_5df9e350.Beta_cache_creation
 
@@ -405,7 +407,7 @@ module Beta_claude_code_rbac_group_status =
   Schemas_beta_organizations_2.Beta_claude_code_rbac_group_status
 
 module Beta_claude_code_usage_report_item =
-  Schemas_beta_organizations_2.Beta_claude_code_usage_report_item
+  Schemas_beta_organizations_3.Beta_claude_code_usage_report_item
 
 module Beta_claude_code_usage_report_item_actor =
   Schemas_beta_organizations_2.Beta_claude_code_usage_report_item_actor
@@ -415,6 +417,12 @@ module Beta_claude_code_user_actor =
 
 module Beta_claude_tag_bundle =
   Schemas_beta_organizations.Beta_claude_tag_bundle
+
+module Beta_claude_tag_bundle_plugins =
+  Schemas_beta_organizations.Beta_claude_tag_bundle_plugins
+
+module Beta_claude_tag_bundle_repositories =
+  Schemas_beta_organizations.Beta_claude_tag_bundle_repositories
 
 module Beta_claude_tag_bundle_target =
   Schemas_beta_organizations.Beta_claude_tag_bundle_target
@@ -489,6 +497,13 @@ module Beta_claude_tag_slack_workspace_identifiers =
 module Beta_claude_tag_slack_workspace_setting_source =
   Schemas_beta_organizations.Beta_claude_tag_slack_workspace_setting_source
 
+module Beta_claude_tag_update_bundle_plugins_request_body =
+  Schemas_beta_organizations.Beta_claude_tag_update_bundle_plugins_request_body
+
+module Beta_claude_tag_update_bundle_repositories_request_body =
+  Schemas_beta_organizations
+  .Beta_claude_tag_update_bundle_repositories_request_body
+
 module Beta_claude_tag_update_bundle_request_body =
   Schemas_beta_organizations.Beta_claude_tag_update_bundle_request_body
 
@@ -499,19 +514,19 @@ module Beta_claude_tag_update_slack_workspace_request_body =
   Schemas_beta_organizations.Beta_claude_tag_update_slack_workspace_request_body
 
 module Beta_cmek_control_enabled =
-  Schemas_beta_organizations_3.Beta_cmek_control_enabled
+  Schemas_beta_organizations_4.Beta_cmek_control_enabled
 
 module Beta_cmek_control_enabled_params =
-  Schemas_beta_organizations_3.Beta_cmek_control_enabled_params
+  Schemas_beta_organizations_4.Beta_cmek_control_enabled_params
 
 module Beta_cmek_control_enabled_status_value =
-  Schemas_beta_organizations_3.Beta_cmek_control_enabled_status_value
+  Schemas_beta_organizations_4.Beta_cmek_control_enabled_status_value
 
 module Beta_cmek_region_active =
   Schemas_beta_organizations_3.Beta_cmek_region_active
 
 module Beta_cmek_region_failed =
-  Schemas_beta_organizations_3.Beta_cmek_region_failed
+  Schemas_beta_organizations_4.Beta_cmek_region_failed
 
 module Beta_cmek_region_pending =
   Schemas_beta_organizations_3.Beta_cmek_region_pending
@@ -531,13 +546,61 @@ module Beta_compliance_settings_update_params =
 module Beta_connector_permission_resource =
   Schemas_beta_organizations_4.Beta_connector_permission_resource
 
+module Beta_connector_rbac_role_schema =
+  Schemas_beta_organizations_3.Beta_connector_rbac_role_schema
+
+module Beta_connector_rbac_role_schema_granted_via =
+  Schemas_beta_organizations_3.Beta_connector_rbac_role_schema_granted_via
+
+module Beta_connector_rbac_role_schema_permission =
+  Schemas_beta_organizations_3.Beta_connector_rbac_role_schema_permission
+
+module Beta_connector_request_block_deleted_response =
+  Schemas_beta_organizations_3.Beta_connector_request_block_deleted_response
+
+module Beta_connector_request_block_schema =
+  Schemas_beta_organizations_3.Beta_connector_request_block_schema
+
+module Beta_connector_request_requester_schema =
+  Schemas_beta_organizations_3.Beta_connector_request_requester_schema
+
+module Beta_connector_request_requester_schema_actor =
+  Schemas_beta_organizations_3.Beta_connector_request_requester_schema_actor
+
+module Beta_connector_request_resolved_by =
+  Schemas_beta_organizations_3.Beta_connector_request_resolved_by
+
+module Beta_connector_request_schema =
+  Schemas_beta_organizations_3.Beta_connector_request_schema
+
+module Beta_connector_request_status =
+  Schemas_beta_organizations_3.Beta_connector_request_status
+
+module Beta_connector_schema =
+  Schemas_beta_organizations_3.Beta_connector_schema
+
+module Beta_connector_schema_created_by =
+  Schemas_beta_organizations_3.Beta_connector_schema_created_by
+
+module Beta_connector_schema_installation_source =
+  Schemas_beta_organizations_3.Beta_connector_schema_installation_source
+
+module Beta_connector_schema_updated_by =
+  Schemas_beta_organizations_3.Beta_connector_schema_updated_by
+
 module Beta_connector_scope_permission_resource =
   Schemas_beta_organizations_4.Beta_connector_scope_permission_resource
 
 module Beta_connector_tool_permission_resource =
   Schemas_beta_organizations_4.Beta_connector_tool_permission_resource
 
-module Beta_core_metrics = Schemas_beta_organizations_2.Beta_core_metrics
+module Beta_connector_tool_policy_schema =
+  Schemas_beta_organizations_3.Beta_connector_tool_policy_schema
+
+module Beta_connector_tool_policy_schema_max_permission =
+  Schemas_beta_organizations_3.Beta_connector_tool_policy_schema_max_permission
+
+module Beta_core_metrics = Schemas_beta_organizations_3.Beta_core_metrics
 
 module Beta_cost_report_group_by =
   Schemas_beta_organizations_3.Beta_cost_report_group_by
@@ -572,17 +635,17 @@ module Beta_create_workspace_member_params =
   Schemas_beta_organizations_3.Beta_create_workspace_member_params
 
 module Beta_created_by = Schemas_beta_organizations_2.Beta_created_by
-module Beta_customer_type = Schemas_beta_organizations_2.Beta_customer_type
-module Beta_data_residency = Schemas_beta_organizations_4.Beta_data_residency
+module Beta_customer_type = Schemas_beta_organizations_3.Beta_customer_type
+module Beta_data_residency = Schemas_beta_organizations_5.Beta_data_residency
 
 module Beta_data_residency_allowed_inference_geos =
-  Schemas_beta_organizations_4.Beta_data_residency_allowed_inference_geos
+  Schemas_beta_organizations_5.Beta_data_residency_allowed_inference_geos
 
 module Beta_data_residency_create_params =
-  Schemas_beta_organizations_4.Beta_data_residency_create_params
+  Schemas_beta_organizations_5.Beta_data_residency_create_params
 
 module Beta_data_residency_create_params_allowed_inference_geos =
-  Schemas_beta_organizations_4
+  Schemas_beta_organizations_5
   .Beta_data_residency_create_params_allowed_inference_geos
 
 module Beta_data_residency_update_params =
@@ -613,6 +676,8 @@ module Beta_delete_user_response =
 module Beta_delete_workspace_member_response =
   Schemas_beta_organizations_3.Beta_delete_workspace_member_response
 
+module Beta_deleted_api_key = Schemas_beta_organizations_3.Beta_deleted_api_key
+
 module Beta_deleted_organization_webhook_endpoint =
   Schemas_beta_organizations_3.Beta_deleted_organization_webhook_endpoint
 
@@ -625,13 +690,16 @@ module Beta_deleted_telemetry_destination_workspace =
 module Beta_deny_spend_limit_increase_request_params =
   Schemas_beta_organizations_3.Beta_deny_spend_limit_increase_request_params
 
+module Beta_directory_connector_schema =
+  Schemas_beta_organizations_3.Beta_directory_connector_schema
+
 module Beta_draining_external_storage_status =
   Schemas_beta_organizations_3.Beta_draining_external_storage_status
 
 module Beta_effective_bucket =
-  Schemas_beta_organizations_3.Beta_effective_bucket
+  Schemas_beta_organizations_4.Beta_effective_bucket
 
-module Beta_estimated_cost = Schemas_beta_organizations_2.Beta_estimated_cost
+module Beta_estimated_cost = Schemas_beta_organizations_3.Beta_estimated_cost
 module Beta_external_key = Schemas_beta_organizations_3.Beta_external_key
 
 module Beta_external_key_attachment =
@@ -666,10 +734,10 @@ module Beta_external_storage_deleted_response =
   Schemas_beta_organizations_3.Beta_external_storage_deleted_response
 
 module Beta_external_storage_member =
-  Schemas_beta_organizations_4.Beta_external_storage_member
+  Schemas_beta_organizations_5.Beta_external_storage_member
 
 module Beta_external_storage_member_params =
-  Schemas_beta_organizations_4.Beta_external_storage_member_params
+  Schemas_beta_organizations_5.Beta_external_storage_member_params
 
 module Beta_external_storage_provider_config =
   Schemas_beta_organizations_3.Beta_external_storage_provider_config
@@ -722,42 +790,42 @@ module Beta_gcp_external_storage_config_params =
   Schemas_beta_organizations_3.Beta_gcp_external_storage_config_params
 
 module Beta_google_managed_project_data_controls =
-  Schemas_beta_organizations_3.Beta_google_managed_project_data_controls
+  Schemas_beta_organizations_4.Beta_google_managed_project_data_controls
 
 module Beta_google_managed_project_data_controls_cmek =
-  Schemas_beta_organizations_3.Beta_google_managed_project_data_controls_cmek
+  Schemas_beta_organizations_4.Beta_google_managed_project_data_controls_cmek
 
 module Beta_google_managed_project_data_controls_storage =
-  Schemas_beta_organizations_3.Beta_google_managed_project_data_controls_storage
+  Schemas_beta_organizations_4.Beta_google_managed_project_data_controls_storage
 
 module Beta_google_managed_project_data_controls_update_params =
-  Schemas_beta_organizations_3
+  Schemas_beta_organizations_4
   .Beta_google_managed_project_data_controls_update_params
 
 module Beta_google_managed_project_data_controls_update_params_cmek =
-  Schemas_beta_organizations_3
+  Schemas_beta_organizations_4
   .Beta_google_managed_project_data_controls_update_params_cmek
 
 module Beta_google_managed_project_data_controls_update_params_storage =
-  Schemas_beta_organizations_3
+  Schemas_beta_organizations_4
   .Beta_google_managed_project_data_controls_update_params_storage
 
-module Beta_human_review = Schemas_beta_organizations_4.Beta_human_review
+module Beta_human_review = Schemas_beta_organizations_5.Beta_human_review
 
 module Beta_human_review_params =
-  Schemas_beta_organizations_4.Beta_human_review_params
+  Schemas_beta_organizations_5.Beta_human_review_params
 
 module Beta_human_review_params_type =
-  Schemas_beta_organizations_4.Beta_human_review_params_type
+  Schemas_beta_organizations_5.Beta_human_review_params_type
 
 module Beta_human_review_type =
-  Schemas_beta_organizations_2.Beta_human_review_type
+  Schemas_beta_organizations_5.Beta_human_review_type
 
 module Beta_inference_data_privacy =
-  Schemas_beta_organizations_4.Beta_inference_data_privacy
+  Schemas_beta_organizations_5.Beta_inference_data_privacy
 
 module Beta_inference_data_privacy_create_params =
-  Schemas_beta_organizations_4.Beta_inference_data_privacy_create_params
+  Schemas_beta_organizations_5.Beta_inference_data_privacy_create_params
 
 module Beta_inference_data_privacy_update_params =
   Schemas_beta_organizations_5.Beta_inference_data_privacy_update_params
@@ -767,10 +835,21 @@ module Beta_inference_geo = Schemas_beta_organizations.Beta_inference_geo
 module Beta_inference_geo_filter =
   Schemas_beta_organizations_3.Beta_inference_geo_filter
 
-module Beta_invite_schema = Schemas_beta_organizations_3.Beta_invite_schema
+module Beta_invite_schema = Schemas_beta_organizations_4.Beta_invite_schema
 
 module Beta_invite_status_schema =
-  Schemas_beta_organizations_3.Beta_invite_status_schema
+  Schemas_beta_organizations_4.Beta_invite_status_schema
+
+module Beta_ip_allowlist = Schemas_beta_organizations_4.Beta_ip_allowlist
+
+module Beta_ip_allowlist_admin_access =
+  Schemas_beta_organizations_4.Beta_ip_allowlist_admin_access
+
+module Beta_ip_allowlist_enforcement =
+  Schemas_beta_organizations_4.Beta_ip_allowlist_enforcement
+
+module Beta_ip_allowlist_enforcement_enabled =
+  Schemas_beta_organizations_4.Beta_ip_allowlist_enforcement_enabled
 
 module Beta_issuer_poll_status =
   Schemas_beta_organizations_3.Beta_issuer_poll_status
@@ -783,14 +862,17 @@ module Beta_jwks_explicit_url =
 module Beta_jwks_inline = Schemas_beta_organizations_3.Beta_jwks_inline
 module Beta_lines_of_code = Schemas_beta_organizations_2.Beta_lines_of_code
 
+module Beta_member_actor_schema =
+  Schemas_beta_organizations_3.Beta_member_actor_schema
+
 module Beta_messages_usage_report_context_window =
   Schemas_beta_organizations.Beta_messages_usage_report_context_window
 
 module Beta_messages_usage_report_group_by =
-  Schemas_beta_organizations_3.Beta_messages_usage_report_group_by
+  Schemas_beta_organizations_4.Beta_messages_usage_report_group_by
 
 module Beta_messages_usage_report_item =
-  Schemas_beta_organizations_3.Beta_messages_usage_report_item
+  Schemas_beta_organizations_4.Beta_messages_usage_report_item
 
 module Beta_messages_usage_report_time_bucket =
   Schemas_beta_organizations_4.Beta_messages_usage_report_time_bucket
@@ -798,7 +880,7 @@ module Beta_messages_usage_report_time_bucket =
 module Beta_messages_usage_report_time_bucket_width =
   Schemas_beta_organizations_4.Beta_messages_usage_report_time_bucket_width
 
-module Beta_model_breakdown = Schemas_beta_organizations_2.Beta_model_breakdown
+module Beta_model_breakdown = Schemas_beta_organizations_3.Beta_model_breakdown
 
 module Beta_new_organization_webhook_endpoint =
   Schemas_beta_organizations_4.Beta_new_organization_webhook_endpoint
@@ -813,7 +895,7 @@ module Beta_organization_permission_resource =
   Schemas_beta_organizations_4.Beta_organization_permission_resource
 
 module Beta_organization_role_schema =
-  Schemas_beta_organizations_3.Beta_organization_role_schema
+  Schemas_beta_organizations_4.Beta_organization_role_schema
 
 module Beta_organization_schema =
   Schemas_beta_organizations_4.Beta_organization_schema
@@ -841,6 +923,7 @@ module Beta_organization_webhook_endpoint_state =
   Schemas_beta_organizations_4.Beta_organization_webhook_endpoint_state
 
 module Beta_plugin = Schemas_beta_organizations_4.Beta_plugin
+module Beta_plugin_actor = Schemas_beta_organizations_4.Beta_plugin_actor
 
 module Beta_plugin_api_actor =
   Schemas_beta_organizations_4.Beta_plugin_api_actor
@@ -857,13 +940,16 @@ module Beta_plugin_content_scan =
 module Beta_plugin_content_scan_assessment =
   Schemas_beta_organizations_4.Beta_plugin_content_scan_assessment
 
+module Beta_plugin_content_scan_reason =
+  Schemas_beta_organizations_4.Beta_plugin_content_scan_reason
+
 module Beta_plugin_content_scan_status =
   Schemas_beta_organizations_4.Beta_plugin_content_scan_status
 
-module Beta_plugin_created_by =
-  Schemas_beta_organizations_4.Beta_plugin_created_by
-
 module Beta_plugin_deleted = Schemas_beta_organizations_4.Beta_plugin_deleted
+
+module Beta_plugin_installation_preference =
+  Schemas_beta_organizations_4.Beta_plugin_installation_preference
 
 module Beta_plugin_installation_setting =
   Schemas_beta_organizations_4.Beta_plugin_installation_setting
@@ -871,25 +957,11 @@ module Beta_plugin_installation_setting =
 module Beta_plugin_installation_setting_deleted =
   Schemas_beta_organizations_4.Beta_plugin_installation_setting_deleted
 
-module Beta_plugin_installation_setting_deleted_target =
-  Schemas_beta_organizations_4.Beta_plugin_installation_setting_deleted_target
-
-module Beta_plugin_installation_setting_installation_preference =
-  Schemas_beta_organizations_4
-  .Beta_plugin_installation_setting_installation_preference
-
-module Beta_plugin_installation_setting_target =
-  Schemas_beta_organizations_4.Beta_plugin_installation_setting_target
+module Beta_plugin_installation_target =
+  Schemas_beta_organizations_4.Beta_plugin_installation_target
 
 module Beta_plugin_marketplace =
   Schemas_beta_organizations_4.Beta_plugin_marketplace
-
-module Beta_plugin_marketplace_default_installation_preference =
-  Schemas_beta_organizations_4
-  .Beta_plugin_marketplace_default_installation_preference
-
-module Beta_plugin_marketplace_owner =
-  Schemas_beta_organizations_4.Beta_plugin_marketplace_owner
 
 module Beta_plugin_marketplace_source =
   Schemas_beta_organizations_4.Beta_plugin_marketplace_source
@@ -910,10 +982,10 @@ module Beta_plugin_marketplace_validation_plugin_warnings =
 module Beta_plugin_marketplace_validation_report =
   Schemas_beta_organizations_4.Beta_plugin_marketplace_validation_report
 
-module Beta_plugin_organization_installation_preference =
-  Schemas_beta_organizations_4.Beta_plugin_organization_installation_preference
-
 module Beta_plugin_owner = Schemas_beta_organizations_4.Beta_plugin_owner
+
+module Beta_plugin_owner_type =
+  Schemas_beta_organizations_4.Beta_plugin_owner_type
 
 module Beta_plugin_owner_user =
   Schemas_beta_organizations_4.Beta_plugin_owner_user
@@ -935,11 +1007,14 @@ module Beta_plugin_user_actor =
 
 module Beta_plugin_version = Schemas_beta_organizations_4.Beta_plugin_version
 
-module Beta_plugin_version_created_by =
-  Schemas_beta_organizations_4.Beta_plugin_version_created_by
+module Beta_project_tag_key_schema =
+  Schemas_beta_organizations_4.Beta_project_tag_key_schema
 
-module Beta_plugin_version_reach =
-  Schemas_beta_organizations_4.Beta_plugin_version_reach
+module Beta_project_tag_value_schema =
+  Schemas_beta_organizations_4.Beta_project_tag_value_schema
+
+module Beta_project_tags_schema =
+  Schemas_beta_organizations_4.Beta_project_tags_schema
 
 module Beta_rate_limit = Schemas_beta_organizations_4.Beta_rate_limit
 
@@ -974,7 +1049,7 @@ module Beta_rbac_role_source =
 module Beta_remove_federation_rule_workspace_response =
   Schemas_beta_organizations_4.Beta_remove_federation_rule_workspace_response
 
-module Beta_retired_bucket = Schemas_beta_organizations_3.Beta_retired_bucket
+module Beta_retired_bucket = Schemas_beta_organizations_4.Beta_retired_bucket
 module Beta_retired_key = Schemas_beta_organizations_3.Beta_retired_key
 
 module Beta_rotate_tunnel_token_params =
@@ -1002,38 +1077,54 @@ module Beta_service_account_workspace_member =
   Schemas_beta_organizations_4.Beta_service_account_workspace_member
 
 module Beta_service_account_workspace_member_create_from_sa_params =
-  Schemas_beta_organizations_4
+  Schemas_beta_organizations_5
   .Beta_service_account_workspace_member_create_from_sa_params
 
 module Beta_service_account_workspace_member_create_params =
-  Schemas_beta_organizations_4
+  Schemas_beta_organizations_5
   .Beta_service_account_workspace_member_create_params
 
 module Beta_service_account_workspace_member_delete_response =
-  Schemas_beta_organizations_4
+  Schemas_beta_organizations_5
   .Beta_service_account_workspace_member_delete_response
 
 module Beta_service_account_workspace_member_update_params =
-  Schemas_beta_organizations_4
+  Schemas_beta_organizations_5
   .Beta_service_account_workspace_member_update_params
 
 module Beta_set_spend_limit_params =
-  Schemas_beta_organizations_4.Beta_set_spend_limit_params
+  Schemas_beta_organizations_5.Beta_set_spend_limit_params
 
 module Beta_set_spend_limit_params_scope =
-  Schemas_beta_organizations_4.Beta_set_spend_limit_params_scope
+  Schemas_beta_organizations_5.Beta_set_spend_limit_params_scope
 
 module Beta_speed = Schemas_b4ba460e.Beta_speed
 module Beta_spend_limit = Schemas_beta_organizations_2.Beta_spend_limit
 
+module Beta_spend_limit_auto_raise =
+  Schemas_beta_organizations_2.Beta_spend_limit_auto_raise
+
+module Beta_spend_limit_auto_raise_reverts_to =
+  Schemas_beta_organizations_2.Beta_spend_limit_auto_raise_reverts_to
+
+module Beta_spend_limit_auto_raise_reverts_to_amount =
+  Schemas_beta_organizations_2.Beta_spend_limit_auto_raise_reverts_to_amount
+
 module Beta_spend_limit_increase_request_actor =
   Schemas_beta_organizations_2.Beta_spend_limit_increase_request_actor
+
+module Beta_spend_limit_increase_request_auto_approval_resolution =
+  Schemas_beta_organizations_2
+  .Beta_spend_limit_increase_request_auto_approval_resolution
+
+module Beta_spend_limit_increase_request_resolution =
+  Schemas_beta_organizations_2.Beta_spend_limit_increase_request_resolution
 
 module Beta_spend_limit_increase_request_resolved_by =
   Schemas_beta_organizations_2.Beta_spend_limit_increase_request_resolved_by
 
 module Beta_spend_limit_increase_request_schema =
-  Schemas_beta_organizations_4.Beta_spend_limit_increase_request_schema
+  Schemas_beta_organizations_5.Beta_spend_limit_increase_request_schema
 
 module Beta_spend_limit_increase_request_status =
   Schemas_beta_organizations_2.Beta_spend_limit_increase_request_status
@@ -1055,48 +1146,51 @@ module Beta_spend_summary_scope =
 module Beta_spend_summary_source =
   Schemas_beta_organizations_2.Beta_spend_summary_source
 
-module Beta_storage_bucket = Schemas_beta_organizations_3.Beta_storage_bucket
+module Beta_storage_bucket = Schemas_beta_organizations_4.Beta_storage_bucket
 
 module Beta_storage_control_enabled =
-  Schemas_beta_organizations_3.Beta_storage_control_enabled
+  Schemas_beta_organizations_4.Beta_storage_control_enabled
 
 module Beta_storage_control_enabled_params =
-  Schemas_beta_organizations_3.Beta_storage_control_enabled_params
+  Schemas_beta_organizations_4.Beta_storage_control_enabled_params
 
 module Beta_storage_control_enabled_status_value =
-  Schemas_beta_organizations_3.Beta_storage_control_enabled_status_value
+  Schemas_beta_organizations_4.Beta_storage_control_enabled_status_value
 
 module Beta_storage_failed_check =
-  Schemas_beta_organizations_3.Beta_storage_failed_check
+  Schemas_beta_organizations_4.Beta_storage_failed_check
 
 module Beta_storage_failed_check_check =
-  Schemas_beta_organizations_3.Beta_storage_failed_check_check
+  Schemas_beta_organizations_4.Beta_storage_failed_check_check
 
 module Beta_storage_failed_check_role =
-  Schemas_beta_organizations_3.Beta_storage_failed_check_role
+  Schemas_beta_organizations_4.Beta_storage_failed_check_role
 
-module Beta_storage_member = Schemas_beta_organizations_4.Beta_storage_member
+module Beta_storage_member = Schemas_beta_organizations_5.Beta_storage_member
 
 module Beta_storage_member_params =
-  Schemas_beta_organizations_4.Beta_storage_member_params
+  Schemas_beta_organizations_5.Beta_storage_member_params
 
 module Beta_storage_region_active =
-  Schemas_beta_organizations_3.Beta_storage_region_active
+  Schemas_beta_organizations_4.Beta_storage_region_active
 
 module Beta_storage_region_failed =
-  Schemas_beta_organizations_3.Beta_storage_region_failed
+  Schemas_beta_organizations_4.Beta_storage_region_failed
 
 module Beta_storage_region_not_configured =
-  Schemas_beta_organizations_3.Beta_storage_region_not_configured
+  Schemas_beta_organizations_4.Beta_storage_region_not_configured
 
 module Beta_storage_region_pending =
-  Schemas_beta_organizations_3.Beta_storage_region_pending
+  Schemas_beta_organizations_4.Beta_storage_region_pending
 
 module Beta_storage_region_suspended =
-  Schemas_beta_organizations_3.Beta_storage_region_suspended
+  Schemas_beta_organizations_4.Beta_storage_region_suspended
 
 module Beta_subscription_type =
-  Schemas_beta_organizations_2.Beta_subscription_type
+  Schemas_beta_organizations_3.Beta_subscription_type
+
+module Beta_system_actor_schema =
+  Schemas_beta_organizations_3.Beta_system_actor_schema
 
 module Beta_telemetry_destination =
   Schemas_beta_organizations.Beta_telemetry_destination
@@ -1109,6 +1203,9 @@ module Beta_telemetry_destination_delivery_health =
 
 module Beta_telemetry_destination_disabled_reason =
   Schemas_beta_organizations.Beta_telemetry_destination_disabled_reason
+
+module Beta_telemetry_destination_signal_delivery_health =
+  Schemas_beta_organizations.Beta_telemetry_destination_signal_delivery_health
 
 module Beta_telemetry_destination_state =
   Schemas_beta_organizations.Beta_telemetry_destination_state
@@ -1151,24 +1248,24 @@ module Beta_telemetry_destination_workspaces_include_params =
 module Beta_telemetry_destination_workspaces_params =
   Schemas_beta_organizations.Beta_telemetry_destination_workspaces_params
 
-module Beta_token_usage = Schemas_beta_organizations_2.Beta_token_usage
+module Beta_token_usage = Schemas_beta_organizations_3.Beta_token_usage
 
 module Beta_update_rbac_group_params =
-  Schemas_beta_organizations_4.Beta_update_rbac_group_params
+  Schemas_beta_organizations_5.Beta_update_rbac_group_params
 
 module Beta_update_telemetry_destination_request_body =
   Schemas_beta_organizations.Beta_update_telemetry_destination_request_body
 
 module Beta_update_user_params =
-  Schemas_beta_organizations_4.Beta_update_user_params
+  Schemas_beta_organizations_5.Beta_update_user_params
 
 module Beta_update_workspace_member_params =
-  Schemas_beta_organizations_4.Beta_update_workspace_member_params
+  Schemas_beta_organizations_5.Beta_update_workspace_member_params
 
 module Beta_usage_report_service_tier =
   Schemas_beta_organizations.Beta_usage_report_service_tier
 
-module Beta_user = Schemas_beta_organizations_4.Beta_user
+module Beta_user = Schemas_beta_organizations_5.Beta_user
 
 module Beta_user_actor_schema =
   Schemas_beta_organizations_2.Beta_user_actor_schema
@@ -1176,30 +1273,30 @@ module Beta_user_actor_schema =
 module Beta_user_scope = Schemas_beta_organizations_2.Beta_user_scope
 
 module Beta_validate_external_key_response =
-  Schemas_beta_organizations_4.Beta_validate_external_key_response
+  Schemas_beta_organizations_5.Beta_validate_external_key_response
 
-module Beta_workspace = Schemas_beta_organizations_4.Beta_workspace
+module Beta_workspace = Schemas_beta_organizations_5.Beta_workspace
 
 module Beta_workspace_create_params =
-  Schemas_beta_organizations_4.Beta_workspace_create_params
+  Schemas_beta_organizations_5.Beta_workspace_create_params
 
 module Beta_workspace_member_schema =
-  Schemas_beta_organizations_4.Beta_workspace_member_schema
+  Schemas_beta_organizations_5.Beta_workspace_member_schema
 
 module Beta_workspace_rate_limit =
-  Schemas_beta_organizations_4.Beta_workspace_rate_limit
+  Schemas_beta_organizations_5.Beta_workspace_rate_limit
 
 module Beta_workspace_rate_limit_update_params =
   Schemas_beta_organizations_5.Beta_workspace_rate_limit_update_params
 
 module Beta_workspace_rate_limit_update_value =
-  Schemas_beta_organizations_4.Beta_workspace_rate_limit_update_value
+  Schemas_beta_organizations_5.Beta_workspace_rate_limit_update_value
 
 module Beta_workspace_rate_limit_value =
-  Schemas_beta_organizations_4.Beta_workspace_rate_limit_value
+  Schemas_beta_organizations_5.Beta_workspace_rate_limit_value
 
 module Beta_workspace_rate_limit_value_source =
-  Schemas_beta_organizations_4.Beta_workspace_rate_limit_value_source
+  Schemas_beta_organizations_5.Beta_workspace_rate_limit_value_source
 
 module Beta_workspace_role_schema =
   Schemas_beta_organizations_4.Beta_workspace_role_schema
@@ -1310,23 +1407,6 @@ module List_spend_limits_scope_type_item : sig
   (** JSON codec. *)
 end
 
-(** [organization] for Plugins in the organization's plugin marketplaces, [user] for Plugins in members' personal plugin marketplaces. *)
-module List_plugins_owner_type : sig
-  type t =
-    | Organization
-    | User
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Serve one of the Plugin's stored versions and pin the served version to it. [served_version_id] is required and cannot be [null]. *)
 module Update_plugin_body : sig
   type t = {
@@ -1400,30 +1480,10 @@ Example: [https://github.com/example-org/example-marketplace]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** The installation setting the target is to hold for this Plugin: one of [required], [auto_install], [available], [not_available]. *)
-module Set_plugin_installation_setting_body_installation_preference : sig
-  type t =
-    | Auto_install
-    | Available
-    | Not_available
-    | Required
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** The installation setting one target is to hold for the Plugin: one of the four values. [null] and any other field are refused. *)
 module Set_plugin_installation_setting_body : sig
   type t = {
-    installation_preference :
-      Set_plugin_installation_setting_body_installation_preference.t;
+    installation_preference : Beta_plugin_installation_preference.t;
         (** The installation setting the target is to hold for this Plugin: one of [required], [auto_install], [available], [not_available].
 
 Example: [required]. *)
@@ -1433,74 +1493,14 @@ Example: [required]. *)
   (** JSON codec. *)
 
   val make :
-    installation_preference:
-      Set_plugin_installation_setting_body_installation_preference.t ->
-    unit ->
-    t
+    installation_preference:Beta_plugin_installation_preference.t -> unit -> t
   (** A {!type-t}, from its fields. *)
-end
-
-(** [organization] for the organization's plugin marketplaces, [user] for members' personal plugin marketplaces. *)
-module List_plugin_marketplaces_owner_type : sig
-  type t =
-    | Organization
-    | User
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Only plugin marketplaces with this [source]: [manual] for those whose Plugins are uploaded; [github], [gitlab] or [public_git] for those synchronized from a Git repository. [directory] (Anthropic's catalog) is never listed here. *)
-module List_plugin_marketplaces_source : sig
-  type t =
-    | Directory
-    | Github
-    | Gitlab
-    | Manual
-    | Public_git
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The organization-wide installation setting every Plugin in the marketplace without one of its own gets: one of [required], [auto_install], [available], [not_available]. Once set it can be changed but not removed. *)
-module Update_plugin_marketplace_body_default_installation_preference : sig
-  type t =
-    | Auto_install
-    | Available
-    | Not_available
-    | Required
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end
 
 (** The plugin marketplace's default installation setting: its one settable field. Once a marketplace has a default it keeps one, so [null] is refused. *)
 module Update_plugin_marketplace_body : sig
   type t = {
-    default_installation_preference :
-      Update_plugin_marketplace_body_default_installation_preference.t;
+    default_installation_preference : Beta_plugin_installation_preference.t;
         (** The organization-wide installation setting every Plugin in the marketplace without one of its own gets: one of [required], [auto_install], [available], [not_available]. Once set it can be changed but not removed.
 
 Example: [available]. *)
@@ -1510,11 +1510,41 @@ Example: [available]. *)
   (** JSON codec. *)
 
   val make :
-    default_installation_preference:
-      Update_plugin_marketplace_body_default_installation_preference.t ->
+    default_installation_preference:Beta_plugin_installation_preference.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-deny_connector_request}. *)
+module Deny_connector_request_body : sig
+  type t = {
+    block : bool option;
+        (** Also set a Connector Request Block on the connector, so that members can no longer ask for it. Defaults to [false]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?block:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Only connectors added this way: [directory] or [custom]. *)
+module List_connectors_installation_source : sig
+  type t =
+    | Custom
+    | Directory
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** Sort order by [created_at]. Defaults to [desc], newest first. *)
@@ -1631,6 +1661,54 @@ module Update_webhook_endpoint_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Parameters for adding a value to a tag key's list. *)
+module Add_project_tag_value_body : sig
+  type t = {
+    value : string;
+        (** The value to add, 1 to 256 characters. A value that's already on the list, compared exactly and case-sensitively, is returned unchanged. If it's archived, it stays archived, so check [archived_at] in the response. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Changes to make to a project's tags. *)
+module Update_project_tags_body : sig
+  type t = {
+    tags : string option Openapi_runtime.String_map.t;
+        (** Changes to merge into the project's tags, at most 64 tag keys. Each name must match a tag key's [key] exactly, including letter case. A string of 1 to 256 characters sets or replaces the tag key's value, and [null] removes it. Tag keys that you don't name keep their values, and [{}] changes nothing. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : tags:string option Openapi_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The whole new list. Ranges it leaves out are removed. *)
+module Replace_ip_allowlist_body : sig
+  type t = {
+    ip_ranges : string list;
+        (** Every range the list should hold, each an IPv4 or IPv6 range in CIDR notation or a single address. The response returns each range in a normalized form, so [10.0.0.5/24] becomes [10.0.0.0/24].
+
+Example: [["192.0.2.0/24","2001:db8::/48"]]. *)
+    ip_ranges_version : string;
+        (** The [ip_ranges_version] from the read or replace this change is based on.
+
+Example: [308c1d686d21b8f5ba8ad995ce27a5c68ffb2278b0979e6446406b4fdb02a5ae]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ip_ranges:string list -> ip_ranges_version:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [speeds[]] parameter of {!val-get_user_usage_report}, {!val-get_user_cost_report}, {!val-get_usage_report} and {!val-get_cost_report_analytics}. *)
 module Get_cost_report_speeds_item : sig
   type t =
@@ -1734,6 +1812,24 @@ module Get_bucket_width : sig
   (** JSON codec. *)
 end
 
+(** Type of the [tags] parameter of {!val-get_usage} and {!val-get_cost}. *)
+module Get_cost_tags : sig
+  type t = {
+    claude_apps : string list Openapi_runtime.String_map.t option;
+    claude_project : string list Openapi_runtime.String_map.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?claude_apps:string list Openapi_runtime.String_map.t ->
+    ?claude_project:string list Openapi_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Request body of {!val-create_plugin}.
 
 Sent as [multipart/form-data]: one part per field, named after it (unless stated otherwise), text and JSON parts before files; an absent optional field sends no part, an empty list none. *)
@@ -1828,9 +1924,7 @@ See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api} 
 
 {b Request:} [GET /v1/organizations/telemetry_destinations?beta=true]
 
-{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
-
-@param anthropic_beta This endpoint is in beta: requests must send [telemetry-destinations-2026-08-11] in this header.
+@param anthropic_beta Optional header to specify the beta version(s) you want to use.
 
 @param limit Number of destinations to return per page, between 1 and 1,000. Defaults to 20.
 
@@ -1855,9 +1949,7 @@ See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#a
 
 {b Request:} [POST /v1/organizations/telemetry_destinations?beta=true]
 
-{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
-
-@param anthropic_beta This endpoint is in beta: requests must send [telemetry-destinations-2026-08-11] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val get_telemetry_destination :
   destination_id:string ->
@@ -1872,11 +1964,9 @@ See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#d
 
 {b Request:} [GET /v1/organizations/telemetry_destinations/{destination_id}?beta=true]
 
-{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
-
 @param destination_id ID of the destination ([tdst_...]).
 
-@param anthropic_beta This endpoint is in beta: requests must send [telemetry-destinations-2026-08-11] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val update_telemetry_destination :
   destination_id:string ->
@@ -1896,11 +1986,9 @@ See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#d
 
 {b Request:} [POST /v1/organizations/telemetry_destinations/{destination_id}?beta=true]
 
-{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
-
 @param destination_id ID of the destination ([tdst_...]).
 
-@param anthropic_beta This endpoint is in beta: requests must send [telemetry-destinations-2026-08-11] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val delete_telemetry_destination :
   destination_id:string ->
@@ -1917,11 +2005,9 @@ See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#d
 
 {b Request:} [DELETE /v1/organizations/telemetry_destinations/{destination_id}?beta=true]
 
-{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
-
 @param destination_id ID of the destination ([tdst_...]).
 
-@param anthropic_beta This endpoint is in beta: requests must send [telemetry-destinations-2026-08-11] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val list_telemetry_destination_workspaces :
   destination_id:string ->
@@ -1940,11 +2026,9 @@ See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#c
 
 {b Request:} [GET /v1/organizations/telemetry_destinations/{destination_id}/workspaces?beta=true]
 
-{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
-
 @param destination_id ID of the destination ([tdst_...]).
 
-@param anthropic_beta This endpoint is in beta: requests must send [telemetry-destinations-2026-08-11] in this header.
+@param anthropic_beta Optional header to specify the beta version(s) you want to use.
 
 @param limit Number of entries to return per page, between 1 and 1,000. Defaults to 20.
 
@@ -1968,13 +2052,11 @@ See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#c
 
 {b Request:} [POST /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}?beta=true]
 
-{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
-
 @param destination_id ID of the destination ([tdst_...]).
 
 @param workspace_id ID of the workspace to add ([wrkspc_...]).
 
-@param anthropic_beta This endpoint is in beta: requests must send [telemetry-destinations-2026-08-11] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val remove_telemetry_destination_workspace :
   destination_id:string ->
@@ -1994,13 +2076,11 @@ See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#c
 
 {b Request:} [DELETE /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}?beta=true]
 
-{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
-
 @param destination_id ID of the destination ([tdst_...]).
 
 @param workspace_id ID of the workspace to remove ([wrkspc_...]).
 
-@param anthropic_beta This endpoint is in beta: requests must send [telemetry-destinations-2026-08-11] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val test_telemetry_destination :
   destination_id:string ->
@@ -2013,11 +2093,9 @@ Send one test span, named [anthropic.test], to the destination with its register
 
 {b Request:} [POST /v1/organizations/telemetry_destinations/{destination_id}/test?beta=true]
 
-{b Sends:} [anthropic-beta: telemetry-destinations-2026-08-11], followed by the values of [anthropic_beta].
-
 @param destination_id ID of the destination to test (starts with [tdst_]).
 
-@param anthropic_beta This endpoint is in beta: requests must send [telemetry-destinations-2026-08-11] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val list_slack_channels :
   slack_workspace_id:string ->
@@ -2209,7 +2287,7 @@ val get_bundle :
   Beta_claude_tag_bundle.t Openapi_runtime.op
 (** Get Bundle.
 
-Get one Bundle. What the Bundle grants (connectors, repositories and credentials) is never returned.
+Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and Get Bundle Repositories return its Plugins and repositories.
 
 {b Request:} [GET /v1/organizations/claude_tag/bundles/{bundle_id}?beta=true]
 
@@ -2230,6 +2308,76 @@ val update_bundle :
 Change a Bundle's instructions. The update is partial: a field left out is unchanged, and [instructions] sent as null or as an empty string clears them. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
 
 {b Request:} [POST /v1/organizations/claude_tag/bundles/{bundle_id}?beta=true]
+
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
+
+@param bundle_id The Bundle's identifier, starting with [capp_].
+
+@param anthropic_beta This endpoint is in beta: requests must send [experimental-claude-tag-2026-10-21] in this header. *)
+
+val get_bundle_plugins :
+  bundle_id:string ->
+  ?anthropic_beta:string list ->
+  unit ->
+  Beta_claude_tag_bundle_plugins.t Openapi_runtime.op
+(** Get Bundle Plugins.
+
+Get the identifiers of the Plugins a Bundle holds.
+
+{b Request:} [GET /v1/organizations/claude_tag/bundles/{bundle_id}/plugins?beta=true]
+
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
+
+@param bundle_id The Bundle's identifier, starting with [capp_].
+
+@param anthropic_beta This endpoint is in beta: requests must send [experimental-claude-tag-2026-10-21] in this header. *)
+
+val update_bundle_plugins :
+  bundle_id:string ->
+  ?anthropic_beta:string list ->
+  body:Beta_claude_tag_update_bundle_plugins_request_body.t ->
+  unit ->
+  Beta_claude_tag_bundle_plugins.t Openapi_runtime.op
+(** Update Bundle Plugins.
+
+Replace the Plugins a Bundle holds. [plugin_ids] replaces the whole list, null or an empty list clears it, and leaving it out changes nothing. Each Plugin the update adds must be available to the organization; one the Bundle already holds can always be kept. The later of two updates wins. Some Bundles are managed in claude.ai, and an update of one returns 400.
+
+{b Request:} [POST /v1/organizations/claude_tag/bundles/{bundle_id}/plugins?beta=true]
+
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
+
+@param bundle_id The Bundle's identifier, starting with [capp_].
+
+@param anthropic_beta This endpoint is in beta: requests must send [experimental-claude-tag-2026-10-21] in this header. *)
+
+val get_bundle_repositories :
+  bundle_id:string ->
+  ?anthropic_beta:string list ->
+  unit ->
+  Beta_claude_tag_bundle_repositories.t Openapi_runtime.op
+(** Get Bundle Repositories.
+
+Get the GitHub repositories a Bundle grants Claude write access or read-only access to, by their current names. Access to a personal account's repositories and access that Claude's GitHub App cannot use now are not returned.
+
+{b Request:} [GET /v1/organizations/claude_tag/bundles/{bundle_id}/repositories?beta=true]
+
+{b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
+
+@param bundle_id The Bundle's identifier, starting with [capp_].
+
+@param anthropic_beta This endpoint is in beta: requests must send [experimental-claude-tag-2026-10-21] in this header. *)
+
+val update_bundle_repositories :
+  bundle_id:string ->
+  ?anthropic_beta:string list ->
+  body:Beta_claude_tag_update_bundle_repositories_request_body.t ->
+  unit ->
+  Beta_claude_tag_bundle_repositories.t Openapi_runtime.op
+(** Update Bundle Repositories.
+
+Replace the GitHub repositories a Bundle grants Claude write access or read-only access to. A list left out is unchanged, and null or an empty list clears it. To move a repository from one list to the other, send both lists. An entry the list does not hold must be available to the organization. Access that a read does not return is left as it is, except that adding [owner/*] removes access to a repository that Claude's GitHub App no longer reaches in that GitHub organization. The later of two updates wins. Some Bundles are managed in claude.ai, and an update of one returns 400.
+
+{b Request:} [POST /v1/organizations/claude_tag/bundles/{bundle_id}/repositories?beta=true]
 
 {b Sends:} [anthropic-beta: experimental-claude-tag-2026-10-21], followed by the values of [anthropic_beta].
 
@@ -2634,6 +2782,18 @@ val update_api_key :
 
 @param api_key_id ID of the API key. *)
 
+val delete_admin_api_key :
+  api_key_id:string -> unit -> Beta_deleted_api_key.t Openapi_runtime.op
+(** Delete Admin API Key.
+
+Only an Admin API key can be deleted. Archive any other API key instead.
+
+Requires an API key that acts as a user or service account.
+
+{b Request:} [DELETE /v1/organizations/api_keys/{api_key_id}?beta=true]
+
+@param api_key_id ID of the API key. *)
+
 val list_api_keys :
   ?before_id:string ->
   ?after_id:string ->
@@ -2641,6 +2801,8 @@ val list_api_keys :
   ?status:List_api_keys_status.t ->
   ?workspace_id:string ->
   ?created_by_user_id:string ->
+  ?key_types:Beta_api_key_type.t list ->
+  ?principal_ids:string list ->
   unit ->
   Beta_api_key.t Openapi_runtime.page Openapi_runtime.op
 (** List API Keys.
@@ -2659,7 +2821,11 @@ Defaults to [20]. Ranges from [1] to [1000].
 
 @param workspace_id Filter by Workspace ID.
 
-@param created_by_user_id Filter by the ID of the User who created the object. *)
+@param created_by_user_id Filter by the ID of the User who created the object.
+
+@param key_types Filter by type of API key. Admin API keys are listed only if you ask for them.
+
+@param principal_ids Filter by the ID of the user or service account that the API key acts as. An empty value matches the API keys that act as neither. *)
 
 val get_messages_usage_report :
   ?limit:int ->
@@ -2926,7 +3092,9 @@ Update your organization's Compliance Settings.
 
 Setting [state] to [enabled] turns on the Compliance API and begins capturing organization activity events. Setting it to [disabled] turns both off. Access Transparency events are an exception: they are still captured while the Compliance API is disabled, and the Compliance API activity feed returns them once it is enabled again. [state] reflects whether the Compliance API is enabled.
 
-A request that sets [state] to its current value succeeds and leaves the resource unchanged. A [disabled] request stays in effect until a later [enabled] request or the organization's next provisioning action that enables Access Transparency: enabling Access Transparency also enables the Compliance API, which serves its activity events, so such provisioning (including re-runs) re-enables the Compliance API even after a [disabled] request. Automated provisioning never disables compliance settings.
+A request that sets [state] to its current value succeeds and leaves the resource unchanged. Automated provisioning never disables compliance settings.
+
+A [disabled] request that would turn the Compliance API off can be refused with a 400 error ([error_code] [compliance_api_in_use]) if the organization has a feature that requires it. The error message says which feature.
 
 {b Request:} [POST /v1/organizations/compliance_settings?beta=true]
 
@@ -4230,7 +4398,7 @@ Defaults to [20]. Ranges from [1] to [1000].
 val list_plugins :
   ?limit:int ->
   ?page:string ->
-  ?owner_type:List_plugins_owner_type.t ->
+  ?owner_type:Beta_plugin_owner_type.t ->
   ?owner_user_id:string ->
   ?marketplace_id:string ->
   ?created_at_gte:Ptime.t ->
@@ -4238,7 +4406,7 @@ val list_plugins :
   ?created_at_lte:Ptime.t ->
   ?created_at_lt:Ptime.t ->
   ?organization_id:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   unit ->
   Beta_plugin.t Openapi_runtime.page Openapi_runtime.op
 (** List Plugins.
@@ -4247,13 +4415,13 @@ List the Plugins created under the organization, newest first: those in the orga
 
 Plugins in members' personal marketplaces are listed with the same detail as the organization's own, and their files can be downloaded through the version archive endpoint. Those downloads can be recorded on the Compliance API activity feed; the version archive endpoint says when.
 
-{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope.
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugins?beta=true]
-
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param limit Number of items to return per page.
 
@@ -4277,10 +4445,10 @@ Defaults to [20]. Ranges from [1] to [100].
 
 @param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val create_plugin :
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   body:Create_plugin_body.t ->
   unit ->
   Beta_plugin.t Openapi_runtime.op
@@ -4298,41 +4466,41 @@ For a worked example, see {{:/docs/en/manage-claude/plugins-api#create-a-plugin}
 
 {b Accepted credentials:} an Admin API key with the [write:plugins] scope.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [POST /v1/organizations/plugins?beta=true]
 
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
-
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val get_plugin :
   plugin_id:string ->
   ?organization_id:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   unit ->
   Beta_plugin.t Openapi_runtime.op
 (** Get Plugin.
 
 Retrieve a Plugin by ID.
 
-{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope.
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugins/{plugin_id}?beta=true]
-
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
 @param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val update_plugin :
   plugin_id:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   body:Update_plugin_body.t ->
   unit ->
   Beta_plugin.t Openapi_runtime.op
@@ -4344,25 +4512,25 @@ A version from claude.ai might still change what is served: see {{:/docs/en/mana
 
 Pass the version as [served_version_id]: an earlier one to roll back, a later one to start serving a version that was stored without being served, or the one already served to pin it without changing what is served. No new version is created.
 
-When the organization has content scanning enabled, a version whose [content_scan.status] is [processing] is refused with a 409 ([error_code] [scan_pending]; retry once the scan finishes). A version whose [content_scan.status] is [errored], or whose [content_scan.assessment] is [fail] or [unknown], is refused with a 400 ([error_code] [scan_failed]); a [warn] is accepted. If the scan outcome cannot be read at that moment, the request fails with a retryable 503 instead. When the Plugin is in the organization's library marketplace, a version other than the one served is also refused with a 409 when an organization skill that this API does not list has since taken the name of one of its skills: [error_code] [skill_name_taken], with that name in [details.skill_name]. A member-owned Plugin cannot be updated here (403).
+When the organization has content scanning enabled, a version whose [content_scan.status] is [processing] is refused with a 409 ([error_code] [scan_pending]; retry once the scan finishes). A version whose [content_scan.status] is [errored], or whose [content_scan.assessment] is [fail] or [unknown], is refused with a 400 ([error_code] [scan_failed]); a [warn] is accepted. If the scan outcome cannot be read at that moment, the request fails with a retryable 503 instead. When the Plugin is in the organization's library marketplace, a version other than the one served is also refused with a 409 when it would add a skill with the name of an organization skill that this API does not list: [error_code] [skill_name_taken], with that name in [details.skill_name]. A member-owned Plugin cannot be updated here (403).
 
 This endpoint does not write installation settings; they are written at [/v1/organizations/plugins/{plugin_id}/installation_settings/{target}].
 
 {b Accepted credentials:} an Admin API key with the [write:plugins] scope.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [POST /v1/organizations/plugins/{plugin_id}?beta=true]
 
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
-
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val delete_plugin :
   plugin_id:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   unit ->
   Beta_plugin_deleted.t Openapi_runtime.op
 (** Delete Plugin.
@@ -4375,15 +4543,15 @@ To take an organization-owned Plugin out of use reversibly, set its organization
 
 {b Accepted credentials:} an Admin API key with the [write:plugins] scope.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [DELETE /v1/organizations/plugins/{plugin_id}?beta=true]
 
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
-
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val list_plugin_installation_settings :
   plugin_id:string ->
@@ -4391,7 +4559,7 @@ val list_plugin_installation_settings :
   ?page:string ->
   ?target_type:List_plugin_installation_settings_target_type.t ->
   ?organization_id:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   unit ->
   Beta_plugin_installation_setting.t Openapi_runtime.page Openapi_runtime.op
 (** List Plugin Installation Settings.
@@ -4400,13 +4568,13 @@ List an organization-owned Plugin's installation settings, which say which membe
 
 The list holds the Plugin's own organization-wide setting (absent while the Plugin inherits its marketplace's default) and each RBAC Group's own setting. A member-owned Plugin has shares instead, so this path returns 404 for one.
 
-{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope.
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugins/{plugin_id}/installation_settings?beta=true]
-
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
@@ -4420,7 +4588,7 @@ Defaults to [20]. Ranges from [1] to [100].
 
 @param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val list_plugin_shares :
   plugin_id:string ->
@@ -4428,7 +4596,7 @@ val list_plugin_shares :
   ?page:string ->
   ?target_type:List_plugin_shares_target_type.t ->
   ?organization_id:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   unit ->
   Beta_plugin_share.t Openapi_runtime.page Openapi_runtime.op
 (** List Plugin Shares.
@@ -4437,13 +4605,13 @@ List the shares the owner of a member-owned Plugin has given — to every member
 
 Shares are read-only in this API: members give and withdraw them in claude.ai. The Plugin's [owner] gave each share listed. An organization-owned Plugin has installation settings instead of shares, so this path returns 404 for one.
 
-{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope.
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugins/{plugin_id}/shares?beta=true]
-
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
@@ -4457,14 +4625,14 @@ Defaults to [20]. Ranges from [1] to [100].
 
 @param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val list_plugin_versions :
   plugin_id:string ->
   ?limit:int ->
   ?page:string ->
   ?organization_id:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   unit ->
   Beta_plugin_version.t Openapi_runtime.page Openapi_runtime.op
 (** List Plugin Versions.
@@ -4473,13 +4641,13 @@ List a Plugin's versions, newest first.
 
 The first item of the first page is the version the Plugin's [latest_version_id] refers to.
 
-{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope.
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugins/{plugin_id}/versions?beta=true]
-
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
@@ -4491,11 +4659,11 @@ Defaults to [20]. Ranges from [1] to [1000].
 
 @param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val create_plugin_version :
   plugin_id:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   body:Create_plugin_version_body.t ->
   unit ->
   Beta_plugin_version.t Openapi_runtime.op
@@ -4511,34 +4679,34 @@ For a worked example, see {{:/docs/en/manage-claude/plugins-api#create-a-version
 
 {b Accepted credentials:} an Admin API key with the [write:plugins] scope.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [POST /v1/organizations/plugins/{plugin_id}/versions?beta=true]
 
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
-
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val get_plugin_version :
   plugin_id:string ->
   version:string ->
   ?organization_id:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   unit ->
   Beta_plugin_version.t Openapi_runtime.op
 (** Get Plugin Version.
 
 Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
 
-{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope.
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugins/{plugin_id}/versions/{version}?beta=true]
-
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
@@ -4546,13 +4714,13 @@ Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-0
 
 @param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val get_plugin_version_content :
   plugin_id:string ->
   version:string ->
   ?organization_id:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   unit ->
   string Openapi_runtime.op
 (** Download Plugin Version Archive.
@@ -4561,15 +4729,15 @@ Download one version's [.zip] archive, exactly as stored. Downloads of Plugins f
 
 The response body is the archive ([Content-Type: application/zip]), sent as an attachment whose filename is derived from the Plugin's name; name saved files from the IDs in the request path, since that filename is not unique.
 
-{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope.
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
 
 Every read scope above ([read:plugins], [read:org_audit], and [read:compliance_org_data]) can download the files of plugins in members' personal marketplaces, including files that claude.ai's admin settings do not show, and a [read:org_audit] or [read:compliance_org_data] key created for all of your parent organization's linked organizations can do this in any organization under it that has access to this API, by passing [organization_id]. The Compliance API activity feed can record such a download as a [claude_plugin_archive_accessed] event, which identifies the key, the plugin, the version, and the member. It does so only while activity events are captured for the plugin's organization, and a record is not guaranteed even then. The files are served whether or not the download is recorded. Downloads of organization-owned plugins are not recorded.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugins/{plugin_id}/versions/{version}/content?beta=true]
-
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
@@ -4577,10 +4745,10 @@ Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-0
 
 @param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val validate_plugin_marketplace_repository :
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   body:Validate_plugin_marketplace_repository_body.t ->
   unit ->
   Beta_plugin_marketplace_validation_report.t Openapi_runtime.op
@@ -4590,7 +4758,7 @@ Check whether a plugin marketplace held in a public GitHub repository would sync
 
 To check a [.zip] of the marketplace directory instead, use Validate Plugin Marketplace Archive.
 
-The report says whether [marketplace.json] is well-formed, which plugins a synchronization would skip and why, and which plugins would synchronize only in part, with some files left out. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with [valid: false]. Plugin sources outside the marketplace are fetched anonymously from GitHub, so a private one is reported as not found or as needing a GitHub sign-in; a source on any other host is not fetched here, and the report notes that it will be checked when the marketplace actually synchronizes.
+The report says whether [marketplace.json] is well-formed, which plugins a synchronization would skip and why, and which plugins have warnings. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with [valid: false]. Plugin sources outside the marketplace are fetched anonymously from GitHub, so a private one is reported as not found or as needing a GitHub sign-in; a source on any other host is not fetched here, and the report notes that it will be checked when the marketplace actually synchronizes.
 
 Nothing is recorded on the Compliance API activity feed.
 
@@ -4598,16 +4766,16 @@ For a worked example, see {{:/docs/en/manage-claude/plugins-api#validate-marketp
 
 {b Accepted credentials:} an Admin API key with the [read:plugins] or [write:plugins] scope; [read:org_audit] and [read:compliance_org_data] do not grant it.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API [GET] requests share.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [POST /v1/organizations/plugin_marketplaces/validate_repository?beta=true]
 
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
-
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val validate_plugin_marketplace_archive :
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   body:Validate_plugin_marketplace_archive_body.t ->
   unit ->
   Beta_plugin_marketplace_validation_report.t Openapi_runtime.op
@@ -4617,7 +4785,7 @@ Check whether a plugin marketplace, uploaded as a [.zip] of the marketplace dire
 
 To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.
 
-The report says whether [marketplace.json] is well-formed, which plugins a synchronization would skip and why, and which plugins would synchronize only in part, with some files left out. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with [valid: false]. Plugin sources outside the marketplace are fetched anonymously from GitHub, so a private one is reported as not found or as needing a GitHub sign-in; a source on any other host is not fetched here, and the report notes that it will be checked when the marketplace actually synchronizes.
+The report says whether [marketplace.json] is well-formed, which plugins a synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with [valid: false]. Plugin sources outside the marketplace are fetched anonymously from GitHub, so a private one is reported as not found or as needing a GitHub sign-in; a source on any other host is not fetched here, and the report notes that it will be checked when the marketplace actually synchronizes.
 
 Nothing is recorded on the Compliance API activity feed.
 
@@ -4625,18 +4793,18 @@ For a worked example, see {{:/docs/en/manage-claude/plugins-api#validate-marketp
 
 {b Accepted credentials:} an Admin API key with the [read:plugins] or [write:plugins] scope; [read:org_audit] and [read:compliance_org_data] do not grant it.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API [GET] requests share.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [POST /v1/organizations/plugin_marketplaces/validate_archive?beta=true]
 
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
-
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val set_plugin_installation_setting :
   plugin_id:string ->
   target:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   body:Set_plugin_installation_setting_body.t ->
   unit ->
   Beta_plugin_installation_setting.t Openapi_runtime.op
@@ -4652,22 +4820,22 @@ Send a Plugin's installation-setting writes one at a time. If several writes for
 
 {b Accepted credentials:} an Admin API key with the [write:plugins] scope.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [POST /v1/organizations/plugins/{plugin_id}/installation_settings/{target}?beta=true]
-
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
 @param target The target whose setting is written: the literal [organization] for the Plugin's organization-wide setting, or an RBAC Group's ID (prefixed [rbac_group_]) for that group's own setting. Writing the [organization] target stops the Plugin from inheriting its marketplace's default, even when the value written equals that default.
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val remove_plugin_installation_setting :
   plugin_id:string ->
   target:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   unit ->
   Beta_plugin_installation_setting_deleted.t Openapi_runtime.op
 (** Remove Plugin Installation Setting.
@@ -4682,25 +4850,25 @@ A removal counts as one of the Plugin's installation-setting writes: send all of
 
 {b Accepted credentials:} an Admin API key with the [write:plugins] scope.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [DELETE /v1/organizations/plugins/{plugin_id}/installation_settings/{target}?beta=true]
-
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param plugin_id ID of the Plugin (prefixed [plugin_]).
 
 @param target The target whose own setting is removed: the literal [organization] for the Plugin's organization-wide setting, or an RBAC Group's ID (prefixed [rbac_group_]) for that group's own setting. Removing the [organization] setting returns the Plugin to its marketplace's default.
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val list_plugin_marketplaces :
   ?limit:int ->
   ?page:string ->
-  ?owner_type:List_plugin_marketplaces_owner_type.t ->
-  ?source:List_plugin_marketplaces_source.t ->
+  ?owner_type:Beta_plugin_owner_type.t ->
+  ?source:Beta_plugin_marketplace_source.t ->
   ?organization_id:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   unit ->
   Beta_plugin_marketplace.t Openapi_runtime.page Openapi_runtime.op
 (** List Plugin Marketplaces.
@@ -4709,13 +4877,13 @@ List the plugin marketplaces Plugins live in, newest first: the organization's o
 
 Plugin marketplaces are created, connected to a repository and deleted in claude.ai, not through this API. The organization's library marketplace, the organization-owned [manual] marketplace that uploads go to when no marketplace is named, is created the first time something is put in it and is listed from then on.
 
-{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope.
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugin_marketplaces?beta=true]
-
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param limit Number of items to return per page.
 
@@ -4729,35 +4897,35 @@ Defaults to [20]. Ranges from [1] to [1000].
 
 @param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val get_plugin_marketplace :
   marketplace_id:string ->
   ?organization_id:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   unit ->
   Beta_plugin_marketplace.t Openapi_runtime.op
 (** Get Plugin Marketplace.
 
 Retrieve a plugin marketplace by ID.
 
-{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope.
+{b Accepted credentials:} an Admin API key with the [read:plugins] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API [GET] and validation requests.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [GET /v1/organizations/plugin_marketplaces/{marketplace_id}?beta=true]
-
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
 
 @param marketplace_id ID of the plugin marketplace (prefixed [marketplace_]).
 
 @param organization_id For a [read:org_audit] or [read:compliance_org_data] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val update_plugin_marketplace :
   marketplace_id:string ->
-  anthropic_beta:string list ->
+  ?anthropic_beta:string list ->
   body:Update_plugin_marketplace_body.t ->
   unit ->
   Beta_plugin_marketplace.t Openapi_runtime.op
@@ -4769,15 +4937,15 @@ Pass it as [default_installation_preference]. A member's personal marketplace ca
 
 {b Accepted credentials:} an Admin API key with the [write:plugins] scope.
 
-Every request must include the beta header [anthropic-beta: ce-plugins-2026-09-01]. A request without it returns [404], exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+{b Rate limit:} 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The [anthropic-beta: ce-plugins-2026-09-01] header is accepted but not required. A request without it must send [anthropic-version]. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 {b Request:} [POST /v1/organizations/plugin_marketplaces/{marketplace_id}?beta=true]
 
-{b Sends:} [anthropic-beta: ce-plugins-2026-09-01], followed by the values of [anthropic_beta].
-
 @param marketplace_id ID of the plugin marketplace (prefixed [marketplace_]).
 
-@param anthropic_beta This endpoint is in beta: requests must send [ce-plugins-2026-09-01] in this header. *)
+@param anthropic_beta Optional header to specify the beta version(s) you want to use. *)
 
 val get_claude_code_managed_settings_configuration :
   anthropic_beta:string list ->
@@ -4966,6 +5134,382 @@ A write that returns [503] may have applied. Retrying it is safe.
 
 @param anthropic_beta This endpoint is in beta: requests must send [ce-claude-code-managed-settings-2026-10-06] in this header. *)
 
+val list_connector_requests :
+  ?status:Beta_connector_request_status.t list ->
+  ?directory_connector_ids:string list ->
+  ?actor_ids:string list ->
+  ?page:string ->
+  ?limit:int ->
+  ?organization_id:string ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_connector_request_schema.t Openapi_runtime.page Openapi_runtime.op
+(** List Connector Requests.
+
+List the organization's Connector Requests, the most recently requested first.
+
+A Connector Request gathers the requests that the organization's members make, in claude.ai's connector directory, for one connector. There is one per directory connector that a current member has asked for, identified by [directory_connector.id], with no ID of its own. Its [status] is [pending] while any member is waiting for a decision, and otherwise reports the most recent decision, made through this API or by an owner in claude.ai. When a member asks again after a decision, the same Connector Request returns to [pending]. Only current members' requests count: when a member leaves, their requests stop counting, and a Connector Request with no requester left is no longer returned.
+
+Filters combine, and apply again on every page, so a Connector Request decided while you page through [status[]=pending] drops out of later pages, and one asked for again while you page can appear twice or be skipped. A recent decision or block change, made through this API or in claude.ai, may not show in reads right away.
+
+{b Accepted credentials:} an Admin API key with the [read:connectors] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+Every request must include the beta header [anthropic-beta: ce-connectors-2026-09-16]. A request without it returns [404], exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/connector_requests?beta=true]
+
+{b Sends:} [anthropic-beta: ce-connectors-2026-09-16], followed by the values of [anthropic_beta].
+
+@param status Only Connector Requests with these statuses. Omit for all.
+
+@param directory_connector_ids Only the Connector Requests for these directory connectors (prefixed [mcpd_]); at most 100.
+
+@param actor_ids Only the Connector Requests these members asked for (user IDs, prefixed [user_]); at most 100.
+
+@param page Opaque cursor from a previous response's [next_page].
+
+@param limit Page size; default 20, max 100.
+
+@param organization_id For a [read:compliance_org_data] or [read:org_audit] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-connectors-2026-09-16] in this header. *)
+
+val get_connector_request :
+  directory_connector_id:string ->
+  ?organization_id:string ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_connector_request_schema.t Openapi_runtime.op
+(** Get Connector Request.
+
+Retrieve the organization's Connector Request for one directory connector.
+
+Returns [404] when no current member of the organization has asked for the connector.
+
+{b Accepted credentials:} an Admin API key with the [read:connectors] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+Every request must include the beta header [anthropic-beta: ce-connectors-2026-09-16]. A request without it returns [404], exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/connector_requests/{directory_connector_id}?beta=true]
+
+{b Sends:} [anthropic-beta: ce-connectors-2026-09-16], followed by the values of [anthropic_beta].
+
+@param directory_connector_id ID of the connector's listing in the connector directory (prefixed [mcpd_]), the same ID as [directory_connector.id] on Connector Requests and Connector Request Blocks.
+
+@param organization_id For a [read:compliance_org_data] or [read:org_audit] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-connectors-2026-09-16] in this header. *)
+
+val list_connector_request_requesters :
+  directory_connector_id:string ->
+  ?status:Beta_connector_request_status.t list ->
+  ?actor_ids:string list ->
+  ?resolution_ids:string list ->
+  ?page:string ->
+  ?limit:int ->
+  ?organization_id:string ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_connector_request_requester_schema.t Openapi_runtime.page
+  Openapi_runtime.op
+(** List Connector Request Requesters.
+
+List the members who asked for one directory connector, one entry per request, newest first.
+
+A member who asked again after a decision has one entry per request, and only current members' requests are listed. The entries that one decision answered share its [resolution_id], so filter by [resolution_ids[]] to list the members one decision answered. Returns [404] when no current member of the organization has asked for the connector.
+
+{b Accepted credentials:} an Admin API key with the [read:connectors] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+Every request must include the beta header [anthropic-beta: ce-connectors-2026-09-16]. A request without it returns [404], exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/connector_requests/{directory_connector_id}/requesters?beta=true]
+
+{b Sends:} [anthropic-beta: ce-connectors-2026-09-16], followed by the values of [anthropic_beta].
+
+@param directory_connector_id ID of the connector's listing in the connector directory (prefixed [mcpd_]), the same ID as [directory_connector.id] on Connector Requests and Connector Request Blocks.
+
+@param status Only requests with these statuses. Omit for all.
+
+@param actor_ids Only these members' requests (user IDs, prefixed [user_]); at most 100.
+
+@param resolution_ids Only the requests these decisions answered ([resolution_id] values, prefixed [rsln_]); at most 100.
+
+@param page Opaque cursor from a previous response's [next_page].
+
+@param limit Page size; default 20, max 100.
+
+@param organization_id For a [read:compliance_org_data] or [read:org_audit] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-connectors-2026-09-16] in this header. *)
+
+val deny_connector_request :
+  directory_connector_id:string ->
+  anthropic_beta:string list ->
+  body:Deny_connector_request_body.t ->
+  unit ->
+  Beta_connector_request_schema.t Openapi_runtime.op
+(** Deny Connector Request.
+
+Deny the organization's Connector Request for one directory connector: every member waiting on it is denied, and with [block] the connector is also blocked, so that members can no longer ask for it.
+
+The denial uses this key as [resolved_by] and one new [resolution_id]. Members are not emailed, and claude.ai shows them the outcome. The call is also accepted as a retry while the Connector Request is [denied], and then sets the block if [block] is true and no block is set yet. While the Connector Request is [approved], the call returns a [400] with error code [connector_request_approved]. Set a Connector Request Block instead if members should not be able to ask for the connector again.
+
+Denying is done in steps that each take effect on their own. A [503] means the call may have stopped part of the way: members it denied stay denied, and repeating the call finishes it. A [503] with error code [block_not_recorded] means that the members were denied but the block was not recorded. Repeat the call to finish.
+
+{b Accepted credentials:} an Admin API key with the [write:connector_requests] scope.
+
+Every request must include the beta header [anthropic-beta: ce-connectors-2026-09-16]. A request without it returns [404], exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [POST /v1/organizations/connector_requests/{directory_connector_id}/deny?beta=true]
+
+{b Sends:} [anthropic-beta: ce-connectors-2026-09-16], followed by the values of [anthropic_beta].
+
+@param directory_connector_id ID of the connector's listing in the connector directory (prefixed [mcpd_]), the same ID as [directory_connector.id] on Connector Requests and Connector Request Blocks.
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-connectors-2026-09-16] in this header. *)
+
+val approve_connector_request :
+  directory_connector_id:string ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_connector_request_schema.t Openapi_runtime.op
+(** Approve Connector Request.
+
+Approve the organization's Connector Request for one directory connector: enable the connector for the organization and approve every member waiting on it.
+
+The connector is enabled exactly as when an owner enables it in claude.ai with no options: under the listing's name and URL, without managed sign-in, and with no RBAC Role assignment, so members whose role grants all connectors can use it at once. Every waiting member is approved, with this key as [resolved_by] and one new [resolution_id], any Connector Request Block on the connector is removed, and the returned Connector Request's [connector_id] is the enabled Connector's ID. If the organization already has a Connector for the listing, nothing is created and the members are approved against it.
+
+The call is accepted while the Connector Request is [pending] or [approved]. While it is [approved] and the organization still has the Connector, the call enables nothing and only removes any block. While it is [denied], the call returns a [400] with error code [connector_request_denied], because enabling a connector with nobody waiting would leave the status [denied]. Enable the connector in claude.ai's settings instead, or remove any Connector Request Block and approve after a member asks again.
+
+Some connectors cannot be enabled through this API while the organization has no Connector for the listing, and return a [400]: one that needs input at enable time that only claude.ai's settings can take ([connector_requires_setup], whose [details.setup] says which input), one the organization enabled earlier and has since removed ([connector_previously_removed]), any connector while the organization must accept legal terms each time it enables one ([legal_attestation_required]), and one that cannot be enabled in claude.ai either ([connector_unavailable]). In the first three cases an owner can enable the connector in claude.ai, which approves this request; in the last, deny the request so that the members waiting on it are answered. Approvals that enable a connector are also rate limited for each organization, beyond the Admin API's request limits, and a [429] means nothing changed.
+
+Approving is done in steps that each take effect on their own. A [503] means the call may have stopped part of the way: a Connector it enabled stays enabled, members it approved stay approved, and repeating the call finishes it. A [503] with error code [block_not_removed] means that everything but removing the block was done. Repeat the call, or delete the Connector Request Block, to finish.
+
+{b Accepted credentials:} an Admin API key with the [write:connector_requests] scope.
+
+Every request must include the beta header [anthropic-beta: ce-connectors-2026-09-16]. A request without it returns [404], exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [POST /v1/organizations/connector_requests/{directory_connector_id}/approve?beta=true]
+
+{b Sends:} [anthropic-beta: ce-connectors-2026-09-16], followed by the values of [anthropic_beta].
+
+@param directory_connector_id ID of the connector's listing in the connector directory (prefixed [mcpd_]), the same ID as [directory_connector.id] on Connector Requests and Connector Request Blocks.
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-connectors-2026-09-16] in this header. *)
+
+val list_connector_request_blocks :
+  ?page:string ->
+  ?limit:int ->
+  ?organization_id:string ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_connector_request_block_schema.t Openapi_runtime.page Openapi_runtime.op
+(** List Connector Request Blocks.
+
+List the organization's Connector Request Blocks, the most recently set first.
+
+A Connector Request Block stops the organization's members from asking for one directory connector in claude.ai. It is identified by [directory_connector.id] and has no ID of its own. A block is set with the Set Connector Request Block endpoint, by denying a Connector Request with [block], or by an owner who declines the connector with a block in claude.ai, and it does not expire. It is removed with the Delete Connector Request Block endpoint, by approving the connector's Connector Request, or when an owner enables the connector in claude.ai. A block can exist for a connector that nobody asked for, and is independent of a Connector Request's [status].
+
+{b Accepted credentials:} an Admin API key with the [read:connectors] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+Every request must include the beta header [anthropic-beta: ce-connectors-2026-09-16]. A request without it returns [404], exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/connector_request_blocks?beta=true]
+
+{b Sends:} [anthropic-beta: ce-connectors-2026-09-16], followed by the values of [anthropic_beta].
+
+@param page Opaque cursor from a previous response's [next_page].
+
+@param limit Page size; default 20, max 1000.
+
+@param organization_id For a [read:compliance_org_data] or [read:org_audit] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-connectors-2026-09-16] in this header. *)
+
+val get_connector_request_block :
+  directory_connector_id:string ->
+  ?organization_id:string ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_connector_request_block_schema.t Openapi_runtime.op
+(** Get Connector Request Block.
+
+Retrieve the organization's Connector Request Block for one directory connector.
+
+Returns [404] when the connector is not blocked.
+
+{b Accepted credentials:} an Admin API key with the [read:connectors] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+Every request must include the beta header [anthropic-beta: ce-connectors-2026-09-16]. A request without it returns [404], exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/connector_request_blocks/{directory_connector_id}?beta=true]
+
+{b Sends:} [anthropic-beta: ce-connectors-2026-09-16], followed by the values of [anthropic_beta].
+
+@param directory_connector_id ID of the connector's listing in the connector directory (prefixed [mcpd_]), the same ID as [directory_connector.id] on Connector Requests and Connector Request Blocks.
+
+@param organization_id For a [read:compliance_org_data] or [read:org_audit] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-connectors-2026-09-16] in this header. *)
+
+val set_connector_request_block :
+  directory_connector_id:string ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_connector_request_block_schema.t Openapi_runtime.op
+(** Set Connector Request Block.
+
+Block one directory connector for the organization, whether or not any member asked for it.
+
+Members can no longer ask for the connector, and every member waiting on it is denied, as the Deny Connector Request endpoint does. The block is set whatever the Connector Request's [status]. A block that is already present is left as it is and returned. Only a connector that the connector directory lists and shows to the organization can be blocked with this endpoint, and any other returns [404]. To block one that it no longer shows, deny its Connector Request with [block]. A block on a connector that the organization has enabled takes effect once the connector is removed.
+
+Setting a block is done in steps that each take effect on their own. A [503] means the call may have stopped part of the way: members it denied stay denied, no block was recorded, and repeating the call finishes it. A [503] with error code [block_not_recorded] means that every waiting member was denied but the block was not recorded. Repeat the call to finish. If the directory has stopped showing the connector meanwhile, the repeat returns [404], and denying its Connector Request with [block] sets the block instead.
+
+{b Accepted credentials:} an Admin API key with the [write:connector_requests] scope.
+
+Every request must include the beta header [anthropic-beta: ce-connectors-2026-09-16]. A request without it returns [404], exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [POST /v1/organizations/connector_request_blocks/{directory_connector_id}?beta=true]
+
+{b Sends:} [anthropic-beta: ce-connectors-2026-09-16], followed by the values of [anthropic_beta].
+
+@param directory_connector_id ID of the connector's listing in the connector directory (prefixed [mcpd_]), the same ID as [directory_connector.id] on Connector Requests and Connector Request Blocks.
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-connectors-2026-09-16] in this header. *)
+
+val delete_connector_request_block :
+  directory_connector_id:string ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_connector_request_block_deleted_response.t Openapi_runtime.op
+(** Delete Connector Request Block.
+
+Remove the organization's Connector Request Block for one directory connector, so that members can ask for the connector again.
+
+Nothing else changes: members waiting on the connector keep waiting, and the connector is not enabled. Returns [404] when the connector is not blocked, including when its block was already removed.
+
+{b Accepted credentials:} an Admin API key with the [write:connector_requests] scope.
+
+Every request must include the beta header [anthropic-beta: ce-connectors-2026-09-16]. A request without it returns [404], exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [DELETE /v1/organizations/connector_request_blocks/{directory_connector_id}?beta=true]
+
+{b Sends:} [anthropic-beta: ce-connectors-2026-09-16], followed by the values of [anthropic_beta].
+
+@param directory_connector_id ID of the connector's listing in the connector directory (prefixed [mcpd_]), the same ID as [directory_connector.id] on Connector Requests and Connector Request Blocks.
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-connectors-2026-09-16] in this header. *)
+
+val list_connectors :
+  ?installation_source:List_connectors_installation_source.t ->
+  ?directory_connector_ids:string list ->
+  ?enabled:bool ->
+  ?created_at_gte:Ptime.t ->
+  ?created_at_gt:Ptime.t ->
+  ?created_at_lte:Ptime.t ->
+  ?created_at_lt:Ptime.t ->
+  ?page:string ->
+  ?limit:int ->
+  ?organization_id:string ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_connector_schema.t Openapi_runtime.page Openapi_runtime.op
+(** List Connectors.
+
+List the organization's Connectors, the most recently added first.
+
+A Connector is a remote MCP server the organization has added for its members: from the connector directory in claude.ai, as a custom connector by URL, by approving a Connector Request, or added by Anthropic (see [created_by]). A removed connector is not listed. [enabled] is the owner's on/off switch, and [tool_policies] are the most the owner lets members allow for each tool, with [*] as the connector-wide default. What each RBAC Role grants for a connector is on the List Connector RBAC Roles endpoint.
+
+{b Accepted credentials:} an Admin API key with the [read:connectors] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+Every request must include the beta header [anthropic-beta: ce-connectors-2026-09-16]. A request without it returns [404], exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/connectors?beta=true]
+
+{b Sends:} [anthropic-beta: ce-connectors-2026-09-16], followed by the values of [anthropic_beta].
+
+@param installation_source Only connectors added this way: [directory] or [custom].
+
+@param directory_connector_ids Only connectors added from these directory listings (prefixed [mcpd_]); at most 100.
+
+@param enabled Only connectors whose [enabled] switch has this value.
+
+@param created_at_gte RFC 3339 timestamp bound; combine \[gte\], \[gt\], \[lte\], \[lt\].
+
+@param created_at_gt RFC 3339 timestamp bound; combine \[gte\], \[gt\], \[lte\], \[lt\].
+
+@param created_at_lte RFC 3339 timestamp bound; combine \[gte\], \[gt\], \[lte\], \[lt\].
+
+@param created_at_lt RFC 3339 timestamp bound; combine \[gte\], \[gt\], \[lte\], \[lt\].
+
+@param page Opaque cursor from a previous response's [next_page].
+
+@param limit Page size; default 20, max 100.
+
+@param organization_id For a [read:compliance_org_data] or [read:org_audit] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-connectors-2026-09-16] in this header. *)
+
+val get_connector :
+  connector_id:string ->
+  ?organization_id:string ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_connector_schema.t Openapi_runtime.op
+(** Get Connector.
+
+Retrieve one of the organization's Connectors by ID.
+
+A connector the organization has removed returns [404].
+
+{b Accepted credentials:} an Admin API key with the [read:connectors] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+Every request must include the beta header [anthropic-beta: ce-connectors-2026-09-16]. A request without it returns [404], exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/connectors/{connector_id}?beta=true]
+
+{b Sends:} [anthropic-beta: ce-connectors-2026-09-16], followed by the values of [anthropic_beta].
+
+@param connector_id ID of the Connector (prefixed [mcpsrv_]).
+
+@param organization_id For a [read:compliance_org_data] or [read:org_audit] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-connectors-2026-09-16] in this header. *)
+
+val list_connector_rbac_roles :
+  connector_id:string ->
+  ?page:string ->
+  ?limit:int ->
+  ?organization_id:string ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_connector_rbac_role_schema.t Openapi_runtime.page Openapi_runtime.op
+(** List Connector RBAC Roles.
+
+List what each of the organization's RBAC Roles grants for one Connector.
+
+There is one entry per RBAC Role the organization has, whether or not the role grants the connector, in the order the List RBAC Roles endpoint returns the roles. RBAC Roles limit only members whose organization role is [managed]. Such a member may use the connector when any RBAC Role they hold grants it, and the Connector's [enabled] switch and [tool_policies] still apply. An organization with no RBAC Roles gets an empty list. Read a role's [display_name] with the Get RBAC Role endpoint, which needs its own scopes.
+
+An entry's [permission] is [unknown] when this endpoint did not determine that role's access, because the role holds more permissions than this endpoint reads or was no longer found when its permissions were read. Do not read [unknown] as [blocked]. Read the page again, and if the value persists, list that role's permissions with the List RBAC Role Permissions endpoint, which needs one of its own scopes, such as [read:org_audit].
+
+{b Accepted credentials:} an Admin API key with the [read:connectors] or [read:org_audit] scope, or a Compliance Access Key with the [read:compliance_org_data] scope. That scope is accepted only while the Compliance API is enabled.
+
+Every request must include the beta header [anthropic-beta: ce-connectors-2026-09-16]. A request without it returns [404], exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+{b Request:} [GET /v1/organizations/connectors/{connector_id}/rbac_roles?beta=true]
+
+{b Sends:} [anthropic-beta: ce-connectors-2026-09-16], followed by the values of [anthropic_beta].
+
+@param connector_id ID of the Connector (prefixed [mcpsrv_]).
+
+@param page Opaque cursor from a previous response's [next_page].
+
+@param limit Page size; default 20, max 100.
+
+@param organization_id For a [read:compliance_org_data] or [read:org_audit] key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its [org_]-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass [organization_id].
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-connectors-2026-09-16] in this header. *)
+
 val list_webhook_endpoints :
   ?limit:int ->
   ?before_id:string ->
@@ -5094,6 +5638,219 @@ Every request must include the beta header [anthropic-beta: webhooks-2026-10-07]
 
 @param anthropic_beta This endpoint is in beta: requests must send [webhooks-2026-10-07] in this header. *)
 
+val list_project_tag_keys :
+  ?include_archived:bool ->
+  ?page:string ->
+  ?limit:int ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_project_tag_key_schema.t Openapi_runtime.page Openapi_runtime.op
+(** List Project Tag Keys.
+
+List the organization's tag keys, newest first.
+
+{b Accepted credentials:} an organization-level Admin API key with the [read:project_tags] scope.
+
+Every request must include the beta header [anthropic-beta: ce-project-tags-2026-10-09]. The SDKs and the [ant] CLI send it for you. A request without it, or from an organization that doesn't have access to project tags, returns [404]. The Admin API for project tags is in beta for eligible Claude Enterprise organizations. See {{:/docs/en/manage-claude/project-tags#before-you-begin} Before you begin}.
+
+{b Request:} [GET /v1/organizations/apps/project_tag_keys?beta=true]
+
+{b Sends:} [anthropic-beta: ce-project-tags-2026-10-09], followed by the values of [anthropic_beta].
+
+@param include_archived Whether to include archived tag keys. Defaults to [false].
+
+@param page Cursor from the previous response's [next_page]. Send it with the same [include_archived] as that request. Otherwise, the request returns [400].
+
+@param limit Number of items to return per page.
+
+Defaults to [20]. Ranges from [1] to [1000].
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-project-tags-2026-10-09] in this header. *)
+
+val get_project_tag_key :
+  project_tag_key_id:string ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_project_tag_key_schema.t Openapi_runtime.op
+(** Get Project Tag Key.
+
+Retrieve a tag key, archived or not.
+
+{b Accepted credentials:} an organization-level Admin API key with the [read:project_tags] scope.
+
+Every request must include the beta header [anthropic-beta: ce-project-tags-2026-10-09]. The SDKs and the [ant] CLI send it for you. A request without it, or from an organization that doesn't have access to project tags, returns [404]. The Admin API for project tags is in beta for eligible Claude Enterprise organizations. See {{:/docs/en/manage-claude/project-tags#before-you-begin} Before you begin}.
+
+{b Request:} [GET /v1/organizations/apps/project_tag_keys/{project_tag_key_id}?beta=true]
+
+{b Sends:} [anthropic-beta: ce-project-tags-2026-10-09], followed by the values of [anthropic_beta].
+
+@param project_tag_key_id ID of the tag key (prefixed [tkey_]).
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-project-tags-2026-10-09] in this header. *)
+
+val list_project_tag_values :
+  project_tag_key_id:string ->
+  ?prefix:string ->
+  ?include_archived:bool ->
+  ?page:string ->
+  ?limit:int ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_project_tag_value_schema.t Openapi_runtime.page Openapi_runtime.op
+(** List Project Tag Values.
+
+List the values on a tag key's list, ordered by their lower-case form.
+
+If the key's [allow_any_value] is [true], the request returns a [400] with error code [tag_key_not_list], even if the key still has a list from before it was switched to allow any value.
+
+{b Accepted credentials:} an organization-level Admin API key with the [read:project_tags] scope.
+
+Every request must include the beta header [anthropic-beta: ce-project-tags-2026-10-09]. The SDKs and the [ant] CLI send it for you. A request without it, or from an organization that doesn't have access to project tags, returns [404]. The Admin API for project tags is in beta for eligible Claude Enterprise organizations. See {{:/docs/en/manage-claude/project-tags#before-you-begin} Before you begin}.
+
+{b Request:} [GET /v1/organizations/apps/project_tag_keys/{project_tag_key_id}/values?beta=true]
+
+{b Sends:} [anthropic-beta: ce-project-tags-2026-10-09], followed by the values of [anthropic_beta].
+
+@param project_tag_key_id ID of the tag key (prefixed [tkey_]).
+
+@param prefix Only return values that begin with this text, ignoring letter case. Must be 1 to 256 characters.
+
+@param include_archived Whether to include archived values. Defaults to [false].
+
+@param page Cursor from the previous response's [next_page]. Send it with the same [include_archived] and [prefix] as that request. Otherwise, the request returns [400].
+
+@param limit Number of items to return per page.
+
+Defaults to [20]. Ranges from [1] to [100].
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-project-tags-2026-10-09] in this header. *)
+
+val add_project_tag_value :
+  project_tag_key_id:string ->
+  anthropic_beta:string list ->
+  body:Add_project_tag_value_body.t ->
+  unit ->
+  Beta_project_tag_value_schema.t Openapi_runtime.op
+(** Add Project Tag Value.
+
+Add a value to a tag key's list. A value that's already on the list is returned unchanged. If it's archived, it stays archived, so check [archived_at] in the response.
+
+If the key's [allow_any_value] is [true], the request returns a [400] with error code [tag_key_not_list]. If the key is archived, it returns a [400] with error code [tag_key_archived].
+
+{b Accepted credentials:} an organization-level Admin API key with the [write:project_tags] scope.
+
+Every request must include the beta header [anthropic-beta: ce-project-tags-2026-10-09]. The SDKs and the [ant] CLI send it for you. A request without it, or from an organization that doesn't have access to project tags, returns [404]. The Admin API for project tags is in beta for eligible Claude Enterprise organizations. See {{:/docs/en/manage-claude/project-tags#before-you-begin} Before you begin}.
+
+A write that returns [503] may have applied. Retrying it is safe.
+
+{b Request:} [POST /v1/organizations/apps/project_tag_keys/{project_tag_key_id}/values?beta=true]
+
+{b Sends:} [anthropic-beta: ce-project-tags-2026-10-09], followed by the values of [anthropic_beta].
+
+@param project_tag_key_id ID of the tag key (prefixed [tkey_]).
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-project-tags-2026-10-09] in this header. *)
+
+val get_project_tags :
+  claude_project_id:string ->
+  anthropic_beta:string list ->
+  unit ->
+  Beta_project_tags_schema.t Openapi_runtime.op
+(** Get Project Tags.
+
+Retrieve a project's tags.
+
+Not every project can have tags. See {{:/docs/en/manage-claude/project-tags#which-projects-can-have-tags} Which projects can have tags}.
+
+{b Accepted credentials:} an organization-level Admin API key with the [read:project_tags] scope.
+
+Every request must include the beta header [anthropic-beta: ce-project-tags-2026-10-09]. The SDKs and the [ant] CLI send it for you. A request without it, or from an organization that doesn't have access to project tags, returns [404]. The Admin API for project tags is in beta for eligible Claude Enterprise organizations. See {{:/docs/en/manage-claude/project-tags#before-you-begin} Before you begin}.
+
+{b Request:} [GET /v1/organizations/apps/projects/{claude_project_id}/tags?beta=true]
+
+{b Sends:} [anthropic-beta: ce-project-tags-2026-10-09], followed by the values of [anthropic_beta].
+
+@param claude_project_id ID of the project. Treat it as an opaque string. These endpoints don't list projects. To get the ID, see {{:/docs/en/manage-claude/project-tags#find-a-projects-id} Find a project's ID}.
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-project-tags-2026-10-09] in this header. *)
+
+val update_project_tags :
+  claude_project_id:string ->
+  anthropic_beta:string list ->
+  body:Update_project_tags_body.t ->
+  unit ->
+  Beta_project_tags_schema.t Openapi_runtime.op
+(** Update Project Tags.
+
+Set or remove a project's tags, merging the changes into the tags it has. Values for keys you don't name are kept.
+
+Not every project can have tags. See {{:/docs/en/manage-claude/project-tags#which-projects-can-have-tags} Which projects can have tags}.
+
+A tag set with an upgraded project's classic ID stays on the classic project and doesn't reach the upgraded project.
+
+On the project that the request names, all of the changes apply, or none do. A project can have values for at most 16 tag keys, archived keys included. The limit applies to the result, so one request can remove a tag and add another.
+
+{b Accepted credentials:} an organization-level Admin API key with the [write:project_tags] scope.
+
+Every request must include the beta header [anthropic-beta: ce-project-tags-2026-10-09]. The SDKs and the [ant] CLI send it for you. A request without it, or from an organization that doesn't have access to project tags, returns [404]. The Admin API for project tags is in beta for eligible Claude Enterprise organizations. See {{:/docs/en/manage-claude/project-tags#before-you-begin} Before you begin}.
+
+A write that returns [503] may have applied. Retrying it is safe.
+
+{b Request:} [POST /v1/organizations/apps/projects/{claude_project_id}/tags?beta=true]
+
+{b Sends:} [anthropic-beta: ce-project-tags-2026-10-09], followed by the values of [anthropic_beta].
+
+@param claude_project_id ID of the project. Treat it as an opaque string. These endpoints don't list projects. To get the ID, see {{:/docs/en/manage-claude/project-tags#find-a-projects-id} Find a project's ID}.
+
+@param anthropic_beta This endpoint is in beta: requests must send [ce-project-tags-2026-10-09] in this header. *)
+
+val get_ip_allowlist :
+  anthropic_beta:string list -> unit -> Beta_ip_allowlist.t Openapi_runtime.op
+(** Get IP Allowlist.
+
+Retrieve the organization's IP allowlist and whether it is enforced.
+
+{b Accepted credentials:} in a Claude Enterprise organization, an organization-level Admin API key with the [read:ip_allowlist], [write:ip_allowlist] or [read:org_audit] scope. In a Claude Console organization, an Admin API key, an OAuth access token with the [org:admin] scope, or a personal key or service account key that isn't scoped to a workspace and whose linked account has the admin role.
+
+While the list is enforced and holds a range, a request from an address outside it returns [403].
+
+Every request must include the beta header [anthropic-beta: admin-ip-allowlist-2026-10-22]. A request without it, or from an organization not enabled for this beta, returns [404]. The IP Allowlist API is in beta and is available to Claude Enterprise and Claude Console organizations. It is not available to organizations managed through a cloud provider.
+
+{b Request:} [GET /v1/organizations/ip_allowlist?beta=true]
+
+{b Sends:} [anthropic-beta: admin-ip-allowlist-2026-10-22], followed by the values of [anthropic_beta].
+
+@param anthropic_beta This endpoint is in beta: requests must send [admin-ip-allowlist-2026-10-22] in this header. *)
+
+val replace_ip_allowlist :
+  anthropic_beta:string list ->
+  body:Replace_ip_allowlist_body.t ->
+  unit ->
+  Beta_ip_allowlist.t Openapi_runtime.op
+(** Replace IP Allowlist.
+
+Replace the organization's IP allowlist with a new list, in one atomic write. Ranges the request leaves out are removed. This does not turn enforcement on or off.
+
+Send the [ip_ranges_version] from the read the change is based on. If the list has changed since then and the request would change it, the request returns [409] with the error code [ip_allowlist_version_mismatch]: read the list again, reapply your change to it, and send the new version.
+
+While the list is enforced, it cannot be empty and must include the address the request comes from. Only that address is checked, so a replace can shut out your other systems. A change normally applies within about 15 minutes and can take longer. Until then, a removed range can still be accepted and an added one refused, so wait before you move traffic to a new range.
+
+A request cannot grow the list past 1,000 ranges, and a new range can be no broader than [/8] in IPv4 or [/32] in IPv6. One request can add and remove up to 450 ranges in total, so make a larger change over several requests.
+
+An SDK can retry a request by itself, so an error can follow an attempt that applied. Wait a few seconds and read the list before you retry.
+
+{b Accepted credentials:} in a Claude Enterprise organization, an organization-level Admin API key with the [write:ip_allowlist] scope. In a Claude Console organization, an Admin API key, an OAuth access token with the [org:admin] scope, or a personal key or service account key that isn't scoped to a workspace and whose linked account has the admin role.
+
+While the list is enforced and holds a range, a request from an address outside it returns [403].
+
+Every request must include the beta header [anthropic-beta: admin-ip-allowlist-2026-10-22]. A request without it, or from an organization not enabled for this beta, returns [404]. The IP Allowlist API is in beta and is available to Claude Enterprise and Claude Console organizations. It is not available to organizations managed through a cloud provider.
+
+{b Request:} [POST /v1/organizations/ip_allowlist?beta=true]
+
+{b Sends:} [anthropic-beta: admin-ip-allowlist-2026-10-22], followed by the values of [anthropic_beta].
+
+@param anthropic_beta This endpoint is in beta: requests must send [admin-ip-allowlist-2026-10-22] in this header. *)
+
 val get_user_usage_report :
   starting_at:Ptime.t ->
   ?ending_at:Ptime.t ->
@@ -5126,7 +5883,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 {b Request:} [GET /v1/organizations/analytics/user_usage_report?beta=true]
 
-@param starting_at Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+@param starting_at Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
 @param ending_at End of range, exclusive. When omitted, defaults to the earlier of now and [starting_at] + 31 days. The range may span at most 31 days.
 
@@ -5196,7 +5953,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 {b Request:} [GET /v1/organizations/analytics/user_cost_report?beta=true]
 
-@param starting_at Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+@param starting_at Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
 @param ending_at End of range, exclusive. When omitted, defaults to the earlier of now and [starting_at] + 31 days. The range may span at most 31 days.
 
@@ -5264,7 +6021,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 {b Request:} [GET /v1/organizations/analytics/usage_report?beta=true]
 
-@param starting_at Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+@param starting_at Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
 @param ending_at End of range, exclusive. When omitted, defaults to the earlier of now and [starting_at] + 31 days. The range may span at most 31 days.
 
@@ -5326,7 +6083,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 {b Request:} [GET /v1/organizations/analytics/cost_report?beta=true]
 
-@param starting_at Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+@param starting_at Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
 @param ending_at End of range, exclusive. When omitted, defaults to the earlier of now and [starting_at] + 31 days. The range may span at most 31 days.
 
@@ -5380,6 +6137,7 @@ val get_usage :
   ?actor_ids:string list ->
   ?actor_types:Beta_analytics_actor_type.t list ->
   ?api_key_ids:string list ->
+  ?claude_project_ids:string list ->
   ?organization_ids:string list ->
   ?time_bucket_width:Beta_analytics_time_bucket_width.t ->
   ?order:Beta_analytics_usage_cost_sort_order.t ->
@@ -5387,7 +6145,8 @@ val get_usage :
   ?limit:int ->
   ?page:string ->
   ?order_by:Beta_analytics_flat_usage_order_by.t ->
-  ?group_by:Beta_analytics_usage_group_by.t list ->
+  ?group_by:string list ->
+  ?tags:Get_cost_tags.t ->
   anthropic_beta:string list ->
   unit ->
   Beta_analytics_flat_usage_item.t Openapi_runtime.page Openapi_runtime.op
@@ -5401,9 +6160,9 @@ Returns one row per combination of the requested [group_by[]] dimensions (and ti
 
 {b Sends:} [anthropic-beta: analytics-usage-cost-2026-08-24], followed by the values of [anthropic_beta].
 
-@param starting_at Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+@param starting_at Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
-@param ending_at End of range, exclusive. Required when [time_bucket_width] is set. Without [time_bucket_width], defaults to the earlier of now and [starting_at] + 31 days. The range may span at most 31 days.
+@param ending_at End of range, exclusive. Required when [time_bucket_width] is set. Without [time_bucket_width], defaults to the earlier of now and [starting_at] + 31 days. The range may span at most 31 days. With [claude_project_id] or a tag in [group_by[]], the limit can be lower and [ending_at] can be required: see the [claude_project_id] row field and [group_by[]].
 
 @param products Product surfaces to include. Defaults to all products.
 
@@ -5443,9 +6202,11 @@ Returns one row per combination of the requested [group_by[]] dimensions (and ti
 
 @param api_key_ids Filter to usage authenticated by specific API keys, by tagged API key ID ([apikey_...]), whichever identity the usage is attributed to. Include an empty entry ([api_key_ids[]=]) to also match usage that no API key authenticated. Use [group_by[]=api_key_id] to break out per-key values; usage without a key has a null [api_key_id].
 
+@param claude_project_ids Filter to usage in specific claude.ai Projects, by Project ID (for example [claude_proj_...] or [chan_...]), matched exactly. Usage outside a Project never matches. Use [group_by[]=claude_project_id] to break out per-Project values.
+
 @param organization_ids Filter a parent organization's report to specific child organizations, by organization UUID or [org_] ID; an ID that is not one of its child organizations matches nothing. The report leaves out child organizations with HIPAA readiness enabled, and naming one returns a 400 error. Requires an API key created at the parent organization level. Use [group_by[]=organization_id] to break out per-organization values.
 
-@param time_bucket_width Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's [starting_at] and [ending_at] are that bucket's bounds; the time bucket counts toward [limit]. [ending_at] is required when [time_bucket_width] is set, and with [time_bucket_width="1m"] the range may span at most 24 hours. When omitted, each row aggregates the requested range with [starting_at] and [ending_at] each rounded down to the hour.
+@param time_bucket_width Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's [starting_at] and [ending_at] are that bucket's bounds; the time bucket counts toward [limit]. [ending_at] is required when [time_bucket_width] is set, and with [time_bucket_width="1m"] the range may span at most 24 hours, or 6 hours when [group_by[]] has [claude_project_id] or a tag. When omitted, each row aggregates the requested range with [starting_at] and [ending_at] each rounded down to the hour.
 
 @param order Sort direction of the [order_by] metric, or of the time buckets when [order_by] is [time] and [time_bucket_width] is set. Defaults to [desc].
 
@@ -5457,7 +6218,9 @@ Returns one row per combination of the requested [group_by[]] dimensions (and ti
 
 @param order_by Row order. A metric ranks rows by that metric in the [order] direction. [time] orders rows by time bucket in the [order] direction (newest first by default) and, within a bucket, by [total_tokens], highest first. [time] takes effect only with [time_bucket_width]; without it, [time] is the same as [total_tokens]. Defaults to [total_tokens].
 
-@param group_by Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when [time_bucket_width] is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range.
+@param group_by Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when [time_bucket_width] is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range. Also takes up to 5 claude.ai Project tags, as [tags.claude_project[<key>]], such as [tags.claude_project[cost_code]]; these don't count toward the 5 dimensions. [tags.claude_apps[<key>]] tags work the same way, and the two kinds share the limit of 5. A [tags.claude_apps[<key>]] tag shows the chat or session's value for usage with no [claude_project_id], and otherwise the Project's value. If the Project has no value for the key, it's null. A value set on a chat or session while it's in that Project may or may not count. With [time_bucket_width] "1h" or "1m", [group_by[]] takes only 1 tag. Grouping by a tag has the date-range limits given on the [claude_project_id] row field, and cannot be combined with [group_by[]=rbac_group_id] or the [rbac_group_ids[]] filter. For those date-range limits, one [tags.claude_apps[<key>]] key counts as grouping by Project. Beside [claude_project_id], it needs daily buckets or none. Beside a Project tag or another [tags.claude_apps[<key>]] key, it counts as another dimension for those limits, though not toward the 5 dimensions. For a parent organization's API key, or where the organization can't use these tags, a request that groups by one gets a 400.
+
+@param tags Filters by tag value. [tags[claude_project][cost_code][]=CC4410] matches the tags of the claude.ai Project the usage ran in. [tags[claude_apps][cost_code][]=CC4410] matches the value that [tags.claude_apps[cost_code]] shows in [group_by[]]. Values for one key combine with OR, and different keys combine with AND. An empty value matches usage with no value for that key. A request may hold at most 20 values across all keys. A filter's keys and values are part of the URL, so they can appear in request logs. For a parent organization's API key, or where the organization can't use these tags, a request with this filter gets a 400.
 
 @param anthropic_beta This endpoint is in beta: requests must send [analytics-usage-cost-2026-08-24] in this header. *)
 
@@ -5483,6 +6246,7 @@ val get_cost :
   ?actor_ids:string list ->
   ?actor_types:Beta_analytics_actor_type.t list ->
   ?api_key_ids:string list ->
+  ?claude_project_ids:string list ->
   ?organization_ids:string list ->
   ?time_bucket_width:Beta_analytics_time_bucket_width.t ->
   ?order:Beta_analytics_usage_cost_sort_order.t ->
@@ -5490,7 +6254,8 @@ val get_cost :
   ?limit:int ->
   ?page:string ->
   ?order_by:Beta_analytics_flat_cost_order_by.t ->
-  ?group_by:Beta_analytics_cost_group_by.t list ->
+  ?group_by:string list ->
+  ?tags:Get_cost_tags.t ->
   anthropic_beta:string list ->
   unit ->
   Beta_analytics_flat_cost_item.t Openapi_runtime.page Openapi_runtime.op
@@ -5504,9 +6269,9 @@ Returns one row per combination of the requested [group_by[]] dimensions (and ti
 
 {b Sends:} [anthropic-beta: analytics-usage-cost-2026-08-24], followed by the values of [anthropic_beta].
 
-@param starting_at Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+@param starting_at Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
-@param ending_at End of range, exclusive. Required when [time_bucket_width] is set. Without [time_bucket_width], defaults to the earlier of now and [starting_at] + 31 days. The range may span at most 31 days.
+@param ending_at End of range, exclusive. Required when [time_bucket_width] is set. Without [time_bucket_width], defaults to the earlier of now and [starting_at] + 31 days. The range may span at most 31 days. With [claude_project_id] or a tag in [group_by[]], the limit can be lower and [ending_at] can be required: see the [claude_project_id] row field and [group_by[]].
 
 @param products Product surfaces to include. Defaults to all products.
 
@@ -5546,9 +6311,11 @@ Returns one row per combination of the requested [group_by[]] dimensions (and ti
 
 @param api_key_ids Filter to usage authenticated by specific API keys, by tagged API key ID ([apikey_...]), whichever identity the usage is attributed to. Include an empty entry ([api_key_ids[]=]) to also match usage that no API key authenticated. Use [group_by[]=api_key_id] to break out per-key values; usage without a key has a null [api_key_id].
 
+@param claude_project_ids Filter to usage in specific claude.ai Projects, by Project ID (for example [claude_proj_...] or [chan_...]), matched exactly. Usage outside a Project never matches. Use [group_by[]=claude_project_id] to break out per-Project values.
+
 @param organization_ids Filter a parent organization's report to specific child organizations, by organization UUID or [org_] ID; an ID that is not one of its child organizations matches nothing. The report leaves out child organizations with HIPAA readiness enabled, and naming one returns a 400 error. Requires an API key created at the parent organization level. Use [group_by[]=organization_id] to break out per-organization values.
 
-@param time_bucket_width Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's [starting_at] and [ending_at] are that bucket's bounds; the time bucket counts toward [limit]. [ending_at] is required when [time_bucket_width] is set, and with [time_bucket_width="1m"] the range may span at most 24 hours. When omitted, each row aggregates the requested range with [starting_at] and [ending_at] each rounded down to the hour.
+@param time_bucket_width Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's [starting_at] and [ending_at] are that bucket's bounds; the time bucket counts toward [limit]. [ending_at] is required when [time_bucket_width] is set, and with [time_bucket_width="1m"] the range may span at most 24 hours, or 6 hours when [group_by[]] has [claude_project_id] or a tag. When omitted, each row aggregates the requested range with [starting_at] and [ending_at] each rounded down to the hour.
 
 @param order Sort direction of the [order_by] metric, or of the time buckets when [order_by] is [time] and [time_bucket_width] is set. Defaults to [desc].
 
@@ -5560,7 +6327,9 @@ Returns one row per combination of the requested [group_by[]] dimensions (and ti
 
 @param order_by Row order. A metric ranks rows by that metric in the [order] direction. [time] orders rows by time bucket in the [order] direction (newest first by default) and, within a bucket, by [amount], highest first. [time] takes effect only with [time_bucket_width]; without it, [time] is the same as [amount]. Defaults to [amount].
 
-@param group_by Dimensions to break cost out by (at most 5, not counting [cost_type] and [token_type]): one row per combination of their values with cost in the range (and per time bucket, when [time_bucket_width] is set), every combination returned across pages rather than a capped top set. [cost_type] and [token_type] do not count toward [limit]: [cost_type] returns one row per cost component (tokens, web search, code execution, and [session_usage], Claude Managed Agents session time); [token_type] returns one row per token type, each with [cost_type: "tokens"]; combining both returns the per-token-type rows plus the web-search, code-execution and session-usage rows. When omitted, a single row aggregates the whole range.
+@param group_by Dimensions to break cost out by (at most 5, not counting [cost_type] and [token_type]): one row per combination of their values with cost in the range (and per time bucket, when [time_bucket_width] is set), every combination returned across pages rather than a capped top set. [cost_type] and [token_type] do not count toward [limit]: [cost_type] returns one row per cost component (tokens, web search, code execution, and [session_usage], Claude Managed Agents session time); [token_type] returns one row per token type, each with [cost_type: "tokens"]; combining both returns the per-token-type rows plus the web-search, code-execution and session-usage rows. When omitted, a single row aggregates the whole range. Also takes up to 5 claude.ai Project tags, as [tags.claude_project[<key>]], such as [tags.claude_project[cost_code]]; these don't count toward the 5 dimensions. [tags.claude_apps[<key>]] tags work the same way, and the two kinds share the limit of 5. A [tags.claude_apps[<key>]] tag shows the chat or session's value for usage with no [claude_project_id], and otherwise the Project's value. If the Project has no value for the key, it's null. A value set on a chat or session while it's in that Project may or may not count. With [time_bucket_width] "1h" or "1m", [group_by[]] takes only 1 tag. Grouping by a tag has the date-range limits given on the [claude_project_id] row field, and cannot be combined with [group_by[]=rbac_group_id] or the [rbac_group_ids[]] filter. For those date-range limits, one [tags.claude_apps[<key>]] key counts as grouping by Project. Beside [claude_project_id], it needs daily buckets or none. Beside a Project tag or another [tags.claude_apps[<key>]] key, it counts as another dimension for those limits, though not toward the 5 dimensions. For a parent organization's API key, or where the organization can't use these tags, a request that groups by one gets a 400.
+
+@param tags Filters by tag value. [tags[claude_project][cost_code][]=CC4410] matches the tags of the claude.ai Project the usage ran in. [tags[claude_apps][cost_code][]=CC4410] matches the value that [tags.claude_apps[cost_code]] shows in [group_by[]]. Values for one key combine with OR, and different keys combine with AND. An empty value matches usage with no value for that key. A request may hold at most 20 values across all keys. A filter's keys and values are part of the URL, so they can appear in request logs. For a parent organization's API key, or where the organization can't use these tags, a request with this filter gets a 400.
 
 @param anthropic_beta This endpoint is in beta: requests must send [analytics-usage-cost-2026-08-24] in this header. *)
 
@@ -5613,7 +6382,7 @@ Returns activity metrics for each user in the organization, sorted by email addr
 
 @param date UTC date in YYYY-MM-DD format. The day to get user activity for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
-@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 @param ending_date UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with [starting_date]. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today — which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after [starting_date].
 
@@ -5625,7 +6394,7 @@ Returns activity metrics for each user in the organization, sorted by email addr
 
 @param filter Filters as [dimension:value], e.g. [filter[]=rbac_group_id:{id}]. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: [project_id], [rbac_group_id], [user_id]. Value forms: [project_id] takes a tagged project id ([claude_proj_...]); [rbac_group_id] takes the tagged id ([rbac_group_...], as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); [user_id] takes a tagged user id ([user_...]), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. A [project_id] filter limits each member's row to their claude.ai chat activity in that project and cannot be combined with [group_by[]] or an [rbac_group_id] filter. On these rows, every count in [chat_cowork_unified_metrics.sessions] is 0, because sessions are not measured per project. On any day a member sent a chat message in Chat and Cowork unified, all of that member's project activity for the day is counted in [chat_cowork_unified_metrics.chat] instead of [chat_metrics].
 
-@param order_by Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+@param order_by Sort field. Supported on this endpoint: [email_address], [chat_cowork_unified_metrics.chat.message_count], [chat_cowork_unified_metrics.sessions.action_count], [chat_cowork_unified_metrics.sessions.artifacts_created_count], [chat_cowork_unified_metrics.sessions.file_edit_count], [chat_cowork_unified_metrics.sessions.message_count], [chat_metrics.distinct_skills_used_count], [chat_metrics.message_count], [claude_code_metrics.core_metrics.artifacts_created_count], [claude_code_metrics.core_metrics.commit_count], [claude_code_metrics.core_metrics.distinct_session_count], [claude_code_metrics.core_metrics.lines_of_code.added_count], [claude_code_metrics.core_metrics.lines_of_code.removed_count], [claude_code_metrics.core_metrics.pull_request_count], [cowork_metrics.action_count], [cowork_metrics.artifacts_created_count], [cowork_metrics.distinct_connectors_used_count], [cowork_metrics.distinct_plugins_used_count], [cowork_metrics.distinct_session_count], [cowork_metrics.file_edit_count], [cowork_metrics.message_count], [design_metrics.distinct_projects_used_count], [design_metrics.distinct_session_count], [design_metrics.message_count], [last_activity_date], [office_metrics.excel.distinct_session_count], [office_metrics.excel.message_count], [office_metrics.outlook.distinct_session_count], [office_metrics.outlook.message_count], [office_metrics.powerpoint.distinct_session_count], [office_metrics.powerpoint.message_count], [office_metrics.word.distinct_session_count], [office_metrics.word.message_count], [web_search_count]. An unsupported value returns 400. The default is [email_address]. Sending it, or [order] without [order_by], returns 400 if the request also has [group_by[]]. [last_activity_date] can be used only with [starting_date]. The [chat_cowork_unified_metrics] values can be used only where Chat and Cowork unified is available. With a [project_id] filter, the only metrics supported are [chat_metrics.message_count], [chat_cowork_unified_metrics.chat.message_count], and [last_activity_date].
 
 @param order Sort direction: [asc] or [desc]. Defaults to [asc] for the endpoint's sort column and to [desc] when [order_by] names a metric (a top-N ranking). Applies to [order_by], or to the endpoint's default sort field when [order_by] is omitted. *)
 
@@ -5651,7 +6420,7 @@ Returns activity metrics for each project in the organization, sorted by project
 
 @param date UTC date in YYYY-MM-DD format. The day to get project activity for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
-@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 @param ending_date UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with [starting_date]. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today — which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after [starting_date].
 
@@ -5663,7 +6432,7 @@ Returns activity metrics for each project in the organization, sorted by project
 
 @param filter Filters as [dimension:value], e.g. [filter[]=rbac_group_id:{id}]. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: [project_id], [rbac_group_id], [user_id]. Value forms: [project_id] takes a tagged project id ([claude_proj_...]); [rbac_group_id] takes the tagged id ([rbac_group_...], as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); [user_id] takes a tagged user id ([user_...]), as emitted in responses. An unsupported dimension returns 400. At most 100 entries.
 
-@param order_by Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+@param order_by Sort field. Supported on this endpoint: [project_id]. An unsupported value returns 400. The default is [project_id]. Sending it, or [order] without [order_by], returns 400 if the request also has [group_by[]] or a filter on [rbac_group_id] or [user_id].
 
 @param order Sort direction: [asc] or [desc]. Defaults to [asc] for the endpoint's sort column and to [desc] when [order_by] names a metric (a top-N ranking). Applies to [order_by], or to the endpoint's default sort field when [order_by] is omitted. *)
 
@@ -5690,7 +6459,7 @@ Returns activity metrics for each project in the new projects experience, sorted
 
 @param date UTC date in YYYY-MM-DD format. The day to get project activity for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
-@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 @param ending_date UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with [starting_date]. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today — which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after [starting_date].
 
@@ -5702,7 +6471,7 @@ Returns activity metrics for each project in the new projects experience, sorted
 
 @param filter Filters as [dimension:value], e.g. [filter[]=rbac_group_id:{id}]. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: [project_id], [rbac_group_id], [user_id]. Value forms: [project_id] takes a tagged project id ([chan_...]); [rbac_group_id] takes the tagged id ([rbac_group_...], as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); [user_id] takes a tagged user id ([user_...]), as emitted in responses. An unsupported dimension returns 400. At most 100 entries.
 
-@param order_by Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+@param order_by Sort field. Supported on this endpoint: [project_id], [attributed_list_price], [estimated_overage_spend]. An unsupported value returns 400. The default is [project_id]. Sending it, or [order] without [order_by], returns 400 if the request also has [group_by[]] or a filter on [rbac_group_id] or [user_id]. [attributed_list_price] and [estimated_overage_spend] can be used only with [starting_date].
 
 @param order Sort direction: [asc] or [desc]. Defaults to [asc] for the endpoint's sort column and to [desc] when [order_by] names a metric (a top-N ranking). Applies to [order_by], or to the endpoint's default sort field when [order_by] is omitted. *)
 
@@ -5728,7 +6497,7 @@ Returns skill usage metrics for the organization, sorted by skill name. Use [gro
 
 @param date UTC date in YYYY-MM-DD format. The day to get skill usage for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
-@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 @param ending_date UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with [starting_date]. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today — which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after [starting_date].
 
@@ -5740,7 +6509,7 @@ Returns skill usage metrics for the organization, sorted by skill name. Use [gro
 
 @param filter Filters as [dimension:value], e.g. [filter[]=rbac_group_id:{id}]. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: [product], [rbac_group_id], [share_status], [skill_name], [user_id]. Value forms: [product] is one of [chat_cowork_unified], [chat], [claude_code], [cowork], or [office_agent]; [rbac_group_id] takes the tagged id ([rbac_group_...], as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); [share_status] is one of [organization], [private], or [public]; [skill_name] matches case-insensitively; [user_id] takes a tagged user id ([user_...]), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. [chat_cowork_unified] is accepted as a [product] value only where Chat and Cowork unified is available.
 
-@param order_by Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+@param order_by Sort field. Supported on this endpoint: [skill_name], [attributed_list_price], [distinct_user_count], [estimated_overage_spend], [invocation_count]. An unsupported value returns 400. The default is [skill_name]. Sending it, or [order] without [order_by], returns 400 if the request also has [group_by[]] or a filter on [product], [rbac_group_id], or [user_id].
 
 @param order Sort direction: [asc] or [desc]. Defaults to [asc] for the endpoint's sort column and to [desc] when [order_by] names a metric (a top-N ranking). Applies to [order_by], or to the endpoint's default sort field when [order_by] is omitted. *)
 
@@ -5766,7 +6535,7 @@ Returns connector usage metrics for the organization, sorted by connector name. 
 
 @param date UTC date in YYYY-MM-DD format. The day to get connector usage for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
-@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 @param ending_date UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with [starting_date]. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today — which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after [starting_date].
 
@@ -5778,7 +6547,7 @@ Returns connector usage metrics for the organization, sorted by connector name. 
 
 @param filter Filters as [dimension:value], e.g. [filter[]=rbac_group_id:{id}]. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: [connector_name], [product], [rbac_group_id], [user_id]. Value forms: [connector_name] matches case-insensitively, a display name such as 'GitHub MCP' also matches its normalized stored form ('github'), and for rows whose [connector_name] is an opaque connector id the connector's display name ([connector_display_name]) also matches; [product] is one of [chat_cowork_unified], [chat], [claude_code], [cowork], or [office_agent]; [rbac_group_id] takes the tagged id ([rbac_group_...], as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); [user_id] takes a tagged user id ([user_...]), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. [chat_cowork_unified] is accepted as a [product] value only where Chat and Cowork unified is available.
 
-@param order_by Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+@param order_by Sort field. Supported on this endpoint: [connector_name], [distinct_user_count], [read_call_count], [unclassified_call_count], [write_call_count]. An unsupported value returns 400. The default is [connector_name]. Sending it, or [order] without [order_by], returns 400 if the request also has [group_by[]] or a filter on [product], [rbac_group_id], or [user_id]. [read_call_count], [write_call_count], and [unclassified_call_count] return 400 when the requested dates include a day before 2026-05-29.
 
 @param order Sort direction: [asc] or [desc]. Defaults to [asc] for the endpoint's sort column and to [desc] when [order_by] names a metric (a top-N ranking). Applies to [order_by], or to the endpoint's default sort field when [order_by] is omitted. *)
 
@@ -5798,13 +6567,19 @@ val get_plugins :
 
 Get per-plugin install + invocation usage for a given day, with pagination.
 
-Returns plugin usage metrics for the organization across Cowork and Claude Code, sorted by plugin name. The [plugin_name] value [third-party] is an aggregate bucket, not a plugin: it collects plugin activity, from either surface, for which the reporting client did not provide a plugin name — so an organization's own plugins can contribute both to their own named rows and to this bucket. Use [group_by[]] to break usage out per member, per RBAC group, or per product surface (Cowork / Claude Code), and [filter[]] to scope results; the parameter descriptions list the supported dimensions. Requires an API key with the [read:analytics] scope. [starting_date] / [ending_date] select range-rollup mode like [/skills].
+Returns plugin usage metrics for the organization across Claude Code, Cowork, and Chat and Cowork unified (Cowork's features inside claude.ai chat), sorted by plugin name. The [plugin_name] value [third-party] is an aggregate bucket, not a plugin: it collects plugin activity, from any surface, for which the reporting client did not provide a plugin name — so an organization's own plugins can contribute both to their own named rows and to this bucket.
+
+The [plugin_name] value [anthropic-skills] is usually not a plugin that members installed. It collects use of skills that the Claude desktop app adds to some of the Cowork and Claude Code sessions it runs, such as Anthropic's built-in skills and skills enabled on a member's account. Skills used in chat or in cloud sessions almost never add to this row. So it can fall even when skill use does not, for example when work moves to chat or cloud sessions after Chat and Cowork unified is turned on.
+
+Skill use recorded without any plugin is in no [/plugins] row. [third-party] does not collect it, because that row is for plugins whose name was not provided. Outside those desktop sessions, this can include skills enabled on a member's account. Use [/skills] to track skill use.
+
+Use [group_by[]] to break usage out per member, per RBAC group, or per product surface, and [filter[]] to scope results; the parameter descriptions list the supported dimensions. Requires an API key with the [read:analytics] scope. [starting_date] / [ending_date] select range-rollup mode like [/skills].
 
 {b Request:} [GET /v1/organizations/analytics/plugins?beta=true]
 
 @param date UTC date in YYYY-MM-DD format. The day to get plugin usage for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
-@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+@param starting_date UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either [date] or [starting_date], not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 @param ending_date UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with [starting_date]. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today — which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after [starting_date].
 
@@ -5816,7 +6591,7 @@ Returns plugin usage metrics for the organization across Cowork and Claude Code,
 
 @param filter Filters as [dimension:value], e.g. [filter[]=rbac_group_id:{id}]. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: [plugin_name], [product], [rbac_group_id], [user_id]. Value forms: [plugin_name] matches case-insensitively; [product] is [chat_cowork_unified], [claude_code], or [cowork] (the only surfaces with plugin attribution); [rbac_group_id] takes the tagged id ([rbac_group_...], as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); [user_id] takes a tagged user id ([user_...]), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. [chat_cowork_unified] is accepted as a [product] value only where Chat and Cowork unified is available.
 
-@param order_by Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+@param order_by Sort field. Supported on this endpoint: [plugin_name], [distinct_user_count], [install_count], [invocation_count]. An unsupported value returns 400. The default is [plugin_name]. Sending it, or [order] without [order_by], returns 400 if the request also has [group_by[]] or a filter on [product], [rbac_group_id], or [user_id].
 
 @param order Sort direction: [asc] or [desc]. Defaults to [asc] for the endpoint's sort column and to [desc] when [order_by] names a metric (a top-N ranking). Applies to [order_by], or to the endpoint's default sort field when [order_by] is omitted. *)
 

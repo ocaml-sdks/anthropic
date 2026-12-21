@@ -131,6 +131,12 @@ module Beta_managed_agents_schedule_params =
 module Beta_managed_agents_schedule_trigger_context =
   Schemas_e3ae90b0.Beta_managed_agents_schedule_trigger_context
 
+module Beta_managed_agents_session_async_tools =
+  Schemas_f8dc708d.Beta_managed_agents_session_async_tools
+
+module Beta_managed_agents_session_async_tools_params =
+  Schemas_f8dc708d.Beta_managed_agents_session_async_tools_params
+
 module Beta_managed_agents_session_resource_config =
   Schemas_beta_deployments.Beta_managed_agents_session_resource_config
 
