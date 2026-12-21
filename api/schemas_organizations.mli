@@ -2,6 +2,606 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
+(** What the spans that the API exports to a telemetry destination contain.
+
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-a-content-mode} OpenTelemetry export guide} to learn what the spans contain in each content mode.
+
+@canonical Anthropic_api.Telemetry_destination_content_mode *)
+module Telemetry_destination_content_mode : sig
+  type t =
+    | Metadata_only
+        (** The spans contain identifiers, timing, status, token counts, and similar metadata. They don't contain prompt text, completion text, or tool inputs and outputs. *)
+    | Content
+        (** The spans contain the same metadata as [metadata_only], plus message and tool content.
+
+An organization with a data-handling restriction, such as under HIPAA, can't choose this mode. The API exports only metadata for such an organization, even to a destination that already has [content]. *)
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The settings for the traces that a telemetry destination receives, as a create or update request sets them. An omitted field takes its default on create and keeps its stored value on update.
+
+@canonical Anthropic_api.Telemetry_destination_traces_params *)
+module Telemetry_destination_traces_params : sig
+  type t = {
+    enabled : bool option;
+        (** Whether the destination receives traces. Defaults to true on create. It cannot be null. *)
+    endpoint_url : string option option;
+        (** The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than [/v1/traces]. The API posts traces to it exactly as given and appends nothing.
+
+The same rules as for the destination's [endpoint_url] apply, except that any path is allowed. It must have the same scheme, host, and port as the destination's [endpoint_url]. At most 2,048 characters.
+
+On create, [null] is the same as leaving it out. On update, [null] removes it. The API then posts traces to the destination's [endpoint_url] with [/v1/traces] appended. A change of this URL alone keeps the registered headers.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with endpoint_url = Some None }]. *)
+    content_mode : Telemetry_destination_content_mode.t option option;
+        (** What the exported spans contain. Defaults to [metadata_only] on create.
+
+On update, [null] sets [metadata_only].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with content_mode = Some None }]. *)
+    max_content_bytes : int option option;
+        (** The most bytes of content that one exported span can contain, from 1 up to the API's maximum. [null] sets no bound, so only the API's maximum applies.
+
+On create, leaving it out is the same as [null]. The error for a value above the maximum states the maximum.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_content_bytes = Some None }]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?endpoint_url:string ->
+    ?content_mode:Telemetry_destination_content_mode.t ->
+    ?max_content_bytes:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Cover only the workspaces on the list.
+
+@canonical Anthropic_api.Telemetry_destination_workspaces_include_params *)
+module Telemetry_destination_workspaces_include_params : sig
+  type t = {
+    workspace_ids : string list option;
+        (** The IDs of the workspaces on the destination's list ([wrkspc_...]). At most 100 per request.
+
+On create, these workspaces become the destination's list. If you leave [workspace_ids] out, the list starts empty. If the API refuses one of the IDs, it doesn't create the destination.
+
+On update, [workspace_ids] replaces the whole list. A workspace that stays on the list keeps its entry and its [created_at]. An empty array empties the list. If you leave [workspace_ids] out and the type stays the same, the list doesn't change. If you leave it out and the type changes, the new list starts empty. After a change to [include] without [workspace_ids], the destination doesn't cover any workspace until one is added. After a change to [exclude] without [workspace_ids], it covers every workspace.
+
+An ID sent more than once is added once. An archived workspace can't be added to a list. An update can keep an archived workspace that is already on the list. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?workspace_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Cover every workspace of the organization except the workspaces on the list.
+
+@canonical Anthropic_api.Telemetry_destination_workspaces_exclude_params *)
+module Telemetry_destination_workspaces_exclude_params : sig
+  type t = {
+    workspace_ids : string list option;
+        (** The IDs of the workspaces on the destination's list ([wrkspc_...]). At most 100 per request.
+
+On create, these workspaces become the destination's list. If you leave [workspace_ids] out, the list starts empty. If the API refuses one of the IDs, it doesn't create the destination.
+
+On update, [workspace_ids] replaces the whole list. A workspace that stays on the list keeps its entry and its [created_at]. An empty array empties the list. If you leave [workspace_ids] out and the type stays the same, the list doesn't change. If you leave it out and the type changes, the new list starts empty. After a change to [include] without [workspace_ids], the destination doesn't cover any workspace until one is added. After a change to [exclude] without [workspace_ids], it covers every workspace.
+
+An ID sent more than once is added once. An archived workspace can't be added to a list. An update can keep an archived workspace that is already on the list. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?workspace_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Which of the organization's workspaces a telemetry destination covers, as a create or update request sets it.
+
+@canonical Anthropic_api.Telemetry_destination_workspaces_params *)
+module Telemetry_destination_workspaces_params : sig
+  type case =
+    | All
+    | Include of Telemetry_destination_workspaces_include_params.t
+    | Exclude of Telemetry_destination_workspaces_exclude_params.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The settings of a new telemetry destination for the organization.
+
+@canonical Anthropic_api.Create_telemetry_destination_request *)
+module Create_telemetry_destination_request : sig
+  type t = {
+    display_name : string option option;
+        (** Human-readable name for the destination. Optional. 1 to 255 characters.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_name = Some None }]. *)
+    endpoint_url : string;
+        (** The base URL of your collector's OTLP/HTTP endpoint, for example [https://gateway.example.com].
+
+The URL must use [https] and a hostname, not an IP address. The port, if given, must be 443. The URL must not contain a query string, a fragment, or a username and password. At most 2,048 characters.
+
+A path prefix, such as [/otlp], is allowed. Don't include the per-signal path ([/v1/traces]), because the API appends it on delivery. If your collector takes traces on another path, also set [traces.endpoint_url].
+
+Example: [https://gateway.example.com]. *)
+    headers : string Openapi_runtime.String_map.t option;
+        (** Request headers that the API sends with every delivery, typically your collector's authentication header (for example [authorization]).
+
+The API never returns the values. Reads show only [header_names].
+
+At most 20 headers. Names are at most 128 characters. Two names can't differ only in case. Values are printable ASCII, at most 4,096 characters, and can't begin or end with a space. Names and values together are at most 16,384 bytes.
+
+Reserved names are rejected, for example [host], [cookie], [user-agent], and names that start with [content-], [proxy-], [x-forwarded-], or [anthropic-]. For this check, [_] in a name counts as [-]. *)
+    traces : Telemetry_destination_traces_params.t option option;
+        (** The settings for the traces that the destination receives. If you leave it out, every setting takes its default.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with traces = Some None }]. *)
+    workspaces : Telemetry_destination_workspaces_params.t;
+        (** Which of the organization's workspaces the destination covers.
+
+Example: [{"type":"all"}]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?display_name:string ->
+    endpoint_url:string ->
+    ?headers:string Openapi_runtime.String_map.t ->
+    ?traces:Telemetry_destination_traces_params.t ->
+    workspaces:Telemetry_destination_workspaces_params.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Confirmation that a destination was deleted.
+
+@canonical Anthropic_api.Deleted_telemetry_destination *)
+module Deleted_telemetry_destination : sig
+  type t = {
+    type_ : string;
+        (** Always ["telemetry_destination_deleted"]: [make] sets it. *)
+    telemetry_destination_id : string;
+        (** ID of the deleted destination ([tdst_...]). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : telemetry_destination_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Confirmation that a workspace was removed from a destination's list.
+
+@canonical Anthropic_api.Deleted_telemetry_destination_workspace *)
+module Deleted_telemetry_destination_workspace : sig
+  type t = {
+    type_ : string;
+        (** Always ["telemetry_destination_workspace_deleted"]: [make] sets it. *)
+    telemetry_destination_id : string;
+        (** ID of the telemetry destination ([tdst_...]). *)
+    workspace_id : string;
+        (** ID of the workspace that was removed ([wrkspc_...]). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : telemetry_destination_id:string -> workspace_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** A telemetry destination's settings for the traces it receives.
+
+@canonical Anthropic_api.Telemetry_destination_traces *)
+module Telemetry_destination_traces : sig
+  type t = {
+    enabled : bool;
+        (** Whether the destination receives traces. A destination whose [enabled] is false keeps its other settings. *)
+    endpoint_url : string option;
+        (** The full URL that the API posts traces to, exactly as registered, or [null] if the destination doesn't have one.
+
+When it is [null], the API posts traces to the destination's [endpoint_url] with [/v1/traces] appended. *)
+    content_mode : Telemetry_destination_content_mode.t;
+        (** What the exported spans contain. *)
+    max_content_bytes : int option;
+        (** The most bytes of content that one exported span can contain, or [null] if only the API's maximum applies.
+
+Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose [content_mode] is [metadata_only] keeps this value. It applies once [content_mode] is [content]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    enabled:bool ->
+    ?endpoint_url:string ->
+    content_mode:Telemetry_destination_content_mode.t ->
+    ?max_content_bytes:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Why the destination is disabled: [caller] when a caller disabled it, or the reason the API disabled it automatically ([sustained_failure], [invalid_address], or [redirect]). Every automatic disable is reversible with an update that sets [state] to [enabled]. An update that sets [disabled] on a destination that is already disabled keeps its reason.
+
+@canonical Anthropic_api.Telemetry_destination_disabled_reason *)
+module Telemetry_destination_disabled_reason : sig
+  type case =
+    | Caller
+    | Sustained_failure
+    | Invalid_address
+    | Redirect
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The API doesn't deliver anything to the telemetry destination.
+
+Spans produced while it is disabled aren't delivered later.
+
+@canonical Anthropic_api.Telemetry_destination_state_disabled *)
+module Telemetry_destination_state_disabled : sig
+  type t = {
+    reason : Telemetry_destination_disabled_reason.t;
+        (** Whether a caller or the API disabled the destination and, when the API did, why. Read-only. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : reason:Telemetry_destination_disabled_reason.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Whether a telemetry destination receives deliveries.
+
+A caller can set either state. The API also disables an enabled destination on its own in some cases. The [reason] of the disabled state says whether a caller or the API disabled the destination and, when the API did, why.
+
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health} OpenTelemetry export guide} to learn when the API disables a destination.
+
+@canonical Anthropic_api.Telemetry_destination_state *)
+module Telemetry_destination_state : sig
+  type case =
+    | Enabled
+    | Disabled of Telemetry_destination_state_disabled.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The most recent delivery results that the API records for one signal of a telemetry destination.
+
+Changes to the destination's configuration or state don't reset these fields. Changes to these fields don't change [updated_at]. The values can lag behind the latest deliveries.
+
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health} OpenTelemetry export guide} to learn how the API delivers data and when it disables a destination.
+
+@canonical Anthropic_api.Telemetry_destination_signal_delivery_health *)
+module Telemetry_destination_signal_delivery_health : sig
+  type t = {
+    last_success_at : Ptime.t option;
+        (** Time of the most recent successful delivery to the destination, or [null] if no delivery has succeeded yet. *)
+    last_error : string option;
+        (** A message that describes the most recent failed delivery to the destination, or [null] if no delivery has failed yet.
+
+Examples are [temporary DNS failure], [TLS failure], [timeout], [connection failure], [invalid address], [HTTP error (status 503)], and [redirect (status 301)]. The message is [invalid address] both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+[last_error] and [last_error_at] always change together. A later successful delivery doesn't clear them. If [last_success_at] is later than [last_error_at], a delivery has succeeded since this failure.
+
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors} OpenTelemetry export guide} to learn the likely cause of each error. *)
+    last_error_at : Ptime.t option;
+        (** Time of the failure that [last_error] describes. Changes together with [last_error]. Null until a delivery first fails. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?last_success_at:Ptime.t ->
+    ?last_error:string ->
+    ?last_error_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The most recent delivery results that the API records for a telemetry destination.
+
+Changes to the destination's configuration or state don't reset these fields. Changes to these fields don't change [updated_at]. The values can lag behind the latest deliveries.
+
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health} OpenTelemetry export guide} to learn how the API delivers spans and when it disables a destination.
+
+@canonical Anthropic_api.Telemetry_destination_delivery_health *)
+module Telemetry_destination_delivery_health : sig
+  type t = {
+    traces : Telemetry_destination_signal_delivery_health.t;
+        (** The most recent results of the deliveries of spans to this destination. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : traces:Telemetry_destination_signal_delivery_health.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Which of the organization's workspaces a telemetry destination covers.
+
+Several destinations can cover the same workspace. Each of them receives the workspace's spans while it is enabled.
+
+The workspace list of an [include] or [exclude] destination isn't part of the destination object. List the destination's workspaces to read it. Add or remove one workspace at a time, or replace the whole list with an update. A list holds at most 1,000 workspaces.
+
+@canonical Anthropic_api.Telemetry_destination_workspaces *)
+module Telemetry_destination_workspaces : sig
+  type case =
+    | All
+    | Include
+    | Exclude
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An OpenTelemetry destination: an OTLP/HTTP endpoint, the request headers sent with every delivery to it, what the exported spans contain, and which workspaces it covers. A destination belongs to an organization. A workspace's spans go to every enabled destination that covers it.
+
+@canonical Anthropic_api.Telemetry_destination *)
+module Telemetry_destination : sig
+  type t = {
+    type_ : string;  (** Always ["telemetry_destination"]: [make] sets it. *)
+    id : string;  (** The unique ID of the destination ([tdst_...]). *)
+    display_name : string option;
+        (** Human-readable name for the destination. Null when none was set. *)
+    endpoint_url : string;
+        (** The base URL of the destination's OTLP/HTTP endpoint, exactly as registered.
+
+The API appends the per-signal path, such as [/v1/traces], on delivery, unless [traces.endpoint_url] is set. *)
+    header_names : string list;
+        (** Names of the registered request headers. Header values are write-only and are never returned. *)
+    traces : Telemetry_destination_traces.t;
+        (** The destination's settings for the traces it receives. *)
+    state : Telemetry_destination_state.t;
+        (** Whether the destination receives deliveries. *)
+    delivery_health : Telemetry_destination_delivery_health.t;
+        (** The most recent delivery results for this destination. *)
+    created_at : Ptime.t option;  (** Time the destination was created. *)
+    updated_at : Ptime.t option;
+        (** Time of the last change to the destination's configuration or state. Changes to [delivery_health] don't change it.
+
+An update that sets a header value always changes it, even when the value is the same as before. Adding or removing a single workspace on the destination's list doesn't change it. An update that changes the list does. *)
+    workspaces : Telemetry_destination_workspaces.t;
+        (** Which of the organization's workspaces the destination covers. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?display_name:string ->
+    endpoint_url:string ->
+    header_names:string list ->
+    traces:Telemetry_destination_traces.t ->
+    state:Telemetry_destination_state.t ->
+    delivery_health:Telemetry_destination_delivery_health.t ->
+    ?created_at:Ptime.t ->
+    ?updated_at:Ptime.t ->
+    workspaces:Telemetry_destination_workspaces.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The test span was not delivered.
+
+@canonical Anthropic_api.Telemetry_destination_test_failure *)
+module Telemetry_destination_test_failure : sig
+  type t = {
+    error : string;
+        (** A message that describes why the test span was not delivered, including the HTTP status code when the destination returned one. Examples: [HTTP error (status 403)], [timeout], [TLS failure]. It has the same form as the destination's [delivery_health.last_error] and never contains the destination's response body, any header value, a network address, or TLS details.
+
+Example: [HTTP error (status 403)]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : error:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The outcome of a test: [success], or [failure] with the reason.
+
+@canonical Anthropic_api.Telemetry_destination_test_result *)
+module Telemetry_destination_test_result : sig
+  type case =
+    | Success
+    | Failure of Telemetry_destination_test_failure.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The result of one test span sent to a destination.
+
+@canonical Anthropic_api.Telemetry_destination_test *)
+module Telemetry_destination_test : sig
+  type t = {
+    type_ : string;
+        (** Always ["telemetry_destination_test"]: [make] sets it. *)
+    result : Telemetry_destination_test_result.t;
+        (** How the test went: [success] when the destination answered with a 2xx status, else [failure] with the reason. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : result:Telemetry_destination_test_result.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** A workspace on a telemetry destination's workspace list.
+
+Under [include], the destination covers the workspace. Under [exclude], the destination covers every workspace except this one. The entry doesn't have an [id]. Its [telemetry_destination_id] and [workspace_id] together identify it.
+
+@canonical Anthropic_api.Telemetry_destination_workspace *)
+module Telemetry_destination_workspace : sig
+  type t = {
+    type_ : string;
+        (** Always ["telemetry_destination_workspace"]: [make] sets it. *)
+    telemetry_destination_id : string;
+        (** ID of the telemetry destination ([tdst_...]). *)
+    workspace_id : string;  (** ID of the workspace ([wrkspc_...]). *)
+    created_at : Ptime.t option;
+        (** Time the workspace was added to the list. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    telemetry_destination_id:string ->
+    workspace_id:string ->
+    ?created_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The state to set on a telemetry destination, by [type] alone.
+
+A caller can't set the [reason] of a disabled state. Only the API sets it.
+
+@canonical Anthropic_api.Telemetry_destination_state_params *)
+module Telemetry_destination_state_params : sig
+  type case =
+    | Enabled
+    | Disabled
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Update_telemetry_destination_request_body *)
+module Update_telemetry_destination_request_body : sig
+  type t = {
+    display_name : string option option;
+        (** New human-readable name, 1 to 255 characters. Null clears it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_name = Some None }]. *)
+    endpoint_url : string option;
+        (** The new base URL of the destination's OTLP/HTTP endpoint. The same rules as on create apply.
+
+A change of hostname or port first removes every registered header, so send the headers for the new endpoint in the same request. When the destination has a [traces.endpoint_url], such a change must also set [traces.endpoint_url] to a URL with the new hostname and port, or to [null]. A change of the path alone keeps the headers. *)
+    headers : string option Openapi_runtime.String_map.t option option;
+        (** Headers to set or remove. The API merges them into the destination's headers by name.
+
+Names compare case-insensitively. A string value sets or replaces that header. A [null] value removes it. Headers that you omit don't change. The field itself can't be [null].
+
+A request that sets a header value must also include [endpoint_url]. The current URL is accepted.
+
+The resulting set must stay within the same limits as on create. When the request sets a value, each stored value that it doesn't set counts as 4,096 bytes toward the 16,384-byte limit, because you can't read its real length. So to change one header of a destination that has four or more other headers, send the values of the others again in the same request.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with headers = Some None }]. *)
+    traces : Telemetry_destination_traces_params.t option option;
+        (** The traces settings to change. Omitted settings keep their stored values.
+
+[null] sets every traces setting to its create default.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with traces = Some None }]. *)
+    state : Telemetry_destination_state_params.t option;
+        (** Whether the destination receives deliveries after the update. The field can't be [null]. *)
+    workspaces : Telemetry_destination_workspaces_params.t option;
+        (** The new workspace scope, in the same form as on create. The field can't be [null].
+
+The API refuses an update that changes the type or sends [workspace_ids] while the destination's list has more than 750 workspaces. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?display_name:string ->
+    ?endpoint_url:string ->
+    ?headers:string option Openapi_runtime.String_map.t ->
+    ?traces:Telemetry_destination_traces_params.t ->
+    ?state:Telemetry_destination_state_params.t ->
+    ?workspaces:Telemetry_destination_workspaces_params.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** @canonical Anthropic_api.Add_federation_rule_workspace_params *)
 module Add_federation_rule_workspace_params : sig
   type t = {
@@ -105,7 +705,7 @@ end
 module Analytics_connector_chat_cowork_unified_chat_metrics : sig
   type t = {
     distinct_conversation_connector_used_count : int option;
-        (** Same measure as [chat_metrics.distinct_conversation_connector_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [chat_metrics.distinct_conversation_connector_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -121,7 +721,7 @@ end
 module Analytics_connector_chat_cowork_unified_sessions_metrics : sig
   type t = {
     distinct_session_connector_used_count : int option;
-        (** Same measure as [cowork_metrics.distinct_session_connector_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [cowork_metrics.distinct_session_connector_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -159,7 +759,7 @@ end
 module Analytics_connector_chat_metrics : sig
   type t = {
     distinct_conversation_connector_used_count : int option;
-        (** Number of distinct conversations in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct conversations in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -175,7 +775,7 @@ end
 module Analytics_connector_claude_code_metrics : sig
   type t = {
     distinct_session_connector_used_count : int option;
-        (** Number of distinct Claude Code sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Claude Code sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -191,7 +791,7 @@ end
 module Analytics_connector_cowork_metrics : sig
   type t = {
     distinct_session_connector_used_count : int option;
-        (** Number of distinct Cowork sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Cowork sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -207,7 +807,7 @@ end
 module Analytics_connector_office_product_metrics : sig
   type t = {
     distinct_session_connector_used_count : int option;
-        (** Number of distinct Office Agent sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Office Agent sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -264,7 +864,7 @@ module Analytics_connector_activity : sig
     cowork_metrics : Analytics_connector_cowork_metrics.t;
         (** Cowork activity metrics for a single connector on a given day. *)
     distinct_user_count : int;
-        (** Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. *)
+        (** Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. *)
     individual_auth_distinct_user_count : int option;
         (** Number of distinct users whose use of this connector on the requested day ran on their own individual credential, connected through their own consent flow. Companion bucket to [managed_auth_distinct_user_count], which carries the measurement, attribution, and null rules. Users whose requests used no stored credential count in neither bucket. *)
     managed_auth_distinct_user_count : int option;
@@ -416,16 +1016,20 @@ module Analytics_plugin_activity : sig
     cowork_metrics : Analytics_plugin_cowork_metrics.t;
         (** Cowork activity metrics for a single plugin on a given day. *)
     distinct_user_count : int;
-        (** Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. *)
+        (** Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. *)
     install_count : int option;
-        (** Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. *)
+        (** Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. *)
     invocation_count : int;
         (** Number of plugin invocations on the requested day *)
+    organization_plugin_id : string option;
+        (** ID of the organization's own plugin, as the Plugins API returns it. Null for other plugins, and if the ID isn't known. A future API version will return it as [plugin_id] instead. *)
     plugin_id : string option;
-        (** Stable plugin identifier when available (e.g. [serena@claude-plugins-official]). Null for third-party Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id. *)
+        (** Same as [qualified_plugin_name]. A future API version will return the plugin's ID here instead. *)
     plugin_name : string;  (** Name of the plugin *)
     product : string option;
         (** Product that produced this row's activity: one of [chat], [claude_code], [cowork], [office_agent], or [chat_cowork_unified] (Chat and Cowork unified). These are the canonical Cost & Usage product names; an [office_agent] row's per-surface breakdown is in its [office_metrics]. On [/plugins] only [cowork], [claude_code] and [chat_cowork_unified] occur (the only surfaces with plugin attribution); on [/artifacts] only [chat], [claude_code], [cowork] and [chat_cowork_unified] occur (the surfaces that create artifacts); [/apps/chat/projects] does not support the product dimension (a [product] entry in [group_by[]] or [filter[]] there is rejected). Present only when the request grouped by [product]. *)
+    qualified_plugin_name : string option;
+        (** Plugin and marketplace name (e.g. [serena@claude-plugins-official]). Null if it isn't known. *)
     rbac_group_id : string option;
         (** Tagged RBAC group identifier ([rbac_group_...]), matching the spend-limits API spelling. Present only when the request grouped by [rbac_group_id]. *)
     rbac_group_name : string option;
@@ -444,9 +1048,11 @@ module Analytics_plugin_activity : sig
     distinct_user_count:int ->
     ?install_count:int ->
     invocation_count:int ->
+    ?organization_plugin_id:string ->
     ?plugin_id:string ->
     plugin_name:string ->
     ?product:string ->
+    ?qualified_plugin_name:string ->
     ?rbac_group_id:string ->
     ?rbac_group_name:string ->
     ?user_id:string ->
@@ -507,7 +1113,7 @@ module Analytics_project_activity : sig
     distinct_conversation_count : int option;
         (** Number of distinct conversations in the project. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_user_count : int;
-        (** Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. *)
+        (** Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. *)
     message_count : int;
         (** Number of messages sent in the project on the requested day *)
     project_id : string;
@@ -686,7 +1292,7 @@ end
 module Analytics_skill_chat_cowork_unified_chat_metrics : sig
   type t = {
     distinct_conversation_skill_used_count : int option;
-        (** Same measure as [chat_metrics.distinct_conversation_skill_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [chat_metrics.distinct_conversation_skill_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -702,7 +1308,7 @@ end
 module Analytics_skill_chat_cowork_unified_sessions_metrics : sig
   type t = {
     distinct_session_skill_used_count : int option;
-        (** Same measure as [cowork_metrics.distinct_session_skill_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [cowork_metrics.distinct_session_skill_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -740,7 +1346,7 @@ end
 module Analytics_skill_chat_metrics : sig
   type t = {
     distinct_conversation_skill_used_count : int option;
-        (** Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -756,7 +1362,7 @@ end
 module Analytics_skill_claude_code_metrics : sig
   type t = {
     distinct_session_skill_used_count : int option;
-        (** Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -772,7 +1378,7 @@ end
 module Analytics_skill_cowork_metrics : sig
   type t = {
     distinct_session_skill_used_count : int option;
-        (** Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -788,7 +1394,7 @@ end
 module Analytics_skill_office_product_metrics : sig
   type t = {
     distinct_session_skill_used_count : int option;
-        (** Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -845,7 +1451,7 @@ module Analytics_skill_activity : sig
     currency : string option;
         (** Currency for this row's monetary fields ([estimated_overage_spend] and [attributed_list_price]), as an uppercase ISO-4217 code. Always "USD" when either amount is populated; null whenever both amounts are null. *)
     distinct_user_count : int;
-        (** Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. *)
+        (** Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. *)
     enable_count : int option;
         (** Distinct accounts that enabled this skill on the requested day (claude.ai only — the skill analog of plugin [install_count]). The count is org-wide: null when enable reporting is not enabled for this organization, or when the request scopes to [user_id] / [rbac_group_id] / [product] via [group_by[]] or [filter[]] (an org-wide count would be misleading on per-cut rows). A distinct count, not an event count: summing across days double-counts members who enable the skill on more than one day, so it is also null in date-range rollup mode ([starting_date]/[ending_date]). *)
     estimated_overage_spend : string option;
@@ -855,7 +1461,7 @@ module Analytics_skill_activity : sig
     office_metrics : Analytics_skill_office_metrics.t;
         (** Office Agent activity metrics for a single skill on a given day, broken out by Office product. *)
     plugin_id : string option;
-        (** ID of the plugin recorded as having delivered the skill (for example [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]): the [id] that the Plugins API ([/v1/organizations/plugins]) returns for that plugin, so that a skill's usage can be matched to its plugin. The value is the same on every [group_by[]] and [filter[]] cut of the skill. In date-range rollup mode ([starting_date]/[ending_date]) it is the one ID recorded in the range, or null if more than one was. Null when [skill_name] is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill's usage can be split between a row keyed by its id and a row keyed by its name, so a sum by [plugin_id] can under-count a plugin's use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the [plugin_id] of [/v1/organizations/analytics/plugins], which is a [name@marketplace] identifier. *)
+        (** ID of the plugin that the skill came from, as the Plugins API returns it. Null if that isn't known, and for Anthropic's plugins. *)
     product : string option;
         (** Product that produced this row's activity: one of [chat], [claude_code], [cowork], [office_agent], or [chat_cowork_unified] (Chat and Cowork unified). These are the canonical Cost & Usage product names; an [office_agent] row's per-surface breakdown is in its [office_metrics]. On [/plugins] only [cowork], [claude_code] and [chat_cowork_unified] occur (the only surfaces with plugin attribution); on [/artifacts] only [chat], [claude_code], [cowork] and [chat_cowork_unified] occur (the surfaces that create artifacts); [/apps/chat/projects] does not support the product dimension (a [product] entry in [group_by[]] or [filter[]] there is rejected). Present only when the request grouped by [product]. *)
     rbac_group_id : string option;
@@ -930,25 +1536,25 @@ module Analytics_chat_cowork_unified_chat_metrics : sig
     distinct_artifacts_created_count : int;
         (** Same measure as [chat_metrics.distinct_artifacts_created_count], for activity recorded while members had Chat and Cowork unified turned on. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. *)
     distinct_connectors_used_count : int option;
-        (** Same measure as [chat_metrics.distinct_connectors_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [chat_metrics.distinct_connectors_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_conversation_count : int option;
-        (** Same measure as [chat_metrics.distinct_conversation_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in [sessions.message_count]. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_files_uploaded_count : int option;
-        (** Same measure as [chat_metrics.distinct_files_uploaded_count], for activity recorded while members had Chat and Cowork unified turned on. It counts uploaded files as well as files Claude created and images returned by Claude's tools, such as screenshots. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike [chat_metrics.distinct_files_uploaded_count], it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_projects_created_count : int;
         (** Same measure as [chat_metrics.distinct_projects_created_count], for activity recorded while members had Chat and Cowork unified turned on. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. *)
     distinct_projects_used_count : int option;
-        (** Same measure as [chat_metrics.distinct_projects_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [chat_metrics.distinct_projects_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_shared_artifacts_viewed_count : int option;
         (** Always null: shared-artifact views are not currently measured. *)
     distinct_skills_used_count : int option;
-        (** Same measure as [chat_metrics.distinct_skills_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [chat_metrics.distinct_skills_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     message_count : int;
-        (** Same measure as [chat_metrics.message_count], for activity recorded while members had Chat and Cowork unified turned on. *)
+        (** Number of chat messages sent while members had Chat and Cowork unified turned on. A chat can start counting as a Cowork session, for example when Claude runs code or edits a file in it. Later messages in that chat can then count in [sessions.message_count] instead of here. So don't compare this count directly with [chat_metrics.message_count]. *)
     shared_conversations_viewed_count : int;
         (** Same measure as [chat_metrics.shared_conversations_viewed_count], for activity recorded while members had Chat and Cowork unified turned on. *)
     thinking_message_count : int;
-        (** Same measure as [chat_metrics.thinking_message_count], for activity recorded while members had Chat and Cowork unified turned on. *)
+        (** Number of chat messages that used extended thinking while members had Chat and Cowork unified turned on. It leaves out messages that count in [sessions.message_count], and [sessions] has no thinking count. *)
   }
 
   val jsont : t Jsont.t
@@ -986,13 +1592,13 @@ module Analytics_chat_cowork_unified_sessions_metrics : sig
     dispatch_turn_count : int;
         (** Same measure as [cowork_metrics.dispatch_turn_count], for activity recorded while members had Chat and Cowork unified turned on. *)
     distinct_connectors_used_count : int option;
-        (** Same measure as [cowork_metrics.distinct_connectors_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [cowork_metrics.distinct_connectors_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_plugins_used_count : int option;
-        (** Same measure as [cowork_metrics.distinct_plugins_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [cowork_metrics.distinct_plugins_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_session_count : int option;
-        (** Same measure as [cowork_metrics.distinct_session_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [cowork_metrics.distinct_session_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_skills_used_count : int option;
-        (** Same measure as [cowork_metrics.distinct_skills_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [cowork_metrics.distinct_skills_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     edit_tool_count : int option;
         (** Same measure as [cowork_metrics.edit_tool_count], for activity recorded while members had Chat and Cowork unified turned on. *)
     file_edit_count : int option;
@@ -1006,7 +1612,7 @@ module Analytics_chat_cowork_unified_sessions_metrics : sig
     plugins_used_count : int option;
         (** Same measure as [cowork_metrics.plugins_used_count], for activity recorded while members had Chat and Cowork unified turned on. *)
     sessions_with_file_edits_count : int option;
-        (** Same measure as [cowork_metrics.sessions_with_file_edits_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [cowork_metrics.sessions_with_file_edits_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     skills_used_count : int;
         (** Same measure as [cowork_metrics.skills_used_count], for activity recorded while members had Chat and Cowork unified turned on. *)
     write_tool_count : int option;
@@ -1070,19 +1676,19 @@ module Analytics_chat_metrics : sig
     distinct_artifacts_created_count : int;
         (** Number of distinct artifacts created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. *)
     distinct_connectors_used_count : int option;
-        (** Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_conversation_count : int option;
-        (** Number of distinct conversations the user participated in. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct conversations the user participated in. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_files_uploaded_count : int option;
-        (** Number of distinct files uploaded. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_projects_created_count : int;
         (** Number of distinct projects created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. *)
     distinct_projects_used_count : int option;
-        (** Number of distinct projects used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct projects used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_shared_artifacts_viewed_count : int option;
-        (** Number of distinct shared artifacts the user viewed. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct shared artifacts the user viewed. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_skills_used_count : int option;
-        (** Number of distinct skills used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct skills used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     message_count : int;  (** Number of messages sent *)
     shared_conversations_viewed_count : int;
         (** Number of times the user opened a shared conversation in a project *)
@@ -1255,13 +1861,13 @@ module Analytics_cowork_metrics : sig
     dispatch_turn_count : int;
         (** Number of Dispatch (background agent) turns completed *)
     distinct_connectors_used_count : int option;
-        (** Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct connectors used in Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_plugins_used_count : int option;
-        (** Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_session_count : int option;
-        (** Number of distinct Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_skills_used_count : int option;
-        (** Number of distinct skills used in Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct skills used in Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     edit_tool_count : int option;
         (** Number of successful Edit tool calls in Cowork sessions. Null while the file-edit metrics are not enabled for this organization. *)
     file_edit_count : int option;
@@ -1274,7 +1880,7 @@ module Analytics_cowork_metrics : sig
     plugins_used_count : int option;
         (** Total number of plugin invocations in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. *)
     sessions_with_file_edits_count : int option;
-        (** Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     skills_used_count : int;
         (** Total number of skill invocations in Cowork sessions *)
     write_tool_count : int option;
@@ -1315,9 +1921,9 @@ module Analytics_design_metrics : sig
     distinct_projects_created_count : int;
         (** Number of distinct Claude Design projects created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. *)
     distinct_projects_used_count : int option;
-        (** Number of distinct Claude Design projects the user worked in. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Claude Design projects the user worked in. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_session_count : int option;
-        (** Number of distinct Claude Design sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Claude Design sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     message_count : int;
         (** Number of messages sent in Claude Design sessions *)
   }
@@ -1342,11 +1948,11 @@ module Analytics_office_product_metrics : sig
   type t = {
     connectors_used_count : int;  (** Number of MCP connector invocations *)
     distinct_connectors_used_count : int option;
-        (** Number of distinct MCP connectors used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct MCP connectors used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_session_count : int option;
-        (** Number of distinct Office Agent sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Office Agent sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_skills_used_count : int option;
-        (** Number of distinct skills used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct skills used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     message_count : int;  (** Number of messages sent *)
     skills_used_count : int;  (** Number of skill invocations *)
   }
@@ -1402,7 +2008,7 @@ module Analytics_science_metrics : sig
     delegation_count : int;
         (** Number of delegations (handoffs to a specialized agent) in Claude Science sessions *)
     distinct_session_count : int option;
-        (** Number of distinct Claude Science sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Claude Science sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     message_count : int;
         (** Number of messages sent in Claude Science sessions *)
     remote_compute_job_count : int;
@@ -1435,10 +2041,16 @@ module Analytics_user_activity : sig
         (** Activity recorded while the member had Chat and Cowork unified (Cowork's features inside claude.ai chat) turned on, split into [chat] (chat activity) and [sessions] (Cowork activity). Omitted from the response where Chat and Cowork unified is not available. *)
     chat_metrics : Analytics_chat_metrics.t;
         (** Claude.ai activity metrics for a single user on a given day. *)
+    claude_apps_tagged_request_count : int option;
+        (** Number of the user's requests to Claude models that ran under a tag, across all products. A request in a project counts if the project has a tag. Any other request counts if its chat or session has one. A recent day's count can still grow. Null if tags aren't available to the organization, the date range is over 31 days, rows are grouped, the request filters by [rbac_group_id] or [project_id], or the counts can't be read. *)
     claude_code_metrics : Analytics_claude_code_metrics.t;
         (** Claude Code activity metrics for a single user on a given day. *)
     claude_tag_metrics : Analytics_claude_tag_metrics.t option;
         (** Claude Tag activity in Slack by a user who has linked a Claude account. Activity by Slack users who have not linked an account appears only in the [/summaries] Claude Tag counts, so these rows do not add up to those counts. Omitted from the response on deployments that do not offer Claude Tag reporting. *)
+    connector_file_download_count : int option;
+        (** Number of completed connector file downloads by the user, into any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since. *)
+    connector_file_upload_count : int option;
+        (** Number of completed connector file uploads by the user, from any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since. *)
     cowork_metrics : Analytics_cowork_metrics.t;
         (** Cowork activity metrics for a single user on a given day. *)
     design_metrics : Analytics_design_metrics.t;
@@ -1466,8 +2078,11 @@ module Analytics_user_activity : sig
   val make :
     ?chat_cowork_unified_metrics:Analytics_chat_cowork_unified_metrics.t ->
     chat_metrics:Analytics_chat_metrics.t ->
+    ?claude_apps_tagged_request_count:int ->
     claude_code_metrics:Analytics_claude_code_metrics.t ->
     ?claude_tag_metrics:Analytics_claude_tag_metrics.t ->
+    ?connector_file_download_count:int ->
+    ?connector_file_upload_count:int ->
     cowork_metrics:Analytics_cowork_metrics.t ->
     design_metrics:Analytics_design_metrics.t ->
     ?distinct_user_count:int ->
@@ -1503,6 +2118,27 @@ Example: [user]. *)
 
   val make : id:string -> type_:Schemas_a411d5b3.Created_by_type.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of an API key.
+
+@canonical Anthropic_api.Api_key_type *)
+module Api_key_type : sig
+  type t =
+    | Legacy_admin
+    | Legacy_workspace
+    | Service_account
+    | User
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** ApiKeyUserActor
@@ -1579,7 +2215,7 @@ Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Where the API key belongs: its Workspace ([{"type": "workspace", "workspace_id": "wrkspc_..."}], with the Workspace's real ID even when it is the organization's default Workspace), or the organization ([{"type": "organization"}]) for a principal-bound API key that has no Workspace.
+(** Where the API key belongs: its Workspace ([{"type": "workspace", "workspace_id": "wrkspc_..."}], with the Workspace's real ID even when it is the organization's default Workspace), or the organization ([{"type": "organization"}]) for an Admin API key or a principal-bound API key that has no Workspace.
 
 @canonical Anthropic_api.Api_key_scope *)
 module Api_key_scope : sig
@@ -1618,6 +2254,17 @@ Example: [2024-10-30T23:58:27.427722Z]. *)
         (** ID of the API key.
 
 Example: [apikey_01BcDeFgHjKmNpQrStUvWxYz]. *)
+    key_type : Api_key_type.t;
+        (** Type of the API key.
+
+{ul
+{- ["user"] or ["service_account"]: acts as the user or service account in [principal].}
+{- ["legacy_workspace"]: has a Workspace and no [principal].}
+{- ["legacy_admin"]: an Admin API key, which has no Workspace and no [principal].}}
+
+No type will ever need more data, because [principal] and [scope] hold it.
+
+Example: [user]. *)
     name : string;  (** Name of the API key.
 
 Example: [Developer Key]. *)
@@ -1630,7 +2277,7 @@ Example: [sk-ant-api03-R2D...igAA]. *)
 
 Example: [{"type":"user_actor","user_id":"user_01WxYzAbCdEfGhJkMnPqRsTu"}]. *)
     scope : Api_key_scope.t;
-        (** Where the API key belongs: its Workspace ([{"type": "workspace", "workspace_id": "wrkspc_..."}], with the Workspace's real ID even when it is the organization's default Workspace), or the organization ([{"type": "organization"}]) for a principal-bound API key that has no Workspace.
+        (** Where the API key belongs: its Workspace ([{"type": "workspace", "workspace_id": "wrkspc_..."}], with the Workspace's real ID even when it is the organization's default Workspace), or the organization ([{"type": "organization"}]) for an Admin API key or a principal-bound API key that has no Workspace.
 
 Example: [{"type":"workspace","workspace_id":"wrkspc_01AbCdEfGhJkLmNpQrStUvWx"}]. *)
     status : Schemas_a411d5b3.Api_key_status.t;
@@ -1653,6 +2300,7 @@ Always ["api_key"]: [make] sets it. *)
     ?created_by:Created_by.t ->
     ?expires_at:Ptime.t ->
     id:string ->
+    key_type:Api_key_type.t ->
     name:string ->
     ?partial_key_hint:string ->
     ?principal:Api_key_principal.t ->
@@ -1798,6 +2446,53 @@ module Spend_limit_increase_request_actor : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The request was approved automatically under the organization's auto-approval setting. The member's per-user limit for the request's [period] was raised by a fixed amount for the rest of that period. While the raise is in place, that limit's [auto_raise] field says when it expires.
+
+@canonical Anthropic_api.Spend_limit_increase_request_auto_approval_resolution *)
+module Spend_limit_increase_request_auto_approval_resolution : sig
+  type t = {
+    amount : string;
+        (** The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of [currency].
+
+Example: [50000]. *)
+    currency : string;
+        (** ISO 4217 code of the currency of [amount] and [increase_amount].
+
+Example: [USD]. *)
+    increase_amount : string;
+        (** What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of [currency].
+
+Example: [5000]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    amount:string -> currency:string -> increase_amount:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** How the request was resolved: [auto_approval] when it was approved automatically under the organization's auto-approval setting, and [decision] for every other resolution (an approve or deny call to this API, an admin's action in claude.ai, or an action by Anthropic).
+
+@canonical Anthropic_api.Spend_limit_increase_request_resolution *)
+module Spend_limit_increase_request_resolution : sig
+  type case =
+    | Decision
+    | Auto_approval of Spend_limit_increase_request_auto_approval_resolution.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Who approved or denied the increase request.
 
 @canonical Anthropic_api.Spend_limit_increase_request_resolved_by *)
@@ -1815,6 +2510,69 @@ module Spend_limit_increase_request_resolved_by : sig
   (** JSON codec. *)
 
   val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The member had a per-user limit before the raise. The revert restores this amount.
+
+@canonical Anthropic_api.Spend_limit_auto_raise_reverts_to_amount *)
+module Spend_limit_auto_raise_reverts_to_amount : sig
+  type t = {
+    amount : string;
+        (** The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's [currency].
+
+Example: [50000]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : amount:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+@canonical Anthropic_api.Spend_limit_auto_raise_reverts_to *)
+module Spend_limit_auto_raise_reverts_to : sig
+  type case =
+    | Amount of Spend_limit_auto_raise_reverts_to_amount.t
+    | Inherited
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An automatic raise on a per-user limit, set when a member's spend-limit increase request was approved automatically. Anthropic reverts the limit some time after [expires_at], unless it is set to a different amount first.
+
+@canonical Anthropic_api.Spend_limit_auto_raise *)
+module Spend_limit_auto_raise : sig
+  type t = {
+    expires_at : Ptime.t option;
+        (** RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past. *)
+    reverts_to : Spend_limit_auto_raise_reverts_to.t;
+        (** What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again. *)
+    spend_limit_increase_request_id : string;
+        (** Tagged ID ([slir_...]) of the spend-limit increase request whose automatic approval set this limit. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?expires_at:Ptime.t ->
+    reverts_to:Spend_limit_auto_raise_reverts_to.t ->
+    spend_limit_increase_request_id:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1927,6 +2685,8 @@ module Spend_limit : sig
         (** Limit amount as a non-negative integer decimal string in the minor unit of [currency] (cents for USD): "50000" is $500.00. [null] means no numeric cap is configured at this scope — see the effective report for whether a limit applies.
 
 Example: [50000]. *)
+    auto_raise : Spend_limit_auto_raise.t option;
+        (** Read-only. The automatic raise on this limit, or [null] if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's [expires_at]. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes [null] and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit. *)
     created_at : Ptime.t option;
         (** RFC 3339 datetime at which the spend limit was created. *)
     currency : string;
@@ -1955,6 +2715,7 @@ Always ["spend_limit"]: [make] sets it. *)
 
   val make :
     ?amount:string ->
+    ?auto_raise:Spend_limit_auto_raise.t ->
     ?created_at:Ptime.t ->
     currency:string ->
     id:string ->
@@ -1974,683 +2735,6 @@ module Spend_summary_actor : sig
   type case =
     | User_actor of User_actor_schema.t
     | Scoped_api_key_actor of Scoped_api_key_actor_schema.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [scope] member of {!Anthropic_api.Spend_summary.t}.
-
-@canonical Anthropic_api.Spend_summary_scope *)
-module Spend_summary_scope : sig
-  type case =
-    | User of User_scope.t
-    | Seat_tier of Seat_tier_scope.t
-    | Rbac_group of Rbac_group_scope.t
-    | Organization_service of Org_service_scope.t
-    | Organization
-    | Workspace of Workspace_scope.t
-    | Usage_tier
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [source] member of {!Anthropic_api.Spend_summary.t}.
-
-@canonical Anthropic_api.Spend_summary_source *)
-module Spend_summary_source : sig
-  type case =
-    | User of User_scope.t
-    | Seat_tier of Seat_tier_scope.t
-    | Rbac_group of Rbac_group_scope.t
-    | Organization_service of Org_service_scope.t
-    | Organization
-    | Workspace of Workspace_scope.t
-    | Usage_tier
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Per-member effective-limit report row ([GET /spend_limits/effective]).
-
-@canonical Anthropic_api.Spend_summary *)
-module Spend_summary : sig
-  type t = {
-    actor : Spend_summary_actor.t;
-    amount : string option;
-        (** Effective limit amount as a non-negative integer decimal string in the minor unit of [currency] (cents for USD). [null] means no limit applies for this row's [period] — each period resolves independently, so another period may still cap this member.
-
-Example: [50000]. *)
-    currency : string;
-        (** ISO 4217 code of the organization's billing currency; the unit for [amount] and [period_to_date_spend].
-
-Example: [USD]. *)
-    period : Spend_limit_period.t;
-        (** Period this row's effective limit and spend are reported for.
-
-Example: [monthly]. *)
-    period_to_date_spend : string;
-        (** The member's spend so far in the current period, as a non-negative decimal string in the minor unit of [currency] (cents for USD). May carry fractional minor units up to three decimal places (e.g. ["12050.5"]) — metered usage is not rounded to whole cents. Reads as ["0"] when the spend reading is temporarily unavailable.
-
-Example: [12050.5]. *)
-    scope : Spend_summary_scope.t;
-    source : Spend_summary_source.t;
-    spend_limit_id : string;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    actor:Spend_summary_actor.t ->
-    ?amount:string ->
-    currency:string ->
-    period:Spend_limit_period.t ->
-    period_to_date_spend:string ->
-    scope:Spend_summary_scope.t ->
-    source:Spend_summary_source.t ->
-    spend_limit_id:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [status] member of {!Anthropic_api.Approve_spend_limit_increase_request_response.t}.
-
-@canonical Anthropic_api.Spend_limit_increase_request_status *)
-module Spend_limit_increase_request_status : sig
-  type t =
-    | Approved
-    | Denied
-    | Pending
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** @canonical Anthropic_api.Approve_spend_limit_increase_request_response *)
-module Approve_spend_limit_increase_request_response : sig
-  type t = {
-    actor : Spend_limit_increase_request_actor.t;
-        (** Who submitted the increase request. *)
-    created_at : Ptime.t option;
-    id : string;
-    period : Spend_limit_period.t;  (** Example: [monthly]. *)
-    resolved_at : Ptime.t option;
-    resolved_by : Spend_limit_increase_request_resolved_by.t option;
-        (** Who approved or denied the increase request. *)
-    spend_limit : Spend_limit.t option;
-        (** A configured spend limit: a cap on metered spend for one scope and period. *)
-    spend_summary : Spend_summary.t option;
-        (** Per-member effective-limit report row ([GET /spend_limits/effective]). *)
-    status : Spend_limit_increase_request_status.t;  (** Example: [approved]. *)
-    type_ : string;
-        (** Always ["spend_limit_increase_request"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    actor:Spend_limit_increase_request_actor.t ->
-    ?created_at:Ptime.t ->
-    id:string ->
-    period:Spend_limit_period.t ->
-    ?resolved_at:Ptime.t ->
-    ?resolved_by:Spend_limit_increase_request_resolved_by.t ->
-    ?spend_limit:Spend_limit.t ->
-    ?spend_summary:Spend_summary.t ->
-    status:Spend_limit_increase_request_status.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [state] member of {!Anthropic_api.Compliance_settings.t}.
-
-@canonical Anthropic_api.Compliance_settings_state *)
-module Compliance_settings_state : sig
-  type case =
-    | Enabled
-    | Disabled
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Compliance_settings *)
-module Compliance_settings : sig
-  type t = {
-    state : Compliance_settings_state.t;
-        (** Whether the Compliance API is enabled for this organization.
-
-Example: [{"type":"enabled"}]. *)
-    type_ : string;  (** Always ["compliance_settings"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : state:Compliance_settings_state.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [state] member of {!Anthropic_api.Compliance_settings_update_params.t}.
-
-@canonical Anthropic_api.Compliance_settings_state_params *)
-module Compliance_settings_state_params : sig
-  type case =
-    | Enabled
-    | Disabled
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Compliance_settings_update_params *)
-module Compliance_settings_update_params : sig
-  type t = {
-    state : Compliance_settings_state_params.t;
-        (** Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-
-Example: [{"type":"enabled"}]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : state:Compliance_settings_state_params.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Create_invite_params *)
-module Create_invite_params : sig
-  type t = {
-    email : string;  (** Email of the User.
-
-Example: [user@example.com]. *)
-    rbac_group_ids : string list option;
-        (** RBAC group IDs to assign to the User when the Invite is accepted. A non-empty array is accepted only for a Claude Enterprise organization with RBAC groups, and requires the key to carry the [write:rbac_groups] scope. *)
-    role : Schemas_a411d5b3.Create_invite_params_role.t;
-        (** Role for the invited User.
-
-The accepted values depend on the organization type. Console and API organizations accept [user], [developer], [billing], and [claude_code_user]; [admin] cannot be assigned through the API. Claude Enterprise organizations accept [user] and [managed]; inviting with the [managed] role requires the [write:rbac_groups] scope in addition to [write:members].
-
-Example: [user]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    email:string ->
-    ?rbac_group_ids:string list ->
-    role:Schemas_a411d5b3.Create_invite_params_role.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Create_rbac_group_params *)
-module Create_rbac_group_params : sig
-  type t = {
-    name : string;
-        (** Name of the RBAC Group. Not uniqueness-enforced.
-
-Example: [Engineering]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : name:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [workspace_role] member of {!Anthropic_api.Create_workspace_member_params.t}.
-
-@canonical Anthropic_api.No_billing_workspace_role_schema *)
-module No_billing_workspace_role_schema : sig
-  type t =
-    | Workspace_admin
-    | Workspace_developer
-    | Workspace_restricted_developer
-    | Workspace_user
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** @canonical Anthropic_api.Create_workspace_member_params *)
-module Create_workspace_member_params : sig
-  type t = {
-    user_id : string;
-        (** ID of the User.
-
-Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
-    workspace_role : No_billing_workspace_role_schema.t;
-        (** Role of the new Workspace Member. Cannot be [workspace_billing]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    user_id:string ->
-    workspace_role:No_billing_workspace_role_schema.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Delete_external_key_response *)
-module Delete_external_key_response : sig
-  type t = {
-    id : string;
-        (** ID of the deleted External Key.
-
-Example: [ekey_01AbCdEfGhIjKlMnOpQrStUv]. *)
-    type_ : string;  (** Always ["external_key_deleted"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Delete_invite_response *)
-module Delete_invite_response : sig
-  type t = {
-    id : string;
-        (** ID of the Invite.
-
-Example: [invite_015gWxCN9Hfg2QhZwTK7Mdeu]. *)
-    type_ : string;
-        (** Deleted object type.
-
-For Invites, this is always ["invite_deleted"].
-
-Always ["invite_deleted"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Delete_rbac_group_member_response *)
-module Delete_rbac_group_member_response : sig
-  type t = {
-    rbac_group_id : string;
-        (** ID of the RBAC Group.
-
-Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
-    type_ : string;
-        (** Deleted object type. For RBAC Group Members, this is always ["rbac_group_member_deleted"].
-
-Always ["rbac_group_member_deleted"]: [make] sets it. *)
-    user_id : string;
-        (** ID of the User.
-
-Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : rbac_group_id:string -> user_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Delete_rbac_group_response *)
-module Delete_rbac_group_response : sig
-  type t = {
-    id : string;
-        (** ID of the RBAC Group.
-
-Example: [rbac_group_012rppKaSVsmTo6NqRDXQXNF]. *)
-    type_ : string;
-        (** Deleted object type.
-
-For RBAC Groups, this is always ["rbac_group_deleted"].
-
-Always ["rbac_group_deleted"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Delete_user_response *)
-module Delete_user_response : sig
-  type t = {
-    id : string;
-        (** ID of the User.
-
-Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
-    type_ : string;
-        (** Deleted object type.
-
-For Users, this is always ["user_deleted"].
-
-Always ["user_deleted"]: [make] sets it. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Delete_workspace_member_response *)
-module Delete_workspace_member_response : sig
-  type t = {
-    type_ : string;
-        (** Deleted object type.
-
-For Workspace Members, this is always ["workspace_member_deleted"].
-
-Always ["workspace_member_deleted"]: [make] sets it. *)
-    user_id : string;
-        (** ID of the User.
-
-Example: [user_01WxYzAbCdEfGhJkMnPqRsTu]. *)
-    workspace_id : string;
-        (** ID of the Workspace.
-
-Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : user_id:string -> workspace_id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Deny_spend_limit_increase_request_params *)
-module Deny_spend_limit_increase_request_params : sig
-  type t = { suppress_notification : bool option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?suppress_notification:bool -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an [unattached] config is inert and can be deleted.
-
-@canonical Anthropic_api.External_key_attachment *)
-module External_key_attachment : sig
-  type case =
-    | Attached
-    | Unattached
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** AwsExternalKeyConfig
-
-@canonical Anthropic_api.Aws_external_key_config *)
-module Aws_external_key_config : sig
-  type t = {
-    kms_arn : string;
-        (** Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
-
-Example: [arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-000011112222]. *)
-    region : string option option;
-        (** AWS region. Derived from [kms_arn] if omitted.
-
-Example: [us-east-1].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with region = Some None }]. *)
-    role_arn : string option option;
-        (** IAM role ARN. Deprecated; this field is ignored.
-
-Example: [arn:aws:iam::111122223333:role/anthropic-cmek].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with role_arn = Some None }].
-
-{b Deprecated.} *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : kms_arn:string -> ?region:string -> ?role_arn:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** GcpExternalKeyConfig
-
-@canonical Anthropic_api.Gcp_external_key_config *)
-module Gcp_external_key_config : sig
-  type t = {
-    key_name : string;
-        (** Full resource name of the Cloud KMS key.
-
-Example: [projects/my-proj/locations/us/keyRings/my-ring/cryptoKeys/my-key]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : key_name:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** AzureExternalKeyConfig
-
-@canonical Anthropic_api.Azure_external_key_config *)
-module Azure_external_key_config : sig
-  type t = {
-    client_id : string option;
-        (** Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory. *)
-    key_name : string;  (** Name of the key within the vault. *)
-    tenant_id : string;  (** Azure AD tenant ID. *)
-    vault_uri : string;
-        (** Key Vault data-plane URI — [https://{vault-name}.vault.azure.net] or [https://{hsm-name}.managedhsm.azure.net].
-
-Example: [https://my-vault.vault.azure.net/]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?client_id:string ->
-    key_name:string ->
-    tenant_id:string ->
-    vault_uri:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** KMS provider identity and auth coordinates.
-
-@canonical Anthropic_api.External_key_provider_config *)
-module External_key_provider_config : sig
-  type case =
-    | Aws of Aws_external_key_config.t
-    | Gcp of Gcp_external_key_config.t
-    | Azure of Azure_external_key_config.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** CMEK external key config belonging to the caller's organization.
-
-Configs are organization-scoped. Workspaces attach to a config; once any workspace references it, the provider fields become effectively immutable (existing encrypted data needs the config for decrypt).
-
-@canonical Anthropic_api.External_key *)
-module External_key : sig
-  type t = {
-    attachment : External_key_attachment.t;
-        (** Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an [unattached] config is inert and can be deleted.
-
-Example: [{"type":"attached"}]. *)
-    created_at : Ptime.t option;  (** Example: [2024-10-30T23:58:27.427722Z]. *)
-    display_name : string option;
-        (** Human-friendly display name. Null if none was set.
-
-Example: [prod-us-key]. *)
-    geo : string;
-        (** Data residency geo. Selects the region this key is used in.
-
-Example: [us]. *)
-    id : string;
-        (** Identifier of the external key config: a tagged ID prefixed [ekey_], or, on Claude Platform on AWS, an AWS KMS key's ARN.
-
-Example: [ekey_01SDCCSbTxrXDpWc1phhtcfK]. *)
-    provider_config : External_key_provider_config.t;
-        (** KMS provider identity and auth coordinates. *)
-    type_ : string;  (** Always ["external_key"]: [make] sets it. *)
-    updated_at : Ptime.t option;  (** Example: [2024-10-30T23:58:27.427722Z]. *)
-    user_profile_id : string option;
-        (** ID of the user profile the key is bound to, or null if the key is not bound to one. A key bound to a user profile can only be attached to a Workspace that has the same user profile. A key that isn't bound can only be attached to a Workspace that has no user profile.
-
-Example: [uprof_01SDCCSbTxrXDpWc1phhtcfK]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    attachment:External_key_attachment.t ->
-    ?created_at:Ptime.t ->
-    ?display_name:string ->
-    geo:string ->
-    id:string ->
-    provider_config:External_key_provider_config.t ->
-    ?updated_at:Ptime.t ->
-    ?user_profile_id:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Azure Key Vault provider configuration.
-
-@canonical Anthropic_api.Azure_external_key_config_params *)
-module Azure_external_key_config_params : sig
-  type t = {
-    client_id : string option option;
-        (** Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with client_id = Some None }]. *)
-    key_name : string;  (** Name of the key within the vault. *)
-    tenant_id : string;  (** Azure AD tenant ID. *)
-    vault_uri : string;
-        (** Key Vault data-plane URI — [https://{vault-name}.vault.azure.net] or [https://{hsm-name}.managedhsm.azure.net].
-
-Example: [https://my-vault.vault.azure.net/]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?client_id:string ->
-    key_name:string ->
-    tenant_id:string ->
-    vault_uri:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** KMS provider identity and auth coordinates.
-
-@canonical Anthropic_api.External_key_create_params_provider_config *)
-module External_key_create_params_provider_config : sig
-  type case =
-    | Aws of Aws_external_key_config.t
-    | Gcp of Gcp_external_key_config.t
-    | Azure of Azure_external_key_config_params.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)

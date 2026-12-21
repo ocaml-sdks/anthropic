@@ -1347,27 +1347,68 @@ module Beta_response_mcp_tool_use_block : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Anthropic_api.Beta_response_mcp_tool_result_block_content.t}.
+(** The image's media type and base64 data.
 
-@canonical Anthropic_api.Beta_response_text_block_2 *)
-module Beta_response_text_block_2 : sig
+@canonical Anthropic_api.Beta_request_mcp_image_block_source *)
+module Beta_request_mcp_image_block_source : sig
+  type case =
+    | Base64
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
   type t = {
-    citations : Beta_response_text_block_citations_item.t list option;
-        (** Citations supporting the text block.
-
-The type of citation returned will depend on the type of document being cited. Citing a PDF results in [page_location], plain text results in [char_location], and content document results in [content_block_location]. *)
-    text : string;
-    type_ : string;  (** Always ["text"]: [make] sets it. *)
+    data : string;
+    media_type : Schemas_6522d5bc.Base64_image_source_media_type.t;
+    type_ : case;  (** The member [type] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?citations:Beta_response_text_block_citations_item.t list ->
-    text:string ->
+    data:string ->
+    media_type:Schemas_6522d5bc.Base64_image_source_media_type.t ->
+    type_:case ->
     unit ->
     t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An image that an MCP tool returned. A [text] block takes the place of an image that is left out.
+
+@canonical Anthropic_api.Beta_response_mcp_image_block *)
+module Beta_response_mcp_image_block : sig
+  type t = {
+    source : Beta_request_mcp_image_block_source.t;
+        (** The image's media type and base64 data. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : source:Beta_request_mcp_image_block_source.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An alternative of {!Anthropic_api.Beta_response_mcp_tool_result_block_content.t}.
+
+@canonical Anthropic_api.Beta_response_mcp_tool_result_block_content_beta_mcp_tool_result_block_content_item *)
+module
+  Beta_response_mcp_tool_result_block_content_beta_mcp_tool_result_block_content_item : sig
+  type case =
+    | Text of Beta_response_text_block.t
+    | Image of Beta_response_mcp_image_block.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1377,8 +1418,10 @@ end
 module Beta_response_mcp_tool_result_block_content : sig
   type t =
     | String of string
-    | Beta_mcp_tool_result_block_content of Beta_response_text_block_2.t list
-        (** beta_mcp_tool_result_block_content *)
+    | Beta_mcp_tool_result_block_content of
+        Beta_response_mcp_tool_result_block_content_beta_mcp_tool_result_block_content_item
+        .t
+        list  (** beta_mcp_tool_result_block_content *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -2186,50 +2229,6 @@ end
 
 @canonical Anthropic_api.Beta_browser_navigate_config *)
 module Beta_browser_navigate_config : sig
-  type t = {
-    defer_loading : bool option option;
-        (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
-    enabled : bool option option;
-        (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** [new_tab]'s config overrides.
-
-@canonical Anthropic_api.Beta_browser_new_tab_config *)
-module Beta_browser_new_tab_config : sig
-  type t = {
-    defer_loading : bool option option;
-        (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with defer_loading = Some None }]. *)
-    enabled : bool option option;
-        (** Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?defer_loading:bool -> ?enabled:bool -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** [read_console]'s config overrides.
-
-@canonical Anthropic_api.Beta_browser_read_console_config *)
-module Beta_browser_read_console_config : sig
   type t = {
     defer_loading : bool option option;
         (** Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.

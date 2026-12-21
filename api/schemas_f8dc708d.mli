@@ -242,3 +242,43 @@ module Beta_managed_agents_session_resource_params : sig
   val make : type_:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
+
+(** Whether the agent can keep working and respond to messages while its tool calls run.
+
+@canonical Anthropic_api.Beta_managed_agents_session_async_tools_params *)
+module Beta_managed_agents_session_async_tools_params : sig
+  type case =
+    | Enabled
+    | Disabled
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Whether the agent can keep working and respond to messages while its tool calls run. Open union: clients must tolerate unknown variants.
+
+@canonical Anthropic_api.Beta_managed_agents_session_async_tools *)
+module Beta_managed_agents_session_async_tools : sig
+  type case =
+    | Enabled
+    | Disabled
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end

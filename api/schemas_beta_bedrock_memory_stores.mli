@@ -178,6 +178,8 @@ module Beta_managed_agents_bedrock_memory_actor : sig
     | Session_actor of Beta_managed_agents_bedrock_session_actor.t
     | Person_actor of Schemas_3d5b1f76.Beta_managed_agents_person_actor.t
     | Role_actor of Schemas_3d5b1f76.Beta_managed_agents_role_actor.t
+    | Iam_user_actor of Schemas_3d5b1f76.Beta_managed_agents_iam_user_actor.t
+    | Root_user_actor of Schemas_3d5b1f76.Beta_managed_agents_root_user_actor.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)

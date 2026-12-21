@@ -2,28 +2,6 @@
 
 [@@@warning "-30"]
 
-module Base64_image_source_media_type = struct
-  type t = Image_jpeg | Image_png | Image_gif | Image_webp | Other of string
-
-  let of_string = function
-    | "image/jpeg" -> Image_jpeg
-    | "image/png" -> Image_png
-    | "image/gif" -> Image_gif
-    | "image/webp" -> Image_webp
-    | s -> Other s
-
-  let to_string = function
-    | Image_jpeg -> "image/jpeg"
-    | Image_png -> "image/png"
-    | Image_gif -> "image/gif"
-    | Image_webp -> "image/webp"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Base64_image_source_media_type" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
 module Request_image_transformations_oversized_image = struct
   type t = Downsize | Error | Other of string
 

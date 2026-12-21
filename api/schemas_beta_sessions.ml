@@ -295,6 +295,8 @@ module Beta_managed_agents_create_session_params = struct
     initial_events :
       Beta_managed_agents_session_initial_event_params.t list option;
     budget : Schemas_c529298b.Beta_managed_agents_budget.t option;
+    async_tools :
+      Schemas_f8dc708d.Beta_managed_agents_session_async_tools_params.t option;
   }
 
   let jsont =
@@ -308,6 +310,7 @@ module Beta_managed_agents_create_session_params = struct
         vault_ids
         initial_events
         budget
+        async_tools
       ->
         {
           agent;
@@ -318,6 +321,7 @@ module Beta_managed_agents_create_session_params = struct
           vault_ids;
           initial_events;
           budget;
+          async_tools;
         })
     |> Jsont.Object.mem "agent"
          Beta_managed_agents_create_session_agent_union_params.jsont
@@ -352,10 +356,16 @@ module Beta_managed_agents_create_session_params = struct
          (Jsont.option Schemas_c529298b.Beta_managed_agents_budget.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.budget)
+    |> Jsont.Object.mem "async_tools"
+         (Jsont.option
+            Schemas_f8dc708d.Beta_managed_agents_session_async_tools_params
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.async_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~agent ~environment_id ?title ?metadata ?resources ?vault_ids
-      ?initial_events ?budget () =
+      ?initial_events ?budget ?async_tools () =
     {
       agent;
       environment_id;
@@ -365,6 +375,7 @@ module Beta_managed_agents_create_session_params = struct
       vault_ids;
       initial_events;
       budget;
+      async_tools;
     }
 end
 
@@ -1745,6 +1756,7 @@ module Beta_managed_agents_session = struct
     archived_at : Ptime.t option;
     deployment_id : string option;
     budget : Schemas_c529298b.Beta_managed_agents_budget.t option;
+    async_tools : Schemas_f8dc708d.Beta_managed_agents_session_async_tools.t;
   }
 
   let jsont =
@@ -1767,6 +1779,7 @@ module Beta_managed_agents_session = struct
         archived_at
         deployment_id
         budget
+        async_tools
       ->
         {
           type_;
@@ -1786,6 +1799,7 @@ module Beta_managed_agents_session = struct
           archived_at;
           deployment_id;
           budget;
+          async_tools;
         })
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -1846,11 +1860,14 @@ module Beta_managed_agents_session = struct
     |> Jsont.Object.mem "budget"
          (Jsont.option Schemas_c529298b.Beta_managed_agents_budget.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.budget)
+    |> Jsont.Object.mem "async_tools"
+         Schemas_f8dc708d.Beta_managed_agents_session_async_tools.jsont
+         ~enc:(fun (r : t) -> r.async_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~id ~status ?created_at ?updated_at ~environment_id ?title ~metadata
       ~agent ~resources ~vault_ids ~outcome_evaluations ~usage ~stats
-      ?archived_at ?deployment_id ?budget () =
+      ?archived_at ?deployment_id ?budget ~async_tools () =
     {
       type_ = "session";
       id;
@@ -1869,6 +1886,7 @@ module Beta_managed_agents_session = struct
       archived_at;
       deployment_id;
       budget;
+      async_tools;
     }
 end
 
@@ -2119,6 +2137,142 @@ module Beta_managed_agents_repository_clone_error = struct
     { message; retry_status; repository_url }
 end
 
+module Beta_managed_agents_media_download_failed_error = struct
+  type t = {
+    message : string;
+    retry_status : Schemas_2a576fa4.Beta_managed_agents_retry_status.t;
+    event_id : string option;
+    content_index : int option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_managed_agents_media_download_failed_error"
+      (fun message retry_status event_id content_index ->
+        { message; retry_status; event_id; content_index })
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "retry_status"
+         Schemas_2a576fa4.Beta_managed_agents_retry_status.jsont
+         ~enc:(fun (r : t) -> r.retry_status)
+    |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.event_id)
+    |> Jsont.Object.mem "content_index" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.content_index)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message ~retry_status ?event_id ?content_index () =
+    { message; retry_status; event_id; content_index }
+end
+
+module Beta_managed_agents_media_processing_failed_error = struct
+  type t = {
+    message : string;
+    retry_status : Schemas_2a576fa4.Beta_managed_agents_retry_status.t;
+    event_id : string option;
+    content_index : int option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_managed_agents_media_processing_failed_error"
+      (fun message retry_status event_id content_index ->
+        { message; retry_status; event_id; content_index })
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "retry_status"
+         Schemas_2a576fa4.Beta_managed_agents_retry_status.jsont
+         ~enc:(fun (r : t) -> r.retry_status)
+    |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.event_id)
+    |> Jsont.Object.mem "content_index" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.content_index)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message ~retry_status ?event_id ?content_index () =
+    { message; retry_status; event_id; content_index }
+end
+
+module Beta_managed_agents_image_dimensions_too_large_error = struct
+  type t = {
+    message : string;
+    retry_status : Schemas_2a576fa4.Beta_managed_agents_retry_status.t;
+    event_id : string option;
+    content_index : int option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Beta_managed_agents_image_dimensions_too_large_error"
+      (fun message retry_status event_id content_index ->
+        { message; retry_status; event_id; content_index })
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "retry_status"
+         Schemas_2a576fa4.Beta_managed_agents_retry_status.jsont
+         ~enc:(fun (r : t) -> r.retry_status)
+    |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.event_id)
+    |> Jsont.Object.mem "content_index" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.content_index)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message ~retry_status ?event_id ?content_index () =
+    { message; retry_status; event_id; content_index }
+end
+
+module Beta_managed_agents_file_not_found_error = struct
+  type t = {
+    message : string;
+    retry_status : Schemas_2a576fa4.Beta_managed_agents_retry_status.t;
+    event_id : string option;
+    content_index : int option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_managed_agents_file_not_found_error"
+      (fun message retry_status event_id content_index ->
+        { message; retry_status; event_id; content_index })
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "retry_status"
+         Schemas_2a576fa4.Beta_managed_agents_retry_status.jsont
+         ~enc:(fun (r : t) -> r.retry_status)
+    |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.event_id)
+    |> Jsont.Object.mem "content_index" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.content_index)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message ~retry_status ?event_id ?content_index () =
+    { message; retry_status; event_id; content_index }
+end
+
+module Beta_managed_agents_media_rejected_error = struct
+  type t = {
+    message : string;
+    retry_status : Schemas_2a576fa4.Beta_managed_agents_retry_status.t;
+    event_id : string option;
+    content_index : int option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_managed_agents_media_rejected_error"
+      (fun message retry_status event_id content_index ->
+        { message; retry_status; event_id; content_index })
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "retry_status"
+         Schemas_2a576fa4.Beta_managed_agents_retry_status.jsont
+         ~enc:(fun (r : t) -> r.retry_status)
+    |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.event_id)
+    |> Jsont.Object.mem "content_index" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.content_index)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message ~retry_status ?event_id ?content_index () =
+    { message; retry_status; event_id; content_index }
+end
+
 module Beta_managed_agents_session_error_event_error = struct
   type case =
     | Unknown_error of Schemas_2a576fa4.Beta_managed_agents_unknown_error.t
@@ -2148,6 +2302,14 @@ module Beta_managed_agents_session_error_event_error = struct
     | Repository_checkout_error of
         Beta_managed_agents_repository_checkout_error.t
     | Repository_clone_error of Beta_managed_agents_repository_clone_error.t
+    | Media_download_failed_error of
+        Beta_managed_agents_media_download_failed_error.t
+    | Media_processing_failed_error of
+        Beta_managed_agents_media_processing_failed_error.t
+    | Image_dimensions_too_large_error of
+        Beta_managed_agents_image_dimensions_too_large_error.t
+    | File_not_found_error of Beta_managed_agents_file_not_found_error.t
+    | Media_rejected_error of Beta_managed_agents_media_rejected_error.t
     | Other of Jsont.json
 
   type t = { type_ : case }
@@ -2171,6 +2333,11 @@ module Beta_managed_agents_session_error_event_error = struct
         "repository_not_found_error";
         "repository_checkout_error";
         "repository_clone_error";
+        "media_download_failed_error";
+        "media_processing_failed_error";
+        "image_dimensions_too_large_error";
+        "file_not_found_error";
+        "media_rejected_error";
       ]
     in
     let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
@@ -2252,6 +2419,32 @@ module Beta_managed_agents_session_error_event_error = struct
         Beta_managed_agents_repository_clone_error.jsont ~dec:(fun x ->
           Repository_clone_error x)
     in
+    let case_Media_download_failed_error =
+      Jsont.Object.Case.map (Stdlib.Option.Some "media_download_failed_error")
+        Beta_managed_agents_media_download_failed_error.jsont ~dec:(fun x ->
+          Media_download_failed_error x)
+    in
+    let case_Media_processing_failed_error =
+      Jsont.Object.Case.map (Stdlib.Option.Some "media_processing_failed_error")
+        Beta_managed_agents_media_processing_failed_error.jsont ~dec:(fun x ->
+          Media_processing_failed_error x)
+    in
+    let case_Image_dimensions_too_large_error =
+      Jsont.Object.Case.map
+        (Stdlib.Option.Some "image_dimensions_too_large_error")
+        Beta_managed_agents_image_dimensions_too_large_error.jsont
+        ~dec:(fun x -> Image_dimensions_too_large_error x)
+    in
+    let case_File_not_found_error =
+      Jsont.Object.Case.map (Stdlib.Option.Some "file_not_found_error")
+        Beta_managed_agents_file_not_found_error.jsont ~dec:(fun x ->
+          File_not_found_error x)
+    in
+    let case_Media_rejected_error =
+      Jsont.Object.Case.map (Stdlib.Option.Some "media_rejected_error")
+        Beta_managed_agents_media_rejected_error.jsont ~dec:(fun x ->
+          Media_rejected_error x)
+    in
     let case_other =
       Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
@@ -2294,6 +2487,16 @@ module Beta_managed_agents_session_error_event_error = struct
                Jsont.Object.Case.value case_Repository_checkout_error x
            | Repository_clone_error x ->
                Jsont.Object.Case.value case_Repository_clone_error x
+           | Media_download_failed_error x ->
+               Jsont.Object.Case.value case_Media_download_failed_error x
+           | Media_processing_failed_error x ->
+               Jsont.Object.Case.value case_Media_processing_failed_error x
+           | Image_dimensions_too_large_error x ->
+               Jsont.Object.Case.value case_Image_dimensions_too_large_error x
+           | File_not_found_error x ->
+               Jsont.Object.Case.value case_File_not_found_error x
+           | Media_rejected_error x ->
+               Jsont.Object.Case.value case_Media_rejected_error x
            | Other j ->
                Jsont.Object.Case.value case_other
                  (Openapi_runtime.Tagged.encode_other tagged j))
@@ -2314,6 +2517,11 @@ module Beta_managed_agents_session_error_event_error = struct
              make case_Repository_not_found_error;
              make case_Repository_checkout_error;
              make case_Repository_clone_error;
+             make case_Media_download_failed_error;
+             make case_Media_processing_failed_error;
+             make case_Image_dimensions_too_large_error;
+             make case_File_not_found_error;
+             make case_Media_rejected_error;
              make case_other;
            ]
     |> Jsont.Object.finish

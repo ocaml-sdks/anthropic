@@ -34,13 +34,45 @@ module Beta_managed_agents_role_actor : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** The caller that made a request: a person or an IAM role.
+(** An IAM user.
+
+@canonical Anthropic_api.Beta_managed_agents_iam_user_actor *)
+module Beta_managed_agents_iam_user_actor : sig
+  type t = {
+    iam_user_id : string;  (** The IAM user's unique ID. *)
+    arn : string;
+        (** The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : iam_user_id:string -> arn:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The root user of an AWS account.
+
+@canonical Anthropic_api.Beta_managed_agents_root_user_actor *)
+module Beta_managed_agents_root_user_actor : sig
+  type t = { arn : string  (** The root user's ARN. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : arn:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The caller that made a request: a person, an IAM role, an IAM user or an AWS account's root user. Treat a [type] you don't know as an unknown caller.
 
 @canonical Anthropic_api.Beta_managed_agents_caller_identity *)
 module Beta_managed_agents_caller_identity : sig
   type case =
     | Person_actor of Beta_managed_agents_person_actor.t
     | Role_actor of Beta_managed_agents_role_actor.t
+    | Iam_user_actor of Beta_managed_agents_iam_user_actor.t
+    | Root_user_actor of Beta_managed_agents_root_user_actor.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)

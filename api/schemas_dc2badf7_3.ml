@@ -2,12 +2,54 @@
 
 [@@@warning "-30"]
 
+module Beta_cache_miss_system_changed = struct
+  type t = { cache_missed_input_tokens : int }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_cache_miss_system_changed"
+      (fun cache_missed_input_tokens -> { cache_missed_input_tokens })
+    |> Jsont.Object.mem "cache_missed_input_tokens"
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.cache_missed_input_tokens)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cache_missed_input_tokens () = { cache_missed_input_tokens }
+end
+
+module Beta_cache_miss_tools_changed = struct
+  type t = { cache_missed_input_tokens : int }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_cache_miss_tools_changed"
+      (fun cache_missed_input_tokens -> { cache_missed_input_tokens })
+    |> Jsont.Object.mem "cache_missed_input_tokens"
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.cache_missed_input_tokens)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cache_missed_input_tokens () = { cache_missed_input_tokens }
+end
+
+module Beta_cache_miss_messages_changed = struct
+  type t = { cache_missed_input_tokens : int }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_cache_miss_messages_changed"
+      (fun cache_missed_input_tokens -> { cache_missed_input_tokens })
+    |> Jsont.Object.mem "cache_missed_input_tokens"
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.cache_missed_input_tokens)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cache_missed_input_tokens () = { cache_missed_input_tokens }
+end
+
 module Beta_cache_miss_reason = struct
   type case =
     | Model_changed of Schemas_dc2badf7_2.Beta_cache_miss_model_changed.t
-    | System_changed of Schemas_dc2badf7_2.Beta_cache_miss_system_changed.t
-    | Tools_changed of Schemas_dc2badf7_2.Beta_cache_miss_tools_changed.t
-    | Messages_changed of Schemas_dc2badf7_2.Beta_cache_miss_messages_changed.t
+    | System_changed of Beta_cache_miss_system_changed.t
+    | Tools_changed of Beta_cache_miss_tools_changed.t
+    | Messages_changed of Beta_cache_miss_messages_changed.t
     | Previous_message_not_found
     | Unavailable
     | Other of Jsont.json
@@ -34,17 +76,15 @@ module Beta_cache_miss_reason = struct
     in
     let case_System_changed =
       Jsont.Object.Case.map (Stdlib.Option.Some "system_changed")
-        Schemas_dc2badf7_2.Beta_cache_miss_system_changed.jsont ~dec:(fun x ->
-          System_changed x)
+        Beta_cache_miss_system_changed.jsont ~dec:(fun x -> System_changed x)
     in
     let case_Tools_changed =
       Jsont.Object.Case.map (Stdlib.Option.Some "tools_changed")
-        Schemas_dc2badf7_2.Beta_cache_miss_tools_changed.jsont ~dec:(fun x ->
-          Tools_changed x)
+        Beta_cache_miss_tools_changed.jsont ~dec:(fun x -> Tools_changed x)
     in
     let case_Messages_changed =
       Jsont.Object.Case.map (Stdlib.Option.Some "messages_changed")
-        Schemas_dc2badf7_2.Beta_cache_miss_messages_changed.jsont ~dec:(fun x ->
+        Beta_cache_miss_messages_changed.jsont ~dec:(fun x ->
           Messages_changed x)
     in
     let case_Previous_message_not_found =

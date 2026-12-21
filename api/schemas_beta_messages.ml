@@ -925,7 +925,7 @@ end
 module Beta_base64_image_source = struct
   type t = {
     data : string;
-    media_type : Schemas_fb39c401.Base64_image_source_media_type.t;
+    media_type : Schemas_6522d5bc.Base64_image_source_media_type.t;
   }
 
   let jsont =
@@ -934,7 +934,7 @@ module Beta_base64_image_source = struct
     |> Jsont.Object.mem "data" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "media_type"
-         Schemas_fb39c401.Base64_image_source_media_type.jsont
+         Schemas_6522d5bc.Base64_image_source_media_type.jsont
          ~enc:(fun (r : t) -> r.media_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -1962,19 +1962,40 @@ module Beta_request_tool_result_block_content = struct
       Jsont.json
 end
 
+module Beta_request_tool_result_block_status = struct
+  type t = Running | Completed | Failed | Other of string
+
+  let of_string = function
+    | "running" -> Running
+    | "completed" -> Completed
+    | "failed" -> Failed
+    | s -> Other s
+
+  let to_string = function
+    | Running -> "running"
+    | Completed -> "completed"
+    | Failed -> "failed"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Beta_request_tool_result_block_status" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
 module Beta_request_tool_result_block = struct
   type t = {
     cache_control : Schemas_dc2badf7.Beta_tool_cache_control.t option option;
     content : Beta_request_tool_result_block_content.t option;
     is_error : bool option;
+    status : Beta_request_tool_result_block_status.t option;
     tool_use_id : string;
     toolset_name : string option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_request_tool_result_block"
-      (fun cache_control content is_error tool_use_id toolset_name ->
-        { cache_control; content; is_error; tool_use_id; toolset_name })
+      (fun cache_control content is_error status tool_use_id toolset_name ->
+        { cache_control; content; is_error; status; tool_use_id; toolset_name })
     |> Jsont.Object.mem "cache_control"
          (Openapi_runtime.nullable
             Schemas_dc2badf7.Beta_tool_cache_control.jsont)
@@ -1987,6 +2008,10 @@ module Beta_request_tool_result_block = struct
     |> Jsont.Object.mem "is_error" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_error)
+    |> Jsont.Object.mem "status"
+         (Jsont.option Beta_request_tool_result_block_status.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "tool_use_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tool_use_id)
     |> Jsont.Object.mem "toolset_name" (Openapi_runtime.nullable Jsont.string)
@@ -1994,11 +2019,13 @@ module Beta_request_tool_result_block = struct
          ~enc:(fun (r : t) -> r.toolset_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cache_control ?content ?is_error ~tool_use_id ?toolset_name () =
+  let make ?cache_control ?content ?is_error ?status ~tool_use_id ?toolset_name
+      () =
     {
       cache_control = Stdlib.Option.map Stdlib.Option.some cache_control;
       content;
       is_error;
+      status;
       tool_use_id;
       toolset_name = Stdlib.Option.map Stdlib.Option.some toolset_name;
     }
@@ -3301,35 +3328,4 @@ module Beta_request_mcp_tool_use_block = struct
       name;
       server_name;
     }
-end
-
-module Beta_request_mcp_tool_result_block_content = struct
-  type t =
-    | String of string
-    | Beta_mcp_tool_result_block_param_content of
-        Beta_request_text_block_3.t list
-    | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Beta_request_text_block_3.jsont) (fun x ->
-              Beta_mcp_tool_result_block_param_content x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Beta_mcp_tool_result_block_param_content x ->
-          Openapi_runtime.Untagged.encode
-            (Jsont.list Beta_request_text_block_3.jsont)
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Beta_request_mcp_tool_result_block_content" ~dec ~enc
-      Jsont.json
 end

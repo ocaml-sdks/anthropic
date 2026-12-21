@@ -237,13 +237,23 @@ module Beta_managed_agents_bedrock_memory_actor = struct
     | Session_actor of Beta_managed_agents_bedrock_session_actor.t
     | Person_actor of Schemas_3d5b1f76.Beta_managed_agents_person_actor.t
     | Role_actor of Schemas_3d5b1f76.Beta_managed_agents_role_actor.t
+    | Iam_user_actor of Schemas_3d5b1f76.Beta_managed_agents_iam_user_actor.t
+    | Root_user_actor of Schemas_3d5b1f76.Beta_managed_agents_root_user_actor.t
     | Other of Jsont.json
 
   type t = { type_ : case }
 
   let jsont =
     let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "session_actor"; "person_actor"; "role_actor" ] in
+    let known =
+      [
+        "session_actor";
+        "person_actor";
+        "role_actor";
+        "iam_user_actor";
+        "root_user_actor";
+      ]
+    in
     let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Session_actor =
       Jsont.Object.Case.map (Stdlib.Option.Some "session_actor")
@@ -259,6 +269,16 @@ module Beta_managed_agents_bedrock_memory_actor = struct
       Jsont.Object.Case.map (Stdlib.Option.Some "role_actor")
         Schemas_3d5b1f76.Beta_managed_agents_role_actor.jsont ~dec:(fun x ->
           Role_actor x)
+    in
+    let case_Iam_user_actor =
+      Jsont.Object.Case.map (Stdlib.Option.Some "iam_user_actor")
+        Schemas_3d5b1f76.Beta_managed_agents_iam_user_actor.jsont ~dec:(fun x ->
+          Iam_user_actor x)
+    in
+    let case_Root_user_actor =
+      Jsont.Object.Case.map (Stdlib.Option.Some "root_user_actor")
+        Schemas_3d5b1f76.Beta_managed_agents_root_user_actor.jsont
+        ~dec:(fun x -> Root_user_actor x)
     in
     let case_other =
       Jsont.Object.Case.map Stdlib.Option.None
@@ -277,6 +297,8 @@ module Beta_managed_agents_bedrock_memory_actor = struct
            | Session_actor x -> Jsont.Object.Case.value case_Session_actor x
            | Person_actor x -> Jsont.Object.Case.value case_Person_actor x
            | Role_actor x -> Jsont.Object.Case.value case_Role_actor x
+           | Iam_user_actor x -> Jsont.Object.Case.value case_Iam_user_actor x
+           | Root_user_actor x -> Jsont.Object.Case.value case_Root_user_actor x
            | Other j ->
                Jsont.Object.Case.value case_other
                  (Openapi_runtime.Tagged.encode_other tagged j))
@@ -285,6 +307,8 @@ module Beta_managed_agents_bedrock_memory_actor = struct
              make case_Session_actor;
              make case_Person_actor;
              make case_Role_actor;
+             make case_Iam_user_actor;
+             make case_Root_user_actor;
              make case_other;
            ]
     |> Jsont.Object.finish

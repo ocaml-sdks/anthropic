@@ -13,6 +13,9 @@ module Api_key_update_params_status =
 module Beta_access_transparency =
   Schemas_beta_organizations_3.Beta_access_transparency
 
+module Beta_access_transparency_type =
+  Schemas_beta_organizations_3.Beta_access_transparency_type
+
 module Beta_active_external_storage_status =
   Schemas_beta_organizations_3.Beta_active_external_storage_status
 
@@ -23,7 +26,7 @@ module Beta_add_rbac_group_member_params =
   Schemas_beta_organizations.Beta_add_rbac_group_member_params
 
 module Beta_allowed_inference_geo =
-  Schemas_beta_organizations_4.Beta_allowed_inference_geo
+  Schemas_beta_organizations_5.Beta_allowed_inference_geo
 
 module Beta_analytics_actor_type =
   Schemas_beta_organizations.Beta_analytics_actor_type
@@ -98,9 +101,6 @@ module Beta_analytics_core_code_metrics =
 module Beta_analytics_cost_bucketed_result =
   Schemas_beta_organizations.Beta_analytics_cost_bucketed_result
 
-module Beta_analytics_cost_group_by =
-  Schemas_beta_organizations.Beta_analytics_cost_group_by
-
 module Beta_analytics_cost_report_time_bucket =
   Schemas_beta_organizations.Beta_analytics_cost_report_time_bucket
 
@@ -159,13 +159,13 @@ module Beta_analytics_flat_group =
   Schemas_beta_organizations.Beta_analytics_flat_group
 
 module Beta_analytics_flat_usage_item =
-  Schemas_beta_organizations.Beta_analytics_flat_usage_item
+  Schemas_beta_organizations_2.Beta_analytics_flat_usage_item
 
 module Beta_analytics_flat_usage_metrics =
-  Schemas_beta_organizations.Beta_analytics_flat_usage_metrics
+  Schemas_beta_organizations_2.Beta_analytics_flat_usage_metrics
 
 module Beta_analytics_flat_usage_order_by =
-  Schemas_beta_organizations.Beta_analytics_flat_usage_order_by
+  Schemas_beta_organizations_2.Beta_analytics_flat_usage_order_by
 
 module Beta_analytics_lines_of_code =
   Schemas_beta_organizations_2.Beta_analytics_lines_of_code
@@ -176,7 +176,7 @@ module Beta_analytics_office_metrics =
 module Beta_analytics_office_product_metrics =
   Schemas_beta_organizations_2.Beta_analytics_office_product_metrics
 
-module Beta_analytics_order = Schemas_beta_organizations.Beta_analytics_order
+module Beta_analytics_order = Schemas_beta_organizations_2.Beta_analytics_order
 
 module Beta_analytics_plugin_activity =
   Schemas_beta_organizations_2.Beta_analytics_plugin_activity
@@ -291,9 +291,6 @@ module Beta_analytics_usage_cost_product_filter =
 module Beta_analytics_usage_cost_sort_order =
   Schemas_beta_organizations_2.Beta_analytics_usage_cost_sort_order
 
-module Beta_analytics_usage_group_by =
-  Schemas_beta_organizations_2.Beta_analytics_usage_group_by
-
 module Beta_analytics_usage_report_time_bucket =
   Schemas_beta_organizations_2.Beta_analytics_usage_report_time_bucket
 
@@ -308,6 +305,9 @@ module Beta_analytics_user = Schemas_beta_organizations_2.Beta_analytics_user
 module Beta_analytics_user_activity =
   Schemas_beta_organizations_2.Beta_analytics_user_activity
 
+module Beta_api_actor_schema =
+  Schemas_beta_organizations_3.Beta_api_actor_schema
+
 module Beta_api_key = Schemas_beta_organizations_2.Beta_api_key
 
 module Beta_api_key_principal =
@@ -317,6 +317,8 @@ module Beta_api_key_scope = Schemas_beta_organizations_2.Beta_api_key_scope
 
 module Beta_api_key_service_account_actor =
   Schemas_beta_organizations_2.Beta_api_key_service_account_actor
+
+module Beta_api_key_type = Schemas_beta_organizations_2.Beta_api_key_type
 
 module Beta_api_key_update_params =
   Schemas_beta_organizations_2.Beta_api_key_update_params
@@ -328,7 +330,7 @@ module Beta_api_key_workspace_scope =
   Schemas_beta_organizations_2.Beta_api_key_workspace_scope
 
 module Beta_approval_metrics =
-  Schemas_beta_organizations_2.Beta_approval_metrics
+  Schemas_beta_organizations_3.Beta_approval_metrics
 
 module Beta_approve_spend_limit_increase_request_params =
   Schemas_beta_organizations_2.Beta_approve_spend_limit_increase_request_params
@@ -356,7 +358,7 @@ module Beta_azure_external_key_config_params =
   Schemas_beta_organizations_3.Beta_azure_external_key_config_params
 
 module Beta_bucket_reference =
-  Schemas_beta_organizations_3.Beta_bucket_reference
+  Schemas_beta_organizations_4.Beta_bucket_reference
 
 module Beta_cache_creation = Schemas_5df9e350.Beta_cache_creation
 
@@ -403,7 +405,7 @@ module Beta_claude_code_rbac_group_status =
   Schemas_beta_organizations_2.Beta_claude_code_rbac_group_status
 
 module Beta_claude_code_usage_report_item =
-  Schemas_beta_organizations_2.Beta_claude_code_usage_report_item
+  Schemas_beta_organizations_3.Beta_claude_code_usage_report_item
 
 module Beta_claude_code_usage_report_item_actor =
   Schemas_beta_organizations_2.Beta_claude_code_usage_report_item_actor
@@ -413,6 +415,12 @@ module Beta_claude_code_user_actor =
 
 module Beta_claude_tag_bundle =
   Schemas_beta_organizations.Beta_claude_tag_bundle
+
+module Beta_claude_tag_bundle_plugins =
+  Schemas_beta_organizations.Beta_claude_tag_bundle_plugins
+
+module Beta_claude_tag_bundle_repositories =
+  Schemas_beta_organizations.Beta_claude_tag_bundle_repositories
 
 module Beta_claude_tag_bundle_target =
   Schemas_beta_organizations.Beta_claude_tag_bundle_target
@@ -487,6 +495,13 @@ module Beta_claude_tag_slack_workspace_identifiers =
 module Beta_claude_tag_slack_workspace_setting_source =
   Schemas_beta_organizations.Beta_claude_tag_slack_workspace_setting_source
 
+module Beta_claude_tag_update_bundle_plugins_request_body =
+  Schemas_beta_organizations.Beta_claude_tag_update_bundle_plugins_request_body
+
+module Beta_claude_tag_update_bundle_repositories_request_body =
+  Schemas_beta_organizations
+  .Beta_claude_tag_update_bundle_repositories_request_body
+
 module Beta_claude_tag_update_bundle_request_body =
   Schemas_beta_organizations.Beta_claude_tag_update_bundle_request_body
 
@@ -497,19 +512,19 @@ module Beta_claude_tag_update_slack_workspace_request_body =
   Schemas_beta_organizations.Beta_claude_tag_update_slack_workspace_request_body
 
 module Beta_cmek_control_enabled =
-  Schemas_beta_organizations_3.Beta_cmek_control_enabled
+  Schemas_beta_organizations_4.Beta_cmek_control_enabled
 
 module Beta_cmek_control_enabled_params =
-  Schemas_beta_organizations_3.Beta_cmek_control_enabled_params
+  Schemas_beta_organizations_4.Beta_cmek_control_enabled_params
 
 module Beta_cmek_control_enabled_status_value =
-  Schemas_beta_organizations_3.Beta_cmek_control_enabled_status_value
+  Schemas_beta_organizations_4.Beta_cmek_control_enabled_status_value
 
 module Beta_cmek_region_active =
   Schemas_beta_organizations_3.Beta_cmek_region_active
 
 module Beta_cmek_region_failed =
-  Schemas_beta_organizations_3.Beta_cmek_region_failed
+  Schemas_beta_organizations_4.Beta_cmek_region_failed
 
 module Beta_cmek_region_pending =
   Schemas_beta_organizations_3.Beta_cmek_region_pending
@@ -529,13 +544,61 @@ module Beta_compliance_settings_update_params =
 module Beta_connector_permission_resource =
   Schemas_beta_organizations_4.Beta_connector_permission_resource
 
+module Beta_connector_rbac_role_schema =
+  Schemas_beta_organizations_3.Beta_connector_rbac_role_schema
+
+module Beta_connector_rbac_role_schema_granted_via =
+  Schemas_beta_organizations_3.Beta_connector_rbac_role_schema_granted_via
+
+module Beta_connector_rbac_role_schema_permission =
+  Schemas_beta_organizations_3.Beta_connector_rbac_role_schema_permission
+
+module Beta_connector_request_block_deleted_response =
+  Schemas_beta_organizations_3.Beta_connector_request_block_deleted_response
+
+module Beta_connector_request_block_schema =
+  Schemas_beta_organizations_3.Beta_connector_request_block_schema
+
+module Beta_connector_request_requester_schema =
+  Schemas_beta_organizations_3.Beta_connector_request_requester_schema
+
+module Beta_connector_request_requester_schema_actor =
+  Schemas_beta_organizations_3.Beta_connector_request_requester_schema_actor
+
+module Beta_connector_request_resolved_by =
+  Schemas_beta_organizations_3.Beta_connector_request_resolved_by
+
+module Beta_connector_request_schema =
+  Schemas_beta_organizations_3.Beta_connector_request_schema
+
+module Beta_connector_request_status =
+  Schemas_beta_organizations_3.Beta_connector_request_status
+
+module Beta_connector_schema =
+  Schemas_beta_organizations_3.Beta_connector_schema
+
+module Beta_connector_schema_created_by =
+  Schemas_beta_organizations_3.Beta_connector_schema_created_by
+
+module Beta_connector_schema_installation_source =
+  Schemas_beta_organizations_3.Beta_connector_schema_installation_source
+
+module Beta_connector_schema_updated_by =
+  Schemas_beta_organizations_3.Beta_connector_schema_updated_by
+
 module Beta_connector_scope_permission_resource =
   Schemas_beta_organizations_4.Beta_connector_scope_permission_resource
 
 module Beta_connector_tool_permission_resource =
   Schemas_beta_organizations_4.Beta_connector_tool_permission_resource
 
-module Beta_core_metrics = Schemas_beta_organizations_2.Beta_core_metrics
+module Beta_connector_tool_policy_schema =
+  Schemas_beta_organizations_3.Beta_connector_tool_policy_schema
+
+module Beta_connector_tool_policy_schema_max_permission =
+  Schemas_beta_organizations_3.Beta_connector_tool_policy_schema_max_permission
+
+module Beta_core_metrics = Schemas_beta_organizations_3.Beta_core_metrics
 
 module Beta_cost_report_group_by =
   Schemas_beta_organizations_3.Beta_cost_report_group_by
@@ -570,17 +633,17 @@ module Beta_create_workspace_member_params =
   Schemas_beta_organizations_3.Beta_create_workspace_member_params
 
 module Beta_created_by = Schemas_beta_organizations_2.Beta_created_by
-module Beta_customer_type = Schemas_beta_organizations_2.Beta_customer_type
-module Beta_data_residency = Schemas_beta_organizations_4.Beta_data_residency
+module Beta_customer_type = Schemas_beta_organizations_3.Beta_customer_type
+module Beta_data_residency = Schemas_beta_organizations_5.Beta_data_residency
 
 module Beta_data_residency_allowed_inference_geos =
-  Schemas_beta_organizations_4.Beta_data_residency_allowed_inference_geos
+  Schemas_beta_organizations_5.Beta_data_residency_allowed_inference_geos
 
 module Beta_data_residency_create_params =
-  Schemas_beta_organizations_4.Beta_data_residency_create_params
+  Schemas_beta_organizations_5.Beta_data_residency_create_params
 
 module Beta_data_residency_create_params_allowed_inference_geos =
-  Schemas_beta_organizations_4
+  Schemas_beta_organizations_5
   .Beta_data_residency_create_params_allowed_inference_geos
 
 module Beta_data_residency_update_params =
@@ -611,6 +674,8 @@ module Beta_delete_user_response =
 module Beta_delete_workspace_member_response =
   Schemas_beta_organizations_3.Beta_delete_workspace_member_response
 
+module Beta_deleted_api_key = Schemas_beta_organizations_3.Beta_deleted_api_key
+
 module Beta_deleted_organization_webhook_endpoint =
   Schemas_beta_organizations_3.Beta_deleted_organization_webhook_endpoint
 
@@ -623,13 +688,16 @@ module Beta_deleted_telemetry_destination_workspace =
 module Beta_deny_spend_limit_increase_request_params =
   Schemas_beta_organizations_3.Beta_deny_spend_limit_increase_request_params
 
+module Beta_directory_connector_schema =
+  Schemas_beta_organizations_3.Beta_directory_connector_schema
+
 module Beta_draining_external_storage_status =
   Schemas_beta_organizations_3.Beta_draining_external_storage_status
 
 module Beta_effective_bucket =
-  Schemas_beta_organizations_3.Beta_effective_bucket
+  Schemas_beta_organizations_4.Beta_effective_bucket
 
-module Beta_estimated_cost = Schemas_beta_organizations_2.Beta_estimated_cost
+module Beta_estimated_cost = Schemas_beta_organizations_3.Beta_estimated_cost
 module Beta_external_key = Schemas_beta_organizations_3.Beta_external_key
 
 module Beta_external_key_attachment =
@@ -664,10 +732,10 @@ module Beta_external_storage_deleted_response =
   Schemas_beta_organizations_3.Beta_external_storage_deleted_response
 
 module Beta_external_storage_member =
-  Schemas_beta_organizations_4.Beta_external_storage_member
+  Schemas_beta_organizations_5.Beta_external_storage_member
 
 module Beta_external_storage_member_params =
-  Schemas_beta_organizations_4.Beta_external_storage_member_params
+  Schemas_beta_organizations_5.Beta_external_storage_member_params
 
 module Beta_external_storage_provider_config =
   Schemas_beta_organizations_3.Beta_external_storage_provider_config
@@ -720,42 +788,42 @@ module Beta_gcp_external_storage_config_params =
   Schemas_beta_organizations_3.Beta_gcp_external_storage_config_params
 
 module Beta_google_managed_project_data_controls =
-  Schemas_beta_organizations_3.Beta_google_managed_project_data_controls
+  Schemas_beta_organizations_4.Beta_google_managed_project_data_controls
 
 module Beta_google_managed_project_data_controls_cmek =
-  Schemas_beta_organizations_3.Beta_google_managed_project_data_controls_cmek
+  Schemas_beta_organizations_4.Beta_google_managed_project_data_controls_cmek
 
 module Beta_google_managed_project_data_controls_storage =
-  Schemas_beta_organizations_3.Beta_google_managed_project_data_controls_storage
+  Schemas_beta_organizations_4.Beta_google_managed_project_data_controls_storage
 
 module Beta_google_managed_project_data_controls_update_params =
-  Schemas_beta_organizations_3
+  Schemas_beta_organizations_4
   .Beta_google_managed_project_data_controls_update_params
 
 module Beta_google_managed_project_data_controls_update_params_cmek =
-  Schemas_beta_organizations_3
+  Schemas_beta_organizations_4
   .Beta_google_managed_project_data_controls_update_params_cmek
 
 module Beta_google_managed_project_data_controls_update_params_storage =
-  Schemas_beta_organizations_3
+  Schemas_beta_organizations_4
   .Beta_google_managed_project_data_controls_update_params_storage
 
-module Beta_human_review = Schemas_beta_organizations_4.Beta_human_review
+module Beta_human_review = Schemas_beta_organizations_5.Beta_human_review
 
 module Beta_human_review_params =
-  Schemas_beta_organizations_4.Beta_human_review_params
+  Schemas_beta_organizations_5.Beta_human_review_params
 
 module Beta_human_review_params_type =
-  Schemas_beta_organizations_4.Beta_human_review_params_type
+  Schemas_beta_organizations_5.Beta_human_review_params_type
 
 module Beta_human_review_type =
-  Schemas_beta_organizations_2.Beta_human_review_type
+  Schemas_beta_organizations_5.Beta_human_review_type
 
 module Beta_inference_data_privacy =
-  Schemas_beta_organizations_4.Beta_inference_data_privacy
+  Schemas_beta_organizations_5.Beta_inference_data_privacy
 
 module Beta_inference_data_privacy_create_params =
-  Schemas_beta_organizations_4.Beta_inference_data_privacy_create_params
+  Schemas_beta_organizations_5.Beta_inference_data_privacy_create_params
 
 module Beta_inference_data_privacy_update_params =
   Schemas_beta_organizations_5.Beta_inference_data_privacy_update_params
@@ -765,10 +833,21 @@ module Beta_inference_geo = Schemas_beta_organizations.Beta_inference_geo
 module Beta_inference_geo_filter =
   Schemas_beta_organizations_3.Beta_inference_geo_filter
 
-module Beta_invite_schema = Schemas_beta_organizations_3.Beta_invite_schema
+module Beta_invite_schema = Schemas_beta_organizations_4.Beta_invite_schema
 
 module Beta_invite_status_schema =
-  Schemas_beta_organizations_3.Beta_invite_status_schema
+  Schemas_beta_organizations_4.Beta_invite_status_schema
+
+module Beta_ip_allowlist = Schemas_beta_organizations_4.Beta_ip_allowlist
+
+module Beta_ip_allowlist_admin_access =
+  Schemas_beta_organizations_4.Beta_ip_allowlist_admin_access
+
+module Beta_ip_allowlist_enforcement =
+  Schemas_beta_organizations_4.Beta_ip_allowlist_enforcement
+
+module Beta_ip_allowlist_enforcement_enabled =
+  Schemas_beta_organizations_4.Beta_ip_allowlist_enforcement_enabled
 
 module Beta_issuer_poll_status =
   Schemas_beta_organizations_3.Beta_issuer_poll_status
@@ -781,14 +860,17 @@ module Beta_jwks_explicit_url =
 module Beta_jwks_inline = Schemas_beta_organizations_3.Beta_jwks_inline
 module Beta_lines_of_code = Schemas_beta_organizations_2.Beta_lines_of_code
 
+module Beta_member_actor_schema =
+  Schemas_beta_organizations_3.Beta_member_actor_schema
+
 module Beta_messages_usage_report_context_window =
   Schemas_beta_organizations.Beta_messages_usage_report_context_window
 
 module Beta_messages_usage_report_group_by =
-  Schemas_beta_organizations_3.Beta_messages_usage_report_group_by
+  Schemas_beta_organizations_4.Beta_messages_usage_report_group_by
 
 module Beta_messages_usage_report_item =
-  Schemas_beta_organizations_3.Beta_messages_usage_report_item
+  Schemas_beta_organizations_4.Beta_messages_usage_report_item
 
 module Beta_messages_usage_report_time_bucket =
   Schemas_beta_organizations_4.Beta_messages_usage_report_time_bucket
@@ -796,7 +878,7 @@ module Beta_messages_usage_report_time_bucket =
 module Beta_messages_usage_report_time_bucket_width =
   Schemas_beta_organizations_4.Beta_messages_usage_report_time_bucket_width
 
-module Beta_model_breakdown = Schemas_beta_organizations_2.Beta_model_breakdown
+module Beta_model_breakdown = Schemas_beta_organizations_3.Beta_model_breakdown
 
 module Beta_new_organization_webhook_endpoint =
   Schemas_beta_organizations_4.Beta_new_organization_webhook_endpoint
@@ -811,7 +893,7 @@ module Beta_organization_permission_resource =
   Schemas_beta_organizations_4.Beta_organization_permission_resource
 
 module Beta_organization_role_schema =
-  Schemas_beta_organizations_3.Beta_organization_role_schema
+  Schemas_beta_organizations_4.Beta_organization_role_schema
 
 module Beta_organization_schema =
   Schemas_beta_organizations_4.Beta_organization_schema
@@ -839,6 +921,7 @@ module Beta_organization_webhook_endpoint_state =
   Schemas_beta_organizations_4.Beta_organization_webhook_endpoint_state
 
 module Beta_plugin = Schemas_beta_organizations_4.Beta_plugin
+module Beta_plugin_actor = Schemas_beta_organizations_4.Beta_plugin_actor
 
 module Beta_plugin_api_actor =
   Schemas_beta_organizations_4.Beta_plugin_api_actor
@@ -855,13 +938,16 @@ module Beta_plugin_content_scan =
 module Beta_plugin_content_scan_assessment =
   Schemas_beta_organizations_4.Beta_plugin_content_scan_assessment
 
+module Beta_plugin_content_scan_reason =
+  Schemas_beta_organizations_4.Beta_plugin_content_scan_reason
+
 module Beta_plugin_content_scan_status =
   Schemas_beta_organizations_4.Beta_plugin_content_scan_status
 
-module Beta_plugin_created_by =
-  Schemas_beta_organizations_4.Beta_plugin_created_by
-
 module Beta_plugin_deleted = Schemas_beta_organizations_4.Beta_plugin_deleted
+
+module Beta_plugin_installation_preference =
+  Schemas_beta_organizations_4.Beta_plugin_installation_preference
 
 module Beta_plugin_installation_setting =
   Schemas_beta_organizations_4.Beta_plugin_installation_setting
@@ -869,25 +955,11 @@ module Beta_plugin_installation_setting =
 module Beta_plugin_installation_setting_deleted =
   Schemas_beta_organizations_4.Beta_plugin_installation_setting_deleted
 
-module Beta_plugin_installation_setting_deleted_target =
-  Schemas_beta_organizations_4.Beta_plugin_installation_setting_deleted_target
-
-module Beta_plugin_installation_setting_installation_preference =
-  Schemas_beta_organizations_4
-  .Beta_plugin_installation_setting_installation_preference
-
-module Beta_plugin_installation_setting_target =
-  Schemas_beta_organizations_4.Beta_plugin_installation_setting_target
+module Beta_plugin_installation_target =
+  Schemas_beta_organizations_4.Beta_plugin_installation_target
 
 module Beta_plugin_marketplace =
   Schemas_beta_organizations_4.Beta_plugin_marketplace
-
-module Beta_plugin_marketplace_default_installation_preference =
-  Schemas_beta_organizations_4
-  .Beta_plugin_marketplace_default_installation_preference
-
-module Beta_plugin_marketplace_owner =
-  Schemas_beta_organizations_4.Beta_plugin_marketplace_owner
 
 module Beta_plugin_marketplace_source =
   Schemas_beta_organizations_4.Beta_plugin_marketplace_source
@@ -908,10 +980,10 @@ module Beta_plugin_marketplace_validation_plugin_warnings =
 module Beta_plugin_marketplace_validation_report =
   Schemas_beta_organizations_4.Beta_plugin_marketplace_validation_report
 
-module Beta_plugin_organization_installation_preference =
-  Schemas_beta_organizations_4.Beta_plugin_organization_installation_preference
-
 module Beta_plugin_owner = Schemas_beta_organizations_4.Beta_plugin_owner
+
+module Beta_plugin_owner_type =
+  Schemas_beta_organizations_4.Beta_plugin_owner_type
 
 module Beta_plugin_owner_user =
   Schemas_beta_organizations_4.Beta_plugin_owner_user
@@ -933,11 +1005,14 @@ module Beta_plugin_user_actor =
 
 module Beta_plugin_version = Schemas_beta_organizations_4.Beta_plugin_version
 
-module Beta_plugin_version_created_by =
-  Schemas_beta_organizations_4.Beta_plugin_version_created_by
+module Beta_project_tag_key_schema =
+  Schemas_beta_organizations_4.Beta_project_tag_key_schema
 
-module Beta_plugin_version_reach =
-  Schemas_beta_organizations_4.Beta_plugin_version_reach
+module Beta_project_tag_value_schema =
+  Schemas_beta_organizations_4.Beta_project_tag_value_schema
+
+module Beta_project_tags_schema =
+  Schemas_beta_organizations_4.Beta_project_tags_schema
 
 module Beta_rate_limit = Schemas_beta_organizations_4.Beta_rate_limit
 
@@ -972,7 +1047,7 @@ module Beta_rbac_role_source =
 module Beta_remove_federation_rule_workspace_response =
   Schemas_beta_organizations_4.Beta_remove_federation_rule_workspace_response
 
-module Beta_retired_bucket = Schemas_beta_organizations_3.Beta_retired_bucket
+module Beta_retired_bucket = Schemas_beta_organizations_4.Beta_retired_bucket
 module Beta_retired_key = Schemas_beta_organizations_3.Beta_retired_key
 
 module Beta_rotate_tunnel_token_params =
@@ -1000,38 +1075,54 @@ module Beta_service_account_workspace_member =
   Schemas_beta_organizations_4.Beta_service_account_workspace_member
 
 module Beta_service_account_workspace_member_create_from_sa_params =
-  Schemas_beta_organizations_4
+  Schemas_beta_organizations_5
   .Beta_service_account_workspace_member_create_from_sa_params
 
 module Beta_service_account_workspace_member_create_params =
-  Schemas_beta_organizations_4
+  Schemas_beta_organizations_5
   .Beta_service_account_workspace_member_create_params
 
 module Beta_service_account_workspace_member_delete_response =
-  Schemas_beta_organizations_4
+  Schemas_beta_organizations_5
   .Beta_service_account_workspace_member_delete_response
 
 module Beta_service_account_workspace_member_update_params =
-  Schemas_beta_organizations_4
+  Schemas_beta_organizations_5
   .Beta_service_account_workspace_member_update_params
 
 module Beta_set_spend_limit_params =
-  Schemas_beta_organizations_4.Beta_set_spend_limit_params
+  Schemas_beta_organizations_5.Beta_set_spend_limit_params
 
 module Beta_set_spend_limit_params_scope =
-  Schemas_beta_organizations_4.Beta_set_spend_limit_params_scope
+  Schemas_beta_organizations_5.Beta_set_spend_limit_params_scope
 
 module Beta_speed = Schemas_b4ba460e.Beta_speed
 module Beta_spend_limit = Schemas_beta_organizations_2.Beta_spend_limit
 
+module Beta_spend_limit_auto_raise =
+  Schemas_beta_organizations_2.Beta_spend_limit_auto_raise
+
+module Beta_spend_limit_auto_raise_reverts_to =
+  Schemas_beta_organizations_2.Beta_spend_limit_auto_raise_reverts_to
+
+module Beta_spend_limit_auto_raise_reverts_to_amount =
+  Schemas_beta_organizations_2.Beta_spend_limit_auto_raise_reverts_to_amount
+
 module Beta_spend_limit_increase_request_actor =
   Schemas_beta_organizations_2.Beta_spend_limit_increase_request_actor
+
+module Beta_spend_limit_increase_request_auto_approval_resolution =
+  Schemas_beta_organizations_2
+  .Beta_spend_limit_increase_request_auto_approval_resolution
+
+module Beta_spend_limit_increase_request_resolution =
+  Schemas_beta_organizations_2.Beta_spend_limit_increase_request_resolution
 
 module Beta_spend_limit_increase_request_resolved_by =
   Schemas_beta_organizations_2.Beta_spend_limit_increase_request_resolved_by
 
 module Beta_spend_limit_increase_request_schema =
-  Schemas_beta_organizations_4.Beta_spend_limit_increase_request_schema
+  Schemas_beta_organizations_5.Beta_spend_limit_increase_request_schema
 
 module Beta_spend_limit_increase_request_status =
   Schemas_beta_organizations_2.Beta_spend_limit_increase_request_status
@@ -1053,48 +1144,51 @@ module Beta_spend_summary_scope =
 module Beta_spend_summary_source =
   Schemas_beta_organizations_2.Beta_spend_summary_source
 
-module Beta_storage_bucket = Schemas_beta_organizations_3.Beta_storage_bucket
+module Beta_storage_bucket = Schemas_beta_organizations_4.Beta_storage_bucket
 
 module Beta_storage_control_enabled =
-  Schemas_beta_organizations_3.Beta_storage_control_enabled
+  Schemas_beta_organizations_4.Beta_storage_control_enabled
 
 module Beta_storage_control_enabled_params =
-  Schemas_beta_organizations_3.Beta_storage_control_enabled_params
+  Schemas_beta_organizations_4.Beta_storage_control_enabled_params
 
 module Beta_storage_control_enabled_status_value =
-  Schemas_beta_organizations_3.Beta_storage_control_enabled_status_value
+  Schemas_beta_organizations_4.Beta_storage_control_enabled_status_value
 
 module Beta_storage_failed_check =
-  Schemas_beta_organizations_3.Beta_storage_failed_check
+  Schemas_beta_organizations_4.Beta_storage_failed_check
 
 module Beta_storage_failed_check_check =
-  Schemas_beta_organizations_3.Beta_storage_failed_check_check
+  Schemas_beta_organizations_4.Beta_storage_failed_check_check
 
 module Beta_storage_failed_check_role =
-  Schemas_beta_organizations_3.Beta_storage_failed_check_role
+  Schemas_beta_organizations_4.Beta_storage_failed_check_role
 
-module Beta_storage_member = Schemas_beta_organizations_4.Beta_storage_member
+module Beta_storage_member = Schemas_beta_organizations_5.Beta_storage_member
 
 module Beta_storage_member_params =
-  Schemas_beta_organizations_4.Beta_storage_member_params
+  Schemas_beta_organizations_5.Beta_storage_member_params
 
 module Beta_storage_region_active =
-  Schemas_beta_organizations_3.Beta_storage_region_active
+  Schemas_beta_organizations_4.Beta_storage_region_active
 
 module Beta_storage_region_failed =
-  Schemas_beta_organizations_3.Beta_storage_region_failed
+  Schemas_beta_organizations_4.Beta_storage_region_failed
 
 module Beta_storage_region_not_configured =
-  Schemas_beta_organizations_3.Beta_storage_region_not_configured
+  Schemas_beta_organizations_4.Beta_storage_region_not_configured
 
 module Beta_storage_region_pending =
-  Schemas_beta_organizations_3.Beta_storage_region_pending
+  Schemas_beta_organizations_4.Beta_storage_region_pending
 
 module Beta_storage_region_suspended =
-  Schemas_beta_organizations_3.Beta_storage_region_suspended
+  Schemas_beta_organizations_4.Beta_storage_region_suspended
 
 module Beta_subscription_type =
-  Schemas_beta_organizations_2.Beta_subscription_type
+  Schemas_beta_organizations_3.Beta_subscription_type
+
+module Beta_system_actor_schema =
+  Schemas_beta_organizations_3.Beta_system_actor_schema
 
 module Beta_telemetry_destination =
   Schemas_beta_organizations.Beta_telemetry_destination
@@ -1107,6 +1201,9 @@ module Beta_telemetry_destination_delivery_health =
 
 module Beta_telemetry_destination_disabled_reason =
   Schemas_beta_organizations.Beta_telemetry_destination_disabled_reason
+
+module Beta_telemetry_destination_signal_delivery_health =
+  Schemas_beta_organizations.Beta_telemetry_destination_signal_delivery_health
 
 module Beta_telemetry_destination_state =
   Schemas_beta_organizations.Beta_telemetry_destination_state
@@ -1149,24 +1246,24 @@ module Beta_telemetry_destination_workspaces_include_params =
 module Beta_telemetry_destination_workspaces_params =
   Schemas_beta_organizations.Beta_telemetry_destination_workspaces_params
 
-module Beta_token_usage = Schemas_beta_organizations_2.Beta_token_usage
+module Beta_token_usage = Schemas_beta_organizations_3.Beta_token_usage
 
 module Beta_update_rbac_group_params =
-  Schemas_beta_organizations_4.Beta_update_rbac_group_params
+  Schemas_beta_organizations_5.Beta_update_rbac_group_params
 
 module Beta_update_telemetry_destination_request_body =
   Schemas_beta_organizations.Beta_update_telemetry_destination_request_body
 
 module Beta_update_user_params =
-  Schemas_beta_organizations_4.Beta_update_user_params
+  Schemas_beta_organizations_5.Beta_update_user_params
 
 module Beta_update_workspace_member_params =
-  Schemas_beta_organizations_4.Beta_update_workspace_member_params
+  Schemas_beta_organizations_5.Beta_update_workspace_member_params
 
 module Beta_usage_report_service_tier =
   Schemas_beta_organizations.Beta_usage_report_service_tier
 
-module Beta_user = Schemas_beta_organizations_4.Beta_user
+module Beta_user = Schemas_beta_organizations_5.Beta_user
 
 module Beta_user_actor_schema =
   Schemas_beta_organizations_2.Beta_user_actor_schema
@@ -1174,30 +1271,30 @@ module Beta_user_actor_schema =
 module Beta_user_scope = Schemas_beta_organizations_2.Beta_user_scope
 
 module Beta_validate_external_key_response =
-  Schemas_beta_organizations_4.Beta_validate_external_key_response
+  Schemas_beta_organizations_5.Beta_validate_external_key_response
 
-module Beta_workspace = Schemas_beta_organizations_4.Beta_workspace
+module Beta_workspace = Schemas_beta_organizations_5.Beta_workspace
 
 module Beta_workspace_create_params =
-  Schemas_beta_organizations_4.Beta_workspace_create_params
+  Schemas_beta_organizations_5.Beta_workspace_create_params
 
 module Beta_workspace_member_schema =
-  Schemas_beta_organizations_4.Beta_workspace_member_schema
+  Schemas_beta_organizations_5.Beta_workspace_member_schema
 
 module Beta_workspace_rate_limit =
-  Schemas_beta_organizations_4.Beta_workspace_rate_limit
+  Schemas_beta_organizations_5.Beta_workspace_rate_limit
 
 module Beta_workspace_rate_limit_update_params =
   Schemas_beta_organizations_5.Beta_workspace_rate_limit_update_params
 
 module Beta_workspace_rate_limit_update_value =
-  Schemas_beta_organizations_4.Beta_workspace_rate_limit_update_value
+  Schemas_beta_organizations_5.Beta_workspace_rate_limit_update_value
 
 module Beta_workspace_rate_limit_value =
-  Schemas_beta_organizations_4.Beta_workspace_rate_limit_value
+  Schemas_beta_organizations_5.Beta_workspace_rate_limit_value
 
 module Beta_workspace_rate_limit_value_source =
-  Schemas_beta_organizations_4.Beta_workspace_rate_limit_value_source
+  Schemas_beta_organizations_5.Beta_workspace_rate_limit_value_source
 
 module Beta_workspace_role_schema =
   Schemas_beta_organizations_4.Beta_workspace_role_schema
@@ -1338,24 +1435,6 @@ module List_spend_limits_scope_type_item = struct
       ~enc:to_string Jsont.string
 end
 
-module List_plugins_owner_type = struct
-  type t = Organization | User | Other of string
-
-  let of_string = function
-    | "organization" -> Organization
-    | "user" -> User
-    | s -> Other s
-
-  let to_string = function
-    | Organization -> "organization"
-    | User -> "user"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"List_plugins_owner_type" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
 module Update_plugin_body = struct
   type t = { served_version_id : string }
 
@@ -1426,125 +1505,23 @@ module Validate_plugin_marketplace_repository_body = struct
     { ref = Stdlib.Option.map Stdlib.Option.some ref; repository_url }
 end
 
-module Set_plugin_installation_setting_body_installation_preference = struct
-  type t =
-    | Auto_install
-    | Available
-    | Not_available
-    | Required
-    | Other of string
-
-  let of_string = function
-    | "auto_install" -> Auto_install
-    | "available" -> Available
-    | "not_available" -> Not_available
-    | "required" -> Required
-    | s -> Other s
-
-  let to_string = function
-    | Auto_install -> "auto_install"
-    | Available -> "available"
-    | Not_available -> "not_available"
-    | Required -> "required"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:"Set_plugin_installation_setting_body_installation_preference"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
 module Set_plugin_installation_setting_body = struct
-  type t = {
-    installation_preference :
-      Set_plugin_installation_setting_body_installation_preference.t;
-  }
+  type t = { installation_preference : Beta_plugin_installation_preference.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Set_plugin_installation_setting_body"
       (fun installation_preference -> { installation_preference })
     |> Jsont.Object.mem "installation_preference"
-         Set_plugin_installation_setting_body_installation_preference.jsont
-         ~enc:(fun (r : t) -> r.installation_preference)
+         Beta_plugin_installation_preference.jsont ~enc:(fun (r : t) ->
+           r.installation_preference)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~installation_preference () = { installation_preference }
 end
 
-module List_plugin_marketplaces_owner_type = struct
-  type t = Organization | User | Other of string
-
-  let of_string = function
-    | "organization" -> Organization
-    | "user" -> User
-    | s -> Other s
-
-  let to_string = function
-    | Organization -> "organization"
-    | User -> "user"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"List_plugin_marketplaces_owner_type" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module List_plugin_marketplaces_source = struct
-  type t = Directory | Github | Gitlab | Manual | Public_git | Other of string
-
-  let of_string = function
-    | "directory" -> Directory
-    | "github" -> Github
-    | "gitlab" -> Gitlab
-    | "manual" -> Manual
-    | "public_git" -> Public_git
-    | s -> Other s
-
-  let to_string = function
-    | Directory -> "directory"
-    | Github -> "github"
-    | Gitlab -> "gitlab"
-    | Manual -> "manual"
-    | Public_git -> "public_git"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"List_plugin_marketplaces_source" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Update_plugin_marketplace_body_default_installation_preference = struct
-  type t =
-    | Auto_install
-    | Available
-    | Not_available
-    | Required
-    | Other of string
-
-  let of_string = function
-    | "auto_install" -> Auto_install
-    | "available" -> Available
-    | "not_available" -> Not_available
-    | "required" -> Required
-    | s -> Other s
-
-  let to_string = function
-    | Auto_install -> "auto_install"
-    | Available -> "available"
-    | Not_available -> "not_available"
-    | Required -> "required"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:"Update_plugin_marketplace_body_default_installation_preference"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
 module Update_plugin_marketplace_body = struct
   type t = {
-    default_installation_preference :
-      Update_plugin_marketplace_body_default_installation_preference.t;
+    default_installation_preference : Beta_plugin_installation_preference.t;
   }
 
   let jsont =
@@ -1552,12 +1529,44 @@ module Update_plugin_marketplace_body = struct
       (fun default_installation_preference ->
         { default_installation_preference })
     |> Jsont.Object.mem "default_installation_preference"
-         Update_plugin_marketplace_body_default_installation_preference.jsont
-         ~enc:(fun (r : t) -> r.default_installation_preference)
+         Beta_plugin_installation_preference.jsont ~enc:(fun (r : t) ->
+           r.default_installation_preference)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~default_installation_preference () =
     { default_installation_preference }
+end
+
+module Deny_connector_request_body = struct
+  type t = { block : bool option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Deny_connector_request_body" (fun block ->
+        { block })
+    |> Jsont.Object.mem "block" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.block)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?block () = { block }
+end
+
+module List_connectors_installation_source = struct
+  type t = Custom | Directory | Other of string
+
+  let of_string = function
+    | "custom" -> Custom
+    | "directory" -> Directory
+    | s -> Other s
+
+  let to_string = function
+    | Custom -> "custom"
+    | Directory -> "directory"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"List_connectors_installation_source" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module List_webhook_endpoints_order = struct
@@ -1698,6 +1707,51 @@ module Update_webhook_endpoint_body = struct
 
   let make ?description ?enabled_events ?name ?state ?url () =
     { description; enabled_events; name; state; url }
+end
+
+module Add_project_tag_value_body = struct
+  type t = { value : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Add_project_tag_value_body" (fun value -> { value })
+    |> Jsont.Object.mem "value" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
+end
+
+module Update_project_tags_body = struct
+  type t = { tags : string option Openapi_runtime.String_map.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Update_project_tags_body" (fun tags -> { tags })
+    |> Jsont.Object.mem "tags"
+         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+            (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
+         ~dec_absent:Openapi_runtime.String_map.empty
+         ~enc:(fun (r : t) -> r.tags)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~tags () = { tags }
+end
+
+module Replace_ip_allowlist_body = struct
+  type t = { ip_ranges : string list; ip_ranges_version : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Replace_ip_allowlist_body"
+      (fun ip_ranges ip_ranges_version -> { ip_ranges; ip_ranges_version })
+    |> Jsont.Object.mem "ip_ranges"
+         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.ip_ranges)
+    |> Jsont.Object.mem "ip_ranges_version"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.ip_ranges_version)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ip_ranges ~ip_ranges_version () = { ip_ranges; ip_ranges_version }
 end
 
 module Get_cost_report_speeds_item = struct
@@ -1848,6 +1902,28 @@ module Get_bucket_width = struct
       Jsont.string
 end
 
+module Get_cost_tags = struct
+  type t = {
+    claude_apps : string list Openapi_runtime.String_map.t option;
+    claude_project : string list Openapi_runtime.String_map.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Get_cost_tags" (fun claude_apps claude_project ->
+        { claude_apps; claude_project })
+    |> Jsont.Object.mem "claude_apps"
+         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.claude_apps)
+    |> Jsont.Object.mem "claude_project"
+         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.claude_project)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?claude_apps ?claude_project () = { claude_apps; claude_project }
+end
+
 module Create_plugin_body = struct
   type t = {
     files : Openapi_runtime.Multipart.file list;
@@ -1912,14 +1988,8 @@ let list_telemetry_destinations ?limit ?page ?workspace_ids ?anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("telemetry-destinations-2026-08-11"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
-                         Stdlib.Fun.id anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~paging:
       {
@@ -1943,14 +2013,8 @@ let create_telemetry_destination ?anthropic_beta ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("telemetry-destinations-2026-08-11"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
-                         Stdlib.Fun.id anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~body:
       (Openapi_runtime.Json_body
@@ -1969,14 +2033,8 @@ let get_telemetry_destination ~destination_id ?anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("telemetry-destinations-2026-08-11"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
-                         Stdlib.Fun.id anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~response:(Openapi_runtime.Json Beta_telemetry_destination.jsont) ()
 
@@ -1992,14 +2050,8 @@ let update_telemetry_destination ~destination_id ?anthropic_beta ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("telemetry-destinations-2026-08-11"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
-                         Stdlib.Fun.id anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~body:
       (Openapi_runtime.Json_body
@@ -2018,14 +2070,8 @@ let delete_telemetry_destination ~destination_id ?anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("telemetry-destinations-2026-08-11"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
-                         Stdlib.Fun.id anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~response:(Openapi_runtime.Json Beta_deleted_telemetry_destination.jsont) ()
 
@@ -2049,14 +2095,8 @@ let list_telemetry_destination_workspaces ~destination_id ?limit ?page
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("telemetry-destinations-2026-08-11"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
-                         Stdlib.Fun.id anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~paging:
       {
@@ -2087,14 +2127,8 @@ let add_telemetry_destination_workspace ~destination_id ~workspace_id
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("telemetry-destinations-2026-08-11"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
-                         Stdlib.Fun.id anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~response:(Openapi_runtime.Json Beta_telemetry_destination_workspace.jsont)
     ()
@@ -2114,14 +2148,8 @@ let remove_telemetry_destination_workspace ~destination_id ~workspace_id
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("telemetry-destinations-2026-08-11"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
-                         Stdlib.Fun.id anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~response:
       (Openapi_runtime.Json Beta_deleted_telemetry_destination_workspace.jsont)
@@ -2140,14 +2168,8 @@ let test_telemetry_destination ~destination_id ?anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("telemetry-destinations-2026-08-11"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
-                         Stdlib.Fun.id anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~response:(Openapi_runtime.Json Beta_telemetry_destination_test.jsont) ()
 
@@ -2479,6 +2501,110 @@ let update_bundle ~bundle_id ?anthropic_beta ~body () =
       (Openapi_runtime.Json_body
          (Beta_claude_tag_update_bundle_request_body.jsont, body))
     ~response:(Openapi_runtime.Json Beta_claude_tag_bundle.jsont) ()
+
+let get_bundle_plugins ~bundle_id ?anthropic_beta () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/claude_tag/bundles/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id bundle_id);
+           "/plugins";
+         ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("experimental-claude-tag-2026-10-21"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
+         ])
+    ~response:(Openapi_runtime.Json Beta_claude_tag_bundle_plugins.jsont) ()
+
+let update_bundle_plugins ~bundle_id ?anthropic_beta ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/claude_tag/bundles/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id bundle_id);
+           "/plugins";
+         ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("experimental-claude-tag-2026-10-21"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
+         ])
+    ~body:
+      (Openapi_runtime.Json_body
+         (Beta_claude_tag_update_bundle_plugins_request_body.jsont, body))
+    ~response:(Openapi_runtime.Json Beta_claude_tag_bundle_plugins.jsont) ()
+
+let get_bundle_repositories ~bundle_id ?anthropic_beta () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/claude_tag/bundles/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id bundle_id);
+           "/repositories";
+         ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("experimental-claude-tag-2026-10-21"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
+         ])
+    ~response:(Openapi_runtime.Json Beta_claude_tag_bundle_repositories.jsont)
+    ()
+
+let update_bundle_repositories ~bundle_id ?anthropic_beta ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/claude_tag/bundles/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id bundle_id);
+           "/repositories";
+         ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("experimental-claude-tag-2026-10-21"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.opt_csv "anthropic-beta"
+                         Stdlib.Fun.id anthropic_beta)) );
+           ];
+         ])
+    ~body:
+      (Openapi_runtime.Json_body
+         (Beta_claude_tag_update_bundle_repositories_request_body.jsont, body))
+    ~response:(Openapi_runtime.Json Beta_claude_tag_bundle_repositories.jsont)
+    ()
 
 let list_bundle_targets ~bundle_id ?limit ?page ?anthropic_beta () =
   Openapi_runtime.make ~meth:`GET
@@ -2960,8 +3086,19 @@ let update_api_key ~api_key_id ~body () =
     ~body:(Openapi_runtime.Json_body (Beta_api_key_update_params.jsont, body))
     ~response:(Openapi_runtime.Json Beta_api_key.jsont) ()
 
+let delete_admin_api_key ~api_key_id () =
+  Openapi_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/api_keys/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id api_key_id);
+         ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~response:(Openapi_runtime.Json Beta_deleted_api_key.jsont) ()
+
 let list_api_keys ?before_id ?after_id ?limit ?status ?workspace_id
-    ?created_by_user_id () =
+    ?created_by_user_id ?key_types ?principal_ids () =
   Openapi_runtime.make ~meth:`GET
     ~path:(Stdlib.String.concat "" [ "/v1/organizations/api_keys" ])
     ~query:
@@ -2976,6 +3113,10 @@ let list_api_keys ?before_id ?after_id ?limit ?status ?workspace_id
            Openapi_runtime.Query.opt "workspace_id" Stdlib.Fun.id workspace_id;
            Openapi_runtime.Query.opt "created_by_user_id" Stdlib.Fun.id
              created_by_user_id;
+           Openapi_runtime.Query.opt_list "key_types[]"
+             Beta_api_key_type.to_string key_types;
+           Openapi_runtime.Query.opt_list "principal_ids[]" Stdlib.Fun.id
+             principal_ids;
          ])
     ~paging:
       {
@@ -4747,7 +4888,7 @@ let list_rbac_role_permissions ~rbac_role_id ?limit ?page () =
 
 let list_plugins ?limit ?page ?owner_type ?owner_user_id ?marketplace_id
     ?created_at_gte ?created_at_gt ?created_at_lte ?created_at_lt
-    ?organization_id ~anthropic_beta () =
+    ?organization_id ?anthropic_beta () =
   Openapi_runtime.make ~meth:`GET
     ~path:(Stdlib.String.concat "" [ "/v1/organizations/plugins" ])
     ~query:
@@ -4757,7 +4898,7 @@ let list_plugins ?limit ?page ?owner_type ?owner_user_id ?marketplace_id
            Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
            Openapi_runtime.Query.opt "owner_type"
-             List_plugins_owner_type.to_string owner_type;
+             Beta_plugin_owner_type.to_string owner_type;
            Openapi_runtime.Query.opt "owner_user_id" Stdlib.Fun.id owner_user_id;
            Openapi_runtime.Query.opt "marketplace_id" Stdlib.Fun.id
              marketplace_id;
@@ -4775,14 +4916,8 @@ let list_plugins ?limit ?page ?owner_type ?owner_user_id ?marketplace_id
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~paging:
       {
@@ -4798,26 +4933,20 @@ let list_plugins ?limit ?page ?owner_type ?owner_user_id ?marketplace_id
             Beta_plugin.jsont))
     ()
 
-let create_plugin ~anthropic_beta ~body () =
+let create_plugin ?anthropic_beta ~body () =
   Openapi_runtime.make ~meth:`POST
     ~path:(Stdlib.String.concat "" [ "/v1/organizations/plugins" ])
     ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~body:(Openapi_runtime.Multipart_body (Create_plugin_body.to_parts body))
     ~response:(Openapi_runtime.Json Beta_plugin.jsont) ()
 
-let get_plugin ~plugin_id ?organization_id ~anthropic_beta () =
+let get_plugin ~plugin_id ?organization_id ?anthropic_beta () =
   Openapi_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -4835,18 +4964,12 @@ let get_plugin ~plugin_id ?organization_id ~anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~response:(Openapi_runtime.Json Beta_plugin.jsont) ()
 
-let update_plugin ~plugin_id ~anthropic_beta ~body () =
+let update_plugin ~plugin_id ?anthropic_beta ~body () =
   Openapi_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -4858,19 +4981,13 @@ let update_plugin ~plugin_id ~anthropic_beta ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~body:(Openapi_runtime.Json_body (Update_plugin_body.jsont, body))
     ~response:(Openapi_runtime.Json Beta_plugin.jsont) ()
 
-let delete_plugin ~plugin_id ~anthropic_beta () =
+let delete_plugin ~plugin_id ?anthropic_beta () =
   Openapi_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -4882,19 +4999,13 @@ let delete_plugin ~plugin_id ~anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~response:(Openapi_runtime.Json Beta_plugin_deleted.jsont) ()
 
 let list_plugin_installation_settings ~plugin_id ?limit ?page ?target_type
-    ?organization_id ~anthropic_beta () =
+    ?organization_id ?anthropic_beta () =
   Openapi_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -4917,14 +5028,8 @@ let list_plugin_installation_settings ~plugin_id ?limit ?page ?target_type
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~paging:
       {
@@ -4941,7 +5046,7 @@ let list_plugin_installation_settings ~plugin_id ?limit ?page ?target_type
     ()
 
 let list_plugin_shares ~plugin_id ?limit ?page ?target_type ?organization_id
-    ~anthropic_beta () =
+    ?anthropic_beta () =
   Openapi_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -4964,14 +5069,8 @@ let list_plugin_shares ~plugin_id ?limit ?page ?target_type ?organization_id
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~paging:
       {
@@ -4988,7 +5087,7 @@ let list_plugin_shares ~plugin_id ?limit ?page ?target_type ?organization_id
     ()
 
 let list_plugin_versions ~plugin_id ?limit ?page ?organization_id
-    ~anthropic_beta () =
+    ?anthropic_beta () =
   Openapi_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -5009,14 +5108,8 @@ let list_plugin_versions ~plugin_id ?limit ?page ?organization_id
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~paging:
       {
@@ -5032,7 +5125,7 @@ let list_plugin_versions ~plugin_id ?limit ?page ?organization_id
             Beta_plugin_version.jsont))
     ()
 
-let create_plugin_version ~plugin_id ~anthropic_beta ~body () =
+let create_plugin_version ~plugin_id ?anthropic_beta ~body () =
   Openapi_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -5045,20 +5138,14 @@ let create_plugin_version ~plugin_id ~anthropic_beta ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~body:
       (Openapi_runtime.Multipart_body (Create_plugin_version_body.to_parts body))
     ~response:(Openapi_runtime.Json Beta_plugin_version.jsont) ()
 
-let get_plugin_version ~plugin_id ~version ?organization_id ~anthropic_beta () =
+let get_plugin_version ~plugin_id ~version ?organization_id ?anthropic_beta () =
   Openapi_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -5078,19 +5165,13 @@ let get_plugin_version ~plugin_id ~version ?organization_id ~anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~response:(Openapi_runtime.Json Beta_plugin_version.jsont) ()
 
 let get_plugin_version_content ~plugin_id ~version ?organization_id
-    ~anthropic_beta () =
+    ?anthropic_beta () =
   Openapi_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -5111,18 +5192,12 @@ let get_plugin_version_content ~plugin_id ~version ?organization_id
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~response:Openapi_runtime.Text ()
 
-let validate_plugin_marketplace_repository ~anthropic_beta ~body () =
+let validate_plugin_marketplace_repository ?anthropic_beta ~body () =
   Openapi_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -5131,14 +5206,8 @@ let validate_plugin_marketplace_repository ~anthropic_beta ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~body:
       (Openapi_runtime.Json_body
@@ -5146,7 +5215,7 @@ let validate_plugin_marketplace_repository ~anthropic_beta ~body () =
     ~response:
       (Openapi_runtime.Json Beta_plugin_marketplace_validation_report.jsont) ()
 
-let validate_plugin_marketplace_archive ~anthropic_beta ~body () =
+let validate_plugin_marketplace_archive ?anthropic_beta ~body () =
   Openapi_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -5155,14 +5224,8 @@ let validate_plugin_marketplace_archive ~anthropic_beta ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~body:
       (Openapi_runtime.Multipart_body
@@ -5170,7 +5233,7 @@ let validate_plugin_marketplace_archive ~anthropic_beta ~body () =
     ~response:
       (Openapi_runtime.Json Beta_plugin_marketplace_validation_report.jsont) ()
 
-let set_plugin_installation_setting ~plugin_id ~target ~anthropic_beta ~body ()
+let set_plugin_installation_setting ~plugin_id ~target ?anthropic_beta ~body ()
     =
   Openapi_runtime.make ~meth:`POST
     ~path:
@@ -5185,21 +5248,15 @@ let set_plugin_installation_setting ~plugin_id ~target ~anthropic_beta ~body ()
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~body:
       (Openapi_runtime.Json_body
          (Set_plugin_installation_setting_body.jsont, body))
     ~response:(Openapi_runtime.Json Beta_plugin_installation_setting.jsont) ()
 
-let remove_plugin_installation_setting ~plugin_id ~target ~anthropic_beta () =
+let remove_plugin_installation_setting ~plugin_id ~target ?anthropic_beta () =
   Openapi_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -5213,20 +5270,14 @@ let remove_plugin_installation_setting ~plugin_id ~target ~anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~response:
       (Openapi_runtime.Json Beta_plugin_installation_setting_deleted.jsont) ()
 
 let list_plugin_marketplaces ?limit ?page ?owner_type ?source ?organization_id
-    ~anthropic_beta () =
+    ?anthropic_beta () =
   Openapi_runtime.make ~meth:`GET
     ~path:(Stdlib.String.concat "" [ "/v1/organizations/plugin_marketplaces" ])
     ~query:
@@ -5236,23 +5287,17 @@ let list_plugin_marketplaces ?limit ?page ?owner_type ?source ?organization_id
            Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
            Openapi_runtime.Query.opt "owner_type"
-             List_plugin_marketplaces_owner_type.to_string owner_type;
+             Beta_plugin_owner_type.to_string owner_type;
            Openapi_runtime.Query.opt "source"
-             List_plugin_marketplaces_source.to_string source;
+             Beta_plugin_marketplace_source.to_string source;
            Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
              organization_id;
          ])
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~paging:
       {
@@ -5268,7 +5313,7 @@ let list_plugin_marketplaces ?limit ?page ?owner_type ?source ?organization_id
             Beta_plugin_marketplace.jsont))
     ()
 
-let get_plugin_marketplace ~marketplace_id ?organization_id ~anthropic_beta () =
+let get_plugin_marketplace ~marketplace_id ?organization_id ?anthropic_beta () =
   Openapi_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -5286,18 +5331,12 @@ let get_plugin_marketplace ~marketplace_id ?organization_id ~anthropic_beta () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~response:(Openapi_runtime.Json Beta_plugin_marketplace.jsont) ()
 
-let update_plugin_marketplace ~marketplace_id ~anthropic_beta ~body () =
+let update_plugin_marketplace ~marketplace_id ?anthropic_beta ~body () =
   Openapi_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -5309,14 +5348,8 @@ let update_plugin_marketplace ~marketplace_id ~anthropic_beta ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           [
-             ( "anthropic-beta",
-               Stdlib.String.concat ","
-                 ("ce-plugins-2026-09-01"
-                 :: Stdlib.List.map Stdlib.snd
-                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
-                         anthropic_beta)) );
-           ];
+           Openapi_runtime.Query.opt_csv "anthropic-beta" Stdlib.Fun.id
+             anthropic_beta;
          ])
     ~body:
       (Openapi_runtime.Json_body (Update_plugin_marketplace_body.jsont, body))
@@ -5543,6 +5576,426 @@ let update_claude_code_rbac_group_default_managed_settings ~anthropic_beta ~body
          Beta_claude_code_rbac_group_default_managed_settings.jsont)
     ()
 
+let list_connector_requests ?status ?directory_connector_ids ?actor_ids ?page
+    ?limit ?organization_id ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:(Stdlib.String.concat "" [ "/v1/organizations/connector_requests" ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           [ ("beta", "true") ];
+           Openapi_runtime.Query.opt_list "status[]"
+             Beta_connector_request_status.to_string status;
+           Openapi_runtime.Query.opt_list "directory_connector_ids[]"
+             Stdlib.Fun.id directory_connector_ids;
+           Openapi_runtime.Query.opt_list "actor_ids[]" Stdlib.Fun.id actor_ids;
+           Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-connectors-2026-09-16"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"next_page"
+            Beta_connector_request_schema.jsont))
+    ()
+
+let get_connector_request ~directory_connector_id ?organization_id
+    ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/connector_requests/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id directory_connector_id);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           [ ("beta", "true") ];
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-connectors-2026-09-16"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~response:(Openapi_runtime.Json Beta_connector_request_schema.jsont) ()
+
+let list_connector_request_requesters ~directory_connector_id ?status ?actor_ids
+    ?resolution_ids ?page ?limit ?organization_id ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/connector_requests/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id directory_connector_id);
+           "/requesters";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           [ ("beta", "true") ];
+           Openapi_runtime.Query.opt_list "status[]"
+             Beta_connector_request_status.to_string status;
+           Openapi_runtime.Query.opt_list "actor_ids[]" Stdlib.Fun.id actor_ids;
+           Openapi_runtime.Query.opt_list "resolution_ids[]" Stdlib.Fun.id
+             resolution_ids;
+           Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-connectors-2026-09-16"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"next_page"
+            Beta_connector_request_requester_schema.jsont))
+    ()
+
+let deny_connector_request ~directory_connector_id ~anthropic_beta ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/connector_requests/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id directory_connector_id);
+           "/deny";
+         ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-connectors-2026-09-16"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~body:(Openapi_runtime.Json_body (Deny_connector_request_body.jsont, body))
+    ~response:(Openapi_runtime.Json Beta_connector_request_schema.jsont) ()
+
+let approve_connector_request ~directory_connector_id ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/connector_requests/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id directory_connector_id);
+           "/approve";
+         ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-connectors-2026-09-16"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~response:(Openapi_runtime.Json Beta_connector_request_schema.jsont) ()
+
+let list_connector_request_blocks ?page ?limit ?organization_id ~anthropic_beta
+    () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat "" [ "/v1/organizations/connector_request_blocks" ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           [ ("beta", "true") ];
+           Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-connectors-2026-09-16"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"next_page"
+            Beta_connector_request_block_schema.jsont))
+    ()
+
+let get_connector_request_block ~directory_connector_id ?organization_id
+    ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/connector_request_blocks/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id directory_connector_id);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           [ ("beta", "true") ];
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-connectors-2026-09-16"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~response:(Openapi_runtime.Json Beta_connector_request_block_schema.jsont)
+    ()
+
+let set_connector_request_block ~directory_connector_id ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/connector_request_blocks/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id directory_connector_id);
+         ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-connectors-2026-09-16"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~response:(Openapi_runtime.Json Beta_connector_request_block_schema.jsont)
+    ()
+
+let delete_connector_request_block ~directory_connector_id ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/connector_request_blocks/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id directory_connector_id);
+         ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-connectors-2026-09-16"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~response:
+      (Openapi_runtime.Json Beta_connector_request_block_deleted_response.jsont)
+    ()
+
+let list_connectors ?installation_source ?directory_connector_ids ?enabled
+    ?created_at_gte ?created_at_gt ?created_at_lte ?created_at_lt ?page ?limit
+    ?organization_id ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:(Stdlib.String.concat "" [ "/v1/organizations/connectors" ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           [ ("beta", "true") ];
+           Openapi_runtime.Query.opt "installation_source"
+             List_connectors_installation_source.to_string installation_source;
+           Openapi_runtime.Query.opt_list "directory_connector_ids[]"
+             Stdlib.Fun.id directory_connector_ids;
+           Openapi_runtime.Query.opt "enabled" Stdlib.string_of_bool enabled;
+           Openapi_runtime.Query.opt "created_at[gte]"
+             Openapi_runtime.date_time_to_string created_at_gte;
+           Openapi_runtime.Query.opt "created_at[gt]"
+             Openapi_runtime.date_time_to_string created_at_gt;
+           Openapi_runtime.Query.opt "created_at[lte]"
+             Openapi_runtime.date_time_to_string created_at_lte;
+           Openapi_runtime.Query.opt "created_at[lt]"
+             Openapi_runtime.date_time_to_string created_at_lt;
+           Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-connectors-2026-09-16"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"next_page"
+            Beta_connector_schema.jsont))
+    ()
+
+let get_connector ~connector_id ?organization_id ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/connectors/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id connector_id);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           [ ("beta", "true") ];
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-connectors-2026-09-16"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~response:(Openapi_runtime.Json Beta_connector_schema.jsont) ()
+
+let list_connector_rbac_roles ~connector_id ?page ?limit ?organization_id
+    ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/connectors/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id connector_id);
+           "/rbac_roles";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           [ ("beta", "true") ];
+           Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Openapi_runtime.Query.opt "organization_id" Stdlib.Fun.id
+             organization_id;
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-connectors-2026-09-16"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"next_page"
+            Beta_connector_rbac_role_schema.jsont))
+    ()
+
 let list_webhook_endpoints ?limit ?before_id ?after_id ?order ~anthropic_beta ()
     =
   Openapi_runtime.make ~meth:`GET
@@ -5701,6 +6154,225 @@ let regenerate_webhook_endpoint_signing_secret ~webhook_endpoint_id
       (Openapi_runtime.Json
          Beta_organization_webhook_endpoint_signing_secret.jsont)
     ()
+
+let list_project_tag_keys ?include_archived ?page ?limit ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat "" [ "/v1/organizations/apps/project_tag_keys" ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           [ ("beta", "true") ];
+           Openapi_runtime.Query.opt "include_archived" Stdlib.string_of_bool
+             include_archived;
+           Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-project-tags-2026-10-09"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"next_page"
+            Beta_project_tag_key_schema.jsont))
+    ()
+
+let get_project_tag_key ~project_tag_key_id ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/apps/project_tag_keys/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id project_tag_key_id);
+         ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-project-tags-2026-10-09"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~response:(Openapi_runtime.Json Beta_project_tag_key_schema.jsont) ()
+
+let list_project_tag_values ~project_tag_key_id ?prefix ?include_archived ?page
+    ?limit ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/apps/project_tag_keys/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id project_tag_key_id);
+           "/values";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           [ ("beta", "true") ];
+           Openapi_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;
+           Openapi_runtime.Query.opt "include_archived" Stdlib.string_of_bool
+             include_archived;
+           Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
+           Openapi_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-project-tags-2026-10-09"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+        backward = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Json
+         (Openapi_runtime.list_page_jsont ~items:"data" ~next:"next_page"
+            Beta_project_tag_value_schema.jsont))
+    ()
+
+let add_project_tag_value ~project_tag_key_id ~anthropic_beta ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/apps/project_tag_keys/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id project_tag_key_id);
+           "/values";
+         ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-project-tags-2026-10-09"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~body:(Openapi_runtime.Json_body (Add_project_tag_value_body.jsont, body))
+    ~response:(Openapi_runtime.Json Beta_project_tag_value_schema.jsont) ()
+
+let get_project_tags ~claude_project_id ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/apps/projects/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id claude_project_id);
+           "/tags";
+         ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-project-tags-2026-10-09"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~response:(Openapi_runtime.Json Beta_project_tags_schema.jsont) ()
+
+let update_project_tags ~claude_project_id ~anthropic_beta ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/v1/organizations/apps/projects/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id claude_project_id);
+           "/tags";
+         ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("ce-project-tags-2026-10-09"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~body:(Openapi_runtime.Json_body (Update_project_tags_body.jsont, body))
+    ~response:(Openapi_runtime.Json Beta_project_tags_schema.jsont) ()
+
+let get_ip_allowlist ~anthropic_beta () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:(Stdlib.String.concat "" [ "/v1/organizations/ip_allowlist" ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("admin-ip-allowlist-2026-10-22"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~response:(Openapi_runtime.Json Beta_ip_allowlist.jsont) ()
+
+let replace_ip_allowlist ~anthropic_beta ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:(Stdlib.String.concat "" [ "/v1/organizations/ip_allowlist" ])
+    ~query:(Stdlib.List.concat [ [ ("beta", "true") ] ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [
+             ( "anthropic-beta",
+               Stdlib.String.concat ","
+                 ("admin-ip-allowlist-2026-10-22"
+                 :: Stdlib.List.map Stdlib.snd
+                      (Openapi_runtime.Query.csv "anthropic-beta" Stdlib.Fun.id
+                         anthropic_beta)) );
+           ];
+         ])
+    ~body:(Openapi_runtime.Json_body (Replace_ip_allowlist_body.jsont, body))
+    ~response:(Openapi_runtime.Json Beta_ip_allowlist.jsont) ()
 
 let get_user_usage_report ~starting_at ?ending_at ?products ?models
     ?context_windows ?inference_geos ?speeds ?slack_channel_ids
@@ -5934,9 +6606,9 @@ let get_usage ~starting_at ?ending_at ?products ?models ?context_windows
     ?inference_geos ?speeds ?slack_channel_ids ?claude_tag_categories
     ?claude_tag_user_ids ?workspace_ids ?service_tiers ?rbac_group_ids
     ?user_profile_ids ?agent_ids ?environment_ids ?deployment_ids ?session_ids
-    ?actor_ids ?actor_types ?api_key_ids ?organization_ids ?time_bucket_width
-    ?order ?exclude_deleted_users ?limit ?page ?order_by ?group_by
-    ~anthropic_beta () =
+    ?actor_ids ?actor_types ?api_key_ids ?claude_project_ids ?organization_ids
+    ?time_bucket_width ?order ?exclude_deleted_users ?limit ?page ?order_by
+    ?group_by ?tags ~anthropic_beta () =
   Openapi_runtime.make ~meth:`GET
     ~path:(Stdlib.String.concat "" [ "/v1/organizations/analytics/usage" ])
     ~query:
@@ -5981,6 +6653,8 @@ let get_usage ~starting_at ?ending_at ?products ?models ?context_windows
              Beta_analytics_actor_type.to_string actor_types;
            Openapi_runtime.Query.opt_list "api_key_ids[]" Stdlib.Fun.id
              api_key_ids;
+           Openapi_runtime.Query.opt_list "claude_project_ids[]" Stdlib.Fun.id
+             claude_project_ids;
            Openapi_runtime.Query.opt_list "organization_ids[]" Stdlib.Fun.id
              organization_ids;
            Openapi_runtime.Query.opt "time_bucket_width"
@@ -5993,8 +6667,8 @@ let get_usage ~starting_at ?ending_at ?products ?models ?context_windows
            Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
            Openapi_runtime.Query.opt "order_by"
              Beta_analytics_flat_usage_order_by.to_string order_by;
-           Openapi_runtime.Query.opt_list "group_by[]"
-             Beta_analytics_usage_group_by.to_string group_by;
+           Openapi_runtime.Query.opt_list "group_by[]" Stdlib.Fun.id group_by;
+           Openapi_runtime.Query.opt_deep "tags" Get_cost_tags.jsont tags;
          ])
     ~headers:
       (Stdlib.List.concat
@@ -6026,9 +6700,9 @@ let get_cost ~starting_at ?ending_at ?products ?models ?context_windows
     ?inference_geos ?speeds ?slack_channel_ids ?claude_tag_categories
     ?claude_tag_user_ids ?workspace_ids ?service_tiers ?rbac_group_ids
     ?user_profile_ids ?agent_ids ?environment_ids ?deployment_ids ?session_ids
-    ?actor_ids ?actor_types ?api_key_ids ?organization_ids ?time_bucket_width
-    ?order ?exclude_deleted_users ?limit ?page ?order_by ?group_by
-    ~anthropic_beta () =
+    ?actor_ids ?actor_types ?api_key_ids ?claude_project_ids ?organization_ids
+    ?time_bucket_width ?order ?exclude_deleted_users ?limit ?page ?order_by
+    ?group_by ?tags ~anthropic_beta () =
   Openapi_runtime.make ~meth:`GET
     ~path:(Stdlib.String.concat "" [ "/v1/organizations/analytics/cost" ])
     ~query:
@@ -6073,6 +6747,8 @@ let get_cost ~starting_at ?ending_at ?products ?models ?context_windows
              Beta_analytics_actor_type.to_string actor_types;
            Openapi_runtime.Query.opt_list "api_key_ids[]" Stdlib.Fun.id
              api_key_ids;
+           Openapi_runtime.Query.opt_list "claude_project_ids[]" Stdlib.Fun.id
+             claude_project_ids;
            Openapi_runtime.Query.opt_list "organization_ids[]" Stdlib.Fun.id
              organization_ids;
            Openapi_runtime.Query.opt "time_bucket_width"
@@ -6085,8 +6761,8 @@ let get_cost ~starting_at ?ending_at ?products ?models ?context_windows
            Openapi_runtime.Query.opt "page" Stdlib.Fun.id page;
            Openapi_runtime.Query.opt "order_by"
              Beta_analytics_flat_cost_order_by.to_string order_by;
-           Openapi_runtime.Query.opt_list "group_by[]"
-             Beta_analytics_cost_group_by.to_string group_by;
+           Openapi_runtime.Query.opt_list "group_by[]" Stdlib.Fun.id group_by;
+           Openapi_runtime.Query.opt_deep "tags" Get_cost_tags.jsont tags;
          ])
     ~headers:
       (Stdlib.List.concat

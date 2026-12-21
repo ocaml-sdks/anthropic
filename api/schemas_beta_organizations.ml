@@ -59,6 +59,61 @@ module Beta_claude_tag_bundle = struct
     }
 end
 
+module Beta_claude_tag_bundle_plugins = struct
+  type t = { type_ : string; bundle_id : string; plugin_ids : string list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_claude_tag_bundle_plugins"
+      (fun type_ bundle_id plugin_ids -> { type_; bundle_id; plugin_ids })
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "bundle_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.bundle_id)
+    |> Jsont.Object.mem "plugin_ids"
+         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.plugin_ids)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bundle_id ~plugin_ids () =
+    { type_ = "bundle_plugins"; bundle_id; plugin_ids }
+end
+
+module Beta_claude_tag_bundle_repositories = struct
+  type t = {
+    type_ : string;
+    bundle_id : string;
+    repositories : string list;
+    read_only_repositories : string list;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_claude_tag_bundle_repositories"
+      (fun type_ bundle_id repositories read_only_repositories ->
+        { type_; bundle_id; repositories; read_only_repositories })
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "bundle_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.bundle_id)
+    |> Jsont.Object.mem "repositories"
+         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.repositories)
+    |> Jsont.Object.mem "read_only_repositories"
+         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.read_only_repositories)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bundle_id ~repositories ~read_only_repositories () =
+    {
+      type_ = "bundle_repositories";
+      bundle_id;
+      repositories;
+      read_only_repositories;
+    }
+end
+
 module Beta_claude_tag_slack_channel_bundle_target = struct
   type t = { slack_channel_id : string }
 
@@ -442,33 +497,41 @@ module Beta_claude_tag_create_slack_channel_request = struct
 end
 
 module Beta_claude_tag_deleted_bundle_target = struct
-  type t = { type_ : string; id : string }
+  type t = { type_ : string; bundle_target_id : string; id : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_claude_tag_deleted_bundle_target"
-      (fun type_ id -> { type_; id })
+      (fun type_ bundle_target_id id -> { type_; bundle_target_id; id })
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "bundle_target_id"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.bundle_target_id)
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id () = { type_ = "bundle_target_deleted"; id }
+  let make ~bundle_target_id ~id () =
+    { type_ = "bundle_target_deleted"; bundle_target_id; id }
 end
 
 module Beta_claude_tag_deleted_slack_channel = struct
-  type t = { type_ : string; id : string }
+  type t = { type_ : string; slack_channel_id : string; id : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Beta_claude_tag_deleted_slack_channel"
-      (fun type_ id -> { type_; id })
+      (fun type_ slack_channel_id id -> { type_; slack_channel_id; id })
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "slack_channel_id"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.slack_channel_id)
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id () = { type_ = "slack_channel_deleted"; id }
+  let make ~slack_channel_id ~id () =
+    { type_ = "slack_channel_deleted"; slack_channel_id; id }
 end
 
 module Beta_claude_tag_settings = struct
@@ -822,6 +885,51 @@ module Beta_claude_tag_slack_workspace = struct
     }
 end
 
+module Beta_claude_tag_update_bundle_plugins_request_body = struct
+  type t = { plugin_ids : string list option option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_claude_tag_update_bundle_plugins_request_body"
+      (fun plugin_ids -> { plugin_ids })
+    |> Jsont.Object.mem "plugin_ids"
+         (Openapi_runtime.nullable (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.plugin_ids)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?plugin_ids () =
+    { plugin_ids = Stdlib.Option.map Stdlib.Option.some plugin_ids }
+end
+
+module Beta_claude_tag_update_bundle_repositories_request_body = struct
+  type t = {
+    repositories : string list option option;
+    read_only_repositories : string list option option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Beta_claude_tag_update_bundle_repositories_request_body"
+      (fun repositories read_only_repositories ->
+        { repositories; read_only_repositories })
+    |> Jsont.Object.mem "repositories"
+         (Openapi_runtime.nullable (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.repositories)
+    |> Jsont.Object.mem "read_only_repositories"
+         (Openapi_runtime.nullable (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.read_only_repositories)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?repositories ?read_only_repositories () =
+    {
+      repositories = Stdlib.Option.map Stdlib.Option.some repositories;
+      read_only_repositories =
+        Stdlib.Option.map Stdlib.Option.some read_only_repositories;
+    }
+end
+
 module Beta_claude_tag_update_bundle_request_body = struct
   type t = { instructions : string option option }
 
@@ -1070,7 +1178,7 @@ module Beta_create_telemetry_destination_request = struct
     display_name : string option option;
     endpoint_url : string;
     headers : string Openapi_runtime.String_map.t option;
-    traces : Beta_telemetry_destination_traces_params.t option;
+    traces : Beta_telemetry_destination_traces_params.t option option;
     workspaces : Beta_telemetry_destination_workspaces_params.t;
   }
 
@@ -1088,7 +1196,8 @@ module Beta_create_telemetry_destination_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.mem "traces"
-         (Jsont.option Beta_telemetry_destination_traces_params.jsont)
+         (Openapi_runtime.nullable
+            Beta_telemetry_destination_traces_params.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traces)
     |> Jsont.Object.mem "workspaces"
@@ -1101,24 +1210,27 @@ module Beta_create_telemetry_destination_request = struct
       display_name = Stdlib.Option.map Stdlib.Option.some display_name;
       endpoint_url;
       headers;
-      traces;
+      traces = Stdlib.Option.map Stdlib.Option.some traces;
       workspaces;
     }
 end
 
 module Beta_deleted_telemetry_destination = struct
-  type t = { type_ : string; id : string }
+  type t = { type_ : string; telemetry_destination_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_deleted_telemetry_destination" (fun type_ id ->
-        { type_; id })
+    Jsont.Object.map ~kind:"Beta_deleted_telemetry_destination"
+      (fun type_ telemetry_destination_id ->
+        { type_; telemetry_destination_id })
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "telemetry_destination_id"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.telemetry_destination_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id () = { type_ = "telemetry_destination_deleted"; id }
+  let make ~telemetry_destination_id () =
+    { type_ = "telemetry_destination_deleted"; telemetry_destination_id }
 end
 
 module Beta_deleted_telemetry_destination_workspace = struct
@@ -1315,7 +1427,7 @@ module Beta_telemetry_destination_state = struct
   let make ~type_ () = { type_ }
 end
 
-module Beta_telemetry_destination_delivery_health = struct
+module Beta_telemetry_destination_signal_delivery_health = struct
   type t = {
     last_success_at : Ptime.t option;
     last_error : string option;
@@ -1323,7 +1435,7 @@ module Beta_telemetry_destination_delivery_health = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_telemetry_destination_delivery_health"
+    Jsont.Object.map ~kind:"Beta_telemetry_destination_signal_delivery_health"
       (fun last_success_at last_error last_error_at ->
         { last_success_at; last_error; last_error_at })
     |> Jsont.Object.mem "last_success_at"
@@ -1340,6 +1452,20 @@ module Beta_telemetry_destination_delivery_health = struct
 
   let make ?last_success_at ?last_error ?last_error_at () =
     { last_success_at; last_error; last_error_at }
+end
+
+module Beta_telemetry_destination_delivery_health = struct
+  type t = { traces : Beta_telemetry_destination_signal_delivery_health.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Beta_telemetry_destination_delivery_health"
+      (fun traces -> { traces })
+    |> Jsont.Object.mem "traces"
+         Beta_telemetry_destination_signal_delivery_health.jsont
+         ~enc:(fun (r : t) -> r.traces)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~traces () = { traces }
 end
 
 module Beta_telemetry_destination_workspaces = struct
@@ -2187,87 +2313,6 @@ module Beta_analytics_connector_group_by = struct
       ~enc:to_string Jsont.string
 end
 
-module Beta_analytics_cost_group_by = struct
-  type t =
-    | Actor
-    | Actor_type
-    | Agent_id
-    | Api_key_id
-    | Claude_tag_category
-    | Claude_tag_user_id
-    | Context_window
-    | Cost_type
-    | Deployment_id
-    | Environment_id
-    | Inference_geo
-    | Model
-    | Organization_id
-    | Product
-    | Rbac_group_id
-    | Service_tier
-    | Session_id
-    | Slack_channel_id
-    | Speed
-    | Token_type
-    | User_profile_id
-    | Workspace_id
-    | Other of string
-
-  let of_string = function
-    | "actor" -> Actor
-    | "actor_type" -> Actor_type
-    | "agent_id" -> Agent_id
-    | "api_key_id" -> Api_key_id
-    | "claude_tag_category" -> Claude_tag_category
-    | "claude_tag_user_id" -> Claude_tag_user_id
-    | "context_window" -> Context_window
-    | "cost_type" -> Cost_type
-    | "deployment_id" -> Deployment_id
-    | "environment_id" -> Environment_id
-    | "inference_geo" -> Inference_geo
-    | "model" -> Model
-    | "organization_id" -> Organization_id
-    | "product" -> Product
-    | "rbac_group_id" -> Rbac_group_id
-    | "service_tier" -> Service_tier
-    | "session_id" -> Session_id
-    | "slack_channel_id" -> Slack_channel_id
-    | "speed" -> Speed
-    | "token_type" -> Token_type
-    | "user_profile_id" -> User_profile_id
-    | "workspace_id" -> Workspace_id
-    | s -> Other s
-
-  let to_string = function
-    | Actor -> "actor"
-    | Actor_type -> "actor_type"
-    | Agent_id -> "agent_id"
-    | Api_key_id -> "api_key_id"
-    | Claude_tag_category -> "claude_tag_category"
-    | Claude_tag_user_id -> "claude_tag_user_id"
-    | Context_window -> "context_window"
-    | Cost_type -> "cost_type"
-    | Deployment_id -> "deployment_id"
-    | Environment_id -> "environment_id"
-    | Inference_geo -> "inference_geo"
-    | Model -> "model"
-    | Organization_id -> "organization_id"
-    | Product -> "product"
-    | Rbac_group_id -> "rbac_group_id"
-    | Service_tier -> "service_tier"
-    | Session_id -> "session_id"
-    | Slack_channel_id -> "slack_channel_id"
-    | Speed -> "speed"
-    | Token_type -> "token_type"
-    | User_profile_id -> "user_profile_id"
-    | Workspace_id -> "workspace_id"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Beta_analytics_cost_group_by" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
 module Beta_messages_usage_report_context_window = struct
   type t = M0_200k | M200k_1_m | Other of string
 
@@ -3109,6 +3154,7 @@ module Beta_analytics_flat_cost_group = struct
     actor_type : Beta_analytics_actor_type.t option;
     agent_id : string option;
     api_key_id : string option;
+    claude_project_id : string option;
     claude_tag_category : Beta_analytics_claude_tag_category.t option;
     claude_tag_user_id : string option;
     context_window : Beta_messages_usage_report_context_window.t option;
@@ -3124,6 +3170,9 @@ module Beta_analytics_flat_cost_group = struct
     session_id : string option;
     slack_channel_id : string option;
     speed : Beta_analytics_speed.t option;
+    tags :
+      string option Openapi_runtime.String_map.t Openapi_runtime.String_map.t
+      option;
     token_type : Beta_cost_report_token_type.t option;
     user_profile_id : string option;
     workspace_id : string option;
@@ -3136,6 +3185,7 @@ module Beta_analytics_flat_cost_group = struct
         actor_type
         agent_id
         api_key_id
+        claude_project_id
         claude_tag_category
         claude_tag_user_id
         context_window
@@ -3151,6 +3201,7 @@ module Beta_analytics_flat_cost_group = struct
         session_id
         slack_channel_id
         speed
+        tags
         token_type
         user_profile_id
         workspace_id
@@ -3160,6 +3211,7 @@ module Beta_analytics_flat_cost_group = struct
           actor_type;
           agent_id;
           api_key_id;
+          claude_project_id;
           claude_tag_category;
           claude_tag_user_id;
           context_window;
@@ -3175,6 +3227,7 @@ module Beta_analytics_flat_cost_group = struct
           session_id;
           slack_channel_id;
           speed;
+          tags;
           token_type;
           user_profile_id;
           workspace_id;
@@ -3188,6 +3241,9 @@ module Beta_analytics_flat_cost_group = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.agent_id)
     |> Jsont.Object.mem "api_key_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.api_key_id)
+    |> Jsont.Object.mem "claude_project_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.claude_project_id)
     |> Jsont.Object.mem "claude_tag_category"
          (Jsont.option Beta_analytics_claude_tag_category.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
@@ -3225,6 +3281,12 @@ module Beta_analytics_flat_cost_group = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.slack_channel_id)
     |> Jsont.Object.mem "speed" (Jsont.option Beta_analytics_speed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.speed)
+    |> Jsont.Object.mem "tags"
+         (Jsont.option
+            (Jsont.Object.as_string_map
+               (Jsont.Object.as_string_map (Jsont.option Jsont.string))))
+         ~dec_absent:Stdlib.Option.None
+         ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "token_type"
          (Jsont.option Beta_cost_report_token_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.token_type)
@@ -3234,16 +3296,17 @@ module Beta_analytics_flat_cost_group = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workspace_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?actor ?actor_type ?agent_id ?api_key_id ?claude_tag_category
-      ?claude_tag_user_id ?context_window ?cost_type ?deployment_id
-      ?environment_id ?inference_geo ?model ?organization_id ?product
-      ?rbac_group_id ?service_tier ?session_id ?slack_channel_id ?speed
-      ?token_type ?user_profile_id ?workspace_id () =
+  let make ?actor ?actor_type ?agent_id ?api_key_id ?claude_project_id
+      ?claude_tag_category ?claude_tag_user_id ?context_window ?cost_type
+      ?deployment_id ?environment_id ?inference_geo ?model ?organization_id
+      ?product ?rbac_group_id ?service_tier ?session_id ?slack_channel_id ?speed
+      ?tags ?token_type ?user_profile_id ?workspace_id () =
     {
       actor;
       actor_type;
       agent_id;
       api_key_id;
+      claude_project_id;
       claude_tag_category;
       claude_tag_user_id;
       context_window;
@@ -3259,6 +3322,7 @@ module Beta_analytics_flat_cost_group = struct
       session_id;
       slack_channel_id;
       speed;
+      tags;
       token_type;
       user_profile_id;
       workspace_id;
@@ -3321,6 +3385,7 @@ module Beta_analytics_flat_group = struct
     actor_type : Beta_analytics_actor_type.t option;
     agent_id : string option;
     api_key_id : string option;
+    claude_project_id : string option;
     claude_tag_category : Beta_analytics_claude_tag_category.t option;
     claude_tag_user_id : string option;
     context_window : Beta_messages_usage_report_context_window.t option;
@@ -3335,6 +3400,9 @@ module Beta_analytics_flat_group = struct
     session_id : string option;
     slack_channel_id : string option;
     speed : Beta_analytics_speed.t option;
+    tags :
+      string option Openapi_runtime.String_map.t Openapi_runtime.String_map.t
+      option;
     user_profile_id : string option;
     workspace_id : string option;
   }
@@ -3346,6 +3414,7 @@ module Beta_analytics_flat_group = struct
         actor_type
         agent_id
         api_key_id
+        claude_project_id
         claude_tag_category
         claude_tag_user_id
         context_window
@@ -3360,6 +3429,7 @@ module Beta_analytics_flat_group = struct
         session_id
         slack_channel_id
         speed
+        tags
         user_profile_id
         workspace_id
       ->
@@ -3368,6 +3438,7 @@ module Beta_analytics_flat_group = struct
           actor_type;
           agent_id;
           api_key_id;
+          claude_project_id;
           claude_tag_category;
           claude_tag_user_id;
           context_window;
@@ -3382,6 +3453,7 @@ module Beta_analytics_flat_group = struct
           session_id;
           slack_channel_id;
           speed;
+          tags;
           user_profile_id;
           workspace_id;
         })
@@ -3394,6 +3466,9 @@ module Beta_analytics_flat_group = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.agent_id)
     |> Jsont.Object.mem "api_key_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.api_key_id)
+    |> Jsont.Object.mem "claude_project_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.claude_project_id)
     |> Jsont.Object.mem "claude_tag_category"
          (Jsont.option Beta_analytics_claude_tag_category.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
@@ -3428,22 +3503,29 @@ module Beta_analytics_flat_group = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.slack_channel_id)
     |> Jsont.Object.mem "speed" (Jsont.option Beta_analytics_speed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.speed)
+    |> Jsont.Object.mem "tags"
+         (Jsont.option
+            (Jsont.Object.as_string_map
+               (Jsont.Object.as_string_map (Jsont.option Jsont.string))))
+         ~dec_absent:Stdlib.Option.None
+         ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "user_profile_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user_profile_id)
     |> Jsont.Object.mem "workspace_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workspace_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?actor ?actor_type ?agent_id ?api_key_id ?claude_tag_category
-      ?claude_tag_user_id ?context_window ?deployment_id ?environment_id
-      ?inference_geo ?model ?organization_id ?product ?rbac_group_id
-      ?service_tier ?session_id ?slack_channel_id ?speed ?user_profile_id
-      ?workspace_id () =
+  let make ?actor ?actor_type ?agent_id ?api_key_id ?claude_project_id
+      ?claude_tag_category ?claude_tag_user_id ?context_window ?deployment_id
+      ?environment_id ?inference_geo ?model ?organization_id ?product
+      ?rbac_group_id ?service_tier ?session_id ?slack_channel_id ?speed ?tags
+      ?user_profile_id ?workspace_id () =
     {
       actor;
       actor_type;
       agent_id;
       api_key_id;
+      claude_project_id;
       claude_tag_category;
       claude_tag_user_id;
       context_window;
@@ -3458,6 +3540,7 @@ module Beta_analytics_flat_group = struct
       session_id;
       slack_channel_id;
       speed;
+      tags;
       user_profile_id;
       workspace_id;
     }
@@ -3475,138 +3558,4 @@ module Beta_server_tool_use = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~web_search_requests () = { web_search_requests }
-end
-
-module Beta_analytics_flat_usage_metrics = struct
-  type t = {
-    cache_creation : Schemas_5df9e350.Beta_cache_creation.t;
-    cache_read_input_tokens : int;
-    output_tokens : int;
-    requests : int option;
-    server_tool_use : Beta_server_tool_use.t;
-    total_tokens : int;
-    uncached_input_tokens : int;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_flat_usage_metrics"
-      (fun
-        cache_creation
-        cache_read_input_tokens
-        output_tokens
-        requests
-        server_tool_use
-        total_tokens
-        uncached_input_tokens
-      ->
-        {
-          cache_creation;
-          cache_read_input_tokens;
-          output_tokens;
-          requests;
-          server_tool_use;
-          total_tokens;
-          uncached_input_tokens;
-        })
-    |> Jsont.Object.mem "cache_creation"
-         Schemas_5df9e350.Beta_cache_creation.jsont ~enc:(fun (r : t) ->
-           r.cache_creation)
-    |> Jsont.Object.mem "cache_read_input_tokens"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.cache_read_input_tokens)
-    |> Jsont.Object.mem "output_tokens" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.output_tokens)
-    |> Jsont.Object.mem "requests" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.requests)
-    |> Jsont.Object.mem "server_tool_use" Beta_server_tool_use.jsont
-         ~enc:(fun (r : t) -> r.server_tool_use)
-    |> Jsont.Object.mem "total_tokens" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_tokens)
-    |> Jsont.Object.mem "uncached_input_tokens"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.uncached_input_tokens)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~cache_creation ~cache_read_input_tokens ~output_tokens ?requests
-      ~server_tool_use ~total_tokens ~uncached_input_tokens () =
-    {
-      cache_creation;
-      cache_read_input_tokens;
-      output_tokens;
-      requests;
-      server_tool_use;
-      total_tokens;
-      uncached_input_tokens;
-    }
-end
-
-module Beta_analytics_flat_usage_item = struct
-  type t = {
-    ending_at : Ptime.t option;
-    group : Beta_analytics_flat_group.t;
-    starting_at : Ptime.t option;
-    usage : Beta_analytics_flat_usage_metrics.t;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_flat_usage_item"
-      (fun ending_at group starting_at usage ->
-        { ending_at; group; starting_at; usage })
-    |> Jsont.Object.mem "ending_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ending_at)
-    |> Jsont.Object.mem "group" Beta_analytics_flat_group.jsont
-         ~enc:(fun (r : t) -> r.group)
-    |> Jsont.Object.mem "starting_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starting_at)
-    |> Jsont.Object.mem "usage" Beta_analytics_flat_usage_metrics.jsont
-         ~enc:(fun (r : t) -> r.usage)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?ending_at ~group ?starting_at ~usage () =
-    { ending_at; group; starting_at; usage }
-end
-
-module Beta_analytics_flat_usage_order_by = struct
-  type t =
-    | Output_tokens
-    | Requests
-    | Time
-    | Total_tokens
-    | Uncached_input_tokens
-    | Other of string
-
-  let of_string = function
-    | "output_tokens" -> Output_tokens
-    | "requests" -> Requests
-    | "time" -> Time
-    | "total_tokens" -> Total_tokens
-    | "uncached_input_tokens" -> Uncached_input_tokens
-    | s -> Other s
-
-  let to_string = function
-    | Output_tokens -> "output_tokens"
-    | Requests -> "requests"
-    | Time -> "time"
-    | Total_tokens -> "total_tokens"
-    | Uncached_input_tokens -> "uncached_input_tokens"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Beta_analytics_flat_usage_order_by" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Beta_analytics_order = struct
-  type t = Asc | Desc | Other of string
-
-  let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
-  let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Beta_analytics_order" ~dec:of_string ~enc:to_string
-      Jsont.string
 end

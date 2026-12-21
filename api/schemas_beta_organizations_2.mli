@@ -2,6 +2,122 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
+(** The token usage of one row.
+
+@canonical Anthropic_api.Beta_analytics_flat_usage_metrics *)
+module Beta_analytics_flat_usage_metrics : sig
+  type t = {
+    cache_creation : Schemas_5df9e350.Beta_cache_creation.t;
+        (** The number of input tokens for cache creation. *)
+    cache_read_input_tokens : int;
+        (** The number of input tokens read from the cache.
+
+Example: [3200000]. *)
+    output_tokens : int;
+        (** The number of output tokens generated.
+
+Example: [891000]. *)
+    requests : int option;
+        (** Number of API requests in this row's scope. For sandbox / code-execution events, this counts execution spans rather than HTTP requests (these rows surface with [product: null]).
+
+Example: [128]. *)
+    server_tool_use : Schemas_beta_organizations.Beta_server_tool_use.t;
+        (** Server-side tool usage metrics. *)
+    total_tokens : int;
+        (** Total token count across all token types. This is the value the default [order_by] ([total_tokens]) sorts on.
+
+Example: [5375500]. *)
+    uncached_input_tokens : int;
+        (** The number of uncached input tokens processed.
+
+Example: [1284500]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    cache_creation:Schemas_5df9e350.Beta_cache_creation.t ->
+    cache_read_input_tokens:int ->
+    output_tokens:int ->
+    ?requests:int ->
+    server_tool_use:Schemas_beta_organizations.Beta_server_tool_use.t ->
+    total_tokens:int ->
+    uncached_input_tokens:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_analytics_flat_usage_item *)
+module Beta_analytics_flat_usage_item : sig
+  type t = {
+    ending_at : Ptime.t option;
+        (** End of the period this row covers (exclusive), as an RFC 3339 UTC timestamp: the end of the row's time bucket when a time-bucket width is set; otherwise the requested [ending_at] (or, when omitted, the earlier of now and [starting_at] plus 31 days) rounded down to the hour, because without a time bucket the report covers whole hours.
+
+Example: [2026-10-01T00:00:00Z]. *)
+    group : Schemas_beta_organizations.Beta_analytics_flat_group.t;
+        (** The dimension values this row's usage is broken out by. *)
+    starting_at : Ptime.t option;
+        (** Start of the period this row covers (inclusive), as an RFC 3339 UTC timestamp: the start of the row's time bucket when a time-bucket width is set, otherwise the requested [starting_at] rounded down to the hour.
+
+Example: [2026-09-01T00:00:00Z]. *)
+    usage : Beta_analytics_flat_usage_metrics.t;
+        (** Token usage for this row. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?ending_at:Ptime.t ->
+    group:Schemas_beta_organizations.Beta_analytics_flat_group.t ->
+    ?starting_at:Ptime.t ->
+    usage:Beta_analytics_flat_usage_metrics.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_analytics_flat_usage_order_by *)
+module Beta_analytics_flat_usage_order_by : sig
+  type t =
+    | Output_tokens
+    | Requests
+    | Time
+    | Total_tokens
+    | Uncached_input_tokens
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Sort direction: [asc] or [desc]. Defaults to [asc] for the endpoint's sort column and to [desc] when [order_by] names a metric (a top-N ranking). Applies to [order_by], or to the endpoint's default sort field when [order_by] is omitted.
+
+@canonical Anthropic_api.Beta_analytics_order *)
+module Beta_analytics_order : sig
+  type t =
+    | Asc
+    | Desc
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** A plugin's use in Cowork sessions recorded while members had Chat and Cowork unified turned on.
 
 @canonical Anthropic_api.Beta_analytics_plugin_chat_cowork_unified_metrics *)
@@ -65,16 +181,20 @@ module Beta_analytics_plugin_activity : sig
     cowork_metrics : Beta_analytics_plugin_cowork_metrics.t;
         (** Cowork activity metrics for a single plugin on a given day. *)
     distinct_user_count : int;
-        (** Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. *)
+        (** Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. *)
     install_count : int option;
-        (** Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. *)
+        (** Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. *)
     invocation_count : int;
         (** Number of plugin invocations on the requested day *)
+    organization_plugin_id : string option;
+        (** ID of the organization's own plugin, as the Plugins API returns it. Null for other plugins, and if the ID isn't known. A future API version will return it as [plugin_id] instead. *)
     plugin_id : string option;
-        (** Stable plugin identifier when available (e.g. [serena@claude-plugins-official]). Null for third-party Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id. *)
+        (** Same as [qualified_plugin_name]. A future API version will return the plugin's ID here instead. *)
     plugin_name : string;  (** Name of the plugin *)
     product : string option;
         (** Product that produced this row's activity: one of [chat], [claude_code], [cowork], [office_agent], or [chat_cowork_unified] (Chat and Cowork unified). These are the canonical Cost & Usage product names; an [office_agent] row's per-surface breakdown is in its [office_metrics]. On [/plugins] only [cowork], [claude_code] and [chat_cowork_unified] occur (the only surfaces with plugin attribution); on [/artifacts] only [chat], [claude_code], [cowork] and [chat_cowork_unified] occur (the surfaces that create artifacts); [/apps/chat/projects] does not support the product dimension (a [product] entry in [group_by[]] or [filter[]] there is rejected). Present only when the request grouped by [product]. *)
+    qualified_plugin_name : string option;
+        (** Plugin and marketplace name (e.g. [serena@claude-plugins-official]). Null if it isn't known. *)
     rbac_group_id : string option;
         (** Tagged RBAC group identifier ([rbac_group_...]), matching the spend-limits API spelling. Present only when the request grouped by [rbac_group_id]. *)
     rbac_group_name : string option;
@@ -94,9 +214,11 @@ module Beta_analytics_plugin_activity : sig
     distinct_user_count:int ->
     ?install_count:int ->
     invocation_count:int ->
+    ?organization_plugin_id:string ->
     ?plugin_id:string ->
     plugin_name:string ->
     ?product:string ->
+    ?qualified_plugin_name:string ->
     ?rbac_group_id:string ->
     ?rbac_group_name:string ->
     ?user_id:string ->
@@ -125,7 +247,7 @@ module Beta_analytics_plugin_group_by : sig
   (** JSON codec. *)
 end
 
-(** Publicly documented product surfaces. [claude-tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available.
+(** Publicly documented product surfaces. [claude-tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available. [claude_meetings] is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under [claude_code] instead, including work from before the organization's reports began to show [claude_meetings]. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under [claude_meetings]. [science] is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under [chat], [cowork], or [chat_cowork_unified] instead.
 
 @canonical Anthropic_api.Beta_analytics_product_filter *)
 module Beta_analytics_product_filter : sig
@@ -136,8 +258,10 @@ module Beta_analytics_product_filter : sig
     | Claude_code
     | Claude_design
     | Claude_in_chrome
+    | Claude_meetings
     | Cowork
     | Office_agent
+    | Science
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -182,7 +306,7 @@ module Beta_analytics_project_activity : sig
     distinct_conversation_count : int option;
         (** Number of distinct conversations in the project. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_user_count : int;
-        (** Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. *)
+        (** Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. *)
     message_count : int;
         (** Number of messages sent in the project on the requested day *)
     project_id : string;
@@ -289,7 +413,7 @@ module Beta_analytics_session_project_activity : sig
     distinct_session_count : int option;
         (** Number of sessions (the project chat or a thread) that made at least one request to Claude. A failed or cancelled request counts only if its list price is above zero. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_user_count : int;
-        (** Number of distinct users with activity in the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A user has activity if they sent a message, or if a session or routine they started made a request to Claude. A failed or cancelled request counts only if its list price is above zero. *)
+        (** Number of distinct users with activity in the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. A user has activity if they sent a message, or if a session or routine they started made a request to Claude. A failed or cancelled request counts only if its list price is above zero. *)
     estimated_overage_spend : string option;
         (** Estimated overage spend attributed to this project, as a decimal string in the minor unit of [currency] (cents for USD): an allocation of each member's daily post-discount, pre-credit metered overage spend on each product these sessions billed under, across that member's projects, in proportion to the list price of the requests their sessions made in each. Usage outside a project is not represented. An estimate, not a billing number. Null when spend reporting is not enabled for this organization or spend data is temporarily unavailable. Date-range rollup mode returns the window's sum. *)
     message_count : int;
@@ -480,7 +604,7 @@ end
 module Beta_analytics_skill_chat_cowork_unified_chat_metrics : sig
   type t = {
     distinct_conversation_skill_used_count : int option;
-        (** Same measure as [chat_metrics.distinct_conversation_skill_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [chat_metrics.distinct_conversation_skill_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -496,7 +620,7 @@ end
 module Beta_analytics_skill_chat_cowork_unified_sessions_metrics : sig
   type t = {
     distinct_session_skill_used_count : int option;
-        (** Same measure as [cowork_metrics.distinct_session_skill_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [cowork_metrics.distinct_session_skill_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -534,7 +658,7 @@ end
 module Beta_analytics_skill_chat_metrics : sig
   type t = {
     distinct_conversation_skill_used_count : int option;
-        (** Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -550,7 +674,7 @@ end
 module Beta_analytics_skill_claude_code_metrics : sig
   type t = {
     distinct_session_skill_used_count : int option;
-        (** Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -566,7 +690,7 @@ end
 module Beta_analytics_skill_cowork_metrics : sig
   type t = {
     distinct_session_skill_used_count : int option;
-        (** Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -582,7 +706,7 @@ end
 module Beta_analytics_skill_office_product_metrics : sig
   type t = {
     distinct_session_skill_used_count : int option;
-        (** Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -639,7 +763,7 @@ module Beta_analytics_skill_activity : sig
     currency : string option;
         (** Currency for this row's monetary fields ([estimated_overage_spend] and [attributed_list_price]), as an uppercase ISO-4217 code. Always "USD" when either amount is populated; null whenever both amounts are null. *)
     distinct_user_count : int;
-        (** Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. *)
+        (** Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. *)
     enable_count : int option;
         (** Distinct accounts that enabled this skill on the requested day (claude.ai only — the skill analog of plugin [install_count]). The count is org-wide: null when enable reporting is not enabled for this organization, or when the request scopes to [user_id] / [rbac_group_id] / [product] via [group_by[]] or [filter[]] (an org-wide count would be misleading on per-cut rows). A distinct count, not an event count: summing across days double-counts members who enable the skill on more than one day, so it is also null in date-range rollup mode ([starting_date]/[ending_date]). *)
     estimated_overage_spend : string option;
@@ -649,7 +773,7 @@ module Beta_analytics_skill_activity : sig
     office_metrics : Beta_analytics_skill_office_metrics.t;
         (** Office Agent activity metrics for a single skill on a given day, broken out by Office product. *)
     plugin_id : string option;
-        (** ID of the plugin recorded as having delivered the skill (for example [plugin_01JyHfbRkZvD1gW7oTqXc3Ne]): the [id] that the Plugins API ([/v1/organizations/plugins]) returns for that plugin, so that a skill's usage can be matched to its plugin. The value is the same on every [group_by[]] and [filter[]] cut of the skill. In date-range rollup mode ([starting_date]/[ending_date]) it is the one ID recorded in the range, or null if more than one was. Null when [skill_name] is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill's usage can be split between a row keyed by its id and a row keyed by its name, so a sum by [plugin_id] can under-count a plugin's use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the [plugin_id] of [/v1/organizations/analytics/plugins], which is a [name@marketplace] identifier. *)
+        (** ID of the plugin that the skill came from, as the Plugins API returns it. Null if that isn't known, and for Anthropic's plugins. *)
     product : string option;
         (** Product that produced this row's activity: one of [chat], [claude_code], [cowork], [office_agent], or [chat_cowork_unified] (Chat and Cowork unified). These are the canonical Cost & Usage product names; an [office_agent] row's per-surface breakdown is in its [office_metrics]. On [/plugins] only [cowork], [claude_code] and [chat_cowork_unified] occur (the only surfaces with plugin attribution); on [/artifacts] only [chat], [claude_code], [cowork] and [chat_cowork_unified] occur (the surfaces that create artifacts); [/apps/chat/projects] does not support the product dimension (a [product] entry in [group_by[]] or [filter[]] there is rejected). Present only when the request grouped by [product]. *)
     rbac_group_id : string option;
@@ -750,7 +874,7 @@ module Beta_analytics_time_bucket_width : sig
   (** JSON codec. *)
 end
 
-(** Publicly documented product surfaces. [claude_tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available.
+(** Publicly documented product surfaces. [claude_tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available. [claude_meetings] is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under [claude_code] instead, including work from before the organization's reports began to show [claude_meetings]. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under [claude_meetings]. [science] is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under [chat], [cowork], or [chat_cowork_unified] instead.
 
 @canonical Anthropic_api.Beta_analytics_usage_cost_product_filter *)
 module Beta_analytics_usage_cost_product_filter : sig
@@ -761,12 +885,14 @@ module Beta_analytics_usage_cost_product_filter : sig
     | Claude_console
     | Claude_design
     | Claude_in_chrome
+    | Claude_meetings
     | Claude_tag
     | Cowork
     | Managed_agents_api
     | Message_batches_api
     | Messages_api
     | Office_agent
+    | Science
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -784,41 +910,6 @@ module Beta_analytics_usage_cost_sort_order : sig
   type t =
     | Asc
     | Desc
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** @canonical Anthropic_api.Beta_analytics_usage_group_by *)
-module Beta_analytics_usage_group_by : sig
-  type t =
-    | Actor
-    | Actor_type
-    | Agent_id
-    | Api_key_id
-    | Claude_tag_category
-    | Claude_tag_user_id
-    | Context_window
-    | Deployment_id
-    | Environment_id
-    | Inference_geo
-    | Model
-    | Organization_id
-    | Product
-    | Rbac_group_id
-    | Service_tier
-    | Session_id
-    | Slack_channel_id
-    | Speed
-    | User_profile_id
-    | Workspace_id
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -860,12 +951,12 @@ Example: [0-200k]. *)
 
 Example: [global]. *)
     model : string option;
-        (** Model that produced the usage or cost, as a model name in the form the [models[]] filter accepts (for example, [claude-opus-5-5]). Null unless [model] is in [group_by[]]; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution.
+        (** Model that produced the usage or cost, as a model name in the form the [models[]] filter accepts (for example, [claude-opus-5-5]). Null unless [model] is in [group_by[]]; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees.
 
 Example: [claude-opus-5-5]. *)
     output_tokens : int;  (** The number of output tokens generated. *)
     product : string option;
-        (** Product surface that produced the usage or cost. Null unless product is in [group_by[]]; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include [chat], [claude_code], [cowork], [office_agent], [claude_in_chrome], [claude_design], [claude-tag], and [chat_cowork_unified]. [claude-tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available. [cc_security_autopatch] is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
+        (** Product surface that produced the usage or cost. Null unless product is in [group_by[]]; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include [chat], [claude_code], [cowork], [office_agent], [claude_in_chrome], [claude_design], [claude-tag], [chat_cowork_unified], [claude_meetings], and [science]. [claude-tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available. [claude_meetings] is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under [claude_code] instead, including work from before the organization's reports began to show [claude_meetings]. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under [claude_meetings]. [science] is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under [chat], [cowork], or [chat_cowork_unified] instead. [cc_security_autopatch] is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
 
 Example: [chat]. *)
     rbac_group_id : string option;
@@ -971,7 +1062,7 @@ Example: [0-200k]. *)
 
 Example: [global]. *)
     model : string option;
-        (** Model that produced the usage or cost, as a model name in the form the [models[]] filter accepts (for example, [claude-opus-5-5]). Null unless [model] is in [group_by[]]; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution.
+        (** Model that produced the usage or cost, as a model name in the form the [models[]] filter accepts (for example, [claude-opus-5-5]). Null unless [model] is in [group_by[]]; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees.
 
 Example: [claude-opus-5-5]. *)
     output_tokens : int;
@@ -979,7 +1070,7 @@ Example: [claude-opus-5-5]. *)
 
 Example: [891000]. *)
     product : string option;
-        (** Product surface that produced the usage or cost. Null unless product is in [group_by[]]; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include [chat], [claude_code], [cowork], [office_agent], [claude_in_chrome], [claude_design], [claude-tag], and [chat_cowork_unified]. [claude-tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available. [cc_security_autopatch] is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
+        (** Product surface that produced the usage or cost. Null unless product is in [group_by[]]; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include [chat], [claude_code], [cowork], [office_agent], [claude_in_chrome], [claude_design], [claude-tag], [chat_cowork_unified], [claude_meetings], and [science]. [claude-tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available. [claude_meetings] is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under [claude_code] instead, including work from before the organization's reports began to show [claude_meetings]. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under [claude_meetings]. [science] is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under [chat], [cowork], or [chat_cowork_unified] instead. [cc_security_autopatch] is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
 
 Example: [chat]. *)
     rbac_group_id : string option;
@@ -1072,25 +1163,25 @@ module Beta_analytics_chat_cowork_unified_chat_metrics : sig
     distinct_artifacts_created_count : int;
         (** Same measure as [chat_metrics.distinct_artifacts_created_count], for activity recorded while members had Chat and Cowork unified turned on. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. *)
     distinct_connectors_used_count : int option;
-        (** Same measure as [chat_metrics.distinct_connectors_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [chat_metrics.distinct_connectors_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_conversation_count : int option;
-        (** Same measure as [chat_metrics.distinct_conversation_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in [sessions.message_count]. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_files_uploaded_count : int option;
-        (** Same measure as [chat_metrics.distinct_files_uploaded_count], for activity recorded while members had Chat and Cowork unified turned on. It counts uploaded files as well as files Claude created and images returned by Claude's tools, such as screenshots. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike [chat_metrics.distinct_files_uploaded_count], it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_projects_created_count : int;
         (** Same measure as [chat_metrics.distinct_projects_created_count], for activity recorded while members had Chat and Cowork unified turned on. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. *)
     distinct_projects_used_count : int option;
-        (** Same measure as [chat_metrics.distinct_projects_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [chat_metrics.distinct_projects_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_shared_artifacts_viewed_count : int option;
         (** Always null: shared-artifact views are not currently measured. *)
     distinct_skills_used_count : int option;
-        (** Same measure as [chat_metrics.distinct_skills_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [chat_metrics.distinct_skills_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     message_count : int;
-        (** Same measure as [chat_metrics.message_count], for activity recorded while members had Chat and Cowork unified turned on. *)
+        (** Number of chat messages sent while members had Chat and Cowork unified turned on. A chat can start counting as a Cowork session, for example when Claude runs code or edits a file in it. Later messages in that chat can then count in [sessions.message_count] instead of here. So don't compare this count directly with [chat_metrics.message_count]. *)
     shared_conversations_viewed_count : int;
         (** Same measure as [chat_metrics.shared_conversations_viewed_count], for activity recorded while members had Chat and Cowork unified turned on. *)
     thinking_message_count : int;
-        (** Same measure as [chat_metrics.thinking_message_count], for activity recorded while members had Chat and Cowork unified turned on. *)
+        (** Number of chat messages that used extended thinking while members had Chat and Cowork unified turned on. It leaves out messages that count in [sessions.message_count], and [sessions] has no thinking count. *)
   }
 
   val jsont : t Jsont.t
@@ -1128,13 +1219,13 @@ module Beta_analytics_chat_cowork_unified_sessions_metrics : sig
     dispatch_turn_count : int;
         (** Same measure as [cowork_metrics.dispatch_turn_count], for activity recorded while members had Chat and Cowork unified turned on. *)
     distinct_connectors_used_count : int option;
-        (** Same measure as [cowork_metrics.distinct_connectors_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [cowork_metrics.distinct_connectors_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_plugins_used_count : int option;
-        (** Same measure as [cowork_metrics.distinct_plugins_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [cowork_metrics.distinct_plugins_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_session_count : int option;
-        (** Same measure as [cowork_metrics.distinct_session_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [cowork_metrics.distinct_session_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_skills_used_count : int option;
-        (** Same measure as [cowork_metrics.distinct_skills_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [cowork_metrics.distinct_skills_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     edit_tool_count : int option;
         (** Same measure as [cowork_metrics.edit_tool_count], for activity recorded while members had Chat and Cowork unified turned on. *)
     file_edit_count : int option;
@@ -1148,7 +1239,7 @@ module Beta_analytics_chat_cowork_unified_sessions_metrics : sig
     plugins_used_count : int option;
         (** Same measure as [cowork_metrics.plugins_used_count], for activity recorded while members had Chat and Cowork unified turned on. *)
     sessions_with_file_edits_count : int option;
-        (** Same measure as [cowork_metrics.sessions_with_file_edits_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [cowork_metrics.sessions_with_file_edits_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     skills_used_count : int;
         (** Same measure as [cowork_metrics.skills_used_count], for activity recorded while members had Chat and Cowork unified turned on. *)
     write_tool_count : int option;
@@ -1212,19 +1303,19 @@ module Beta_analytics_chat_metrics : sig
     distinct_artifacts_created_count : int;
         (** Number of distinct artifacts created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. *)
     distinct_connectors_used_count : int option;
-        (** Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_conversation_count : int option;
-        (** Number of distinct conversations the user participated in. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct conversations the user participated in. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_files_uploaded_count : int option;
-        (** Number of distinct files uploaded. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_projects_created_count : int;
         (** Number of distinct projects created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. *)
     distinct_projects_used_count : int option;
-        (** Number of distinct projects used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct projects used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_shared_artifacts_viewed_count : int option;
-        (** Number of distinct shared artifacts the user viewed. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct shared artifacts the user viewed. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_skills_used_count : int option;
-        (** Number of distinct skills used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct skills used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     message_count : int;  (** Number of messages sent *)
     shared_conversations_viewed_count : int;
         (** Number of times the user opened a shared conversation in a project *)
@@ -1397,13 +1488,13 @@ module Beta_analytics_cowork_metrics : sig
     dispatch_turn_count : int;
         (** Number of Dispatch (background agent) turns completed *)
     distinct_connectors_used_count : int option;
-        (** Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct connectors used in Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_plugins_used_count : int option;
-        (** Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_session_count : int option;
-        (** Number of distinct Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_skills_used_count : int option;
-        (** Number of distinct skills used in Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct skills used in Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     edit_tool_count : int option;
         (** Number of successful Edit tool calls in Cowork sessions. Null while the file-edit metrics are not enabled for this organization. *)
     file_edit_count : int option;
@@ -1416,7 +1507,7 @@ module Beta_analytics_cowork_metrics : sig
     plugins_used_count : int option;
         (** Total number of plugin invocations in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. *)
     sessions_with_file_edits_count : int option;
-        (** Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     skills_used_count : int;
         (** Total number of skill invocations in Cowork sessions *)
     write_tool_count : int option;
@@ -1457,9 +1548,9 @@ module Beta_analytics_design_metrics : sig
     distinct_projects_created_count : int;
         (** Number of distinct Claude Design projects created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. *)
     distinct_projects_used_count : int option;
-        (** Number of distinct Claude Design projects the user worked in. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Claude Design projects the user worked in. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_session_count : int option;
-        (** Number of distinct Claude Design sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Claude Design sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     message_count : int;
         (** Number of messages sent in Claude Design sessions *)
   }
@@ -1484,11 +1575,11 @@ module Beta_analytics_office_product_metrics : sig
   type t = {
     connectors_used_count : int;  (** Number of MCP connector invocations *)
     distinct_connectors_used_count : int option;
-        (** Number of distinct MCP connectors used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct MCP connectors used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_session_count : int option;
-        (** Number of distinct Office Agent sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Office Agent sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     distinct_skills_used_count : int option;
-        (** Number of distinct skills used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct skills used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     message_count : int;  (** Number of messages sent *)
     skills_used_count : int;  (** Number of skill invocations *)
   }
@@ -1544,7 +1635,7 @@ module Beta_analytics_science_metrics : sig
     delegation_count : int;
         (** Number of delegations (handoffs to a specialized agent) in Claude Science sessions *)
     distinct_session_count : int option;
-        (** Number of distinct Claude Science sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Claude Science sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
     message_count : int;
         (** Number of messages sent in Claude Science sessions *)
     remote_compute_job_count : int;
@@ -1577,10 +1668,16 @@ module Beta_analytics_user_activity : sig
         (** Activity recorded while the member had Chat and Cowork unified (Cowork's features inside claude.ai chat) turned on, split into [chat] (chat activity) and [sessions] (Cowork activity). Omitted from the response where Chat and Cowork unified is not available. *)
     chat_metrics : Beta_analytics_chat_metrics.t;
         (** Claude.ai activity metrics for a single user on a given day. *)
+    claude_apps_tagged_request_count : int option;
+        (** Number of the user's requests to Claude models that ran under a tag, across all products. A request in a project counts if the project has a tag. Any other request counts if its chat or session has one. A recent day's count can still grow. Null if tags aren't available to the organization, the date range is over 31 days, rows are grouped, the request filters by [rbac_group_id] or [project_id], or the counts can't be read. *)
     claude_code_metrics : Beta_analytics_claude_code_metrics.t;
         (** Claude Code activity metrics for a single user on a given day. *)
     claude_tag_metrics : Beta_analytics_claude_tag_metrics.t option;
         (** Claude Tag activity in Slack by a user who has linked a Claude account. Activity by Slack users who have not linked an account appears only in the [/summaries] Claude Tag counts, so these rows do not add up to those counts. Omitted from the response on deployments that do not offer Claude Tag reporting. *)
+    connector_file_download_count : int option;
+        (** Number of completed connector file downloads by the user, into any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since. *)
+    connector_file_upload_count : int option;
+        (** Number of completed connector file uploads by the user, from any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since. *)
     cowork_metrics : Beta_analytics_cowork_metrics.t;
         (** Cowork activity metrics for a single user on a given day. *)
     design_metrics : Beta_analytics_design_metrics.t;
@@ -1608,8 +1705,11 @@ module Beta_analytics_user_activity : sig
   val make :
     ?chat_cowork_unified_metrics:Beta_analytics_chat_cowork_unified_metrics.t ->
     chat_metrics:Beta_analytics_chat_metrics.t ->
+    ?claude_apps_tagged_request_count:int ->
     claude_code_metrics:Beta_analytics_claude_code_metrics.t ->
     ?claude_tag_metrics:Beta_analytics_claude_tag_metrics.t ->
+    ?connector_file_download_count:int ->
+    ?connector_file_upload_count:int ->
     cowork_metrics:Beta_analytics_cowork_metrics.t ->
     design_metrics:Beta_analytics_design_metrics.t ->
     ?distinct_user_count:int ->
@@ -1645,6 +1745,27 @@ Example: [user]. *)
 
   val make : id:string -> type_:Schemas_a411d5b3.Created_by_type.t -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of an API key.
+
+@canonical Anthropic_api.Beta_api_key_type *)
+module Beta_api_key_type : sig
+  type t =
+    | Legacy_admin
+    | Legacy_workspace
+    | Service_account
+    | User
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** ApiKeyUserActor
@@ -1721,7 +1842,7 @@ Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Where the API key belongs: its Workspace ([{"type": "workspace", "workspace_id": "wrkspc_..."}], with the Workspace's real ID even when it is the organization's default Workspace), or the organization ([{"type": "organization"}]) for a principal-bound API key that has no Workspace.
+(** Where the API key belongs: its Workspace ([{"type": "workspace", "workspace_id": "wrkspc_..."}], with the Workspace's real ID even when it is the organization's default Workspace), or the organization ([{"type": "organization"}]) for an Admin API key or a principal-bound API key that has no Workspace.
 
 @canonical Anthropic_api.Beta_api_key_scope *)
 module Beta_api_key_scope : sig
@@ -1760,6 +1881,17 @@ Example: [2024-10-30T23:58:27.427722Z]. *)
         (** ID of the API key.
 
 Example: [apikey_01BcDeFgHjKmNpQrStUvWxYz]. *)
+    key_type : Beta_api_key_type.t;
+        (** Type of the API key.
+
+{ul
+{- ["user"] or ["service_account"]: acts as the user or service account in [principal].}
+{- ["legacy_workspace"]: has a Workspace and no [principal].}
+{- ["legacy_admin"]: an Admin API key, which has no Workspace and no [principal].}}
+
+No type will ever need more data, because [principal] and [scope] hold it.
+
+Example: [user]. *)
     name : string;  (** Name of the API key.
 
 Example: [Developer Key]. *)
@@ -1772,7 +1904,7 @@ Example: [sk-ant-api03-R2D...igAA]. *)
 
 Example: [{"type":"user_actor","user_id":"user_01WxYzAbCdEfGhJkMnPqRsTu"}]. *)
     scope : Beta_api_key_scope.t;
-        (** Where the API key belongs: its Workspace ([{"type": "workspace", "workspace_id": "wrkspc_..."}], with the Workspace's real ID even when it is the organization's default Workspace), or the organization ([{"type": "organization"}]) for a principal-bound API key that has no Workspace.
+        (** Where the API key belongs: its Workspace ([{"type": "workspace", "workspace_id": "wrkspc_..."}], with the Workspace's real ID even when it is the organization's default Workspace), or the organization ([{"type": "organization"}]) for an Admin API key or a principal-bound API key that has no Workspace.
 
 Example: [{"type":"workspace","workspace_id":"wrkspc_01AbCdEfGhJkLmNpQrStUvWx"}]. *)
     status : Schemas_a411d5b3.Api_key_status.t;
@@ -1795,6 +1927,7 @@ Always ["api_key"]: [make] sets it. *)
     ?created_by:Beta_created_by.t ->
     ?expires_at:Ptime.t ->
     id:string ->
+    key_type:Beta_api_key_type.t ->
     name:string ->
     ?partial_key_hint:string ->
     ?principal:Beta_api_key_principal.t ->
@@ -1940,6 +2073,54 @@ module Beta_spend_limit_increase_request_actor : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The request was approved automatically under the organization's auto-approval setting. The member's per-user limit for the request's [period] was raised by a fixed amount for the rest of that period. While the raise is in place, that limit's [auto_raise] field says when it expires.
+
+@canonical Anthropic_api.Beta_spend_limit_increase_request_auto_approval_resolution *)
+module Beta_spend_limit_increase_request_auto_approval_resolution : sig
+  type t = {
+    amount : string;
+        (** The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of [currency].
+
+Example: [50000]. *)
+    currency : string;
+        (** ISO 4217 code of the currency of [amount] and [increase_amount].
+
+Example: [USD]. *)
+    increase_amount : string;
+        (** What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of [currency].
+
+Example: [5000]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    amount:string -> currency:string -> increase_amount:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** How the request was resolved: [auto_approval] when it was approved automatically under the organization's auto-approval setting, and [decision] for every other resolution (an approve or deny call to this API, an admin's action in claude.ai, or an action by Anthropic).
+
+@canonical Anthropic_api.Beta_spend_limit_increase_request_resolution *)
+module Beta_spend_limit_increase_request_resolution : sig
+  type case =
+    | Decision
+    | Auto_approval of
+        Beta_spend_limit_increase_request_auto_approval_resolution.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Who approved or denied the increase request.
 
 @canonical Anthropic_api.Beta_spend_limit_increase_request_resolved_by *)
@@ -1957,6 +2138,69 @@ module Beta_spend_limit_increase_request_resolved_by : sig
   (** JSON codec. *)
 
   val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The member had a per-user limit before the raise. The revert restores this amount.
+
+@canonical Anthropic_api.Beta_spend_limit_auto_raise_reverts_to_amount *)
+module Beta_spend_limit_auto_raise_reverts_to_amount : sig
+  type t = {
+    amount : string;
+        (** The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's [currency].
+
+Example: [50000]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : amount:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+@canonical Anthropic_api.Beta_spend_limit_auto_raise_reverts_to *)
+module Beta_spend_limit_auto_raise_reverts_to : sig
+  type case =
+    | Amount of Beta_spend_limit_auto_raise_reverts_to_amount.t
+    | Inherited
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An automatic raise on a per-user limit, set when a member's spend-limit increase request was approved automatically. Anthropic reverts the limit some time after [expires_at], unless it is set to a different amount first.
+
+@canonical Anthropic_api.Beta_spend_limit_auto_raise *)
+module Beta_spend_limit_auto_raise : sig
+  type t = {
+    expires_at : Ptime.t option;
+        (** RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past. *)
+    reverts_to : Beta_spend_limit_auto_raise_reverts_to.t;
+        (** What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again. *)
+    spend_limit_increase_request_id : string;
+        (** Tagged ID ([slir_...]) of the spend-limit increase request whose automatic approval set this limit. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?expires_at:Ptime.t ->
+    reverts_to:Beta_spend_limit_auto_raise_reverts_to.t ->
+    spend_limit_increase_request_id:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2069,6 +2313,8 @@ module Beta_spend_limit : sig
         (** Limit amount as a non-negative integer decimal string in the minor unit of [currency] (cents for USD): "50000" is $500.00. [null] means no numeric cap is configured at this scope — see the effective report for whether a limit applies.
 
 Example: [50000]. *)
+    auto_raise : Beta_spend_limit_auto_raise.t option;
+        (** Read-only. The automatic raise on this limit, or [null] if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's [expires_at]. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes [null] and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit. *)
     created_at : Ptime.t option;
         (** RFC 3339 datetime at which the spend limit was created. *)
     currency : string;
@@ -2097,6 +2343,7 @@ Always ["spend_limit"]: [make] sets it. *)
 
   val make :
     ?amount:string ->
+    ?auto_raise:Beta_spend_limit_auto_raise.t ->
     ?created_at:Ptime.t ->
     currency:string ->
     id:string ->
@@ -2189,6 +2436,8 @@ module Beta_spend_summary : sig
         (** Effective limit amount as a non-negative integer decimal string in the minor unit of [currency] (cents for USD). [null] means no limit applies for this row's [period] — each period resolves independently, so another period may still cap this member.
 
 Example: [50000]. *)
+    auto_raise : Beta_spend_limit_auto_raise.t option;
+        (** The [auto_raise] of the limit that [spend_limit_id] identifies: [null] unless [source] is the member's own per-user limit (type [user]) and that limit has an automatic raise. *)
     currency : string;
         (** ISO 4217 code of the organization's billing currency; the unit for [amount] and [period_to_date_spend].
 
@@ -2212,6 +2461,7 @@ Example: [12050.5]. *)
   val make :
     actor:Beta_spend_summary_actor.t ->
     ?amount:string ->
+    ?auto_raise:Beta_spend_limit_auto_raise.t ->
     currency:string ->
     period:Beta_spend_limit_period.t ->
     period_to_date_spend:string ->
@@ -2251,6 +2501,8 @@ module Beta_approve_spend_limit_increase_request_response : sig
     created_at : Ptime.t option;
     id : string;
     period : Beta_spend_limit_period.t;  (** Example: [monthly]. *)
+    resolution : Beta_spend_limit_increase_request_resolution.t option;
+        (** How the request was resolved, or [null] while it is pending. *)
     resolved_at : Ptime.t option;
     resolved_by : Beta_spend_limit_increase_request_resolved_by.t option;
         (** Who approved or denied the increase request. *)
@@ -2272,6 +2524,7 @@ module Beta_approve_spend_limit_increase_request_response : sig
     ?created_at:Ptime.t ->
     id:string ->
     period:Beta_spend_limit_period.t ->
+    ?resolution:Beta_spend_limit_increase_request_resolution.t ->
     ?resolved_at:Ptime.t ->
     ?resolved_by:Beta_spend_limit_increase_request_resolved_by.t ->
     ?spend_limit:Beta_spend_limit.t ->
@@ -2605,232 +2858,4 @@ module Beta_lines_of_code : sig
 
   val make : added:int -> removed:int -> unit -> t
   (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [core_metrics] member of {!Anthropic_api.Beta_claude_code_usage_report_item.t}.
-
-@canonical Anthropic_api.Beta_core_metrics *)
-module Beta_core_metrics : sig
-  type t = {
-    commits_by_claude_code : int;
-        (** Number of git commits created through Claude Code's commit functionality. *)
-    lines_of_code : Beta_lines_of_code.t;
-        (** Statistics on code changes made through Claude Code. *)
-    num_sessions : int;
-        (** Number of distinct Claude Code sessions initiated by this actor. *)
-    pull_requests_by_claude_code : int;
-        (** Number of pull requests created through Claude Code's PR functionality. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    commits_by_claude_code:int ->
-    lines_of_code:Beta_lines_of_code.t ->
-    num_sessions:int ->
-    pull_requests_by_claude_code:int ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [customer_type] member of {!Anthropic_api.Beta_claude_code_usage_report_item.t}.
-
-@canonical Anthropic_api.Beta_customer_type *)
-module Beta_customer_type : sig
-  type t =
-    | Api
-    | Subscription
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [estimated_cost] member of {!Anthropic_api.Beta_model_breakdown.t}.
-
-@canonical Anthropic_api.Beta_estimated_cost *)
-module Beta_estimated_cost : sig
-  type t = {
-    amount : int;
-        (** Estimated cost amount in minor currency units (e.g., cents for USD).
-
-Example: [150]. *)
-    currency : string;
-        (** Currency code for the estimated cost (e.g., 'USD').
-
-Example: [USD]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : amount:int -> currency:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [tokens] member of {!Anthropic_api.Beta_model_breakdown.t}.
-
-@canonical Anthropic_api.Beta_token_usage *)
-module Beta_token_usage : sig
-  type t = {
-    cache_creation : int;
-        (** Number of cache creation tokens consumed by this model. *)
-    cache_read : int;
-        (** Number of cache read tokens consumed by this model. *)
-    input : int;  (** Number of input tokens consumed by this model. *)
-    output : int;  (** Number of output tokens generated by this model. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    cache_creation:int -> cache_read:int -> input:int -> output:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [model_breakdown] member of {!Anthropic_api.Beta_claude_code_usage_report_item.t}.
-
-@canonical Anthropic_api.Beta_model_breakdown *)
-module Beta_model_breakdown : sig
-  type t = {
-    estimated_cost : Beta_estimated_cost.t;
-        (** Estimated cost for using this model *)
-    model : string;
-        (** Name of the AI model used for Claude Code interactions.
-
-Example: [claude-opus-5-5]. *)
-    tokens : Beta_token_usage.t;  (** Token usage breakdown for this model *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    estimated_cost:Beta_estimated_cost.t ->
-    model:string ->
-    tokens:Beta_token_usage.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [subscription_type] member of {!Anthropic_api.Beta_claude_code_usage_report_item.t}.
-
-@canonical Anthropic_api.Beta_subscription_type *)
-module Beta_subscription_type : sig
-  type t =
-    | Enterprise
-    | Team
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [tool_actions] member of {!Anthropic_api.Beta_claude_code_usage_report_item.t}.
-
-@canonical Anthropic_api.Beta_approval_metrics *)
-module Beta_approval_metrics : sig
-  type t = {
-    accepted : int;
-        (** Number of tool action proposals that the user accepted. *)
-    rejected : int;
-        (** Number of tool action proposals that the user rejected. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : accepted:int -> rejected:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_claude_code_usage_report_item *)
-module Beta_claude_code_usage_report_item : sig
-  type t = {
-    actor : Beta_claude_code_usage_report_item_actor.t;
-        (** The user or API key that performed the Claude Code actions. *)
-    core_metrics : Beta_core_metrics.t;
-        (** Core productivity metrics measuring Claude Code usage and impact. *)
-    customer_type : Beta_customer_type.t;
-        (** Type of customer account (api for API customers, subscription for Pro/Team customers).
-
-Example: [api]. *)
-    date : Ptime.t option;
-        (** UTC day the usage metrics cover, as an RFC 3339 timestamp at midnight UTC (for example [2025-08-08T00:00:00Z]).
-
-Example: [2025-08-08T00:00:00Z]. *)
-    is_remote : bool;
-        (** Whether the usage came from remote Claude Code sessions, such as Claude Code on the web. Remote and local usage are reported as separate rows.
-
-Example: [false]. *)
-    model_breakdown : Beta_model_breakdown.t list;
-        (** Token usage and cost breakdown by AI model used. *)
-    organization_id : string;
-        (** ID of the organization that owns the Claude Code usage.
-
-Example: [12345678-1234-5678-1234-567812345678]. *)
-    subscription_type : Beta_subscription_type.t option;
-        (** Subscription tier for subscription customers. [null] for API customers.
-
-Example: [enterprise]. *)
-    terminal_type : string;
-        (** Type of terminal or environment where Claude Code was used.
-
-Example: [iTerm.app]. *)
-    tool_actions : Beta_approval_metrics.t Openapi_runtime.String_map.t;
-        (** Breakdown of tool action acceptance and rejection rates by tool type. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    actor:Beta_claude_code_usage_report_item_actor.t ->
-    core_metrics:Beta_core_metrics.t ->
-    customer_type:Beta_customer_type.t ->
-    ?date:Ptime.t ->
-    is_remote:bool ->
-    model_breakdown:Beta_model_breakdown.t list ->
-    organization_id:string ->
-    ?subscription_type:Beta_subscription_type.t ->
-    terminal_type:string ->
-    tool_actions:Beta_approval_metrics.t Openapi_runtime.String_map.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [type] member of {!Anthropic_api.Beta_access_transparency.t}.
-
-@canonical Anthropic_api.Beta_human_review_type *)
-module Beta_human_review_type : sig
-  type t =
-    | Disabled
-    | Enabled
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end

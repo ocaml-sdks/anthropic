@@ -2,6 +2,9 @@
 
 [@@@warning "-30"]
 
+module Base64_image_source_media_type =
+  Schemas_6522d5bc.Base64_image_source_media_type
+
 module Beta_advisor_message_iteration_usage =
   Schemas_dc2badf7_2.Beta_advisor_message_iteration_usage
 
@@ -75,10 +78,10 @@ module Beta_browser_navigate_config =
   Schemas_dc2badf7.Beta_browser_navigate_config
 
 module Beta_browser_new_tab_config =
-  Schemas_dc2badf7.Beta_browser_new_tab_config
+  Schemas_dc2badf7_2.Beta_browser_new_tab_config
 
 module Beta_browser_read_console_config =
-  Schemas_dc2badf7.Beta_browser_read_console_config
+  Schemas_dc2badf7_2.Beta_browser_read_console_config
 
 module Beta_browser_read_network_config =
   Schemas_dc2badf7_2.Beta_browser_read_network_config
@@ -116,7 +119,7 @@ module Beta_browser_zoom_config = Schemas_dc2badf7_2.Beta_browser_zoom_config
 module Beta_cache_creation = Schemas_5df9e350.Beta_cache_creation
 
 module Beta_cache_miss_messages_changed =
-  Schemas_dc2badf7_2.Beta_cache_miss_messages_changed
+  Schemas_dc2badf7_3.Beta_cache_miss_messages_changed
 
 module Beta_cache_miss_model_changed =
   Schemas_dc2badf7_2.Beta_cache_miss_model_changed
@@ -124,10 +127,10 @@ module Beta_cache_miss_model_changed =
 module Beta_cache_miss_reason = Schemas_dc2badf7_3.Beta_cache_miss_reason
 
 module Beta_cache_miss_system_changed =
-  Schemas_dc2badf7_2.Beta_cache_miss_system_changed
+  Schemas_dc2badf7_3.Beta_cache_miss_system_changed
 
 module Beta_cache_miss_tools_changed =
-  Schemas_dc2badf7_2.Beta_cache_miss_tools_changed
+  Schemas_dc2badf7_3.Beta_cache_miss_tools_changed
 
 module Beta_code_execution_tool_20250522 =
   Schemas_dc2badf7.Beta_code_execution_tool_20250522
@@ -331,6 +334,9 @@ module Beta_plain_text_source = Schemas_dc2badf7.Beta_plain_text_source
 module Beta_request_citations_config =
   Schemas_dc2badf7_2.Beta_request_citations_config
 
+module Beta_request_mcp_image_block_source =
+  Schemas_dc2badf7.Beta_request_mcp_image_block_source
+
 module Beta_request_server_tool_use_block_name =
   Schemas_dc2badf7.Beta_request_server_tool_use_block_name
 
@@ -430,6 +436,9 @@ module Beta_response_fallback_block =
 module Beta_response_fallback_hop_info =
   Schemas_dc2badf7_2.Beta_response_fallback_hop_info
 
+module Beta_response_mcp_image_block =
+  Schemas_dc2badf7.Beta_response_mcp_image_block
+
 module Beta_response_mcp_tool = Schemas_dc2badf7_2.Beta_response_mcp_tool
 
 module Beta_response_mcp_tool_listing_block =
@@ -440,6 +449,11 @@ module Beta_response_mcp_tool_result_block =
 
 module Beta_response_mcp_tool_result_block_content =
   Schemas_dc2badf7.Beta_response_mcp_tool_result_block_content
+
+module
+  Beta_response_mcp_tool_result_block_content_beta_mcp_tool_result_block_content_item =
+  Schemas_dc2badf7
+  .Beta_response_mcp_tool_result_block_content_beta_mcp_tool_result_block_content_item
 
 module Beta_response_mcp_tool_use_block =
   Schemas_dc2badf7.Beta_response_mcp_tool_use_block
@@ -457,7 +471,6 @@ module Beta_response_server_tool_use_block =
   Schemas_dc2badf7.Beta_response_server_tool_use_block
 
 module Beta_response_text_block = Schemas_dc2badf7.Beta_response_text_block
-module Beta_response_text_block_2 = Schemas_dc2badf7.Beta_response_text_block_2
 
 module Beta_response_text_block_citations_item =
   Schemas_dc2badf7.Beta_response_text_block_citations_item
@@ -604,6 +617,7 @@ module Beta_tool_search_tool_result_error_code =
 
 module Beta_usage = Schemas_dc2badf7_2.Beta_usage
 module Beta_user_location = Schemas_dc2badf7_2.Beta_user_location
+module Beta_wait_tool_20261101 = Schemas_dc2badf7_2.Beta_wait_tool_20261101
 
 module Beta_web_fetch_tool_20250910 =
   Schemas_dc2badf7_2.Beta_web_fetch_tool_20250910

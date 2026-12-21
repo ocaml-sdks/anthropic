@@ -2,7 +2,7 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
-(** A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+(** A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
 
 @canonical Anthropic_api.Beta_claude_tag_bundle *)
 module Beta_claude_tag_bundle : sig
@@ -28,6 +28,67 @@ module Beta_claude_tag_bundle : sig
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     ?instructions:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The Plugins a Bundle holds, which load in the sessions that can use the Bundle.
+
+@canonical Anthropic_api.Beta_claude_tag_bundle_plugins *)
+module Beta_claude_tag_bundle_plugins : sig
+  type t = {
+    type_ : string;
+        (** Example: [bundle_plugins].
+
+Always ["bundle_plugins"]: [make] sets it. *)
+    bundle_id : string;
+        (** The Bundle's identifier. Starts with [capp_].
+
+Example: [capp_011CZkZjLP1cWxj5EtMmdgbq]. *)
+    plugin_ids : string list;
+        (** The Plugins' identifiers, in the order the Bundle holds them. Each starts with [plugin_], except that an entry added in claude.ai can have another form. Empty when it holds none.
+
+Example: [["plugin_01JyHfbRkZvD1gW7oTqXc3Ne"]]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : bundle_id:string -> plugin_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The GitHub repositories a Bundle grants Claude write access or read-only access to.
+
+@canonical Anthropic_api.Beta_claude_tag_bundle_repositories *)
+module Beta_claude_tag_bundle_repositories : sig
+  type t = {
+    type_ : string;
+        (** Example: [bundle_repositories].
+
+Always ["bundle_repositories"]: [make] sets it. *)
+    bundle_id : string;
+        (** The Bundle's identifier, starting with [capp_].
+
+Example: [capp_011CZkZjLP1cWxj5EtMmdgbq]. *)
+    repositories : string list;
+        (** The repositories with write access. Entries of the form [owner/repo], or [owner/*] for every repository Claude's GitHub App reaches in that GitHub organization, with [host/] in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing.
+
+Example: [["acme/api","acme-labs/*"]]. *)
+    read_only_repositories : string list;
+        (** The repositories with read-only access, spelled and sorted like [repositories]. A repository with write access is only in [repositories].
+
+Example: [["acme/docs"]]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    bundle_id:string ->
+    repositories:string list ->
+    read_only_repositories:string list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -281,13 +342,16 @@ end
 module Beta_claude_tag_deleted_bundle_target : sig
   type t = {
     type_ : string;  (** Always ["bundle_target_deleted"]: [make] sets it. *)
-    id : string;  (** The identifier the Bundle Target had. *)
+    bundle_target_id : string;  (** The identifier the Bundle Target had. *)
+    id : string;  (** The identifier the Bundle Target had.
+
+{b Deprecated.} *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> unit -> t
+  val make : bundle_target_id:string -> id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -297,13 +361,17 @@ end
 module Beta_claude_tag_deleted_slack_channel : sig
   type t = {
     type_ : string;  (** Always ["slack_channel_deleted"]: [make] sets it. *)
-    id : string;  (** The removed channel's identifier. *)
+    slack_channel_id : string;
+        (** The removed channel's identifier, starting with [slch_]. *)
+    id : string;  (** The removed channel's identifier.
+
+{b Deprecated.} *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> unit -> t
+  val make : slack_channel_id:string -> id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -554,6 +622,46 @@ module Beta_claude_tag_slack_workspace : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** @canonical Anthropic_api.Beta_claude_tag_update_bundle_plugins_request_body *)
+module Beta_claude_tag_update_bundle_plugins_request_body : sig
+  type t = {
+    plugin_ids : string list option option;
+        (** The Plugins the Bundle is to hold, which replace the whole list. Each one the update adds is an identifier starting with [plugin_], and entries the Bundle already holds can be sent back as they are. At most 200 distinct entries when the update adds one. Null or an empty list clears it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with plugin_ids = Some None }]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?plugin_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Anthropic_api.Beta_claude_tag_update_bundle_repositories_request_body *)
+module Beta_claude_tag_update_bundle_repositories_request_body : sig
+  type t = {
+    repositories : string list option option;
+        (** The whole list, in the forms a read returns. Order and letter case are ignored. At most 1,000 distinct entries when the update adds one. Null or an empty list clears it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with repositories = Some None }]. *)
+    read_only_repositories : string list option option;
+        (** The whole list of repositories with read-only access. Each entry the update adds has the form [owner/repo]. Order and letter case are ignored. At most 1,000 distinct entries when the update adds one. Null or an empty list clears it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with read_only_repositories = Some None }]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?repositories:string list ->
+    ?read_only_repositories:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** @canonical Anthropic_api.Beta_claude_tag_update_bundle_request_body *)
 module Beta_claude_tag_update_bundle_request_body : sig
   type t = {
@@ -799,8 +907,10 @@ The API never returns the values. Reads show only [header_names].
 At most 20 headers. Names are at most 128 characters. Two names can't differ only in case. Values are printable ASCII, at most 4,096 characters, and can't begin or end with a space. Names and values together are at most 16,384 bytes.
 
 Reserved names are rejected, for example [host], [cookie], [user-agent], and names that start with [content-], [proxy-], [x-forwarded-], or [anthropic-]. For this check, [_] in a name counts as [-]. *)
-    traces : Beta_telemetry_destination_traces_params.t option;
-        (** The settings for the traces that the destination receives. If you leave it out, every setting takes its default. *)
+    traces : Beta_telemetry_destination_traces_params.t option option;
+        (** The settings for the traces that the destination receives. If you leave it out, every setting takes its default.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with traces = Some None }]. *)
     workspaces : Beta_telemetry_destination_workspaces_params.t;
         (** Which of the organization's workspaces the destination covers.
 
@@ -828,13 +938,14 @@ module Beta_deleted_telemetry_destination : sig
   type t = {
     type_ : string;
         (** Always ["telemetry_destination_deleted"]: [make] sets it. *)
-    id : string;  (** ID of the deleted destination ([tdst_...]). *)
+    telemetry_destination_id : string;
+        (** ID of the deleted destination ([tdst_...]). *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> unit -> t
+  val make : telemetry_destination_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -954,14 +1065,14 @@ module Beta_telemetry_destination_state : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** The most recent delivery results that the API records for a telemetry destination.
+(** The most recent delivery results that the API records for one signal of a telemetry destination.
 
 Changes to the destination's configuration or state don't reset these fields. Changes to these fields don't change [updated_at]. The values can lag behind the latest deliveries.
 
-See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health} OpenTelemetry export guide} to learn how the API delivers spans and when it disables a destination.
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health} OpenTelemetry export guide} to learn how the API delivers data and when it disables a destination.
 
-@canonical Anthropic_api.Beta_telemetry_destination_delivery_health *)
-module Beta_telemetry_destination_delivery_health : sig
+@canonical Anthropic_api.Beta_telemetry_destination_signal_delivery_health *)
+module Beta_telemetry_destination_signal_delivery_health : sig
   type t = {
     last_success_at : Ptime.t option;
         (** Time of the most recent successful delivery to the destination, or [null] if no delivery has succeeded yet. *)
@@ -986,6 +1097,27 @@ See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#d
     ?last_error_at:Ptime.t ->
     unit ->
     t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The most recent delivery results that the API records for a telemetry destination.
+
+Changes to the destination's configuration or state don't reset these fields. Changes to these fields don't change [updated_at]. The values can lag behind the latest deliveries.
+
+See the {{:https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health} OpenTelemetry export guide} to learn how the API delivers spans and when it disables a destination.
+
+@canonical Anthropic_api.Beta_telemetry_destination_delivery_health *)
+module Beta_telemetry_destination_delivery_health : sig
+  type t = {
+    traces : Beta_telemetry_destination_signal_delivery_health.t;
+        (** The most recent results of the deliveries of spans to this destination. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    traces:Beta_telemetry_destination_signal_delivery_health.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1201,7 +1333,7 @@ The resulting set must stay within the same limits as on create. When the reques
     workspaces : Beta_telemetry_destination_workspaces_params.t option;
         (** The new workspace scope, in the same form as on create. The field can't be [null].
 
-The API refuses an update that changes the type or sends [workspace_ids] while the destination's list has more than 750 workspaces. Remove workspaces one at a time until 750 or fewer remain, then send the update again. *)
+The API refuses an update that changes the type or sends [workspace_ids] while the destination's list has more than 750 workspaces. *)
   }
 
   val jsont : t Jsont.t
@@ -1365,7 +1497,7 @@ end
 module Beta_analytics_connector_chat_cowork_unified_chat_metrics : sig
   type t = {
     distinct_conversation_connector_used_count : int option;
-        (** Same measure as [chat_metrics.distinct_conversation_connector_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [chat_metrics.distinct_conversation_connector_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -1381,7 +1513,7 @@ end
 module Beta_analytics_connector_chat_cowork_unified_sessions_metrics : sig
   type t = {
     distinct_session_connector_used_count : int option;
-        (** Same measure as [cowork_metrics.distinct_session_connector_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Same measure as [cowork_metrics.distinct_session_connector_used_count], for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -1419,7 +1551,7 @@ end
 module Beta_analytics_connector_chat_metrics : sig
   type t = {
     distinct_conversation_connector_used_count : int option;
-        (** Number of distinct conversations in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct conversations in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -1435,7 +1567,7 @@ end
 module Beta_analytics_connector_claude_code_metrics : sig
   type t = {
     distinct_session_connector_used_count : int option;
-        (** Number of distinct Claude Code sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Claude Code sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -1451,7 +1583,7 @@ end
 module Beta_analytics_connector_cowork_metrics : sig
   type t = {
     distinct_session_connector_used_count : int option;
-        (** Number of distinct Cowork sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Cowork sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -1467,7 +1599,7 @@ end
 module Beta_analytics_connector_office_product_metrics : sig
   type t = {
     distinct_session_connector_used_count : int option;
-        (** Number of distinct Office Agent sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
+        (** Number of distinct Office Agent sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. *)
   }
 
   val jsont : t Jsont.t
@@ -1524,7 +1656,7 @@ module Beta_analytics_connector_activity : sig
     cowork_metrics : Beta_analytics_connector_cowork_metrics.t;
         (** Cowork activity metrics for a single connector on a given day. *)
     distinct_user_count : int;
-        (** Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. *)
+        (** Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. *)
     individual_auth_distinct_user_count : int option;
         (** Number of distinct users whose use of this connector on the requested day ran on their own individual credential, connected through their own consent flow. Companion bucket to [managed_auth_distinct_user_count], which carries the measurement, attribution, and null rules. Users whose requests used no stored credential count in neither bucket. *)
     managed_auth_distinct_user_count : int option;
@@ -1582,43 +1714,6 @@ module Beta_analytics_connector_group_by : sig
     | Product
     | Rbac_group_id
     | User_id
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** @canonical Anthropic_api.Beta_analytics_cost_group_by *)
-module Beta_analytics_cost_group_by : sig
-  type t =
-    | Actor
-    | Actor_type
-    | Agent_id
-    | Api_key_id
-    | Claude_tag_category
-    | Claude_tag_user_id
-    | Context_window
-    | Cost_type
-    | Deployment_id
-    | Environment_id
-    | Inference_geo
-    | Model
-    | Organization_id
-    | Product
-    | Rbac_group_id
-    | Service_tier
-    | Session_id
-    | Slack_channel_id
-    | Speed
-    | Token_type
-    | User_profile_id
-    | Workspace_id
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -1764,11 +1859,11 @@ Example: [global]. *)
     list_amount : string;
         (** List-price amount (pre-discount) in fractional cents. *)
     model : string option;
-        (** Model that produced the usage or cost, as a model name in the form the [models[]] filter accepts (for example, [claude-opus-5-5]). Null unless [model] is in [group_by[]]; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution.
+        (** Model that produced the usage or cost, as a model name in the form the [models[]] filter accepts (for example, [claude-opus-5-5]). Null unless [model] is in [group_by[]]; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees.
 
 Example: [claude-opus-5-5]. *)
     product : string option;
-        (** Product surface that produced the usage or cost. Null unless product is in [group_by[]]; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include [chat], [claude_code], [cowork], [office_agent], [claude_in_chrome], [claude_design], [claude-tag], and [chat_cowork_unified]. [claude-tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available. [cc_security_autopatch] is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
+        (** Product surface that produced the usage or cost. Null unless product is in [group_by[]]; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include [chat], [claude_code], [cowork], [office_agent], [claude_in_chrome], [claude_design], [claude-tag], [chat_cowork_unified], [claude_meetings], and [science]. [claude-tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available. [claude_meetings] is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under [claude_code] instead, including work from before the organization's reports began to show [claude_meetings]. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under [claude_meetings]. [science] is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under [chat], [cowork], or [chat_cowork_unified] instead. [cc_security_autopatch] is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
 
 Example: [chat]. *)
     rbac_group_id : string option;
@@ -1918,11 +2013,11 @@ Example: [global]. *)
 
 Example: [51600.000000]. *)
     model : string option;
-        (** Model that produced the usage or cost, as a model name in the form the [models[]] filter accepts (for example, [claude-opus-5-5]). Null unless [model] is in [group_by[]]; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution.
+        (** Model that produced the usage or cost, as a model name in the form the [models[]] filter accepts (for example, [claude-opus-5-5]). Null unless [model] is in [group_by[]]; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees.
 
 Example: [claude-opus-5-5]. *)
     product : string option;
-        (** Product surface that produced the usage or cost. Null unless product is in [group_by[]]; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include [chat], [claude_code], [cowork], [office_agent], [claude_in_chrome], [claude_design], [claude-tag], and [chat_cowork_unified]. [claude-tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available. [cc_security_autopatch] is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
+        (** Product surface that produced the usage or cost. Null unless product is in [group_by[]]; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include [chat], [claude_code], [cowork], [office_agent], [claude_in_chrome], [claude_design], [claude-tag], [chat_cowork_unified], [claude_meetings], and [science]. [claude-tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available. [claude_meetings] is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under [claude_code] instead, including work from before the organization's reports began to show [claude_meetings]. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under [claude_meetings]. [science] is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under [chat], [cowork], or [chat_cowork_unified] instead. [cc_security_autopatch] is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
 
 Example: [chat]. *)
     rbac_group_id : string option;
@@ -2330,6 +2425,10 @@ Example: [agent_01VHd3EAGJ6PLkP9LM7DDu3f]. *)
         (** API key that authenticated the requests, as a tagged API key ID, whichever identity [actor] resolves to. Populated only when [api_key_id] is in [group_by[]]; null for usage not authenticated by an API key.
 
 Example: [apikey_01BcDeFgHjKmNpQrStUvWxYz]. *)
+    claude_project_id : string option;
+        (** claude.ai Project the usage ran in, as its Project ID (for example [claude_proj_...] or [chan_...]), never the Project name. Claude Enterprise organizations only: where the organization can't use this dimension, a request that groups or filters by it gets a 400. Null unless [claude_project_id] is in [group_by[]]; also null for usage outside a Project, for products that do not record a Project, for most usage from before Project IDs were captured, and for some usage that had no Project assigned when it ran. Grouping by it cannot be combined with [group_by[]=rbac_group_id] or the [rbac_group_ids[]] filter. Grouped only by it, by Project tags, or by both (on [/cost], [cost_type] and [token_type] don't count as other dimensions), the date range may span at most 3 days with [time_bucket_width] "1h" and at most 6 hours with "1m"; a parent organization's API key can group by it only with daily buckets or none, and can't group by a Project tag. Grouping by it or a Project tag with any other dimension needs daily buckets or none, an [ending_at], and a date range of at most 3 days; a parent organization's API key can't group that way.
+
+Example: [claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH]. *)
     claude_tag_category : Beta_analytics_claude_tag_category.t option;
         (** Claude Tag (Claude in Slack) spend category: [engaged] (a person addressed Claude in a channel or thread), [proactive] (Claude responded without being addressed), [scheduled] (a scheduled routine ran), [monitoring] (Claude watching a channel it was asked to monitor), or [dm] (direct messages with Claude). Populated only when [claude_tag_category] is in [group_by[]]; null for usage that is not Claude Tag. New categories may be added over time.
 
@@ -2359,7 +2458,7 @@ Example: [env_017oTjuGedHtjhJauVC5xGJD]. *)
 
 Example: [global]. *)
     model : string option;
-        (** Model that produced the usage or cost, as a model name in the form the [models[]] filter accepts (for example, [claude-opus-5-5]). Null unless [model] is in [group_by[]]; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution.
+        (** Model that produced the usage or cost, as a model name in the form the [models[]] filter accepts (for example, [claude-opus-5-5]). Null unless [model] is in [group_by[]]; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees.
 
 Example: [claude-opus-5-5]. *)
     organization_id : string option;
@@ -2367,7 +2466,7 @@ Example: [claude-opus-5-5]. *)
 
 Example: [12345678-1234-5678-1234-567812345678]. *)
     product : string option;
-        (** Product surface that produced the usage or cost. Null unless product is in [group_by[]]; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include [chat], [claude_code], [cowork], [office_agent], [claude_in_chrome], [claude_design], [claude_tag], and [chat_cowork_unified]. [claude_tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available. [cc_security_autopatch] is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
+        (** Product surface that produced the usage or cost. Null unless product is in [group_by[]]; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include [chat], [claude_code], [cowork], [office_agent], [claude_in_chrome], [claude_design], [claude_tag], [chat_cowork_unified], [claude_meetings], and [science]. [claude_tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available. [claude_meetings] is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under [claude_code] instead, including work from before the organization's reports began to show [claude_meetings]. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under [claude_meetings]. [science] is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under [chat], [cowork], or [chat_cowork_unified] instead. [cc_security_autopatch] is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
 
 Example: [chat]. *)
     rbac_group_id : string option;
@@ -2390,6 +2489,10 @@ Example: [C0123ABCDEF]. *)
         (** Inference speed mode of the usage or cost: [fast] or [standard]. Null unless [speed] is in [group_by[]].
 
 Example: [fast]. *)
+    tags :
+      string option Openapi_runtime.String_map.t Openapi_runtime.String_map.t
+      option;
+        (** The row's value for each tag in [group_by[]], under its namespace, as in [{"claude_project": {"cost_code": "CC4410"}}]. A value is null for usage with no value for that key. Keys match ignoring case, so a row's key can differ in case from the key you sent. Under [claude_apps], a value that isn't one of the key's values shows as [anthropic:unknown:<id>], where [<id>] is the value's ID, or as [anthropic:unknown] if it has no ID. You can filter on these labels. Null unless a tag is in [group_by[]]. *)
     token_type : Beta_cost_report_token_type.t option;
         (** Token type when [cost_type] is [tokens]; null otherwise. *)
     user_profile_id : string option;
@@ -2410,6 +2513,7 @@ Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
     ?actor_type:Beta_analytics_actor_type.t ->
     ?agent_id:string ->
     ?api_key_id:string ->
+    ?claude_project_id:string ->
     ?claude_tag_category:Beta_analytics_claude_tag_category.t ->
     ?claude_tag_user_id:string ->
     ?context_window:Beta_messages_usage_report_context_window.t ->
@@ -2425,6 +2529,8 @@ Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
     ?session_id:string ->
     ?slack_channel_id:string ->
     ?speed:Beta_analytics_speed.t ->
+    ?tags:
+      string option Openapi_runtime.String_map.t Openapi_runtime.String_map.t ->
     ?token_type:Beta_cost_report_token_type.t ->
     ?user_profile_id:string ->
     ?workspace_id:string ->
@@ -2499,6 +2605,10 @@ Example: [agent_01VHd3EAGJ6PLkP9LM7DDu3f]. *)
         (** API key that authenticated the requests, as a tagged API key ID, whichever identity [actor] resolves to. Populated only when [api_key_id] is in [group_by[]]; null for usage not authenticated by an API key.
 
 Example: [apikey_01BcDeFgHjKmNpQrStUvWxYz]. *)
+    claude_project_id : string option;
+        (** claude.ai Project the usage ran in, as its Project ID (for example [claude_proj_...] or [chan_...]), never the Project name. Claude Enterprise organizations only: where the organization can't use this dimension, a request that groups or filters by it gets a 400. Null unless [claude_project_id] is in [group_by[]]; also null for usage outside a Project, for products that do not record a Project, for most usage from before Project IDs were captured, and for some usage that had no Project assigned when it ran. Grouping by it cannot be combined with [group_by[]=rbac_group_id] or the [rbac_group_ids[]] filter. Grouped only by it, by Project tags, or by both (on [/cost], [cost_type] and [token_type] don't count as other dimensions), the date range may span at most 3 days with [time_bucket_width] "1h" and at most 6 hours with "1m"; a parent organization's API key can group by it only with daily buckets or none, and can't group by a Project tag. Grouping by it or a Project tag with any other dimension needs daily buckets or none, an [ending_at], and a date range of at most 3 days; a parent organization's API key can't group that way.
+
+Example: [claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH]. *)
     claude_tag_category : Beta_analytics_claude_tag_category.t option;
         (** Claude Tag (Claude in Slack) spend category: [engaged] (a person addressed Claude in a channel or thread), [proactive] (Claude responded without being addressed), [scheduled] (a scheduled routine ran), [monitoring] (Claude watching a channel it was asked to monitor), or [dm] (direct messages with Claude). Populated only when [claude_tag_category] is in [group_by[]]; null for usage that is not Claude Tag. New categories may be added over time.
 
@@ -2524,7 +2634,7 @@ Example: [env_017oTjuGedHtjhJauVC5xGJD]. *)
 
 Example: [global]. *)
     model : string option;
-        (** Model that produced the usage or cost, as a model name in the form the [models[]] filter accepts (for example, [claude-opus-5-5]). Null unless [model] is in [group_by[]]; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution.
+        (** Model that produced the usage or cost, as a model name in the form the [models[]] filter accepts (for example, [claude-opus-5-5]). Null unless [model] is in [group_by[]]; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees.
 
 Example: [claude-opus-5-5]. *)
     organization_id : string option;
@@ -2532,7 +2642,7 @@ Example: [claude-opus-5-5]. *)
 
 Example: [12345678-1234-5678-1234-567812345678]. *)
     product : string option;
-        (** Product surface that produced the usage or cost. Null unless product is in [group_by[]]; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include [chat], [claude_code], [cowork], [office_agent], [claude_in_chrome], [claude_design], [claude_tag], and [chat_cowork_unified]. [claude_tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available. [cc_security_autopatch] is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
+        (** Product surface that produced the usage or cost. Null unless product is in [group_by[]]; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include [chat], [claude_code], [cowork], [office_agent], [claude_in_chrome], [claude_design], [claude_tag], [chat_cowork_unified], [claude_meetings], and [science]. [claude_tag] is Claude Tag, the Claude product in Slack. [chat_cowork_unified] is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of [chat] or [cowork]. It is accepted as a filter only where Chat and Cowork unified is available. [claude_meetings] is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under [claude_code] instead, including work from before the organization's reports began to show [claude_meetings]. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under [claude_meetings]. [science] is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under [chat], [cowork], or [chat_cowork_unified] instead. [cc_security_autopatch] is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
 
 Example: [chat]. *)
     rbac_group_id : string option;
@@ -2555,6 +2665,10 @@ Example: [C0123ABCDEF]. *)
         (** Inference speed mode of the usage or cost: [fast] or [standard]. Null unless [speed] is in [group_by[]].
 
 Example: [fast]. *)
+    tags :
+      string option Openapi_runtime.String_map.t Openapi_runtime.String_map.t
+      option;
+        (** The row's value for each tag in [group_by[]], under its namespace, as in [{"claude_project": {"cost_code": "CC4410"}}]. A value is null for usage with no value for that key. Keys match ignoring case, so a row's key can differ in case from the key you sent. Under [claude_apps], a value that isn't one of the key's values shows as [anthropic:unknown:<id>], where [<id>] is the value's ID, or as [anthropic:unknown] if it has no ID. You can filter on these labels. Null unless a tag is in [group_by[]]. *)
     user_profile_id : string option;
         (** User profile the usage was attributed to, as a tagged [uprof_] ID. Populated only when [user_profile_id] is in [group_by[]]; null for usage that named no profile.
 
@@ -2573,6 +2687,7 @@ Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
     ?actor_type:Beta_analytics_actor_type.t ->
     ?agent_id:string ->
     ?api_key_id:string ->
+    ?claude_project_id:string ->
     ?claude_tag_category:Beta_analytics_claude_tag_category.t ->
     ?claude_tag_user_id:string ->
     ?context_window:Beta_messages_usage_report_context_window.t ->
@@ -2587,6 +2702,8 @@ Example: [wrkspc_01AbCdEfGhJkLmNpQrStUvWx]. *)
     ?session_id:string ->
     ?slack_channel_id:string ->
     ?speed:Beta_analytics_speed.t ->
+    ?tags:
+      string option Openapi_runtime.String_map.t Openapi_runtime.String_map.t ->
     ?user_profile_id:string ->
     ?workspace_id:string ->
     unit ->
@@ -2610,120 +2727,4 @@ Example: [10]. *)
 
   val make : web_search_requests:int -> unit -> t
   (** A {!type-t}, from its fields. *)
-end
-
-(** The token usage of one row.
-
-@canonical Anthropic_api.Beta_analytics_flat_usage_metrics *)
-module Beta_analytics_flat_usage_metrics : sig
-  type t = {
-    cache_creation : Schemas_5df9e350.Beta_cache_creation.t;
-        (** The number of input tokens for cache creation. *)
-    cache_read_input_tokens : int;
-        (** The number of input tokens read from the cache.
-
-Example: [3200000]. *)
-    output_tokens : int;
-        (** The number of output tokens generated.
-
-Example: [891000]. *)
-    requests : int option;
-        (** Number of API requests in this row's scope. For sandbox / code-execution events, this counts execution spans rather than HTTP requests (these rows surface with [product: null]).
-
-Example: [128]. *)
-    server_tool_use : Beta_server_tool_use.t;
-        (** Server-side tool usage metrics. *)
-    total_tokens : int;
-        (** Total token count across all token types. This is the value the default [order_by] ([total_tokens]) sorts on.
-
-Example: [5375500]. *)
-    uncached_input_tokens : int;
-        (** The number of uncached input tokens processed.
-
-Example: [1284500]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    cache_creation:Schemas_5df9e350.Beta_cache_creation.t ->
-    cache_read_input_tokens:int ->
-    output_tokens:int ->
-    ?requests:int ->
-    server_tool_use:Beta_server_tool_use.t ->
-    total_tokens:int ->
-    uncached_input_tokens:int ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_analytics_flat_usage_item *)
-module Beta_analytics_flat_usage_item : sig
-  type t = {
-    ending_at : Ptime.t option;
-        (** End of the period this row covers (exclusive), as an RFC 3339 UTC timestamp: the end of the row's time bucket when a time-bucket width is set; otherwise the requested [ending_at] (or, when omitted, the earlier of now and [starting_at] plus 31 days) rounded down to the hour, because without a time bucket the report covers whole hours.
-
-Example: [2026-10-01T00:00:00Z]. *)
-    group : Beta_analytics_flat_group.t;
-        (** The dimension values this row's usage is broken out by. *)
-    starting_at : Ptime.t option;
-        (** Start of the period this row covers (inclusive), as an RFC 3339 UTC timestamp: the start of the row's time bucket when a time-bucket width is set, otherwise the requested [starting_at] rounded down to the hour.
-
-Example: [2026-09-01T00:00:00Z]. *)
-    usage : Beta_analytics_flat_usage_metrics.t;
-        (** Token usage for this row. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?ending_at:Ptime.t ->
-    group:Beta_analytics_flat_group.t ->
-    ?starting_at:Ptime.t ->
-    usage:Beta_analytics_flat_usage_metrics.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Anthropic_api.Beta_analytics_flat_usage_order_by *)
-module Beta_analytics_flat_usage_order_by : sig
-  type t =
-    | Output_tokens
-    | Requests
-    | Time
-    | Total_tokens
-    | Uncached_input_tokens
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Sort direction: [asc] or [desc]. Defaults to [asc] for the endpoint's sort column and to [desc] when [order_by] names a metric (a top-N ranking). Applies to [order_by], or to the endpoint's default sort field when [order_by] is omitted.
-
-@canonical Anthropic_api.Beta_analytics_order *)
-module Beta_analytics_order : sig
-  type t =
-    | Asc
-    | Desc
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end

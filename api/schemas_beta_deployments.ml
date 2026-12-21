@@ -153,6 +153,8 @@ module Beta_managed_agents_create_deployment_params = struct
     metadata : string Openapi_runtime.String_map.t option;
     schedule : Beta_managed_agents_schedule_params.t option option;
     budget : Schemas_c529298b.Beta_managed_agents_budget.t option option;
+    async_tools :
+      Schemas_f8dc708d.Beta_managed_agents_session_async_tools_params.t option;
   }
 
   let jsont =
@@ -168,6 +170,7 @@ module Beta_managed_agents_create_deployment_params = struct
         metadata
         schedule
         budget
+        async_tools
       ->
         {
           name;
@@ -180,6 +183,7 @@ module Beta_managed_agents_create_deployment_params = struct
           metadata;
           schedule;
           budget;
+          async_tools;
         })
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -221,10 +225,16 @@ module Beta_managed_agents_create_deployment_params = struct
             Schemas_c529298b.Beta_managed_agents_budget.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.budget)
+    |> Jsont.Object.mem "async_tools"
+         (Jsont.option
+            Schemas_f8dc708d.Beta_managed_agents_session_async_tools_params
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.async_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~name ?description ~agent ~environment_id ?vault_ids ~initial_events
-      ?resources ?metadata ?schedule ?budget () =
+      ?resources ?metadata ?schedule ?budget ?async_tools () =
     {
       name;
       description = Stdlib.Option.map Stdlib.Option.some description;
@@ -236,6 +246,7 @@ module Beta_managed_agents_create_deployment_params = struct
       metadata;
       schedule = Stdlib.Option.map Stdlib.Option.some schedule;
       budget = Stdlib.Option.map Stdlib.Option.some budget;
+      async_tools;
     }
 end
 
@@ -846,6 +857,7 @@ module Beta_managed_agents_deployment = struct
     status : Beta_managed_agents_deployment_status.t;
     paused_reason : Beta_managed_agents_deployment_paused_reason.t option;
     budget : Schemas_c529298b.Beta_managed_agents_budget.t option;
+    async_tools : Schemas_f8dc708d.Beta_managed_agents_session_async_tools.t;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     archived_at : Ptime.t option;
@@ -868,6 +880,7 @@ module Beta_managed_agents_deployment = struct
         status
         paused_reason
         budget
+        async_tools
         created_at
         updated_at
         archived_at
@@ -887,6 +900,7 @@ module Beta_managed_agents_deployment = struct
           status;
           paused_reason;
           budget;
+          async_tools;
           created_at;
           updated_at;
           archived_at;
@@ -936,6 +950,9 @@ module Beta_managed_agents_deployment = struct
          (Jsont.option Schemas_c529298b.Beta_managed_agents_budget.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.budget)
+    |> Jsont.Object.mem "async_tools"
+         Schemas_f8dc708d.Beta_managed_agents_session_async_tools.jsont
+         ~enc:(fun (r : t) -> r.async_tools)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -952,7 +969,7 @@ module Beta_managed_agents_deployment = struct
 
   let make ~id ~name ?description ~agent ~environment_id ~vault_ids
       ~initial_events ~resources ~metadata ?schedule ~status ?paused_reason
-      ?budget ?created_at ?updated_at ?archived_at () =
+      ?budget ~async_tools ?created_at ?updated_at ?archived_at () =
     {
       type_ = "deployment";
       id;
@@ -968,6 +985,7 @@ module Beta_managed_agents_deployment = struct
       status;
       paused_reason;
       budget;
+      async_tools;
       created_at;
       updated_at;
       archived_at;
@@ -989,6 +1007,8 @@ module Beta_managed_agents_update_deployment_params = struct
     metadata : string option Openapi_runtime.String_map.t option option;
     schedule : Beta_managed_agents_schedule_params.t option option;
     budget : Schemas_c529298b.Beta_managed_agents_budget.t option option;
+    async_tools :
+      Schemas_f8dc708d.Beta_managed_agents_session_async_tools_params.t option;
   }
 
   let jsont =
@@ -1004,6 +1024,7 @@ module Beta_managed_agents_update_deployment_params = struct
         metadata
         schedule
         budget
+        async_tools
       ->
         {
           name;
@@ -1016,6 +1037,7 @@ module Beta_managed_agents_update_deployment_params = struct
           metadata;
           schedule;
           budget;
+          async_tools;
         })
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1061,10 +1083,16 @@ module Beta_managed_agents_update_deployment_params = struct
             Schemas_c529298b.Beta_managed_agents_budget.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.budget)
+    |> Jsont.Object.mem "async_tools"
+         (Jsont.option
+            Schemas_f8dc708d.Beta_managed_agents_session_async_tools_params
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.async_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?name ?description ?agent ?environment_id ?vault_ids ?initial_events
-      ?resources ?metadata ?schedule ?budget () =
+      ?resources ?metadata ?schedule ?budget ?async_tools () =
     {
       name;
       description = Stdlib.Option.map Stdlib.Option.some description;
@@ -1076,5 +1104,6 @@ module Beta_managed_agents_update_deployment_params = struct
       metadata = Stdlib.Option.map Stdlib.Option.some metadata;
       schedule = Stdlib.Option.map Stdlib.Option.some schedule;
       budget = Stdlib.Option.map Stdlib.Option.some budget;
+      async_tools;
     }
 end

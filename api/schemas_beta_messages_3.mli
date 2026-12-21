@@ -2,6 +2,61 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
+(** Type of the [delta] member of {!Anthropic_api.Beta_content_block_delta_event.t}.
+
+@canonical Anthropic_api.Beta_content_block_delta_event_delta *)
+module Beta_content_block_delta_event_delta : sig
+  type case =
+    | Text_delta of Schemas_beta_messages_2.Beta_text_content_block_delta.t
+    | Input_json_delta of
+        Schemas_beta_messages_2.Beta_input_json_content_block_delta.t
+    | Citations_delta of Schemas_beta_messages_2.Beta_citations_delta.t
+    | Thinking_delta of
+        Schemas_beta_messages_2.Beta_thinking_content_block_delta.t
+    | Signature_delta of
+        Schemas_beta_messages_2.Beta_signature_content_block_delta.t
+    | Compaction_delta of
+        Schemas_beta_messages_2.Beta_compaction_content_block_delta.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** ContentBlockDeltaEvent
+
+@canonical Anthropic_api.Beta_content_block_delta_event *)
+module Beta_content_block_delta_event : sig
+  type t = { delta : Beta_content_block_delta_event_delta.t; index : int }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    delta:Beta_content_block_delta_event_delta.t -> index:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** ContentBlockStopEvent
+
+@canonical Anthropic_api.Beta_content_block_stop_event *)
+module Beta_content_block_stop_event : sig
+  type t = { index : int }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : index:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** @canonical Anthropic_api.Beta_message_stream_event *)
 module Beta_message_stream_event : sig
   type case =
@@ -10,10 +65,8 @@ module Beta_message_stream_event : sig
     | Message_stop
     | Content_block_start of
         Schemas_beta_messages_2.Beta_content_block_start_event.t
-    | Content_block_delta of
-        Schemas_beta_messages_2.Beta_content_block_delta_event.t
-    | Content_block_stop of
-        Schemas_beta_messages_2.Beta_content_block_stop_event.t
+    | Content_block_delta of Beta_content_block_delta_event.t
+    | Content_block_stop of Beta_content_block_stop_event.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)

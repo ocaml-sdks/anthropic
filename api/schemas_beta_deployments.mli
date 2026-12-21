@@ -110,6 +110,9 @@ Example: [[{"type":"user.message","content":[{"type":"text","text":"Compile yest
         (** Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with budget = Some None }]. *)
+    async_tools :
+      Schemas_f8dc708d.Beta_managed_agents_session_async_tools_params.t option;
+        (** Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With [enabled], the request gets a 400 if a model that the agent can use does not support async tools. Defaults to [{"type": "disabled"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -127,6 +130,8 @@ Example: [[{"type":"user.message","content":[{"type":"text","text":"Compile yest
     ?metadata:string Openapi_runtime.String_map.t ->
     ?schedule:Beta_managed_agents_schedule_params.t ->
     ?budget:Schemas_c529298b.Beta_managed_agents_budget.t ->
+    ?async_tools:
+      Schemas_f8dc708d.Beta_managed_agents_session_async_tools_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -495,6 +500,10 @@ Example: [active]. *)
 Example: [null]. *)
     budget : Schemas_c529298b.Beta_managed_agents_budget.t option;
         (** Spend ceiling stamped onto each session created from this deployment. Absent when no budget is set. *)
+    async_tools : Schemas_f8dc708d.Beta_managed_agents_session_async_tools.t;
+        (** Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
+Example: [{"type":"disabled"}]. *)
     created_at : Ptime.t option;
         (** Time the deployment was created.
 
@@ -526,6 +535,7 @@ Example: [null]. *)
     status:Beta_managed_agents_deployment_status.t ->
     ?paused_reason:Beta_managed_agents_deployment_paused_reason.t ->
     ?budget:Schemas_c529298b.Beta_managed_agents_budget.t ->
+    async_tools:Schemas_f8dc708d.Beta_managed_agents_session_async_tools.t ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     ?archived_at:Ptime.t ->
@@ -574,6 +584,9 @@ module Beta_managed_agents_update_deployment_params : sig
         (** Spend ceiling for future sessions. Full replacement. Omit to preserve; send null to clear (sessions created afterwards are uncapped). The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with budget = Some None }]. *)
+    async_tools :
+      Schemas_f8dc708d.Beta_managed_agents_session_async_tools_params.t option;
+        (** Whether the agent in future sessions can keep working and respond to messages while its tool calls run. With [enabled], the request gets a 400 if a model that the agent can use does not support async tools. Omit to preserve; cannot be null. Applies from the next run. *)
   }
 
   val jsont : t Jsont.t
@@ -591,6 +604,8 @@ module Beta_managed_agents_update_deployment_params : sig
     ?metadata:string option Openapi_runtime.String_map.t ->
     ?schedule:Beta_managed_agents_schedule_params.t ->
     ?budget:Schemas_c529298b.Beta_managed_agents_budget.t ->
+    ?async_tools:
+      Schemas_f8dc708d.Beta_managed_agents_session_async_tools_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

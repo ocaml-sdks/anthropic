@@ -359,6 +359,9 @@ module Beta_managed_agents_grep_tool_config =
 module Beta_managed_agents_grep_tool_config_params =
   Schemas_3b44b98c.Beta_managed_agents_grep_tool_config_params
 
+module Beta_managed_agents_iam_user_actor =
+  Schemas_3d5b1f76.Beta_managed_agents_iam_user_actor
+
 module Beta_managed_agents_image_block =
   Schemas_c529298b.Beta_managed_agents_image_block
 
@@ -451,6 +454,9 @@ module Beta_managed_agents_retry_status =
 
 module Beta_managed_agents_role_actor =
   Schemas_3d5b1f76.Beta_managed_agents_role_actor
+
+module Beta_managed_agents_root_user_actor =
+  Schemas_3d5b1f76.Beta_managed_agents_root_user_actor
 
 module Beta_managed_agents_rubric = Schemas_c529298b.Beta_managed_agents_rubric
 

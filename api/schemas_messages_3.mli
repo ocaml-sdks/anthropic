@@ -2,6 +2,43 @@
 
 (** Part of the schemas of the Claude API: see {!Anthropic_api}. *)
 
+(** Type of the [metadata] member of {!Anthropic_api.Create_message_params.t}.
+
+@canonical Anthropic_api.Metadata *)
+module Metadata : sig
+  type t = {
+    user_id : string option option;
+        (** An external identifier for the user who is associated with the request.
+
+This should be a uuid, hash value, or other opaque identifier. Anthropic may use this id to help detect abuse. Do not include any identifying information such as name, email address, or phone number.
+
+Example: [13803d75-b4b5-4c3e-b2a2-6f21399b021b].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with user_id = Some None }]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?user_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** System prompt.
+
+A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our {{:https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role} guide to system prompts}.
+
+@canonical Anthropic_api.Create_message_params_system *)
+module Create_message_params_system : sig
+  type t =
+    | String of string
+    | List of Schemas_messages.Request_text_block_3.t list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The parameters of a request for the next message in a conversation.
 
 See the {{:https://platform.claude.com/docs/en/build-with-claude/working-with-messages#basic-request-and-response} Messages API guide} to learn more about requests and responses.
@@ -90,7 +127,7 @@ Set to [0] to populate the {{:https://platform.claude.com/docs/en/build-with-cla
 Different models have different maximum values for this parameter.  See {{:https://platform.claude.com/docs/en/about-claude/models/overview} models} for details.
 
 Example: [1024]. *)
-    metadata : Schemas_messages_2.Metadata.t option;
+    metadata : Metadata.t option;
         (** An object describing metadata about the request. *)
     output_config : Schemas_messages.Output_config.t option;
         (** Configuration options for the model's output, such as the output format. *)
@@ -98,7 +135,7 @@ Example: [1024]. *)
         (** Determines whether to use priority capacity (if available) or standard capacity for this request.
 
 Anthropic offers different levels of service for your API requests. See {{:https://platform.claude.com/docs/en/api/service-tiers} service-tiers} for details. *)
-    speed : Schemas_messages.Speed.t option option;
+    speed : Schemas_messages_2.Speed.t option option;
         (** The inference speed mode for this request. ["fast"] enables high output-tokens-per-second inference.
 
 Some models require the [fast-mode-2026-02-01] beta header when [speed] is ["fast"]. See {{:https://platform.claude.com/docs/en/build-with-claude/fast-mode} fast mode} for which models.
@@ -116,7 +153,7 @@ If you want the model to stop generating when it encounters custom strings of te
 In the TypeScript, Python and Ruby SDKs, the recommended way to stream is [messages.stream()]. It sets [stream] for you and accumulates the events into the final message. See {{:https://platform.claude.com/docs/en/build-with-claude/streaming#streaming-with-sdks} Streaming with SDKs} for an example in each language.
 
 Example: [false]. *)
-    system : Schemas_messages_2.Create_message_params_system.t option;
+    system : Create_message_params_system.t option;
         (** System prompt.
 
 A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our {{:https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role} guide to system prompts}.
@@ -208,13 +245,13 @@ See our {{:https://platform.claude.com/docs/en/agents-and-tools/tool-use/overvie
     ?diagnostics:Schemas_messages_2.Diagnostics_param.t ->
     ?inference_geo:string ->
     max_tokens:int ->
-    ?metadata:Schemas_messages_2.Metadata.t ->
+    ?metadata:Metadata.t ->
     ?output_config:Schemas_messages.Output_config.t ->
     ?service_tier:Schemas_fb39c401.Create_message_params_service_tier.t ->
-    ?speed:Schemas_messages.Speed.t ->
+    ?speed:Schemas_messages_2.Speed.t ->
     ?stop_sequences:string list ->
     ?stream:bool ->
-    ?system:Schemas_messages_2.Create_message_params_system.t ->
+    ?system:Create_message_params_system.t ->
     ?thinking:Schemas_messages_2.Thinking_config_param.t ->
     ?tool_choice:Schemas_messages_2.Tool_choice.t ->
     ?tools:Schemas_messages_2.Create_message_params_tools_item.t list ->
@@ -270,6 +307,12 @@ module Delete_message_batch_response : sig
     id : string;
         (** ID of the Message Batch.
 
+Example: [msgbatch_013Zva2CMHLNnXjNJJKqJ2EF].
+
+{b Deprecated.} *)
+    message_batch_id : string;
+        (** ID of the Message Batch.
+
 Example: [msgbatch_013Zva2CMHLNnXjNJJKqJ2EF]. *)
     type_ : string;
         (** Deleted object type.
@@ -282,7 +325,7 @@ Always ["message_batch_deleted"]: [make] sets it. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> unit -> t
+  val make : id:string -> message_batch_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1526,7 +1569,7 @@ Example: [503]. *)
         (** The number of server tool requests. *)
     service_tier : Schemas_6522d5bc.Usage_service_tier.t option;
         (** If the request used the priority, standard, or batch tier. *)
-    speed : Schemas_messages.Speed.t option;
+    speed : Schemas_messages_2.Speed.t option;
         (** The inference speed mode used for this request. *)
   }
 
@@ -1543,7 +1586,7 @@ Example: [503]. *)
     ?output_tokens_details:Output_tokens_details.t ->
     ?server_tool_use:Server_tool_usage.t ->
     ?service_tier:Schemas_6522d5bc.Usage_service_tier.t ->
-    ?speed:Schemas_messages.Speed.t ->
+    ?speed:Schemas_messages_2.Speed.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2526,41 +2569,5 @@ module Signature_content_block_delta : sig
   (** JSON codec. *)
 
   val make : signature:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [delta] member of {!Anthropic_api.Content_block_delta_event.t}.
-
-@canonical Anthropic_api.Content_block_delta_event_delta *)
-module Content_block_delta_event_delta : sig
-  type case =
-    | Text_delta of Text_content_block_delta.t
-    | Input_json_delta of Input_json_content_block_delta.t
-    | Citations_delta of Citations_delta.t
-    | Thinking_delta of Thinking_content_block_delta.t
-    | Signature_delta of Signature_content_block_delta.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** ContentBlockDeltaEvent
-
-@canonical Anthropic_api.Content_block_delta_event *)
-module Content_block_delta_event : sig
-  type t = { delta : Content_block_delta_event_delta.t; index : int }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : delta:Content_block_delta_event_delta.t -> index:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

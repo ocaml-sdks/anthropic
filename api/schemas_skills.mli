@@ -10,6 +10,12 @@ module Deleted_skill : sig
 
 The format and length of IDs may change over time.
 
+Example: [skill_01JAbcdefghijklmnopqrstuvw].
+
+{b Deprecated.} *)
+    skill_id : string;
+        (** ID of the deleted Skill.
+
 Example: [skill_01JAbcdefghijklmnopqrstuvw]. *)
     type_ : string;
         (** Deleted object type.
@@ -22,7 +28,7 @@ Always ["skill_deleted"]: [make] sets it. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> unit -> t
+  val make : id:string -> skill_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -30,7 +36,10 @@ end
 module Deleted_skill_version : sig
   type t = {
     id : string;
-        (** Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references. *)
+        (** Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references.
+
+{b Deprecated.} *)
+    skill_version_id : string;  (** ID of the deleted Skill Version. *)
     type_ : string;
         (** Deleted object type.
 
@@ -42,7 +51,7 @@ Always ["skill_version_deleted"]: [make] sets it. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> unit -> t
+  val make : id:string -> skill_version_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
