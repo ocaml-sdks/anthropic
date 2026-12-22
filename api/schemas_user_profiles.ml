@@ -7,34 +7,37 @@ module User_profile_action = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "enroll_end_user" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Enroll_end_user =
-      Jsont.Object.Case.map (Stdlib.Option.Some "enroll_end_user")
-        (Jsont.Object.map ~kind:"enroll_end_user" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Enroll_end_user)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"User_profile_action" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Enroll_end_user -> Jsont.Object.Case.value case_Enroll_end_user ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Enroll_end_user; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "enroll_end_user" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Enroll_end_user =
+           Jsont.Object.Case.map (Stdlib.Option.Some "enroll_end_user")
+             (Jsont.Object.map ~kind:"enroll_end_user" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Enroll_end_user)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"User_profile_action" (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Enroll_end_user ->
+                    Jsont.Object.Case.value case_Enroll_end_user ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.[ make case_Enroll_end_user; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -43,11 +46,13 @@ module Create_user_profile_action_url_request_body = struct
   type t = { action : User_profile_action.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_user_profile_action_url_request_body"
-      (fun action -> { action })
-    |> Jsont.Object.mem "action" User_profile_action.jsont ~enc:(fun (r : t) ->
-        r.action)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_user_profile_action_url_request_body"
+           (fun action -> { action })
+        |> Jsont.Object.mem "action" User_profile_action.jsont
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action () = { action }
 end
@@ -66,8 +71,10 @@ module User_profile_access_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"User_profile_access_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"User_profile_access_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module User_profile_external_user_account_status = struct
@@ -86,8 +93,10 @@ module User_profile_external_user_account_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"User_profile_external_user_account_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"User_profile_external_user_account_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module User_profile_external_user_entity_type = struct
@@ -108,8 +117,10 @@ module User_profile_external_user_entity_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"User_profile_external_user_entity_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"User_profile_external_user_entity_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module User_profile_external_user_details_params = struct
@@ -124,51 +135,55 @@ module User_profile_external_user_details_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_profile_external_user_details_params"
-      (fun
-        reference_id
-        onboarded_at
-        account_status
-        entity_type
-        country
-        name_hash
-        email_hash
-      ->
-        {
-          reference_id;
-          onboarded_at;
-          account_status;
-          entity_type;
-          country;
-          name_hash;
-          email_hash;
-        })
-    |> Jsont.Object.mem "reference_id" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reference_id)
-    |> Jsont.Object.mem "onboarded_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.onboarded_at)
-    |> Jsont.Object.mem "account_status"
-         (Openapi_runtime.nullable
-            User_profile_external_user_account_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account_status)
-    |> Jsont.Object.mem "entity_type"
-         (Openapi_runtime.nullable User_profile_external_user_entity_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.entity_type)
-    |> Jsont.Object.mem "country" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "name_hash" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name_hash)
-    |> Jsont.Object.mem "email_hash" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_hash)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_profile_external_user_details_params"
+           (fun
+             reference_id
+             onboarded_at
+             account_status
+             entity_type
+             country
+             name_hash
+             email_hash
+           ->
+             {
+               reference_id;
+               onboarded_at;
+               account_status;
+               entity_type;
+               country;
+               name_hash;
+               email_hash;
+             })
+        |> Jsont.Object.mem "reference_id"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reference_id)
+        |> Jsont.Object.mem "onboarded_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.onboarded_at)
+        |> Jsont.Object.mem "account_status"
+             (Openapi_runtime.nullable
+                User_profile_external_user_account_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account_status)
+        |> Jsont.Object.mem "entity_type"
+             (Openapi_runtime.nullable
+                User_profile_external_user_entity_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.entity_type)
+        |> Jsont.Object.mem "country" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "name_hash" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name_hash)
+        |> Jsont.Object.mem "email_hash" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email_hash)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?reference_id ?onboarded_at ?account_status ?entity_type ?country
       ?name_hash ?email_hash () =
@@ -192,25 +207,27 @@ module Create_user_profile_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_user_profile_request"
-      (fun name access_type external_user_details metadata ->
-        { name; access_type; external_user_details; metadata })
-    |> Jsont.Object.mem "name" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "access_type"
-         (Jsont.option User_profile_access_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.access_type)
-    |> Jsont.Object.mem "external_user_details"
-         (Jsont.option User_profile_external_user_details_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_user_details)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_user_profile_request"
+           (fun name access_type external_user_details metadata ->
+             { name; access_type; external_user_details; metadata })
+        |> Jsont.Object.mem "name" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "access_type"
+             (Jsont.option User_profile_access_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.access_type)
+        |> Jsont.Object.mem "external_user_details"
+             (Jsont.option User_profile_external_user_details_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_user_details)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?access_type ?external_user_details ?metadata () =
     {
@@ -225,13 +242,15 @@ module Deleted_user_profile = struct
   type t = { id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deleted_user_profile" (fun id type_ ->
-        { id; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Deleted_user_profile" (fun id type_ ->
+             { id; type_ })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id; type_ = "user_profile_deleted" }
 end
@@ -245,25 +264,27 @@ module Update_user_profile_request_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_user_profile_request_body"
-      (fun metadata name access_type external_user_details ->
-        { metadata; name; access_type; external_user_details })
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "name" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "access_type"
-         (Openapi_runtime.nullable User_profile_access_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.access_type)
-    |> Jsont.Object.mem "external_user_details"
-         (Jsont.option User_profile_external_user_details_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_user_details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_user_profile_request_body"
+           (fun metadata name access_type external_user_details ->
+             { metadata; name; access_type; external_user_details })
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "name" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "access_type"
+             (Openapi_runtime.nullable User_profile_access_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.access_type)
+        |> Jsont.Object.mem "external_user_details"
+             (Jsont.option User_profile_external_user_details_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_user_details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?metadata ?name ?access_type ?external_user_details () =
     {
@@ -286,44 +307,47 @@ module User_profile_external_user_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_profile_external_user_details"
-      (fun
-        reference_id
-        onboarded_at
-        account_status
-        entity_type
-        country
-        name_hash
-        email_hash
-      ->
-        {
-          reference_id;
-          onboarded_at;
-          account_status;
-          entity_type;
-          country;
-          name_hash;
-          email_hash;
-        })
-    |> Jsont.Object.mem "reference_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reference_id)
-    |> Jsont.Object.mem "onboarded_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.onboarded_at)
-    |> Jsont.Object.mem "account_status"
-         (Jsont.option User_profile_external_user_account_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.account_status)
-    |> Jsont.Object.mem "entity_type"
-         (Jsont.option User_profile_external_user_entity_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.entity_type)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "name_hash" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name_hash)
-    |> Jsont.Object.mem "email_hash" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.email_hash)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_profile_external_user_details"
+           (fun
+             reference_id
+             onboarded_at
+             account_status
+             entity_type
+             country
+             name_hash
+             email_hash
+           ->
+             {
+               reference_id;
+               onboarded_at;
+               account_status;
+               entity_type;
+               country;
+               name_hash;
+               email_hash;
+             })
+        |> Jsont.Object.mem "reference_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reference_id)
+        |> Jsont.Object.mem "onboarded_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.onboarded_at)
+        |> Jsont.Object.mem "account_status"
+             (Jsont.option User_profile_external_user_account_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.account_status)
+        |> Jsont.Object.mem "entity_type"
+             (Jsont.option User_profile_external_user_entity_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.entity_type)
+        |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "name_hash" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name_hash)
+        |> Jsont.Object.mem "email_hash" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.email_hash)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?reference_id ?onboarded_at ?account_status ?entity_type ?country
       ?name_hash ?email_hash () =
@@ -356,8 +380,10 @@ module User_profile_enforcement_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"User_profile_enforcement_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"User_profile_enforcement_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module User_profile_enforcement_action_reason = struct
@@ -389,8 +415,10 @@ module User_profile_enforcement_action_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"User_profile_enforcement_action_reason" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"User_profile_enforcement_action_reason" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module User_profile_enforcement_action_restriction = struct
@@ -401,17 +429,20 @@ module User_profile_enforcement_action_restriction = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_profile_enforcement_action_restriction"
-      (fun reason action expires_at -> { reason; action; expires_at })
-    |> Jsont.Object.mem "reason" User_profile_enforcement_action_reason.jsont
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_profile_enforcement_action_restriction"
+           (fun reason action expires_at -> { reason; action; expires_at })
+        |> Jsont.Object.mem "reason"
+             User_profile_enforcement_action_reason.jsont ~enc:(fun (r : t) ->
+               r.reason)
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~reason ?action ?expires_at () = { reason; action; expires_at }
 end
@@ -424,17 +455,20 @@ module User_profile_enforcement_action_ban = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_profile_enforcement_action_ban"
-      (fun reason action expires_at -> { reason; action; expires_at })
-    |> Jsont.Object.mem "reason" User_profile_enforcement_action_reason.jsont
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_profile_enforcement_action_ban"
+           (fun reason action expires_at -> { reason; action; expires_at })
+        |> Jsont.Object.mem "reason"
+             User_profile_enforcement_action_reason.jsont ~enc:(fun (r : t) ->
+               r.reason)
+        |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~reason ?action ?expires_at () = { reason; action; expires_at }
 end
@@ -448,46 +482,56 @@ module User_profile_enforcement_action = struct
   type t = { id : string; opened_at : Ptime.t option; type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "restriction"; "ban" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Restriction =
-      Jsont.Object.Case.map (Stdlib.Option.Some "restriction")
-        User_profile_enforcement_action_restriction.jsont ~dec:(fun x ->
-          Restriction x)
-    in
-    let case_Ban =
-      Jsont.Object.Case.map (Stdlib.Option.Some "ban")
-        User_profile_enforcement_action_ban.jsont ~dec:(fun x -> Ban x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"User_profile_enforcement_action"
-      (fun id opened_at type_ -> { id; opened_at; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "opened_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.opened_at)
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Restriction x -> Jsont.Object.Case.value case_Restriction x
-           | Ban x -> Jsont.Object.Case.value case_Ban x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Restriction; make case_Ban; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "restriction"; "ban" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Restriction =
+           Jsont.Object.Case.map (Stdlib.Option.Some "restriction")
+             (object_codec User_profile_enforcement_action_restriction.jsont)
+             ~dec:(fun x -> Restriction x)
+         in
+         let case_Ban =
+           Jsont.Object.Case.map (Stdlib.Option.Some "ban")
+             (object_codec User_profile_enforcement_action_ban.jsont)
+             ~dec:(fun x -> Ban x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"User_profile_enforcement_action"
+           (fun id opened_at type_ -> { id; opened_at; type_ })
+         |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+              ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+         |> Jsont.Object.mem "opened_at"
+              (Openapi_runtime.optional Openapi_runtime.date_time)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.opened_at)
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Restriction x -> Jsont.Object.Case.value case_Restriction x
+                | Ban x -> Jsont.Object.Case.value case_Ban x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Restriction; make case_Ban; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~id ?opened_at ~type_ () = { id; opened_at; type_ }
 end
@@ -508,19 +552,24 @@ module User_profile_program_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"User_profile_program_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"User_profile_program_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module User_profile_cyber_tier = struct
   type t = { status : Schemas_a211c815.User_profile_cyber_tier_status.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_profile_cyber_tier" (fun status -> { status })
-    |> Jsont.Object.mem "status"
-         Schemas_a211c815.User_profile_cyber_tier_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_profile_cyber_tier" (fun status ->
+             { status })
+        |> Jsont.Object.mem "status"
+             Schemas_a211c815.User_profile_cyber_tier_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status () = { status }
 end
@@ -529,15 +578,17 @@ module User_profile_cyber_requirements = struct
   type t = { data_retention : bool; human_review : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_profile_cyber_requirements"
-      (fun data_retention human_review -> { data_retention; human_review })
-    |> Jsont.Object.mem "data_retention"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.data_retention)
-    |> Jsont.Object.mem "human_review"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.human_review)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_profile_cyber_requirements"
+           (fun data_retention human_review -> { data_retention; human_review })
+        |> Jsont.Object.mem "data_retention"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.data_retention)
+        |> Jsont.Object.mem "human_review"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.human_review)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~data_retention ~human_review () = { data_retention; human_review }
 end
@@ -550,19 +601,21 @@ module User_profile_cyber_program = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_profile_cyber_program"
-      (fun status tiers requirements -> { status; tiers; requirements })
-    |> Jsont.Object.mem "status" User_profile_program_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "tiers"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map User_profile_cyber_tier.jsont))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.tiers)
-    |> Jsont.Object.mem "requirements"
-         (Jsont.option User_profile_cyber_requirements.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.requirements)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_profile_cyber_program"
+           (fun status tiers requirements -> { status; tiers; requirements })
+        |> Jsont.Object.mem "status" User_profile_program_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "tiers"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map User_profile_cyber_tier.jsont))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tiers)
+        |> Jsont.Object.mem "requirements"
+             (Jsont.option User_profile_cyber_requirements.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.requirements)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status ~tiers ?requirements () = { status; tiers; requirements }
 end
@@ -571,11 +624,14 @@ module User_profile_efs_feature = struct
   type t = { status : Schemas_a211c815.User_profile_efs_feature_status.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_profile_efs_feature" (fun status -> { status })
-    |> Jsont.Object.mem "status"
-         Schemas_a211c815.User_profile_efs_feature_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_profile_efs_feature" (fun status ->
+             { status })
+        |> Jsont.Object.mem "status"
+             Schemas_a211c815.User_profile_efs_feature_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status () = { status }
 end
@@ -587,16 +643,18 @@ module User_profile_efs_program = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_profile_efs_program" (fun status features ->
-        { status; features })
-    |> Jsont.Object.mem "status" User_profile_program_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "features"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map User_profile_efs_feature.jsont))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.features)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_profile_efs_program"
+           (fun status features -> { status; features })
+        |> Jsont.Object.mem "status" User_profile_program_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "features"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map User_profile_efs_feature.jsont))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.features)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status ~features () = { status; features }
 end
@@ -608,13 +666,16 @@ module User_profile_programs = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_profile_programs" (fun cyber efs ->
-        { cyber; efs })
-    |> Jsont.Object.mem "cyber" (Jsont.option User_profile_cyber_program.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cyber)
-    |> Jsont.Object.mem "efs" (Jsont.option User_profile_efs_program.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.efs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_profile_programs" (fun cyber efs ->
+             { cyber; efs })
+        |> Jsont.Object.mem "cyber"
+             (Jsont.option User_profile_cyber_program.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cyber)
+        |> Jsont.Object.mem "efs" (Jsont.option User_profile_efs_program.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.efs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cyber ?efs () = { cyber; efs }
 end
@@ -635,68 +696,70 @@ module User_profile = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_profile"
-      (fun
-        id
-        type_
-        name
-        access_type
-        external_user_details
-        enforcement_status
-        enforcement_actions
-        programs
-        created_at
-        metadata
-        updated_at
-      ->
-        {
-          id;
-          type_;
-          name;
-          access_type;
-          external_user_details;
-          enforcement_status;
-          enforcement_actions;
-          programs;
-          created_at;
-          metadata;
-          updated_at;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "access_type" User_profile_access_type.jsont
-         ~enc:(fun (r : t) -> r.access_type)
-    |> Jsont.Object.mem "external_user_details"
-         User_profile_external_user_details.jsont ~enc:(fun (r : t) ->
-           r.external_user_details)
-    |> Jsont.Object.mem "enforcement_status"
-         User_profile_enforcement_status.jsont ~enc:(fun (r : t) ->
-           r.enforcement_status)
-    |> Jsont.Object.mem "enforcement_actions"
-         (Openapi_runtime.lenient []
-            (Jsont.list User_profile_enforcement_action.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.enforcement_actions)
-    |> Jsont.Object.mem "programs" User_profile_programs.jsont
-         ~enc:(fun (r : t) -> r.programs)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "metadata"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_profile"
+           (fun
+             id
+             type_
+             name
+             access_type
+             external_user_details
+             enforcement_status
+             enforcement_actions
+             programs
+             created_at
+             metadata
+             updated_at
+           ->
+             {
+               id;
+               type_;
+               name;
+               access_type;
+               external_user_details;
+               enforcement_status;
+               enforcement_actions;
+               programs;
+               created_at;
+               metadata;
+               updated_at;
+             })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "access_type" User_profile_access_type.jsont
+             ~enc:(fun (r : t) -> r.access_type)
+        |> Jsont.Object.mem "external_user_details"
+             User_profile_external_user_details.jsont ~enc:(fun (r : t) ->
+               r.external_user_details)
+        |> Jsont.Object.mem "enforcement_status"
+             User_profile_enforcement_status.jsont ~enc:(fun (r : t) ->
+               r.enforcement_status)
+        |> Jsont.Object.mem "enforcement_actions"
+             (Openapi_runtime.lenient []
+                (Jsont.list User_profile_enforcement_action.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.enforcement_actions)
+        |> Jsont.Object.mem "programs" User_profile_programs.jsont
+             ~enc:(fun (r : t) -> r.programs)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "metadata"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?name ~access_type ~external_user_details ~enforcement_status
       ~enforcement_actions ~programs ?created_at ~metadata ?updated_at () =
@@ -719,17 +782,19 @@ module User_profile_action_url = struct
   type t = { type_ : string; url : string; expires_at : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_profile_action_url"
-      (fun type_ url expires_at -> { type_; url; expires_at })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_profile_action_url"
+           (fun type_ url expires_at -> { type_; url; expires_at })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url ?expires_at () =
     { type_ = "user_profile_action_url"; url; expires_at }
@@ -742,8 +807,10 @@ module User_profile_list_order = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"User_profile_list_order" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"User_profile_list_order" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module User_profile_list_order_by = struct
@@ -760,6 +827,8 @@ module User_profile_list_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"User_profile_list_order_by" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"User_profile_list_order_by" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end

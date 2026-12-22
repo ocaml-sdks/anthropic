@@ -38,8 +38,10 @@ module List_lifecycle_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_lifecycle_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_lifecycle_item" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 let list ?before_id ?after_id ?limit ?lifecycle ?anthropic_beta

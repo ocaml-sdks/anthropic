@@ -6,10 +6,14 @@ module Capability_support = struct
   type t = { supported : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Capability_support" (fun supported -> { supported })
-    |> Jsont.Object.mem "supported" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.supported)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Capability_support" (fun supported ->
+             { supported })
+        |> Jsont.Object.mem "supported"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.supported)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~supported () = { supported }
 end
@@ -23,31 +27,37 @@ module Context_management_capability = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Context_management_capability"
-      (fun
-        clear_thinking_20251015
-        clear_tool_uses_20250919
-        compact_20260112
-        supported
-      ->
-        {
-          clear_thinking_20251015;
-          clear_tool_uses_20250919;
-          compact_20260112;
-          supported;
-        })
-    |> Jsont.Object.mem "clear_thinking_20251015"
-         (Jsont.option Capability_support.jsont) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.clear_thinking_20251015)
-    |> Jsont.Object.mem "clear_tool_uses_20250919"
-         (Jsont.option Capability_support.jsont) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.clear_tool_uses_20250919)
-    |> Jsont.Object.mem "compact_20260112"
-         (Jsont.option Capability_support.jsont) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.compact_20260112)
-    |> Jsont.Object.mem "supported" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.supported)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Context_management_capability"
+           (fun
+             clear_thinking_20251015
+             clear_tool_uses_20250919
+             compact_20260112
+             supported
+           ->
+             {
+               clear_thinking_20251015;
+               clear_tool_uses_20250919;
+               compact_20260112;
+               supported;
+             })
+        |> Jsont.Object.mem "clear_thinking_20251015"
+             (Jsont.option Capability_support.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.clear_thinking_20251015)
+        |> Jsont.Object.mem "clear_tool_uses_20250919"
+             (Jsont.option Capability_support.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.clear_tool_uses_20250919)
+        |> Jsont.Object.mem "compact_20260112"
+             (Jsont.option Capability_support.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.compact_20260112)
+        |> Jsont.Object.mem "supported"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.supported)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?clear_thinking_20251015 ?clear_tool_uses_20250919 ?compact_20260112
       ~supported () =
@@ -70,22 +80,25 @@ module Effort_capability = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Effort_capability"
-      (fun high low max medium supported xhigh ->
-        { high; low; max; medium; supported; xhigh })
-    |> Jsont.Object.mem "high" Capability_support.jsont ~enc:(fun (r : t) ->
-        r.high)
-    |> Jsont.Object.mem "low" Capability_support.jsont ~enc:(fun (r : t) ->
-        r.low)
-    |> Jsont.Object.mem "max" Capability_support.jsont ~enc:(fun (r : t) ->
-        r.max)
-    |> Jsont.Object.mem "medium" Capability_support.jsont ~enc:(fun (r : t) ->
-        r.medium)
-    |> Jsont.Object.mem "supported" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.supported)
-    |> Jsont.Object.mem "xhigh" (Jsont.option Capability_support.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.xhigh)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Effort_capability"
+           (fun high low max medium supported xhigh ->
+             { high; low; max; medium; supported; xhigh })
+        |> Jsont.Object.mem "high" Capability_support.jsont ~enc:(fun (r : t) ->
+            r.high)
+        |> Jsont.Object.mem "low" Capability_support.jsont ~enc:(fun (r : t) ->
+            r.low)
+        |> Jsont.Object.mem "max" Capability_support.jsont ~enc:(fun (r : t) ->
+            r.max)
+        |> Jsont.Object.mem "medium" Capability_support.jsont
+             ~enc:(fun (r : t) -> r.medium)
+        |> Jsont.Object.mem "supported"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.supported)
+        |> Jsont.Object.mem "xhigh" (Jsont.option Capability_support.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.xhigh)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~high ~low ~max ~medium ~supported ?xhigh () =
     { high; low; max; medium; supported; xhigh }
@@ -99,16 +112,19 @@ module Server_tools_capability = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Server_tools_capability"
-      (fun code_execution supported web_search ->
-        { code_execution; supported; web_search })
-    |> Jsont.Object.mem "code_execution" Capability_support.jsont
-         ~enc:(fun (r : t) -> r.code_execution)
-    |> Jsont.Object.mem "supported" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.supported)
-    |> Jsont.Object.mem "web_search" Capability_support.jsont
-         ~enc:(fun (r : t) -> r.web_search)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Server_tools_capability"
+           (fun code_execution supported web_search ->
+             { code_execution; supported; web_search })
+        |> Jsont.Object.mem "code_execution" Capability_support.jsont
+             ~enc:(fun (r : t) -> r.code_execution)
+        |> Jsont.Object.mem "supported"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.supported)
+        |> Jsont.Object.mem "web_search" Capability_support.jsont
+             ~enc:(fun (r : t) -> r.web_search)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~code_execution ~supported ~web_search () =
     { code_execution; supported; web_search }
@@ -123,18 +139,20 @@ module Thinking_types = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Thinking_types"
-      (fun adaptive between_tools disabled enabled ->
-        { adaptive; between_tools; disabled; enabled })
-    |> Jsont.Object.mem "adaptive" Capability_support.jsont ~enc:(fun (r : t) ->
-        r.adaptive)
-    |> Jsont.Object.mem "between_tools" Capability_support.jsont
-         ~enc:(fun (r : t) -> r.between_tools)
-    |> Jsont.Object.mem "disabled" Capability_support.jsont ~enc:(fun (r : t) ->
-        r.disabled)
-    |> Jsont.Object.mem "enabled" Capability_support.jsont ~enc:(fun (r : t) ->
-        r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Thinking_types"
+           (fun adaptive between_tools disabled enabled ->
+             { adaptive; between_tools; disabled; enabled })
+        |> Jsont.Object.mem "adaptive" Capability_support.jsont
+             ~enc:(fun (r : t) -> r.adaptive)
+        |> Jsont.Object.mem "between_tools" Capability_support.jsont
+             ~enc:(fun (r : t) -> r.between_tools)
+        |> Jsont.Object.mem "disabled" Capability_support.jsont
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.mem "enabled" Capability_support.jsont
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~adaptive ~between_tools ~disabled ~enabled () =
     { adaptive; between_tools; disabled; enabled }
@@ -144,13 +162,16 @@ module Thinking_capability = struct
   type t = { supported : bool; types : Thinking_types.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Thinking_capability" (fun supported types ->
-        { supported; types })
-    |> Jsont.Object.mem "supported" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.supported)
-    |> Jsont.Object.mem "types" Thinking_types.jsont ~enc:(fun (r : t) ->
-        r.types)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Thinking_capability" (fun supported types ->
+             { supported; types })
+        |> Jsont.Object.mem "supported"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.supported)
+        |> Jsont.Object.mem "types" Thinking_types.jsont ~enc:(fun (r : t) ->
+            r.types)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~supported ~types () = { supported; types }
 end
@@ -170,52 +191,55 @@ module Model_capabilities = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Model_capabilities"
-      (fun
-        batch
-        citations
-        code_execution
-        context_management
-        effort
-        image_input
-        pdf_input
-        server_tools
-        structured_outputs
-        thinking
-      ->
-        {
-          batch;
-          citations;
-          code_execution;
-          context_management;
-          effort;
-          image_input;
-          pdf_input;
-          server_tools;
-          structured_outputs;
-          thinking;
-        })
-    |> Jsont.Object.mem "batch" Capability_support.jsont ~enc:(fun (r : t) ->
-        r.batch)
-    |> Jsont.Object.mem "citations" Capability_support.jsont
-         ~enc:(fun (r : t) -> r.citations)
-    |> Jsont.Object.mem "code_execution" Capability_support.jsont
-         ~enc:(fun (r : t) -> r.code_execution)
-    |> Jsont.Object.mem "context_management" Context_management_capability.jsont
-         ~enc:(fun (r : t) -> r.context_management)
-    |> Jsont.Object.mem "effort" Effort_capability.jsont ~enc:(fun (r : t) ->
-        r.effort)
-    |> Jsont.Object.mem "image_input" Capability_support.jsont
-         ~enc:(fun (r : t) -> r.image_input)
-    |> Jsont.Object.mem "pdf_input" Capability_support.jsont
-         ~enc:(fun (r : t) -> r.pdf_input)
-    |> Jsont.Object.mem "server_tools" Server_tools_capability.jsont
-         ~enc:(fun (r : t) -> r.server_tools)
-    |> Jsont.Object.mem "structured_outputs" Capability_support.jsont
-         ~enc:(fun (r : t) -> r.structured_outputs)
-    |> Jsont.Object.mem "thinking" Thinking_capability.jsont
-         ~enc:(fun (r : t) -> r.thinking)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Model_capabilities"
+           (fun
+             batch
+             citations
+             code_execution
+             context_management
+             effort
+             image_input
+             pdf_input
+             server_tools
+             structured_outputs
+             thinking
+           ->
+             {
+               batch;
+               citations;
+               code_execution;
+               context_management;
+               effort;
+               image_input;
+               pdf_input;
+               server_tools;
+               structured_outputs;
+               thinking;
+             })
+        |> Jsont.Object.mem "batch" Capability_support.jsont
+             ~enc:(fun (r : t) -> r.batch)
+        |> Jsont.Object.mem "citations" Capability_support.jsont
+             ~enc:(fun (r : t) -> r.citations)
+        |> Jsont.Object.mem "code_execution" Capability_support.jsont
+             ~enc:(fun (r : t) -> r.code_execution)
+        |> Jsont.Object.mem "context_management"
+             Context_management_capability.jsont ~enc:(fun (r : t) ->
+               r.context_management)
+        |> Jsont.Object.mem "effort" Effort_capability.jsont
+             ~enc:(fun (r : t) -> r.effort)
+        |> Jsont.Object.mem "image_input" Capability_support.jsont
+             ~enc:(fun (r : t) -> r.image_input)
+        |> Jsont.Object.mem "pdf_input" Capability_support.jsont
+             ~enc:(fun (r : t) -> r.pdf_input)
+        |> Jsont.Object.mem "server_tools" Server_tools_capability.jsont
+             ~enc:(fun (r : t) -> r.server_tools)
+        |> Jsont.Object.mem "structured_outputs" Capability_support.jsont
+             ~enc:(fun (r : t) -> r.structured_outputs)
+        |> Jsont.Object.mem "thinking" Thinking_capability.jsont
+             ~enc:(fun (r : t) -> r.thinking)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~batch ~citations ~code_execution ~context_management ~effort
       ~image_input ~pdf_input ~server_tools ~structured_outputs ~thinking () =
@@ -253,7 +277,9 @@ module Model_line = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Model_line" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Model_line" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Model_info = struct
@@ -272,63 +298,69 @@ module Model_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Model_info"
-      (fun
-        capabilities
-        created_at
-        deprecated_at
-        display_name
-        id
-        lifecycle
-        line
-        max_input_tokens
-        max_tokens
-        retires_at
-        type_
-      ->
-        {
-          capabilities;
-          created_at;
-          deprecated_at;
-          display_name;
-          id;
-          lifecycle;
-          line;
-          max_input_tokens;
-          max_tokens;
-          retires_at;
-          type_;
-        })
-    |> Jsont.Object.mem "capabilities" (Jsont.option Model_capabilities.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.capabilities)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "deprecated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deprecated_at)
-    |> Jsont.Object.mem "display_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "lifecycle" Schemas_986f04d3.Model_info_lifecycle.jsont
-         ~dec_absent:Schemas_986f04d3.Model_info_lifecycle.Active
-         ~enc:(fun (r : t) -> r.lifecycle)
-    |> Jsont.Object.mem "line" (Jsont.option Model_line.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.line)
-    |> Jsont.Object.mem "max_input_tokens" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.max_input_tokens)
-    |> Jsont.Object.mem "max_tokens" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.max_tokens)
-    |> Jsont.Object.mem "retires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retires_at)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Model_info"
+           (fun
+             capabilities
+             created_at
+             deprecated_at
+             display_name
+             id
+             lifecycle
+             line
+             max_input_tokens
+             max_tokens
+             retires_at
+             type_
+           ->
+             {
+               capabilities;
+               created_at;
+               deprecated_at;
+               display_name;
+               id;
+               lifecycle;
+               line;
+               max_input_tokens;
+               max_tokens;
+               retires_at;
+               type_;
+             })
+        |> Jsont.Object.mem "capabilities"
+             (Jsont.option Model_capabilities.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.capabilities)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "deprecated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deprecated_at)
+        |> Jsont.Object.mem "display_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "lifecycle"
+             Schemas_986f04d3.Model_info_lifecycle.jsont
+             ~dec_absent:Schemas_986f04d3.Model_info_lifecycle.Active
+             ~enc:(fun (r : t) -> r.lifecycle)
+        |> Jsont.Object.mem "line" (Jsont.option Model_line.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.line)
+        |> Jsont.Object.mem "max_input_tokens" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.max_input_tokens)
+        |> Jsont.Object.mem "max_tokens" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.max_tokens)
+        |> Jsont.Object.mem "retires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retires_at)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?capabilities ?created_at ?deprecated_at ~display_name ~id
       ?(lifecycle = Schemas_986f04d3.Model_info_lifecycle.Active) ?line

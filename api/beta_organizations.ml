@@ -1244,8 +1244,10 @@ module List_invites_statuses_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_invites_statuses_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_invites_statuses_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_api_keys_status = struct
@@ -1266,8 +1268,10 @@ module List_api_keys_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_api_keys_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_api_keys_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Group_type = struct
@@ -1299,7 +1303,9 @@ module Group_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Group_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Group_type" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_spend_limits_scope_type_item = struct
@@ -1334,8 +1340,10 @@ module List_spend_limits_scope_type_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_spend_limits_scope_type_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_spend_limits_scope_type_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_plugins_owner_type = struct
@@ -1352,20 +1360,24 @@ module List_plugins_owner_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_plugins_owner_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_plugins_owner_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Update_plugin_body = struct
   type t = { served_version_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_plugin_body" (fun served_version_id ->
-        { served_version_id })
-    |> Jsont.Object.mem "served_version_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.served_version_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_plugin_body" (fun served_version_id ->
+             { served_version_id })
+        |> Jsont.Object.mem "served_version_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.served_version_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~served_version_id () = { served_version_id }
 end
@@ -1384,8 +1396,10 @@ module List_plugin_installation_settings_target_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_plugin_installation_settings_target_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_plugin_installation_settings_target_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_plugin_shares_target_type = struct
@@ -1404,23 +1418,27 @@ module List_plugin_shares_target_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_plugin_shares_target_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_plugin_shares_target_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Validate_plugin_marketplace_repository_body = struct
   type t = { ref : string option option; repository_url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Validate_plugin_marketplace_repository_body"
-      (fun ref repository_url -> { ref; repository_url })
-    |> Jsont.Object.mem "ref" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "repository_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.repository_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Validate_plugin_marketplace_repository_body"
+           (fun ref repository_url -> { ref; repository_url })
+        |> Jsont.Object.mem "ref" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "repository_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repository_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ref ~repository_url () =
     { ref = Stdlib.Option.map Stdlib.Option.some ref; repository_url }
@@ -1449,9 +1467,11 @@ module Set_plugin_installation_setting_body_installation_preference = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Set_plugin_installation_setting_body_installation_preference"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Set_plugin_installation_setting_body_installation_preference"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Set_plugin_installation_setting_body = struct
@@ -1461,12 +1481,14 @@ module Set_plugin_installation_setting_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_plugin_installation_setting_body"
-      (fun installation_preference -> { installation_preference })
-    |> Jsont.Object.mem "installation_preference"
-         Set_plugin_installation_setting_body_installation_preference.jsont
-         ~enc:(fun (r : t) -> r.installation_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_plugin_installation_setting_body"
+           (fun installation_preference -> { installation_preference })
+        |> Jsont.Object.mem "installation_preference"
+             Set_plugin_installation_setting_body_installation_preference.jsont
+             ~enc:(fun (r : t) -> r.installation_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~installation_preference () = { installation_preference }
 end
@@ -1485,8 +1507,10 @@ module List_plugin_marketplaces_owner_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_plugin_marketplaces_owner_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_plugin_marketplaces_owner_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_plugin_marketplaces_source = struct
@@ -1509,8 +1533,10 @@ module List_plugin_marketplaces_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_plugin_marketplaces_source" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_plugin_marketplaces_source" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_plugin_marketplace_body_default_installation_preference = struct
@@ -1536,9 +1562,12 @@ module Update_plugin_marketplace_body_default_installation_preference = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Update_plugin_marketplace_body_default_installation_preference"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Update_plugin_marketplace_body_default_installation_preference"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_plugin_marketplace_body = struct
@@ -1548,13 +1577,15 @@ module Update_plugin_marketplace_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_plugin_marketplace_body"
-      (fun default_installation_preference ->
-        { default_installation_preference })
-    |> Jsont.Object.mem "default_installation_preference"
-         Update_plugin_marketplace_body_default_installation_preference.jsont
-         ~enc:(fun (r : t) -> r.default_installation_preference)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_plugin_marketplace_body"
+           (fun default_installation_preference ->
+             { default_installation_preference })
+        |> Jsont.Object.mem "default_installation_preference"
+             Update_plugin_marketplace_body_default_installation_preference
+             .jsont ~enc:(fun (r : t) -> r.default_installation_preference)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~default_installation_preference () =
     { default_installation_preference }
@@ -1567,8 +1598,10 @@ module List_webhook_endpoints_order = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_webhook_endpoints_order" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_webhook_endpoints_order" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_webhook_endpoint_body_enabled_events_item = struct
@@ -1609,8 +1642,10 @@ module Create_webhook_endpoint_body_enabled_events_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_webhook_endpoint_body_enabled_events_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_webhook_endpoint_body_enabled_events_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_webhook_endpoint_body = struct
@@ -1622,23 +1657,26 @@ module Create_webhook_endpoint_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_webhook_endpoint_body"
-      (fun description enabled_events name url ->
-        { description; enabled_events; name; url })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled_events"
-         (Openapi_runtime.lenient []
-            (Jsont.list Create_webhook_endpoint_body_enabled_events_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.enabled_events)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_webhook_endpoint_body"
+           (fun description enabled_events name url ->
+             { description; enabled_events; name; url })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled_events"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Create_webhook_endpoint_body_enabled_events_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.enabled_events)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~enabled_events ?name ~url () =
     { description; enabled_events; name; url }
@@ -1658,8 +1696,10 @@ module Update_webhook_endpoint_body_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_webhook_endpoint_body_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_webhook_endpoint_body_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_webhook_endpoint_body = struct
@@ -1673,28 +1713,31 @@ module Update_webhook_endpoint_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_webhook_endpoint_body"
-      (fun description enabled_events name state url ->
-        { description; enabled_events; name; state; url })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled_events"
-         (Jsont.option
-            (Jsont.list Create_webhook_endpoint_body_enabled_events_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled_events)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Update_webhook_endpoint_body_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_webhook_endpoint_body"
+           (fun description enabled_events name state url ->
+             { description; enabled_events; name; state; url })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "enabled_events"
+             (Jsont.option
+                (Jsont.list
+                   Create_webhook_endpoint_body_enabled_events_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled_events)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "state"
+             (Jsont.option Update_webhook_endpoint_body_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?enabled_events ?name ?state ?url () =
     { description; enabled_events; name; state; url }
@@ -1714,8 +1757,10 @@ module Get_cost_report_speeds_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_cost_report_speeds_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_cost_report_speeds_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_user_bucket_width = struct
@@ -1734,8 +1779,10 @@ module Get_user_bucket_width = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_user_bucket_width" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_user_bucket_width" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Get_usage_report_group_by_item = struct
@@ -1776,8 +1823,10 @@ module Get_usage_report_group_by_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_usage_report_group_by_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_usage_report_group_by_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_cost_report_group_by_item = struct
@@ -1824,8 +1873,10 @@ module Get_cost_report_group_by_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_cost_report_group_by_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_cost_report_group_by_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Get_bucket_width = struct
@@ -1844,8 +1895,10 @@ module Get_bucket_width = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_bucket_width" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_bucket_width" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_plugin_body = struct

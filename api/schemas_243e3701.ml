@@ -20,6 +20,8 @@ module Skill_source_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Skill_source_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Skill_source_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end

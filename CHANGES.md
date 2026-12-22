@@ -21,6 +21,9 @@ First release, with openapi-gen 0.1.0.
   method), and a timeout of 10 minutes for each attempt; and `stream` and
   `beta_stream`, which give a streamed message's events as they come and
   the message they build.
+- A codec is built when it is first used, so that a program in
+  JavaScript or WebAssembly links only the codecs that it uses. A
+  program with Async links openapi-async's backend, `openapi-async-curl`.
 - `make` sets the members that have only one possible value, such as a
   tool's `type`, takes those with a default, such as a block's `caller`,
   as optional arguments, and takes optional members that may be `null`

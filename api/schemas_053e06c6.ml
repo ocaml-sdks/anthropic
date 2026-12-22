@@ -6,11 +6,13 @@ module Beta_managed_agents_multiagent_self_params = struct
   type t = { type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_self_params"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_self_params"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make () = { type_ = "self" }
 end

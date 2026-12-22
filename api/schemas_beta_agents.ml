@@ -6,13 +6,15 @@ module Beta_managed_agents_agent_reference = struct
   type t = { id : string; version : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_agent_reference"
-      (fun id version -> { id; version })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "version" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_agent_reference"
+           (fun id version -> { id; version })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "version" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~version () = { id; version }
 end
@@ -26,40 +28,50 @@ module Beta_managed_agents_multiagent_roster_entry = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "agent"; "advisor" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Agent =
-      Jsont.Object.Case.map (Stdlib.Option.Some "agent")
-        Beta_managed_agents_agent_reference.jsont ~dec:(fun x -> Agent x)
-    in
-    let case_Advisor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "advisor")
-        Schemas_7399f277.Beta_managed_agents_advisor.jsont ~dec:(fun x ->
-          Advisor x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_roster_entry"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Agent x -> Jsont.Object.Case.value case_Agent x
-           | Advisor x -> Jsont.Object.Case.value case_Advisor x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Agent; make case_Advisor; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "agent"; "advisor" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Agent =
+           Jsont.Object.Case.map (Stdlib.Option.Some "agent")
+             (object_codec Beta_managed_agents_agent_reference.jsont)
+             ~dec:(fun x -> Agent x)
+         in
+         let case_Advisor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "advisor")
+             (object_codec Schemas_7399f277.Beta_managed_agents_advisor.jsont)
+             ~dec:(fun x -> Advisor x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_roster_entry"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Agent x -> Jsont.Object.Case.value case_Agent x
+                | Advisor x -> Jsont.Object.Case.value case_Advisor x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Agent; make case_Advisor; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -68,14 +80,16 @@ module Beta_managed_agents_multiagent_coordinator = struct
   type t = { agents : Beta_managed_agents_multiagent_roster_entry.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_coordinator"
-      (fun agents -> { agents })
-    |> Jsont.Object.mem "agents"
-         (Openapi_runtime.lenient []
-            (Jsont.list Beta_managed_agents_multiagent_roster_entry.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.agents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_coordinator"
+           (fun agents -> { agents })
+        |> Jsont.Object.mem "agents"
+             (Openapi_runtime.lenient []
+                (Jsont.list Beta_managed_agents_multiagent_roster_entry.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.agents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~agents () = { agents }
 end
@@ -89,19 +103,22 @@ module Beta_managed_agents_multiagent_workflows_enabled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_workflows_enabled"
-      (fun inline_agents predefined_agents ->
-        { inline_agents; predefined_agents })
-    |> Jsont.Object.mem "inline_agents"
-         Schemas_7399f277.Beta_managed_agents_multiagent_inline_agents.jsont
-         ~enc:(fun (r : t) -> r.inline_agents)
-    |> Jsont.Object.mem "predefined_agents"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Schemas_9c8255b5.Beta_managed_agents_agent_reference_2.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.predefined_agents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_managed_agents_multiagent_workflows_enabled"
+           (fun inline_agents predefined_agents ->
+             { inline_agents; predefined_agents })
+        |> Jsont.Object.mem "inline_agents"
+             Schemas_7399f277.Beta_managed_agents_multiagent_inline_agents.jsont
+             ~enc:(fun (r : t) -> r.inline_agents)
+        |> Jsont.Object.mem "predefined_agents"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Schemas_9c8255b5.Beta_managed_agents_agent_reference_2.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.predefined_agents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~inline_agents ~predefined_agents () =
     { inline_agents; predefined_agents }
@@ -116,42 +133,52 @@ module Beta_managed_agents_multiagent_workflows = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "enabled"; "disabled" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Enabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
-        Beta_managed_agents_multiagent_workflows_enabled.jsont ~dec:(fun x ->
-          Enabled x)
-    in
-    let case_Disabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
-        (Jsont.Object.map ~kind:"disabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disabled)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_workflows"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Enabled x -> Jsont.Object.Case.value case_Enabled x
-           | Disabled -> Jsont.Object.Case.value case_Disabled ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Enabled; make case_Disabled; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "enabled"; "disabled" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Enabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+             (object_codec
+                Beta_managed_agents_multiagent_workflows_enabled.jsont)
+             ~dec:(fun x -> Enabled x)
+         in
+         let case_Disabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+             (Jsont.Object.map ~kind:"disabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Disabled)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_workflows"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Enabled x -> Jsont.Object.Case.value case_Enabled x
+                | Disabled -> Jsont.Object.Case.value case_Disabled ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Enabled; make case_Disabled; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -165,19 +192,22 @@ module Beta_managed_agents_multiagent_subagents_enabled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_subagents_enabled"
-      (fun inline_agents predefined_agents ->
-        { inline_agents; predefined_agents })
-    |> Jsont.Object.mem "inline_agents"
-         Schemas_7399f277.Beta_managed_agents_multiagent_inline_agents.jsont
-         ~enc:(fun (r : t) -> r.inline_agents)
-    |> Jsont.Object.mem "predefined_agents"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Schemas_9c8255b5.Beta_managed_agents_agent_reference_2.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.predefined_agents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_managed_agents_multiagent_subagents_enabled"
+           (fun inline_agents predefined_agents ->
+             { inline_agents; predefined_agents })
+        |> Jsont.Object.mem "inline_agents"
+             Schemas_7399f277.Beta_managed_agents_multiagent_inline_agents.jsont
+             ~enc:(fun (r : t) -> r.inline_agents)
+        |> Jsont.Object.mem "predefined_agents"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Schemas_9c8255b5.Beta_managed_agents_agent_reference_2.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.predefined_agents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~inline_agents ~predefined_agents () =
     { inline_agents; predefined_agents }
@@ -192,42 +222,52 @@ module Beta_managed_agents_multiagent_subagents = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "enabled"; "disabled" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Enabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
-        Beta_managed_agents_multiagent_subagents_enabled.jsont ~dec:(fun x ->
-          Enabled x)
-    in
-    let case_Disabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
-        (Jsont.Object.map ~kind:"disabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disabled)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_subagents"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Enabled x -> Jsont.Object.Case.value case_Enabled x
-           | Disabled -> Jsont.Object.Case.value case_Disabled ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Enabled; make case_Disabled; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "enabled"; "disabled" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Enabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+             (object_codec
+                Beta_managed_agents_multiagent_subagents_enabled.jsont)
+             ~dec:(fun x -> Enabled x)
+         in
+         let case_Disabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+             (Jsont.Object.map ~kind:"disabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Disabled)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_subagents"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Enabled x -> Jsont.Object.Case.value case_Enabled x
+                | Disabled -> Jsont.Object.Case.value case_Disabled ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Enabled; make case_Disabled; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -240,18 +280,21 @@ module Beta_managed_agents_multiagent20261001 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent20261001"
-      (fun workflows subagents advisor -> { workflows; subagents; advisor })
-    |> Jsont.Object.mem "workflows"
-         Beta_managed_agents_multiagent_workflows.jsont ~enc:(fun (r : t) ->
-           r.workflows)
-    |> Jsont.Object.mem "subagents"
-         Beta_managed_agents_multiagent_subagents.jsont ~enc:(fun (r : t) ->
-           r.subagents)
-    |> Jsont.Object.mem "advisor"
-         Schemas_7399f277.Beta_managed_agents_multiagent_advisor.jsont
-         ~enc:(fun (r : t) -> r.advisor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_multiagent20261001"
+           (fun workflows subagents advisor ->
+             { workflows; subagents; advisor })
+        |> Jsont.Object.mem "workflows"
+             Beta_managed_agents_multiagent_workflows.jsont ~enc:(fun (r : t) ->
+               r.workflows)
+        |> Jsont.Object.mem "subagents"
+             Beta_managed_agents_multiagent_subagents.jsont ~enc:(fun (r : t) ->
+               r.subagents)
+        |> Jsont.Object.mem "advisor"
+             Schemas_7399f277.Beta_managed_agents_multiagent_advisor.jsont
+             ~enc:(fun (r : t) -> r.advisor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~workflows ~subagents ~advisor () = { workflows; subagents; advisor }
 end
@@ -265,46 +308,55 @@ module Beta_managed_agents_multiagent = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "coordinator"; "multiagent_20261001" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Coordinator =
-      Jsont.Object.Case.map (Stdlib.Option.Some "coordinator")
-        Beta_managed_agents_multiagent_coordinator.jsont ~dec:(fun x ->
-          Coordinator x)
-    in
-    let case_Multiagent_20261001 =
-      Jsont.Object.Case.map (Stdlib.Option.Some "multiagent_20261001")
-        Beta_managed_agents_multiagent20261001.jsont ~dec:(fun x ->
-          Multiagent_20261001 x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Coordinator x -> Jsont.Object.Case.value case_Coordinator x
-           | Multiagent_20261001 x ->
-               Jsont.Object.Case.value case_Multiagent_20261001 x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Coordinator;
-             make case_Multiagent_20261001;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "coordinator"; "multiagent_20261001" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Coordinator =
+           Jsont.Object.Case.map (Stdlib.Option.Some "coordinator")
+             (object_codec Beta_managed_agents_multiagent_coordinator.jsont)
+             ~dec:(fun x -> Coordinator x)
+         in
+         let case_Multiagent_20261001 =
+           Jsont.Object.Case.map (Stdlib.Option.Some "multiagent_20261001")
+             (object_codec Beta_managed_agents_multiagent20261001.jsont)
+             ~dec:(fun x -> Multiagent_20261001 x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_managed_agents_multiagent" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Coordinator x -> Jsont.Object.Case.value case_Coordinator x
+                | Multiagent_20261001 x ->
+                    Jsont.Object.Case.value case_Multiagent_20261001 x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Coordinator;
+                  make case_Multiagent_20261001;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -331,97 +383,101 @@ module Beta_managed_agents_agent = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_agent"
-      (fun
-        type_
-        id
-        version
-        name
-        description
-        model
-        system
-        tools
-        mcp_servers
-        skills
-        metadata
-        created_at
-        updated_at
-        archived_at
-        multiagent
-        execution_identity
-      ->
-        {
-          type_;
-          id;
-          version;
-          name;
-          description;
-          model;
-          system;
-          tools;
-          mcp_servers;
-          skills;
-          metadata;
-          created_at;
-          updated_at;
-          archived_at;
-          multiagent;
-          execution_identity;
-        })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "version" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "model"
-         Schemas_3b44b98c.Beta_managed_agents_model_config.jsont
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "system" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.system)
-    |> Jsont.Object.mem "tools"
-         (Openapi_runtime.lenient []
-            (Jsont.list Schemas_7399f277.Beta_managed_agents_agent_tool.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.mem "mcp_servers"
-         (Openapi_runtime.lenient []
-            (Jsont.list Schemas_7399f277.Beta_managed_agents_mcp_server.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.mcp_servers)
-    |> Jsont.Object.mem "skills"
-         (Openapi_runtime.lenient []
-            (Jsont.list Schemas_7399f277.Beta_managed_agents_skill.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.skills)
-    |> Jsont.Object.mem "metadata"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "archived_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.archived_at)
-    |> Jsont.Object.mem "multiagent"
-         (Jsont.option Beta_managed_agents_multiagent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.multiagent)
-    |> Jsont.Object.mem "execution_identity"
-         Schemas_7399f277.Beta_managed_agents_execution_identity.jsont
-         ~enc:(fun (r : t) -> r.execution_identity)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_agent"
+           (fun
+             type_
+             id
+             version
+             name
+             description
+             model
+             system
+             tools
+             mcp_servers
+             skills
+             metadata
+             created_at
+             updated_at
+             archived_at
+             multiagent
+             execution_identity
+           ->
+             {
+               type_;
+               id;
+               version;
+               name;
+               description;
+               model;
+               system;
+               tools;
+               mcp_servers;
+               skills;
+               metadata;
+               created_at;
+               updated_at;
+               archived_at;
+               multiagent;
+               execution_identity;
+             })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "version" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "model"
+             Schemas_3b44b98c.Beta_managed_agents_model_config.jsont
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "system" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.system)
+        |> Jsont.Object.mem "tools"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Schemas_7399f277.Beta_managed_agents_agent_tool.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.mem "mcp_servers"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Schemas_7399f277.Beta_managed_agents_mcp_server.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.mcp_servers)
+        |> Jsont.Object.mem "skills"
+             (Openapi_runtime.lenient []
+                (Jsont.list Schemas_7399f277.Beta_managed_agents_skill.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.skills)
+        |> Jsont.Object.mem "metadata"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "archived_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.archived_at)
+        |> Jsont.Object.mem "multiagent"
+             (Jsont.option Beta_managed_agents_multiagent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.multiagent)
+        |> Jsont.Object.mem "execution_identity"
+             Schemas_7399f277.Beta_managed_agents_execution_identity.jsont
+             ~enc:(fun (r : t) -> r.execution_identity)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~version ~name ?description ~model ?system ~tools ~mcp_servers
       ~skills ~metadata ?created_at ?updated_at ?archived_at ?multiagent
@@ -450,13 +506,15 @@ module Beta_managed_agents_advisor_params = struct
   type t = { type_ : string; model : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_advisor_params"
-      (fun type_ model -> { type_; model })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "model" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_advisor_params"
+           (fun type_ model -> { type_; model })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "model" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~model () = { type_ = "advisor"; model }
 end
@@ -472,43 +530,47 @@ module Beta_managed_agents_multiagent_roster_entry_params = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "type"; "id"; "version" ], [ "type"; "id" ]))
-            Schemas_af1fbd2b.Beta_managed_agents_agent_params.jsont
-            (fun x -> Beta_managed_agents_agent_params x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "type" ], [ "type" ]))
-            Schemas_053e06c6.Beta_managed_agents_multiagent_self_params.jsont
-            (fun x -> Beta_managed_agents_multiagent_self_params x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "type"; "model" ], [ "type"; "model" ]))
-            Beta_managed_agents_advisor_params.jsont
-            (fun x -> Beta_managed_agents_advisor_params x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Beta_managed_agents_agent_params x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_af1fbd2b.Beta_managed_agents_agent_params.jsont x
-      | Beta_managed_agents_multiagent_self_params x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_053e06c6.Beta_managed_agents_multiagent_self_params.jsont x
-      | Beta_managed_agents_advisor_params x ->
-          Openapi_runtime.Untagged.encode
-            Beta_managed_agents_advisor_params.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Beta_managed_agents_multiagent_roster_entry_params" ~dec
-      ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "type"; "id"; "version" ], [ "type"; "id" ]))
+                 Schemas_af1fbd2b.Beta_managed_agents_agent_params.jsont
+                 (fun x -> Beta_managed_agents_agent_params x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "type" ], [ "type" ]))
+                 Schemas_053e06c6.Beta_managed_agents_multiagent_self_params
+                 .jsont
+                 (fun x -> Beta_managed_agents_multiagent_self_params x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "type"; "model" ], [ "type"; "model" ]))
+                 Beta_managed_agents_advisor_params.jsont
+                 (fun x -> Beta_managed_agents_advisor_params x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Beta_managed_agents_agent_params x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_af1fbd2b.Beta_managed_agents_agent_params.jsont x
+           | Beta_managed_agents_multiagent_self_params x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_053e06c6.Beta_managed_agents_multiagent_self_params
+                 .jsont x
+           | Beta_managed_agents_advisor_params x ->
+               Openapi_runtime.Untagged.encode
+                 Beta_managed_agents_advisor_params.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Beta_managed_agents_multiagent_roster_entry_params"
+           ~dec ~enc Jsont.json))
 end
 
 module Beta_managed_agents_multiagent_coordinator_params = struct
@@ -517,14 +579,18 @@ module Beta_managed_agents_multiagent_coordinator_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_coordinator_params"
-      (fun agents -> { agents })
-    |> Jsont.Object.mem "agents"
-         (Openapi_runtime.lenient []
-            (Jsont.list Beta_managed_agents_multiagent_roster_entry_params.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.agents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_managed_agents_multiagent_coordinator_params"
+           (fun agents -> { agents })
+        |> Jsont.Object.mem "agents"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Beta_managed_agents_multiagent_roster_entry_params.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.agents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~agents () = { agents }
 end
@@ -534,43 +600,46 @@ module Beta_managed_agents_multiagent_inline_agents_params = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "enabled"; "disabled" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Enabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
-        (Jsont.Object.map ~kind:"enabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Enabled)
-    in
-    let case_Disabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
-        (Jsont.Object.map ~kind:"disabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disabled)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_inline_agents_params"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Enabled -> Jsont.Object.Case.value case_Enabled ()
-           | Disabled -> Jsont.Object.Case.value case_Disabled ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Enabled; make case_Disabled; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "enabled"; "disabled" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Enabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+             (Jsont.Object.map ~kind:"enabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Enabled)
+         in
+         let case_Disabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+             (Jsont.Object.map ~kind:"disabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Disabled)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:"Beta_managed_agents_multiagent_inline_agents_params"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Enabled -> Jsont.Object.Case.value case_Enabled ()
+                | Disabled -> Jsont.Object.Case.value case_Disabled ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Enabled; make case_Disabled; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -585,35 +654,40 @@ module Beta_managed_agents_multiagent_predefined_agent_params = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "type"; "id"; "version" ], [ "type"; "id" ]))
-            Schemas_af1fbd2b.Beta_managed_agents_agent_params.jsont
-            (fun x -> Beta_managed_agents_agent_params x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "type" ], [ "type" ]))
-            Schemas_053e06c6.Beta_managed_agents_multiagent_self_params.jsont
-            (fun x -> Beta_managed_agents_multiagent_self_params x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Beta_managed_agents_agent_params x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_af1fbd2b.Beta_managed_agents_agent_params.jsont x
-      | Beta_managed_agents_multiagent_self_params x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_053e06c6.Beta_managed_agents_multiagent_self_params.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Beta_managed_agents_multiagent_predefined_agent_params"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "type"; "id"; "version" ], [ "type"; "id" ]))
+                 Schemas_af1fbd2b.Beta_managed_agents_agent_params.jsont
+                 (fun x -> Beta_managed_agents_agent_params x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "type" ], [ "type" ]))
+                 Schemas_053e06c6.Beta_managed_agents_multiagent_self_params
+                 .jsont
+                 (fun x -> Beta_managed_agents_multiagent_self_params x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Beta_managed_agents_agent_params x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_af1fbd2b.Beta_managed_agents_agent_params.jsont x
+           | Beta_managed_agents_multiagent_self_params x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_053e06c6.Beta_managed_agents_multiagent_self_params
+                 .jsont x
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:"Beta_managed_agents_multiagent_predefined_agent_params" ~dec
+           ~enc Jsont.json))
 end
 
 module Beta_managed_agents_multiagent_workflows_enabled_params = struct
@@ -626,22 +700,24 @@ module Beta_managed_agents_multiagent_workflows_enabled_params = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_managed_agents_multiagent_workflows_enabled_params"
-      (fun inline_agents predefined_agents ->
-        { inline_agents; predefined_agents })
-    |> Jsont.Object.mem "inline_agents"
-         (Openapi_runtime.nullable
-            Beta_managed_agents_multiagent_inline_agents_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inline_agents)
-    |> Jsont.Object.mem "predefined_agents"
-         (Openapi_runtime.nullable
-            (Jsont.list
-               Beta_managed_agents_multiagent_predefined_agent_params.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.predefined_agents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_managed_agents_multiagent_workflows_enabled_params"
+           (fun inline_agents predefined_agents ->
+             { inline_agents; predefined_agents })
+        |> Jsont.Object.mem "inline_agents"
+             (Openapi_runtime.nullable
+                Beta_managed_agents_multiagent_inline_agents_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inline_agents)
+        |> Jsont.Object.mem "predefined_agents"
+             (Openapi_runtime.nullable
+                (Jsont.list
+                   Beta_managed_agents_multiagent_predefined_agent_params.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.predefined_agents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?inline_agents ?predefined_agents () =
     {
@@ -659,42 +735,53 @@ module Beta_managed_agents_multiagent_workflows_params = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "enabled"; "disabled" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Enabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
-        Beta_managed_agents_multiagent_workflows_enabled_params.jsont
-        ~dec:(fun x -> Enabled x)
-    in
-    let case_Disabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
-        (Jsont.Object.map ~kind:"disabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disabled)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_workflows_params"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Enabled x -> Jsont.Object.Case.value case_Enabled x
-           | Disabled -> Jsont.Object.Case.value case_Disabled ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Enabled; make case_Disabled; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "enabled"; "disabled" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Enabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+             (object_codec
+                Beta_managed_agents_multiagent_workflows_enabled_params.jsont)
+             ~dec:(fun x -> Enabled x)
+         in
+         let case_Disabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+             (Jsont.Object.map ~kind:"disabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Disabled)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:"Beta_managed_agents_multiagent_workflows_params" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Enabled x -> Jsont.Object.Case.value case_Enabled x
+                | Disabled -> Jsont.Object.Case.value case_Disabled ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Enabled; make case_Disabled; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -709,22 +796,24 @@ module Beta_managed_agents_multiagent_subagents_enabled_params = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_managed_agents_multiagent_subagents_enabled_params"
-      (fun inline_agents predefined_agents ->
-        { inline_agents; predefined_agents })
-    |> Jsont.Object.mem "inline_agents"
-         (Openapi_runtime.nullable
-            Beta_managed_agents_multiagent_inline_agents_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inline_agents)
-    |> Jsont.Object.mem "predefined_agents"
-         (Openapi_runtime.nullable
-            (Jsont.list
-               Beta_managed_agents_multiagent_predefined_agent_params.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.predefined_agents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_managed_agents_multiagent_subagents_enabled_params"
+           (fun inline_agents predefined_agents ->
+             { inline_agents; predefined_agents })
+        |> Jsont.Object.mem "inline_agents"
+             (Openapi_runtime.nullable
+                Beta_managed_agents_multiagent_inline_agents_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inline_agents)
+        |> Jsont.Object.mem "predefined_agents"
+             (Openapi_runtime.nullable
+                (Jsont.list
+                   Beta_managed_agents_multiagent_predefined_agent_params.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.predefined_agents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?inline_agents ?predefined_agents () =
     {
@@ -742,42 +831,53 @@ module Beta_managed_agents_multiagent_subagents_params = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "enabled"; "disabled" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Enabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
-        Beta_managed_agents_multiagent_subagents_enabled_params.jsont
-        ~dec:(fun x -> Enabled x)
-    in
-    let case_Disabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
-        (Jsont.Object.map ~kind:"disabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disabled)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_subagents_params"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Enabled x -> Jsont.Object.Case.value case_Enabled x
-           | Disabled -> Jsont.Object.Case.value case_Disabled ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Enabled; make case_Disabled; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "enabled"; "disabled" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Enabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+             (object_codec
+                Beta_managed_agents_multiagent_subagents_enabled_params.jsont)
+             ~dec:(fun x -> Enabled x)
+         in
+         let case_Disabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+             (Jsont.Object.map ~kind:"disabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Disabled)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:"Beta_managed_agents_multiagent_subagents_params" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Enabled x -> Jsont.Object.Case.value case_Enabled x
+                | Disabled -> Jsont.Object.Case.value case_Disabled ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Enabled; make case_Disabled; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -786,12 +886,14 @@ module Beta_managed_agents_multiagent_advisor_enabled_params = struct
   type t = { model : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_managed_agents_multiagent_advisor_enabled_params"
-      (fun model -> { model })
-    |> Jsont.Object.mem "model" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_managed_agents_multiagent_advisor_enabled_params"
+           (fun model -> { model })
+        |> Jsont.Object.mem "model" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~model () = { model }
 end
@@ -805,42 +907,52 @@ module Beta_managed_agents_multiagent_advisor_params = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "enabled"; "disabled" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Enabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
-        Beta_managed_agents_multiagent_advisor_enabled_params.jsont
-        ~dec:(fun x -> Enabled x)
-    in
-    let case_Disabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
-        (Jsont.Object.map ~kind:"disabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disabled)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_advisor_params"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Enabled x -> Jsont.Object.Case.value case_Enabled x
-           | Disabled -> Jsont.Object.Case.value case_Disabled ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Enabled; make case_Disabled; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "enabled"; "disabled" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Enabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+             (object_codec
+                Beta_managed_agents_multiagent_advisor_enabled_params.jsont)
+             ~dec:(fun x -> Enabled x)
+         in
+         let case_Disabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+             (Jsont.Object.map ~kind:"disabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Disabled)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_advisor_params"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Enabled x -> Jsont.Object.Case.value case_Enabled x
+                | Disabled -> Jsont.Object.Case.value case_Disabled ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Enabled; make case_Disabled; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -853,24 +965,27 @@ module Beta_managed_agents_multiagent20261001_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent20261001_params"
-      (fun workflows subagents advisor -> { workflows; subagents; advisor })
-    |> Jsont.Object.mem "workflows"
-         (Openapi_runtime.nullable
-            Beta_managed_agents_multiagent_workflows_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflows)
-    |> Jsont.Object.mem "subagents"
-         (Openapi_runtime.nullable
-            Beta_managed_agents_multiagent_subagents_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subagents)
-    |> Jsont.Object.mem "advisor"
-         (Openapi_runtime.nullable
-            Beta_managed_agents_multiagent_advisor_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.advisor)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_multiagent20261001_params"
+           (fun workflows subagents advisor ->
+             { workflows; subagents; advisor })
+        |> Jsont.Object.mem "workflows"
+             (Openapi_runtime.nullable
+                Beta_managed_agents_multiagent_workflows_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflows)
+        |> Jsont.Object.mem "subagents"
+             (Openapi_runtime.nullable
+                Beta_managed_agents_multiagent_subagents_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subagents)
+        |> Jsont.Object.mem "advisor"
+             (Openapi_runtime.nullable
+                Beta_managed_agents_multiagent_advisor_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.advisor)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?workflows ?subagents ?advisor () =
     {
@@ -889,46 +1004,56 @@ module Beta_managed_agents_multiagent_params = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "coordinator"; "multiagent_20261001" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Coordinator =
-      Jsont.Object.Case.map (Stdlib.Option.Some "coordinator")
-        Beta_managed_agents_multiagent_coordinator_params.jsont ~dec:(fun x ->
-          Coordinator x)
-    in
-    let case_Multiagent_20261001 =
-      Jsont.Object.Case.map (Stdlib.Option.Some "multiagent_20261001")
-        Beta_managed_agents_multiagent20261001_params.jsont ~dec:(fun x ->
-          Multiagent_20261001 x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_params" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Coordinator x -> Jsont.Object.Case.value case_Coordinator x
-           | Multiagent_20261001 x ->
-               Jsont.Object.Case.value case_Multiagent_20261001 x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Coordinator;
-             make case_Multiagent_20261001;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "coordinator"; "multiagent_20261001" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Coordinator =
+           Jsont.Object.Case.map (Stdlib.Option.Some "coordinator")
+             (object_codec
+                Beta_managed_agents_multiagent_coordinator_params.jsont)
+             ~dec:(fun x -> Coordinator x)
+         in
+         let case_Multiagent_20261001 =
+           Jsont.Object.Case.map (Stdlib.Option.Some "multiagent_20261001")
+             (object_codec Beta_managed_agents_multiagent20261001_params.jsont)
+             ~dec:(fun x -> Multiagent_20261001 x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_managed_agents_multiagent_params"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Coordinator x -> Jsont.Object.Case.value case_Coordinator x
+                | Multiagent_20261001 x ->
+                    Jsont.Object.Case.value case_Multiagent_20261001 x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Coordinator;
+                  make case_Multiagent_20261001;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -937,12 +1062,14 @@ module Beta_managed_agents_aws_role_execution_identity_params = struct
   type t = { role_arn : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_managed_agents_aws_role_execution_identity_params"
-      (fun role_arn -> { role_arn })
-    |> Jsont.Object.mem "role_arn" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.role_arn)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_managed_agents_aws_role_execution_identity_params"
+           (fun role_arn -> { role_arn })
+        |> Jsont.Object.mem "role_arn" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.role_arn)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~role_arn () = { role_arn }
 end
@@ -956,42 +1083,55 @@ module Beta_managed_agents_execution_identity_params = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "aws_role"; "service_account" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Aws_role =
-      Jsont.Object.Case.map (Stdlib.Option.Some "aws_role")
-        Beta_managed_agents_aws_role_execution_identity_params.jsont
-        ~dec:(fun x -> Aws_role x)
-    in
-    let case_Service_account =
-      Jsont.Object.Case.map (Stdlib.Option.Some "service_account")
-        (Jsont.Object.map ~kind:"service_account" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Service_account)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_execution_identity_params"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Aws_role x -> Jsont.Object.Case.value case_Aws_role x
-           | Service_account -> Jsont.Object.Case.value case_Service_account ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Aws_role; make case_Service_account; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "aws_role"; "service_account" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Aws_role =
+           Jsont.Object.Case.map (Stdlib.Option.Some "aws_role")
+             (object_codec
+                Beta_managed_agents_aws_role_execution_identity_params.jsont)
+             ~dec:(fun x -> Aws_role x)
+         in
+         let case_Service_account =
+           Jsont.Object.Case.map (Stdlib.Option.Some "service_account")
+             (Jsont.Object.map ~kind:"service_account" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Service_account)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_managed_agents_execution_identity_params"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Aws_role x -> Jsont.Object.Case.value case_Aws_role x
+                | Service_account ->
+                    Jsont.Object.Case.value case_Service_account ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Aws_role; make case_Service_account; make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -1014,73 +1154,78 @@ module Beta_managed_agents_create_agent_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_create_agent_params"
-      (fun
-        name
-        model
-        description
-        system
-        tools
-        mcp_servers
-        skills
-        metadata
-        multiagent
-        execution_identity
-      ->
-        {
-          name;
-          model;
-          description;
-          system;
-          tools;
-          mcp_servers;
-          skills;
-          metadata;
-          multiagent;
-          execution_identity;
-        })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "model"
-         Schemas_7399f277.Beta_managed_agents_model_params.jsont
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "description" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "system" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.system)
-    |> Jsont.Object.mem "tools"
-         (Jsont.option
-            (Jsont.list
-               Schemas_7399f277.Beta_managed_agents_agent_tool_params.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.mem "mcp_servers"
-         (Jsont.option
-            (Jsont.list
-               Schemas_7399f277.Beta_managed_agents_mcp_server_params.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mcp_servers)
-    |> Jsont.Object.mem "skills"
-         (Jsont.option
-            (Jsont.list Schemas_7399f277.Beta_managed_agents_skill_params.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skills)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "multiagent"
-         (Openapi_runtime.nullable Beta_managed_agents_multiagent_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.multiagent)
-    |> Jsont.Object.mem "execution_identity"
-         (Openapi_runtime.nullable
-            Beta_managed_agents_execution_identity_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.execution_identity)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_create_agent_params"
+           (fun
+             name
+             model
+             description
+             system
+             tools
+             mcp_servers
+             skills
+             metadata
+             multiagent
+             execution_identity
+           ->
+             {
+               name;
+               model;
+               description;
+               system;
+               tools;
+               mcp_servers;
+               skills;
+               metadata;
+               multiagent;
+               execution_identity;
+             })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "model"
+             Schemas_7399f277.Beta_managed_agents_model_params.jsont
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "system" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.system)
+        |> Jsont.Object.mem "tools"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_7399f277.Beta_managed_agents_agent_tool_params.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.mem "mcp_servers"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_7399f277.Beta_managed_agents_mcp_server_params.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mcp_servers)
+        |> Jsont.Object.mem "skills"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_7399f277.Beta_managed_agents_skill_params.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skills)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "multiagent"
+             (Openapi_runtime.nullable
+                Beta_managed_agents_multiagent_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.multiagent)
+        |> Jsont.Object.mem "execution_identity"
+             (Openapi_runtime.nullable
+                Beta_managed_agents_execution_identity_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.execution_identity)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~model ?description ?system ?tools ?mcp_servers ?skills
       ?metadata ?multiagent ?execution_identity () =
@@ -1121,81 +1266,87 @@ module Beta_managed_agents_update_agent_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_update_agent_params"
-      (fun
-        version
-        name
-        description
-        model
-        system
-        tools
-        mcp_servers
-        skills
-        metadata
-        multiagent
-        execution_identity
-      ->
-        {
-          version;
-          name;
-          description;
-          model;
-          system;
-          tools;
-          mcp_servers;
-          skills;
-          metadata;
-          multiagent;
-          execution_identity;
-        })
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "model"
-         (Jsont.option Schemas_7399f277.Beta_managed_agents_model_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "system" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.system)
-    |> Jsont.Object.mem "tools"
-         (Openapi_runtime.nullable
-            (Jsont.list
-               Schemas_7399f277.Beta_managed_agents_agent_tool_params.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.mem "mcp_servers"
-         (Openapi_runtime.nullable
-            (Jsont.list
-               Schemas_7399f277.Beta_managed_agents_mcp_server_params.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mcp_servers)
-    |> Jsont.Object.mem "skills"
-         (Openapi_runtime.nullable
-            (Jsont.list Schemas_7399f277.Beta_managed_agents_skill_params.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skills)
-    |> Jsont.Object.mem "metadata"
-         (Openapi_runtime.nullable
-            (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "multiagent"
-         (Openapi_runtime.nullable Beta_managed_agents_multiagent_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.multiagent)
-    |> Jsont.Object.mem "execution_identity"
-         (Openapi_runtime.nullable
-            Beta_managed_agents_execution_identity_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.execution_identity)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_update_agent_params"
+           (fun
+             version
+             name
+             description
+             model
+             system
+             tools
+             mcp_servers
+             skills
+             metadata
+             multiagent
+             execution_identity
+           ->
+             {
+               version;
+               name;
+               description;
+               model;
+               system;
+               tools;
+               mcp_servers;
+               skills;
+               metadata;
+               multiagent;
+               execution_identity;
+             })
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "model"
+             (Jsont.option
+                Schemas_7399f277.Beta_managed_agents_model_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "system" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.system)
+        |> Jsont.Object.mem "tools"
+             (Openapi_runtime.nullable
+                (Jsont.list
+                   Schemas_7399f277.Beta_managed_agents_agent_tool_params.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.mem "mcp_servers"
+             (Openapi_runtime.nullable
+                (Jsont.list
+                   Schemas_7399f277.Beta_managed_agents_mcp_server_params.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mcp_servers)
+        |> Jsont.Object.mem "skills"
+             (Openapi_runtime.nullable
+                (Jsont.list
+                   Schemas_7399f277.Beta_managed_agents_skill_params.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skills)
+        |> Jsont.Object.mem "metadata"
+             (Openapi_runtime.nullable
+                (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "multiagent"
+             (Openapi_runtime.nullable
+                Beta_managed_agents_multiagent_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.multiagent)
+        |> Jsont.Object.mem "execution_identity"
+             (Openapi_runtime.nullable
+                Beta_managed_agents_execution_identity_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.execution_identity)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?version ?name ?description ?model ?system ?tools ?mcp_servers
       ?skills ?metadata ?multiagent ?execution_identity () =

@@ -32,6 +32,6 @@
 (package
  (name anthropic-api-async)
  (synopsis "Run the Claude API's operations with Async")
- (description "openapi-async (libcurl) with the Claude API's base URL, version, key, retry rules and timeout, and streamed messages.")
+ (description "openapi-async with the Claude API's base URL, version, key, retry rules and timeout, and streamed messages. A program links openapi-async's backend too: openapi-async-curl, with libcurl.")
  (tags (anthropic claude async))
  (depends (ocaml (>= 5.1)) dune (anthropic-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-async (>= 0.1.0)) (async_kernel (>= v0.16))))

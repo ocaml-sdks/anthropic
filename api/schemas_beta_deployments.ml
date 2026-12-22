@@ -10,28 +10,30 @@ module Beta_managed_agents_agent_union_params = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "type"; "id"; "version" ], [ "type"; "id" ]))
-            Schemas_af1fbd2b.Beta_managed_agents_agent_params.jsont
-            (fun x -> Beta_managed_agents_agent_params x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Beta_managed_agents_agent_params x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_af1fbd2b.Beta_managed_agents_agent_params.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Beta_managed_agents_agent_union_params" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "type"; "id"; "version" ], [ "type"; "id" ]))
+                 Schemas_af1fbd2b.Beta_managed_agents_agent_params.jsont
+                 (fun x -> Beta_managed_agents_agent_params x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Beta_managed_agents_agent_params x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_af1fbd2b.Beta_managed_agents_agent_params.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Beta_managed_agents_agent_union_params" ~dec ~enc
+           Jsont.json))
 end
 
 module Beta_managed_agents_deployment_initial_event_params = struct
@@ -47,53 +49,70 @@ module Beta_managed_agents_deployment_initial_event_params = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "user.message"; "user.define_outcome"; "system.message" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_User_message =
-      Jsont.Object.Case.map (Stdlib.Option.Some "user.message")
-        Schemas_f8dc708d.Beta_managed_agents_user_message_event_params.jsont
-        ~dec:(fun x -> User_message x)
-    in
-    let case_User_define_outcome =
-      Jsont.Object.Case.map (Stdlib.Option.Some "user.define_outcome")
-        Schemas_f8dc708d.Beta_managed_agents_user_define_outcome_event_params
-        .jsont ~dec:(fun x -> User_define_outcome x)
-    in
-    let case_System_message =
-      Jsont.Object.Case.map (Stdlib.Option.Some "system.message")
-        Schemas_c529298b.Beta_managed_agents_system_message_event_params.jsont
-        ~dec:(fun x -> System_message x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_deployment_initial_event_params"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | User_message x -> Jsont.Object.Case.value case_User_message x
-           | User_define_outcome x ->
-               Jsont.Object.Case.value case_User_define_outcome x
-           | System_message x -> Jsont.Object.Case.value case_System_message x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_User_message;
-             make case_User_define_outcome;
-             make case_System_message;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known =
+           [ "user.message"; "user.define_outcome"; "system.message" ]
+         in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_User_message =
+           Jsont.Object.Case.map (Stdlib.Option.Some "user.message")
+             (object_codec
+                Schemas_f8dc708d.Beta_managed_agents_user_message_event_params
+                .jsont) ~dec:(fun x -> User_message x)
+         in
+         let case_User_define_outcome =
+           Jsont.Object.Case.map (Stdlib.Option.Some "user.define_outcome")
+             (object_codec
+                Schemas_f8dc708d
+                .Beta_managed_agents_user_define_outcome_event_params
+                .jsont) ~dec:(fun x -> User_define_outcome x)
+         in
+         let case_System_message =
+           Jsont.Object.Case.map (Stdlib.Option.Some "system.message")
+             (object_codec
+                Schemas_c529298b.Beta_managed_agents_system_message_event_params
+                .jsont) ~dec:(fun x -> System_message x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:"Beta_managed_agents_deployment_initial_event_params"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | User_message x -> Jsont.Object.Case.value case_User_message x
+                | User_define_outcome x ->
+                    Jsont.Object.Case.value case_User_define_outcome x
+                | System_message x ->
+                    Jsont.Object.Case.value case_System_message x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_User_message;
+                  make case_User_define_outcome;
+                  make case_System_message;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -103,39 +122,43 @@ module Beta_managed_agents_schedule_params = struct
   type t = { expression : string; timezone : string; type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "cron" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Cron =
-      Jsont.Object.Case.map (Stdlib.Option.Some "cron")
-        (Jsont.Object.map ~kind:"cron" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Cron)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_schedule_params"
-      (fun expression timezone type_ -> { expression; timezone; type_ })
-    |> Jsont.Object.mem "expression" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "timezone" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timezone)
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Cron -> Jsont.Object.Case.value case_Cron ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Cron; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "cron" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Cron =
+           Jsont.Object.Case.map (Stdlib.Option.Some "cron")
+             (Jsont.Object.map ~kind:"cron" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Cron)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_managed_agents_schedule_params"
+           (fun expression timezone type_ -> { expression; timezone; type_ })
+         |> Jsont.Object.mem "expression"
+              (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+              ~enc:(fun (r : t) -> r.expression)
+         |> Jsont.Object.mem "timezone"
+              (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+              ~enc:(fun (r : t) -> r.timezone)
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Cron -> Jsont.Object.Case.value case_Cron ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.[ make case_Cron; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~expression ~timezone ~type_ () = { expression; timezone; type_ }
 end
@@ -156,72 +179,75 @@ module Beta_managed_agents_create_deployment_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_create_deployment_params"
-      (fun
-        name
-        description
-        agent
-        environment_id
-        vault_ids
-        initial_events
-        resources
-        metadata
-        schedule
-        budget
-      ->
-        {
-          name;
-          description;
-          agent;
-          environment_id;
-          vault_ids;
-          initial_events;
-          resources;
-          metadata;
-          schedule;
-          budget;
-        })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "agent" Beta_managed_agents_agent_union_params.jsont
-         ~enc:(fun (r : t) -> r.agent)
-    |> Jsont.Object.mem "environment_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.environment_id)
-    |> Jsont.Object.mem "vault_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vault_ids)
-    |> Jsont.Object.mem "initial_events"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Beta_managed_agents_deployment_initial_event_params.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.initial_events)
-    |> Jsont.Object.mem "resources"
-         (Jsont.option
-            (Jsont.list
-               Schemas_f8dc708d.Beta_managed_agents_session_resource_params
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "schedule"
-         (Openapi_runtime.nullable Beta_managed_agents_schedule_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schedule)
-    |> Jsont.Object.mem "budget"
-         (Openapi_runtime.nullable
-            Schemas_c529298b.Beta_managed_agents_budget.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_create_deployment_params"
+           (fun
+             name
+             description
+             agent
+             environment_id
+             vault_ids
+             initial_events
+             resources
+             metadata
+             schedule
+             budget
+           ->
+             {
+               name;
+               description;
+               agent;
+               environment_id;
+               vault_ids;
+               initial_events;
+               resources;
+               metadata;
+               schedule;
+               budget;
+             })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "agent" Beta_managed_agents_agent_union_params.jsont
+             ~enc:(fun (r : t) -> r.agent)
+        |> Jsont.Object.mem "environment_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.environment_id)
+        |> Jsont.Object.mem "vault_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vault_ids)
+        |> Jsont.Object.mem "initial_events"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Beta_managed_agents_deployment_initial_event_params.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.initial_events)
+        |> Jsont.Object.mem "resources"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_f8dc708d.Beta_managed_agents_session_resource_params
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resources)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "schedule"
+             (Openapi_runtime.nullable Beta_managed_agents_schedule_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schedule)
+        |> Jsont.Object.mem "budget"
+             (Openapi_runtime.nullable
+                Schemas_c529298b.Beta_managed_agents_budget.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?description ~agent ~environment_id ?vault_ids ~initial_events
       ?resources ?metadata ?schedule ?budget () =
@@ -245,15 +271,18 @@ module Beta_managed_agents_deployment_user_message_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_deployment_user_message_event"
-      (fun content -> { content })
-    |> Jsont.Object.mem "content"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Schemas_c529298b.Beta_managed_agents_user_content_block.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_managed_agents_deployment_user_message_event"
+           (fun content -> { content })
+        |> Jsont.Object.mem "content"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Schemas_c529298b.Beta_managed_agents_user_content_block.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content () = { content }
 end
@@ -266,19 +295,22 @@ module Beta_managed_agents_deployment_user_define_outcome_event = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_managed_agents_deployment_user_define_outcome_event"
-      (fun description rubric max_iterations ->
-        { description; rubric; max_iterations })
-    |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "rubric"
-         Schemas_c529298b.Beta_managed_agents_rubric.jsont ~enc:(fun (r : t) ->
-           r.rubric)
-    |> Jsont.Object.mem "max_iterations" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_iterations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_managed_agents_deployment_user_define_outcome_event"
+           (fun description rubric max_iterations ->
+             { description; rubric; max_iterations })
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "rubric"
+             Schemas_c529298b.Beta_managed_agents_rubric.jsont
+             ~enc:(fun (r : t) -> r.rubric)
+        |> Jsont.Object.mem "max_iterations" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_iterations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~description ~rubric ?max_iterations () =
     { description; rubric; max_iterations }
@@ -290,15 +322,19 @@ module Beta_managed_agents_deployment_system_message_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_deployment_system_message_event"
-      (fun content -> { content })
-    |> Jsont.Object.mem "content"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Schemas_c529298b.Beta_managed_agents_system_content_block.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_managed_agents_deployment_system_message_event"
+           (fun content -> { content })
+        |> Jsont.Object.mem "content"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Schemas_c529298b.Beta_managed_agents_system_content_block
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content () = { content }
 end
@@ -314,53 +350,68 @@ module Beta_managed_agents_deployment_initial_event = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "user.message"; "user.define_outcome"; "system.message" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_User_message =
-      Jsont.Object.Case.map (Stdlib.Option.Some "user.message")
-        Beta_managed_agents_deployment_user_message_event.jsont ~dec:(fun x ->
-          User_message x)
-    in
-    let case_User_define_outcome =
-      Jsont.Object.Case.map (Stdlib.Option.Some "user.define_outcome")
-        Beta_managed_agents_deployment_user_define_outcome_event.jsont
-        ~dec:(fun x -> User_define_outcome x)
-    in
-    let case_System_message =
-      Jsont.Object.Case.map (Stdlib.Option.Some "system.message")
-        Beta_managed_agents_deployment_system_message_event.jsont ~dec:(fun x ->
-          System_message x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_deployment_initial_event"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | User_message x -> Jsont.Object.Case.value case_User_message x
-           | User_define_outcome x ->
-               Jsont.Object.Case.value case_User_define_outcome x
-           | System_message x -> Jsont.Object.Case.value case_System_message x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_User_message;
-             make case_User_define_outcome;
-             make case_System_message;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known =
+           [ "user.message"; "user.define_outcome"; "system.message" ]
+         in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_User_message =
+           Jsont.Object.Case.map (Stdlib.Option.Some "user.message")
+             (object_codec
+                Beta_managed_agents_deployment_user_message_event.jsont)
+             ~dec:(fun x -> User_message x)
+         in
+         let case_User_define_outcome =
+           Jsont.Object.Case.map (Stdlib.Option.Some "user.define_outcome")
+             (object_codec
+                Beta_managed_agents_deployment_user_define_outcome_event.jsont)
+             ~dec:(fun x -> User_define_outcome x)
+         in
+         let case_System_message =
+           Jsont.Object.Case.map (Stdlib.Option.Some "system.message")
+             (object_codec
+                Beta_managed_agents_deployment_system_message_event.jsont)
+             ~dec:(fun x -> System_message x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_managed_agents_deployment_initial_event"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | User_message x -> Jsont.Object.Case.value case_User_message x
+                | User_define_outcome x ->
+                    Jsont.Object.Case.value case_User_define_outcome x
+                | System_message x ->
+                    Jsont.Object.Case.value case_System_message x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_User_message;
+                  make case_User_define_outcome;
+                  make case_System_message;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -373,20 +424,22 @@ module Beta_managed_agents_git_hub_repository_resource_config = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_managed_agents_git_hub_repository_resource_config"
-      (fun url mount_path checkout -> { url; mount_path; checkout })
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "mount_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mount_path)
-    |> Jsont.Object.mem "checkout"
-         (Jsont.option
-            Schemas_f8dc708d.Beta_managed_agents_repository_checkout.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.checkout)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_managed_agents_git_hub_repository_resource_config"
+           (fun url mount_path checkout -> { url; mount_path; checkout })
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "mount_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mount_path)
+        |> Jsont.Object.mem "checkout"
+             (Jsont.option
+                Schemas_f8dc708d.Beta_managed_agents_repository_checkout.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.checkout)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url ?mount_path ?checkout () = { url; mount_path; checkout }
 end
@@ -395,14 +448,16 @@ module Beta_managed_agents_file_resource_config = struct
   type t = { file_id : string; mount_path : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_file_resource_config"
-      (fun file_id mount_path -> { file_id; mount_path })
-    |> Jsont.Object.mem "file_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.file_id)
-    |> Jsont.Object.mem "mount_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mount_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_file_resource_config"
+           (fun file_id mount_path -> { file_id; mount_path })
+        |> Jsont.Object.mem "file_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.file_id)
+        |> Jsont.Object.mem "mount_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mount_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~file_id ?mount_path () = { file_id; mount_path }
 end
@@ -415,20 +470,23 @@ module Beta_managed_agents_memory_store_resource_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_memory_store_resource_config"
-      (fun memory_store_id access instructions ->
-        { memory_store_id; access; instructions })
-    |> Jsont.Object.mem "memory_store_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.memory_store_id)
-    |> Jsont.Object.mem "access"
-         (Jsont.option Schemas_c529298b.Beta_managed_agents_mount_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.access)
-    |> Jsont.Object.mem "instructions" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.instructions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_managed_agents_memory_store_resource_config"
+           (fun memory_store_id access instructions ->
+             { memory_store_id; access; instructions })
+        |> Jsont.Object.mem "memory_store_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.memory_store_id)
+        |> Jsont.Object.mem "access"
+             (Jsont.option Schemas_c529298b.Beta_managed_agents_mount_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.access)
+        |> Jsont.Object.mem "instructions" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.instructions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~memory_store_id ?access ?instructions () =
     { memory_store_id; access; instructions }
@@ -445,52 +503,64 @@ module Beta_managed_agents_session_resource_config = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "github_repository"; "file"; "memory_store" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Github_repository =
-      Jsont.Object.Case.map (Stdlib.Option.Some "github_repository")
-        Beta_managed_agents_git_hub_repository_resource_config.jsont
-        ~dec:(fun x -> Github_repository x)
-    in
-    let case_File =
-      Jsont.Object.Case.map (Stdlib.Option.Some "file")
-        Beta_managed_agents_file_resource_config.jsont ~dec:(fun x -> File x)
-    in
-    let case_Memory_store =
-      Jsont.Object.Case.map (Stdlib.Option.Some "memory_store")
-        Beta_managed_agents_memory_store_resource_config.jsont ~dec:(fun x ->
-          Memory_store x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_session_resource_config"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Github_repository x ->
-               Jsont.Object.Case.value case_Github_repository x
-           | File x -> Jsont.Object.Case.value case_File x
-           | Memory_store x -> Jsont.Object.Case.value case_Memory_store x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Github_repository;
-             make case_File;
-             make case_Memory_store;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "github_repository"; "file"; "memory_store" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Github_repository =
+           Jsont.Object.Case.map (Stdlib.Option.Some "github_repository")
+             (object_codec
+                Beta_managed_agents_git_hub_repository_resource_config.jsont)
+             ~dec:(fun x -> Github_repository x)
+         in
+         let case_File =
+           Jsont.Object.Case.map (Stdlib.Option.Some "file")
+             (object_codec Beta_managed_agents_file_resource_config.jsont)
+             ~dec:(fun x -> File x)
+         in
+         let case_Memory_store =
+           Jsont.Object.Case.map (Stdlib.Option.Some "memory_store")
+             (object_codec
+                Beta_managed_agents_memory_store_resource_config.jsont)
+             ~dec:(fun x -> Memory_store x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_managed_agents_session_resource_config"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Github_repository x ->
+                    Jsont.Object.Case.value case_Github_repository x
+                | File x -> Jsont.Object.Case.value case_File x
+                | Memory_store x -> Jsont.Object.Case.value case_Memory_store x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Github_repository;
+                  make case_File;
+                  make case_Memory_store;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -507,48 +577,52 @@ module Beta_managed_agents_schedule = struct
   }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "cron" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Cron =
-      Jsont.Object.Case.map (Stdlib.Option.Some "cron")
-        (Jsont.Object.map ~kind:"cron" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Cron)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_schedule"
-      (fun expression timezone last_run_at upcoming_runs_at type_ ->
-        { expression; timezone; last_run_at; upcoming_runs_at; type_ })
-    |> Jsont.Object.mem "expression" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "timezone" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timezone)
-    |> Jsont.Object.mem "last_run_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_run_at)
-    |> Jsont.Object.mem "upcoming_runs_at"
-         (Jsont.option (Jsont.list Openapi_runtime.date_time))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.upcoming_runs_at)
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Cron -> Jsont.Object.Case.value case_Cron ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Cron; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "cron" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Cron =
+           Jsont.Object.Case.map (Stdlib.Option.Some "cron")
+             (Jsont.Object.map ~kind:"cron" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Cron)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_managed_agents_schedule"
+           (fun expression timezone last_run_at upcoming_runs_at type_ ->
+             { expression; timezone; last_run_at; upcoming_runs_at; type_ })
+         |> Jsont.Object.mem "expression"
+              (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+              ~enc:(fun (r : t) -> r.expression)
+         |> Jsont.Object.mem "timezone"
+              (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+              ~enc:(fun (r : t) -> r.timezone)
+         |> Jsont.Object.mem "last_run_at"
+              (Openapi_runtime.optional Openapi_runtime.date_time)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.last_run_at)
+         |> Jsont.Object.mem "upcoming_runs_at"
+              (Jsont.option (Jsont.list Openapi_runtime.date_time))
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.upcoming_runs_at)
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Cron -> Jsont.Object.Case.value case_Cron ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.[ make case_Cron; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~expression ~timezone ?last_run_at ?upcoming_runs_at ~type_ () =
     { expression; timezone; last_run_at; upcoming_runs_at; type_ }
@@ -568,8 +642,10 @@ module Beta_managed_agents_deployment_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_managed_agents_deployment_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_managed_agents_deployment_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_managed_agents_deployment_paused_reason_error = struct
@@ -593,176 +669,185 @@ module Beta_managed_agents_deployment_paused_reason_error = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known =
-      [
-        "environment_archived_error";
-        "agent_archived_error";
-        "environment_not_found_error";
-        "vault_not_found_error";
-        "file_not_found_error";
-        "session_resource_not_found_error";
-        "workspace_archived_error";
-        "organization_disabled_error";
-        "memory_store_archived_error";
-        "skill_not_found_error";
-        "vault_archived_error";
-        "unknown_error";
-        "self_hosted_resources_unsupported_error";
-        "mcp_egress_blocked_error";
-      ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Environment_archived_error =
-      Jsont.Object.Case.map (Stdlib.Option.Some "environment_archived_error")
-        (Jsont.Object.map ~kind:"environment_archived_error" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Environment_archived_error)
-    in
-    let case_Agent_archived_error =
-      Jsont.Object.Case.map (Stdlib.Option.Some "agent_archived_error")
-        (Jsont.Object.map ~kind:"agent_archived_error" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Agent_archived_error)
-    in
-    let case_Environment_not_found_error =
-      Jsont.Object.Case.map (Stdlib.Option.Some "environment_not_found_error")
-        (Jsont.Object.map ~kind:"environment_not_found_error" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Environment_not_found_error)
-    in
-    let case_Vault_not_found_error =
-      Jsont.Object.Case.map (Stdlib.Option.Some "vault_not_found_error")
-        (Jsont.Object.map ~kind:"vault_not_found_error" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Vault_not_found_error)
-    in
-    let case_File_not_found_error =
-      Jsont.Object.Case.map (Stdlib.Option.Some "file_not_found_error")
-        (Jsont.Object.map ~kind:"file_not_found_error" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> File_not_found_error)
-    in
-    let case_Session_resource_not_found_error =
-      Jsont.Object.Case.map
-        (Stdlib.Option.Some "session_resource_not_found_error")
-        (Jsont.Object.map ~kind:"session_resource_not_found_error" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Session_resource_not_found_error)
-    in
-    let case_Workspace_archived_error =
-      Jsont.Object.Case.map (Stdlib.Option.Some "workspace_archived_error")
-        (Jsont.Object.map ~kind:"workspace_archived_error" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Workspace_archived_error)
-    in
-    let case_Organization_disabled_error =
-      Jsont.Object.Case.map (Stdlib.Option.Some "organization_disabled_error")
-        (Jsont.Object.map ~kind:"organization_disabled_error" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Organization_disabled_error)
-    in
-    let case_Memory_store_archived_error =
-      Jsont.Object.Case.map (Stdlib.Option.Some "memory_store_archived_error")
-        (Jsont.Object.map ~kind:"memory_store_archived_error" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Memory_store_archived_error)
-    in
-    let case_Skill_not_found_error =
-      Jsont.Object.Case.map (Stdlib.Option.Some "skill_not_found_error")
-        (Jsont.Object.map ~kind:"skill_not_found_error" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Skill_not_found_error)
-    in
-    let case_Vault_archived_error =
-      Jsont.Object.Case.map (Stdlib.Option.Some "vault_archived_error")
-        (Jsont.Object.map ~kind:"vault_archived_error" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Vault_archived_error)
-    in
-    let case_Unknown_error =
-      Jsont.Object.Case.map (Stdlib.Option.Some "unknown_error")
-        (Jsont.Object.map ~kind:"unknown_error" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Unknown_error)
-    in
-    let case_Self_hosted_resources_unsupported_error =
-      Jsont.Object.Case.map
-        (Stdlib.Option.Some "self_hosted_resources_unsupported_error")
-        (Jsont.Object.map ~kind:"self_hosted_resources_unsupported_error" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Self_hosted_resources_unsupported_error)
-    in
-    let case_Mcp_egress_blocked_error =
-      Jsont.Object.Case.map (Stdlib.Option.Some "mcp_egress_blocked_error")
-        (Jsont.Object.map ~kind:"mcp_egress_blocked_error" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Mcp_egress_blocked_error)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_deployment_paused_reason_error"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Environment_archived_error ->
-               Jsont.Object.Case.value case_Environment_archived_error ()
-           | Agent_archived_error ->
-               Jsont.Object.Case.value case_Agent_archived_error ()
-           | Environment_not_found_error ->
-               Jsont.Object.Case.value case_Environment_not_found_error ()
-           | Vault_not_found_error ->
-               Jsont.Object.Case.value case_Vault_not_found_error ()
-           | File_not_found_error ->
-               Jsont.Object.Case.value case_File_not_found_error ()
-           | Session_resource_not_found_error ->
-               Jsont.Object.Case.value case_Session_resource_not_found_error ()
-           | Workspace_archived_error ->
-               Jsont.Object.Case.value case_Workspace_archived_error ()
-           | Organization_disabled_error ->
-               Jsont.Object.Case.value case_Organization_disabled_error ()
-           | Memory_store_archived_error ->
-               Jsont.Object.Case.value case_Memory_store_archived_error ()
-           | Skill_not_found_error ->
-               Jsont.Object.Case.value case_Skill_not_found_error ()
-           | Vault_archived_error ->
-               Jsont.Object.Case.value case_Vault_archived_error ()
-           | Unknown_error -> Jsont.Object.Case.value case_Unknown_error ()
-           | Self_hosted_resources_unsupported_error ->
-               Jsont.Object.Case.value
-                 case_Self_hosted_resources_unsupported_error ()
-           | Mcp_egress_blocked_error ->
-               Jsont.Object.Case.value case_Mcp_egress_blocked_error ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known =
            [
-             make case_Environment_archived_error;
-             make case_Agent_archived_error;
-             make case_Environment_not_found_error;
-             make case_Vault_not_found_error;
-             make case_File_not_found_error;
-             make case_Session_resource_not_found_error;
-             make case_Workspace_archived_error;
-             make case_Organization_disabled_error;
-             make case_Memory_store_archived_error;
-             make case_Skill_not_found_error;
-             make case_Vault_archived_error;
-             make case_Unknown_error;
-             make case_Self_hosted_resources_unsupported_error;
-             make case_Mcp_egress_blocked_error;
-             make case_other;
+             "environment_archived_error";
+             "agent_archived_error";
+             "environment_not_found_error";
+             "vault_not_found_error";
+             "file_not_found_error";
+             "session_resource_not_found_error";
+             "workspace_archived_error";
+             "organization_disabled_error";
+             "memory_store_archived_error";
+             "skill_not_found_error";
+             "vault_archived_error";
+             "unknown_error";
+             "self_hosted_resources_unsupported_error";
+             "mcp_egress_blocked_error";
            ]
-    |> Jsont.Object.finish
+         in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Environment_archived_error =
+           Jsont.Object.Case.map
+             (Stdlib.Option.Some "environment_archived_error")
+             (Jsont.Object.map ~kind:"environment_archived_error" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Environment_archived_error)
+         in
+         let case_Agent_archived_error =
+           Jsont.Object.Case.map (Stdlib.Option.Some "agent_archived_error")
+             (Jsont.Object.map ~kind:"agent_archived_error" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Agent_archived_error)
+         in
+         let case_Environment_not_found_error =
+           Jsont.Object.Case.map
+             (Stdlib.Option.Some "environment_not_found_error")
+             (Jsont.Object.map ~kind:"environment_not_found_error" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Environment_not_found_error)
+         in
+         let case_Vault_not_found_error =
+           Jsont.Object.Case.map (Stdlib.Option.Some "vault_not_found_error")
+             (Jsont.Object.map ~kind:"vault_not_found_error" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Vault_not_found_error)
+         in
+         let case_File_not_found_error =
+           Jsont.Object.Case.map (Stdlib.Option.Some "file_not_found_error")
+             (Jsont.Object.map ~kind:"file_not_found_error" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> File_not_found_error)
+         in
+         let case_Session_resource_not_found_error =
+           Jsont.Object.Case.map
+             (Stdlib.Option.Some "session_resource_not_found_error")
+             (Jsont.Object.map ~kind:"session_resource_not_found_error" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Session_resource_not_found_error)
+         in
+         let case_Workspace_archived_error =
+           Jsont.Object.Case.map (Stdlib.Option.Some "workspace_archived_error")
+             (Jsont.Object.map ~kind:"workspace_archived_error" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Workspace_archived_error)
+         in
+         let case_Organization_disabled_error =
+           Jsont.Object.Case.map
+             (Stdlib.Option.Some "organization_disabled_error")
+             (Jsont.Object.map ~kind:"organization_disabled_error" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Organization_disabled_error)
+         in
+         let case_Memory_store_archived_error =
+           Jsont.Object.Case.map
+             (Stdlib.Option.Some "memory_store_archived_error")
+             (Jsont.Object.map ~kind:"memory_store_archived_error" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Memory_store_archived_error)
+         in
+         let case_Skill_not_found_error =
+           Jsont.Object.Case.map (Stdlib.Option.Some "skill_not_found_error")
+             (Jsont.Object.map ~kind:"skill_not_found_error" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Skill_not_found_error)
+         in
+         let case_Vault_archived_error =
+           Jsont.Object.Case.map (Stdlib.Option.Some "vault_archived_error")
+             (Jsont.Object.map ~kind:"vault_archived_error" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Vault_archived_error)
+         in
+         let case_Unknown_error =
+           Jsont.Object.Case.map (Stdlib.Option.Some "unknown_error")
+             (Jsont.Object.map ~kind:"unknown_error" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Unknown_error)
+         in
+         let case_Self_hosted_resources_unsupported_error =
+           Jsont.Object.Case.map
+             (Stdlib.Option.Some "self_hosted_resources_unsupported_error")
+             (Jsont.Object.map ~kind:"self_hosted_resources_unsupported_error"
+                ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Self_hosted_resources_unsupported_error)
+         in
+         let case_Mcp_egress_blocked_error =
+           Jsont.Object.Case.map (Stdlib.Option.Some "mcp_egress_blocked_error")
+             (Jsont.Object.map ~kind:"mcp_egress_blocked_error" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Mcp_egress_blocked_error)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:"Beta_managed_agents_deployment_paused_reason_error"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Environment_archived_error ->
+                    Jsont.Object.Case.value case_Environment_archived_error ()
+                | Agent_archived_error ->
+                    Jsont.Object.Case.value case_Agent_archived_error ()
+                | Environment_not_found_error ->
+                    Jsont.Object.Case.value case_Environment_not_found_error ()
+                | Vault_not_found_error ->
+                    Jsont.Object.Case.value case_Vault_not_found_error ()
+                | File_not_found_error ->
+                    Jsont.Object.Case.value case_File_not_found_error ()
+                | Session_resource_not_found_error ->
+                    Jsont.Object.Case.value
+                      case_Session_resource_not_found_error ()
+                | Workspace_archived_error ->
+                    Jsont.Object.Case.value case_Workspace_archived_error ()
+                | Organization_disabled_error ->
+                    Jsont.Object.Case.value case_Organization_disabled_error ()
+                | Memory_store_archived_error ->
+                    Jsont.Object.Case.value case_Memory_store_archived_error ()
+                | Skill_not_found_error ->
+                    Jsont.Object.Case.value case_Skill_not_found_error ()
+                | Vault_archived_error ->
+                    Jsont.Object.Case.value case_Vault_archived_error ()
+                | Unknown_error -> Jsont.Object.Case.value case_Unknown_error ()
+                | Self_hosted_resources_unsupported_error ->
+                    Jsont.Object.Case.value
+                      case_Self_hosted_resources_unsupported_error ()
+                | Mcp_egress_blocked_error ->
+                    Jsont.Object.Case.value case_Mcp_egress_blocked_error ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Environment_archived_error;
+                  make case_Agent_archived_error;
+                  make case_Environment_not_found_error;
+                  make case_Vault_not_found_error;
+                  make case_File_not_found_error;
+                  make case_Session_resource_not_found_error;
+                  make case_Workspace_archived_error;
+                  make case_Organization_disabled_error;
+                  make case_Memory_store_archived_error;
+                  make case_Skill_not_found_error;
+                  make case_Vault_archived_error;
+                  make case_Unknown_error;
+                  make case_Self_hosted_resources_unsupported_error;
+                  make case_Mcp_egress_blocked_error;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -771,12 +856,15 @@ module Beta_managed_agents_error_deployment_paused_reason = struct
   type t = { error : Beta_managed_agents_deployment_paused_reason_error.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_error_deployment_paused_reason"
-      (fun error -> { error })
-    |> Jsont.Object.mem "error"
-         Beta_managed_agents_deployment_paused_reason_error.jsont
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_managed_agents_error_deployment_paused_reason"
+           (fun error -> { error })
+        |> Jsont.Object.mem "error"
+             Beta_managed_agents_deployment_paused_reason_error.jsont
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~error () = { error }
 end
@@ -790,42 +878,52 @@ module Beta_managed_agents_deployment_paused_reason = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "manual"; "error" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Manual =
-      Jsont.Object.Case.map (Stdlib.Option.Some "manual")
-        (Jsont.Object.map ~kind:"manual" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Manual)
-    in
-    let case_Error =
-      Jsont.Object.Case.map (Stdlib.Option.Some "error")
-        Beta_managed_agents_error_deployment_paused_reason.jsont ~dec:(fun x ->
-          Error x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_deployment_paused_reason"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Manual -> Jsont.Object.Case.value case_Manual ()
-           | Error x -> Jsont.Object.Case.value case_Error x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Manual; make case_Error; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "manual"; "error" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Manual =
+           Jsont.Object.Case.map (Stdlib.Option.Some "manual")
+             (Jsont.Object.map ~kind:"manual" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Manual)
+         in
+         let case_Error =
+           Jsont.Object.Case.map (Stdlib.Option.Some "error")
+             (object_codec
+                Beta_managed_agents_error_deployment_paused_reason.jsont)
+             ~dec:(fun x -> Error x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_managed_agents_deployment_paused_reason"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Manual -> Jsont.Object.Case.value case_Manual ()
+                | Error x -> Jsont.Object.Case.value case_Error x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Manual; make case_Error; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -852,103 +950,106 @@ module Beta_managed_agents_deployment = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_deployment"
-      (fun
-        type_
-        id
-        name
-        description
-        agent
-        environment_id
-        vault_ids
-        initial_events
-        resources
-        metadata
-        schedule
-        status
-        paused_reason
-        budget
-        created_at
-        updated_at
-        archived_at
-      ->
-        {
-          type_;
-          id;
-          name;
-          description;
-          agent;
-          environment_id;
-          vault_ids;
-          initial_events;
-          resources;
-          metadata;
-          schedule;
-          status;
-          paused_reason;
-          budget;
-          created_at;
-          updated_at;
-          archived_at;
-        })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "agent"
-         Schemas_9c8255b5.Beta_managed_agents_agent_reference_2.jsont
-         ~enc:(fun (r : t) -> r.agent)
-    |> Jsont.Object.mem "environment_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.environment_id)
-    |> Jsont.Object.mem "vault_ids"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.vault_ids)
-    |> Jsont.Object.mem "initial_events"
-         (Openapi_runtime.lenient []
-            (Jsont.list Beta_managed_agents_deployment_initial_event.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.initial_events)
-    |> Jsont.Object.mem "resources"
-         (Openapi_runtime.lenient []
-            (Jsont.list Beta_managed_agents_session_resource_config.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.mem "metadata"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "schedule"
-         (Jsont.option Beta_managed_agents_schedule.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.schedule)
-    |> Jsont.Object.mem "status" Beta_managed_agents_deployment_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "paused_reason"
-         (Jsont.option Beta_managed_agents_deployment_paused_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.paused_reason)
-    |> Jsont.Object.mem "budget"
-         (Jsont.option Schemas_c529298b.Beta_managed_agents_budget.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "archived_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.archived_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_deployment"
+           (fun
+             type_
+             id
+             name
+             description
+             agent
+             environment_id
+             vault_ids
+             initial_events
+             resources
+             metadata
+             schedule
+             status
+             paused_reason
+             budget
+             created_at
+             updated_at
+             archived_at
+           ->
+             {
+               type_;
+               id;
+               name;
+               description;
+               agent;
+               environment_id;
+               vault_ids;
+               initial_events;
+               resources;
+               metadata;
+               schedule;
+               status;
+               paused_reason;
+               budget;
+               created_at;
+               updated_at;
+               archived_at;
+             })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "agent"
+             Schemas_9c8255b5.Beta_managed_agents_agent_reference_2.jsont
+             ~enc:(fun (r : t) -> r.agent)
+        |> Jsont.Object.mem "environment_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.environment_id)
+        |> Jsont.Object.mem "vault_ids"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.vault_ids)
+        |> Jsont.Object.mem "initial_events"
+             (Openapi_runtime.lenient []
+                (Jsont.list Beta_managed_agents_deployment_initial_event.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.initial_events)
+        |> Jsont.Object.mem "resources"
+             (Openapi_runtime.lenient []
+                (Jsont.list Beta_managed_agents_session_resource_config.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.resources)
+        |> Jsont.Object.mem "metadata"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "schedule"
+             (Jsont.option Beta_managed_agents_schedule.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.schedule)
+        |> Jsont.Object.mem "status" Beta_managed_agents_deployment_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "paused_reason"
+             (Jsont.option Beta_managed_agents_deployment_paused_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.paused_reason)
+        |> Jsont.Object.mem "budget"
+             (Jsont.option Schemas_c529298b.Beta_managed_agents_budget.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "archived_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.archived_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ?description ~agent ~environment_id ~vault_ids
       ~initial_events ~resources ~metadata ?schedule ~status ?paused_reason
@@ -992,76 +1093,79 @@ module Beta_managed_agents_update_deployment_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_update_deployment_params"
-      (fun
-        name
-        description
-        agent
-        environment_id
-        vault_ids
-        initial_events
-        resources
-        metadata
-        schedule
-        budget
-      ->
-        {
-          name;
-          description;
-          agent;
-          environment_id;
-          vault_ids;
-          initial_events;
-          resources;
-          metadata;
-          schedule;
-          budget;
-        })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "agent"
-         (Jsont.option Beta_managed_agents_agent_union_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.agent)
-    |> Jsont.Object.mem "environment_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.environment_id)
-    |> Jsont.Object.mem "vault_ids"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vault_ids)
-    |> Jsont.Object.mem "initial_events"
-         (Jsont.option
-            (Jsont.list
-               Beta_managed_agents_deployment_initial_event_params.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.initial_events)
-    |> Jsont.Object.mem "resources"
-         (Openapi_runtime.nullable
-            (Jsont.list
-               Schemas_f8dc708d.Beta_managed_agents_session_resource_params
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.mem "metadata"
-         (Openapi_runtime.nullable
-            (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "schedule"
-         (Openapi_runtime.nullable Beta_managed_agents_schedule_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schedule)
-    |> Jsont.Object.mem "budget"
-         (Openapi_runtime.nullable
-            Schemas_c529298b.Beta_managed_agents_budget.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_update_deployment_params"
+           (fun
+             name
+             description
+             agent
+             environment_id
+             vault_ids
+             initial_events
+             resources
+             metadata
+             schedule
+             budget
+           ->
+             {
+               name;
+               description;
+               agent;
+               environment_id;
+               vault_ids;
+               initial_events;
+               resources;
+               metadata;
+               schedule;
+               budget;
+             })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "agent"
+             (Jsont.option Beta_managed_agents_agent_union_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.agent)
+        |> Jsont.Object.mem "environment_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.environment_id)
+        |> Jsont.Object.mem "vault_ids"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vault_ids)
+        |> Jsont.Object.mem "initial_events"
+             (Jsont.option
+                (Jsont.list
+                   Beta_managed_agents_deployment_initial_event_params.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.initial_events)
+        |> Jsont.Object.mem "resources"
+             (Openapi_runtime.nullable
+                (Jsont.list
+                   Schemas_f8dc708d.Beta_managed_agents_session_resource_params
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resources)
+        |> Jsont.Object.mem "metadata"
+             (Openapi_runtime.nullable
+                (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "schedule"
+             (Openapi_runtime.nullable Beta_managed_agents_schedule_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schedule)
+        |> Jsont.Object.mem "budget"
+             (Openapi_runtime.nullable
+                Schemas_c529298b.Beta_managed_agents_budget.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?description ?agent ?environment_id ?vault_ids ?initial_events
       ?resources ?metadata ?schedule ?budget () =

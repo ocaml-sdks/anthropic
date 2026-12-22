@@ -20,11 +20,13 @@ The generator, the runtime and the runners are a separate project,
 
 ## Getting started
 
-The packages are not released yet. Pin them from this repository and
-from openapi-gen:
+The packages are not released yet. Pin them from this repository, from
+openapi-gen, and from navette, whose `navette-kit` openapi-gen's runtime
+uses:
 
 <!-- $MDX skip -->
 ```sh
+opam pin add -n navette-kit.0.1 git+https://github.com/ocaml-sdks/navette.git
 opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git
 opam pin add -n git+https://github.com/ocaml-sdks/anthropic.git
 opam install anthropic-api-lwt openapi-lwt-curl
@@ -201,7 +203,7 @@ let eio_models () =
 | `anthropic-api` | The operations and their types, with no I/O; `anthropic-api.stream`, which rebuilds a message from its events |
 | `anthropic-api-lwt` | The runner for Lwt: link `openapi-lwt-curl` or `openapi-lwt-cohttp` natively, or `openapi-lwt-js` in JavaScript |
 | `anthropic-api-eio` | The runner for Eio (OCaml 5.1 or later) |
-| `anthropic-api-async` | The runner for Async (OCaml 5.1 or later) |
+| `anthropic-api-async` | The runner for Async (OCaml 5.1 or later): link `openapi-async-curl` |
 
 ## Working on the bindings
 

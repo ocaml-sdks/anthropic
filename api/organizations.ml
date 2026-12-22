@@ -442,8 +442,10 @@ module List_invites_statuses_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_invites_statuses_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_invites_statuses_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_api_keys_status = struct
@@ -464,8 +466,10 @@ module List_api_keys_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_api_keys_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_api_keys_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Group_type = struct
@@ -497,7 +501,9 @@ module Group_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Group_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Group_type" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let list_invites ?before_id ?after_id ?limit ?statuses ?email ?roles () =

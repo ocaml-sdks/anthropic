@@ -6,11 +6,14 @@ module Beta_access_transparency = struct
   type t = { type_ : Schemas_beta_organizations_2.Beta_human_review_type.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_access_transparency" (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         Schemas_beta_organizations_2.Beta_human_review_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_access_transparency" (fun type_ ->
+             { type_ })
+        |> Jsont.Object.mem "type"
+             Schemas_beta_organizations_2.Beta_human_review_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -20,43 +23,45 @@ module Beta_compliance_settings_state = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "enabled"; "disabled" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Enabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
-        (Jsont.Object.map ~kind:"enabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Enabled)
-    in
-    let case_Disabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
-        (Jsont.Object.map ~kind:"disabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disabled)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_compliance_settings_state" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Enabled -> Jsont.Object.Case.value case_Enabled ()
-           | Disabled -> Jsont.Object.Case.value case_Disabled ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Enabled; make case_Disabled; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "enabled"; "disabled" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Enabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+             (Jsont.Object.map ~kind:"enabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Enabled)
+         in
+         let case_Disabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+             (Jsont.Object.map ~kind:"disabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Disabled)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_compliance_settings_state" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Enabled -> Jsont.Object.Case.value case_Enabled ()
+                | Disabled -> Jsont.Object.Case.value case_Disabled ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Enabled; make case_Disabled; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -69,18 +74,20 @@ module Beta_compliance_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_compliance_settings"
-      (fun access_transparency state type_ ->
-        { access_transparency; state; type_ })
-    |> Jsont.Object.mem "access_transparency"
-         (Jsont.option Beta_access_transparency.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.access_transparency)
-    |> Jsont.Object.mem "state" Beta_compliance_settings_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_compliance_settings"
+           (fun access_transparency state type_ ->
+             { access_transparency; state; type_ })
+        |> Jsont.Object.mem "access_transparency"
+             (Jsont.option Beta_access_transparency.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.access_transparency)
+        |> Jsont.Object.mem "state" Beta_compliance_settings_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?access_transparency ~state () =
     { access_transparency; state; type_ = "compliance_settings" }
@@ -91,43 +98,45 @@ module Beta_compliance_settings_state_params = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "enabled"; "disabled" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Enabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
-        (Jsont.Object.map ~kind:"enabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Enabled)
-    in
-    let case_Disabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
-        (Jsont.Object.map ~kind:"disabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disabled)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_compliance_settings_state_params" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Enabled -> Jsont.Object.Case.value case_Enabled ()
-           | Disabled -> Jsont.Object.Case.value case_Disabled ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Enabled; make case_Disabled; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "enabled"; "disabled" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Enabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+             (Jsont.Object.map ~kind:"enabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Enabled)
+         in
+         let case_Disabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+             (Jsont.Object.map ~kind:"disabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Disabled)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_compliance_settings_state_params"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Enabled -> Jsont.Object.Case.value case_Enabled ()
+                | Disabled -> Jsont.Object.Case.value case_Disabled ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Enabled; make case_Disabled; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -136,11 +145,13 @@ module Beta_compliance_settings_update_params = struct
   type t = { state : Beta_compliance_settings_state_params.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_compliance_settings_update_params"
-      (fun state -> { state })
-    |> Jsont.Object.mem "state" Beta_compliance_settings_state_params.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_compliance_settings_update_params"
+           (fun state -> { state })
+        |> Jsont.Object.mem "state" Beta_compliance_settings_state_params.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~state () = { state }
 end
@@ -159,8 +170,10 @@ module Beta_cost_report_group_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_cost_report_group_by" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_cost_report_group_by" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_cost_type = struct
@@ -186,7 +199,10 @@ module Beta_cost_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_cost_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_cost_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Beta_cost_report_service_tier = struct
@@ -203,8 +219,10 @@ module Beta_cost_report_service_tier = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_cost_report_service_tier" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_cost_report_service_tier" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_inference_geo_filter = struct
@@ -223,8 +241,10 @@ module Beta_inference_geo_filter = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_inference_geo_filter" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_inference_geo_filter" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_cost_report_item = struct
@@ -246,63 +266,68 @@ module Beta_cost_report_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_cost_report_item"
-      (fun
-        currency
-        amount
-        workspace_id
-        description
-        cost_type
-        context_window
-        model
-        service_tier
-        token_type
-        inference_geo
-        speed
-      ->
-        {
-          currency;
-          amount;
-          workspace_id;
-          description;
-          cost_type;
-          context_window;
-          model;
-          service_tier;
-          token_type;
-          inference_geo;
-          speed;
-        })
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "amount" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "workspace_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workspace_id)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "cost_type" (Jsont.option Beta_cost_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cost_type)
-    |> Jsont.Object.mem "context_window"
-         (Jsont.option
-            Schemas_beta_organizations.Beta_messages_usage_report_context_window
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.context_window)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "service_tier"
-         (Jsont.option Beta_cost_report_service_tier.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.service_tier)
-    |> Jsont.Object.mem "token_type"
-         (Jsont.option
-            Schemas_beta_organizations.Beta_cost_report_token_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.token_type)
-    |> Jsont.Object.mem "inference_geo"
-         (Jsont.option Beta_inference_geo_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.inference_geo)
-    |> Jsont.Object.mem "speed" (Jsont.option Schemas_b4ba460e.Beta_speed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.speed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_cost_report_item"
+           (fun
+             currency
+             amount
+             workspace_id
+             description
+             cost_type
+             context_window
+             model
+             service_tier
+             token_type
+             inference_geo
+             speed
+           ->
+             {
+               currency;
+               amount;
+               workspace_id;
+               description;
+               cost_type;
+               context_window;
+               model;
+               service_tier;
+               token_type;
+               inference_geo;
+               speed;
+             })
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "amount" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "workspace_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workspace_id)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "cost_type" (Jsont.option Beta_cost_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cost_type)
+        |> Jsont.Object.mem "context_window"
+             (Jsont.option
+                Schemas_beta_organizations
+                .Beta_messages_usage_report_context_window
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.context_window)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "service_tier"
+             (Jsont.option Beta_cost_report_service_tier.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.service_tier)
+        |> Jsont.Object.mem "token_type"
+             (Jsont.option
+                Schemas_beta_organizations.Beta_cost_report_token_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.token_type)
+        |> Jsont.Object.mem "inference_geo"
+             (Jsont.option Beta_inference_geo_filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.inference_geo)
+        |> Jsont.Object.mem "speed"
+             (Jsont.option Schemas_b4ba460e.Beta_speed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.speed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~currency ~amount ?workspace_id ?description ?cost_type
       ?context_window ?model ?service_tier ?token_type ?inference_geo ?speed ()
@@ -330,21 +355,25 @@ module Beta_cost_report_time_bucket = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_cost_report_time_bucket"
-      (fun starting_at ending_at results -> { starting_at; ending_at; results })
-    |> Jsont.Object.mem "starting_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starting_at)
-    |> Jsont.Object.mem "ending_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ending_at)
-    |> Jsont.Object.mem "results"
-         (Openapi_runtime.lenient [] (Jsont.list Beta_cost_report_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.results)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_cost_report_time_bucket"
+           (fun starting_at ending_at results ->
+             { starting_at; ending_at; results })
+        |> Jsont.Object.mem "starting_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starting_at)
+        |> Jsont.Object.mem "ending_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ending_at)
+        |> Jsont.Object.mem "results"
+             (Openapi_runtime.lenient []
+                (Jsont.list Beta_cost_report_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.results)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?starting_at ?ending_at ~results () =
     { starting_at; ending_at; results }
@@ -358,17 +387,20 @@ module Beta_create_invite_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_create_invite_params"
-      (fun email rbac_group_ids role -> { email; rbac_group_ids; role })
-    |> Jsont.Object.mem "email" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "rbac_group_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rbac_group_ids)
-    |> Jsont.Object.mem "role" Schemas_a411d5b3.Create_invite_params_role.jsont
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_create_invite_params"
+           (fun email rbac_group_ids role -> { email; rbac_group_ids; role })
+        |> Jsont.Object.mem "email" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "rbac_group_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rbac_group_ids)
+        |> Jsont.Object.mem "role"
+             Schemas_a411d5b3.Create_invite_params_role.jsont
+             ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~email ?rbac_group_ids ~role () = { email; rbac_group_ids; role }
 end
@@ -377,11 +409,13 @@ module Beta_create_rbac_group_params = struct
   type t = { name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_create_rbac_group_params" (fun name ->
-        { name })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_create_rbac_group_params" (fun name ->
+             { name })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name () = { name }
 end
@@ -390,12 +424,14 @@ module Beta_create_tunnel_certificate_params = struct
   type t = { ca_certificate_pem : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_create_tunnel_certificate_params"
-      (fun ca_certificate_pem -> { ca_certificate_pem })
-    |> Jsont.Object.mem "ca_certificate_pem"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.ca_certificate_pem)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_create_tunnel_certificate_params"
+           (fun ca_certificate_pem -> { ca_certificate_pem })
+        |> Jsont.Object.mem "ca_certificate_pem"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ca_certificate_pem)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ca_certificate_pem () = { ca_certificate_pem }
 end
@@ -423,8 +459,10 @@ module Beta_no_billing_workspace_role_schema = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_no_billing_workspace_role_schema" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_no_billing_workspace_role_schema" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_create_workspace_member_params = struct
@@ -434,14 +472,16 @@ module Beta_create_workspace_member_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_create_workspace_member_params"
-      (fun user_id workspace_role -> { user_id; workspace_role })
-    |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.mem "workspace_role"
-         Beta_no_billing_workspace_role_schema.jsont ~enc:(fun (r : t) ->
-           r.workspace_role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_create_workspace_member_params"
+           (fun user_id workspace_role -> { user_id; workspace_role })
+        |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.mem "workspace_role"
+             Beta_no_billing_workspace_role_schema.jsont ~enc:(fun (r : t) ->
+               r.workspace_role)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~user_id ~workspace_role () = { user_id; workspace_role }
 end
@@ -450,13 +490,15 @@ module Beta_delete_external_key_response = struct
   type t = { id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_delete_external_key_response" (fun id type_ ->
-        { id; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_delete_external_key_response"
+           (fun id type_ -> { id; type_ })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id; type_ = "external_key_deleted" }
 end
@@ -465,13 +507,15 @@ module Beta_delete_invite_response = struct
   type t = { id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_delete_invite_response" (fun id type_ ->
-        { id; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_delete_invite_response" (fun id type_ ->
+             { id; type_ })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id; type_ = "invite_deleted" }
 end
@@ -480,16 +524,19 @@ module Beta_delete_rbac_group_member_response = struct
   type t = { rbac_group_id : string; type_ : string; user_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_delete_rbac_group_member_response"
-      (fun rbac_group_id type_ user_id -> { rbac_group_id; type_; user_id })
-    |> Jsont.Object.mem "rbac_group_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.rbac_group_id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_delete_rbac_group_member_response"
+           (fun rbac_group_id type_ user_id ->
+             { rbac_group_id; type_; user_id })
+        |> Jsont.Object.mem "rbac_group_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rbac_group_id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~rbac_group_id ~user_id () =
     { rbac_group_id; type_ = "rbac_group_member_deleted"; user_id }
@@ -499,13 +546,15 @@ module Beta_delete_rbac_group_response = struct
   type t = { id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_delete_rbac_group_response" (fun id type_ ->
-        { id; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_delete_rbac_group_response"
+           (fun id type_ -> { id; type_ })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id; type_ = "rbac_group_deleted" }
 end
@@ -514,13 +563,15 @@ module Beta_delete_spend_limit_response = struct
   type t = { id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_delete_spend_limit_response" (fun id type_ ->
-        { id; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_delete_spend_limit_response"
+           (fun id type_ -> { id; type_ })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id; type_ = "spend_limit_deleted" }
 end
@@ -529,13 +580,15 @@ module Beta_delete_user_response = struct
   type t = { id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_delete_user_response" (fun id type_ ->
-        { id; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_delete_user_response" (fun id type_ ->
+             { id; type_ })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id; type_ = "user_deleted" }
 end
@@ -544,15 +597,18 @@ module Beta_delete_workspace_member_response = struct
   type t = { type_ : string; user_id : string; workspace_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_delete_workspace_member_response"
-      (fun type_ user_id workspace_id -> { type_; user_id; workspace_id })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.mem "workspace_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.workspace_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_delete_workspace_member_response"
+           (fun type_ user_id workspace_id -> { type_; user_id; workspace_id })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.mem "workspace_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.workspace_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~user_id ~workspace_id () =
     { type_ = "workspace_member_deleted"; user_id; workspace_id }
@@ -562,13 +618,15 @@ module Beta_deleted_organization_webhook_endpoint = struct
   type t = { id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_deleted_organization_webhook_endpoint"
-      (fun id type_ -> { id; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_deleted_organization_webhook_endpoint"
+           (fun id type_ -> { id; type_ })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id; type_ = "webhook_endpoint_deleted" }
 end
@@ -577,12 +635,14 @@ module Beta_deny_spend_limit_increase_request_params = struct
   type t = { suppress_notification : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_deny_spend_limit_increase_request_params"
-      (fun suppress_notification -> { suppress_notification })
-    |> Jsont.Object.mem "suppress_notification" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.suppress_notification)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_deny_spend_limit_increase_request_params"
+           (fun suppress_notification -> { suppress_notification })
+        |> Jsont.Object.mem "suppress_notification" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.suppress_notification)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?suppress_notification () = { suppress_notification }
 end
@@ -592,43 +652,45 @@ module Beta_external_key_attachment = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "attached"; "unattached" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Attached =
-      Jsont.Object.Case.map (Stdlib.Option.Some "attached")
-        (Jsont.Object.map ~kind:"attached" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Attached)
-    in
-    let case_Unattached =
-      Jsont.Object.Case.map (Stdlib.Option.Some "unattached")
-        (Jsont.Object.map ~kind:"unattached" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Unattached)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_external_key_attachment" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Attached -> Jsont.Object.Case.value case_Attached ()
-           | Unattached -> Jsont.Object.Case.value case_Unattached ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Attached; make case_Unattached; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "attached"; "unattached" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Attached =
+           Jsont.Object.Case.map (Stdlib.Option.Some "attached")
+             (Jsont.Object.map ~kind:"attached" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Attached)
+         in
+         let case_Unattached =
+           Jsont.Object.Case.map (Stdlib.Option.Some "unattached")
+             (Jsont.Object.map ~kind:"unattached" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Unattached)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_external_key_attachment" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Attached -> Jsont.Object.Case.value case_Attached ()
+                | Unattached -> Jsont.Object.Case.value case_Unattached ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Attached; make case_Unattached; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -641,17 +703,19 @@ module Beta_aws_external_key_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_aws_external_key_config"
-      (fun kms_arn region role_arn -> { kms_arn; region; role_arn })
-    |> Jsont.Object.mem "kms_arn" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kms_arn)
-    |> Jsont.Object.mem "region" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "role_arn" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role_arn)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_aws_external_key_config"
+           (fun kms_arn region role_arn -> { kms_arn; region; role_arn })
+        |> Jsont.Object.mem "kms_arn" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.kms_arn)
+        |> Jsont.Object.mem "region" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "role_arn" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.role_arn)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~kms_arn ?region ?role_arn () =
     {
@@ -665,11 +729,13 @@ module Beta_gcp_external_key_config = struct
   type t = { key_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_gcp_external_key_config" (fun key_name ->
-        { key_name })
-    |> Jsont.Object.mem "key_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_gcp_external_key_config" (fun key_name ->
+             { key_name })
+        |> Jsont.Object.mem "key_name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key_name () = { key_name }
 end
@@ -683,19 +749,23 @@ module Beta_azure_external_key_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_azure_external_key_config"
-      (fun client_id key_name tenant_id vault_uri ->
-        { client_id; key_name; tenant_id; vault_uri })
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "key_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key_name)
-    |> Jsont.Object.mem "tenant_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tenant_id)
-    |> Jsont.Object.mem "vault_uri" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.vault_uri)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_azure_external_key_config"
+           (fun client_id key_name tenant_id vault_uri ->
+             { client_id; key_name; tenant_id; vault_uri })
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "key_name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key_name)
+        |> Jsont.Object.mem "tenant_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tenant_id)
+        |> Jsont.Object.mem "vault_uri"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.vault_uri)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ~key_name ~tenant_id ~vault_uri () =
     { client_id; key_name; tenant_id; vault_uri }
@@ -711,44 +781,58 @@ module Beta_external_key_provider_config = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "aws"; "gcp"; "azure" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Aws =
-      Jsont.Object.Case.map (Stdlib.Option.Some "aws")
-        Beta_aws_external_key_config.jsont ~dec:(fun x -> Aws x)
-    in
-    let case_Gcp =
-      Jsont.Object.Case.map (Stdlib.Option.Some "gcp")
-        Beta_gcp_external_key_config.jsont ~dec:(fun x -> Gcp x)
-    in
-    let case_Azure =
-      Jsont.Object.Case.map (Stdlib.Option.Some "azure")
-        Beta_azure_external_key_config.jsont ~dec:(fun x -> Azure x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_external_key_provider_config" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Aws x -> Jsont.Object.Case.value case_Aws x
-           | Gcp x -> Jsont.Object.Case.value case_Gcp x
-           | Azure x -> Jsont.Object.Case.value case_Azure x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Aws; make case_Gcp; make case_Azure; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "aws"; "gcp"; "azure" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Aws =
+           Jsont.Object.Case.map (Stdlib.Option.Some "aws")
+             (object_codec Beta_aws_external_key_config.jsont) ~dec:(fun x ->
+               Aws x)
+         in
+         let case_Gcp =
+           Jsont.Object.Case.map (Stdlib.Option.Some "gcp")
+             (object_codec Beta_gcp_external_key_config.jsont) ~dec:(fun x ->
+               Gcp x)
+         in
+         let case_Azure =
+           Jsont.Object.Case.map (Stdlib.Option.Some "azure")
+             (object_codec Beta_azure_external_key_config.jsont) ~dec:(fun x ->
+               Azure x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_external_key_provider_config"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Aws x -> Jsont.Object.Case.value case_Aws x
+                | Gcp x -> Jsont.Object.Case.value case_Gcp x
+                | Azure x -> Jsont.Object.Case.value case_Azure x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Aws; make case_Gcp; make case_Azure; make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -767,53 +851,56 @@ module Beta_external_key = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_external_key"
-      (fun
-        attachment
-        created_at
-        display_name
-        geo
-        id
-        provider_config
-        type_
-        updated_at
-        user_profile_id
-      ->
-        {
-          attachment;
-          created_at;
-          display_name;
-          geo;
-          id;
-          provider_config;
-          type_;
-          updated_at;
-          user_profile_id;
-        })
-    |> Jsont.Object.mem "attachment" Beta_external_key_attachment.jsont
-         ~enc:(fun (r : t) -> r.attachment)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "geo" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.geo)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "provider_config"
-         Beta_external_key_provider_config.jsont ~enc:(fun (r : t) ->
-           r.provider_config)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "user_profile_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user_profile_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_external_key"
+           (fun
+             attachment
+             created_at
+             display_name
+             geo
+             id
+             provider_config
+             type_
+             updated_at
+             user_profile_id
+           ->
+             {
+               attachment;
+               created_at;
+               display_name;
+               geo;
+               id;
+               provider_config;
+               type_;
+               updated_at;
+               user_profile_id;
+             })
+        |> Jsont.Object.mem "attachment" Beta_external_key_attachment.jsont
+             ~enc:(fun (r : t) -> r.attachment)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "geo" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.geo)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "provider_config"
+             Beta_external_key_provider_config.jsont ~enc:(fun (r : t) ->
+               r.provider_config)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "user_profile_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.user_profile_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~attachment ?created_at ?display_name ~geo ~id ~provider_config
       ?updated_at ?user_profile_id () =
@@ -839,19 +926,23 @@ module Beta_azure_external_key_config_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_azure_external_key_config_params"
-      (fun client_id key_name tenant_id vault_uri ->
-        { client_id; key_name; tenant_id; vault_uri })
-    |> Jsont.Object.mem "client_id" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "key_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key_name)
-    |> Jsont.Object.mem "tenant_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tenant_id)
-    |> Jsont.Object.mem "vault_uri" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.vault_uri)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_azure_external_key_config_params"
+           (fun client_id key_name tenant_id vault_uri ->
+             { client_id; key_name; tenant_id; vault_uri })
+        |> Jsont.Object.mem "client_id" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "key_name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key_name)
+        |> Jsont.Object.mem "tenant_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.tenant_id)
+        |> Jsont.Object.mem "vault_uri"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.vault_uri)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_id ~key_name ~tenant_id ~vault_uri () =
     {
@@ -872,44 +963,59 @@ module Beta_external_key_create_params_provider_config = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "aws"; "gcp"; "azure" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Aws =
-      Jsont.Object.Case.map (Stdlib.Option.Some "aws")
-        Beta_aws_external_key_config.jsont ~dec:(fun x -> Aws x)
-    in
-    let case_Gcp =
-      Jsont.Object.Case.map (Stdlib.Option.Some "gcp")
-        Beta_gcp_external_key_config.jsont ~dec:(fun x -> Gcp x)
-    in
-    let case_Azure =
-      Jsont.Object.Case.map (Stdlib.Option.Some "azure")
-        Beta_azure_external_key_config_params.jsont ~dec:(fun x -> Azure x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_external_key_create_params_provider_config"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Aws x -> Jsont.Object.Case.value case_Aws x
-           | Gcp x -> Jsont.Object.Case.value case_Gcp x
-           | Azure x -> Jsont.Object.Case.value case_Azure x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Aws; make case_Gcp; make case_Azure; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "aws"; "gcp"; "azure" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Aws =
+           Jsont.Object.Case.map (Stdlib.Option.Some "aws")
+             (object_codec Beta_aws_external_key_config.jsont) ~dec:(fun x ->
+               Aws x)
+         in
+         let case_Gcp =
+           Jsont.Object.Case.map (Stdlib.Option.Some "gcp")
+             (object_codec Beta_gcp_external_key_config.jsont) ~dec:(fun x ->
+               Gcp x)
+         in
+         let case_Azure =
+           Jsont.Object.Case.map (Stdlib.Option.Some "azure")
+             (object_codec Beta_azure_external_key_config_params.jsont)
+             ~dec:(fun x -> Azure x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:"Beta_external_key_create_params_provider_config" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Aws x -> Jsont.Object.Case.value case_Aws x
+                | Gcp x -> Jsont.Object.Case.value case_Gcp x
+                | Azure x -> Jsont.Object.Case.value case_Azure x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Aws; make case_Gcp; make case_Azure; make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -923,23 +1029,26 @@ module Beta_external_key_create_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_external_key_create_params"
-      (fun display_name geo provider_config user_profile_id ->
-        { display_name; geo; provider_config; user_profile_id })
-    |> Jsont.Object.mem "display_name" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "geo" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.geo)
-    |> Jsont.Object.mem "provider_config"
-         Beta_external_key_create_params_provider_config.jsont
-         ~enc:(fun (r : t) -> r.provider_config)
-    |> Jsont.Object.mem "user_profile_id"
-         (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_profile_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_external_key_create_params"
+           (fun display_name geo provider_config user_profile_id ->
+             { display_name; geo; provider_config; user_profile_id })
+        |> Jsont.Object.mem "display_name"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "geo" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.geo)
+        |> Jsont.Object.mem "provider_config"
+             Beta_external_key_create_params_provider_config.jsont
+             ~enc:(fun (r : t) -> r.provider_config)
+        |> Jsont.Object.mem "user_profile_id"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_profile_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_name ?geo ~provider_config ?user_profile_id () =
     {
@@ -960,44 +1069,59 @@ module Beta_external_key_update_params_provider_config = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "aws"; "gcp"; "azure" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Aws =
-      Jsont.Object.Case.map (Stdlib.Option.Some "aws")
-        Beta_aws_external_key_config.jsont ~dec:(fun x -> Aws x)
-    in
-    let case_Gcp =
-      Jsont.Object.Case.map (Stdlib.Option.Some "gcp")
-        Beta_gcp_external_key_config.jsont ~dec:(fun x -> Gcp x)
-    in
-    let case_Azure =
-      Jsont.Object.Case.map (Stdlib.Option.Some "azure")
-        Beta_azure_external_key_config_params.jsont ~dec:(fun x -> Azure x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_external_key_update_params_provider_config"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Aws x -> Jsont.Object.Case.value case_Aws x
-           | Gcp x -> Jsont.Object.Case.value case_Gcp x
-           | Azure x -> Jsont.Object.Case.value case_Azure x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Aws; make case_Gcp; make case_Azure; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "aws"; "gcp"; "azure" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Aws =
+           Jsont.Object.Case.map (Stdlib.Option.Some "aws")
+             (object_codec Beta_aws_external_key_config.jsont) ~dec:(fun x ->
+               Aws x)
+         in
+         let case_Gcp =
+           Jsont.Object.Case.map (Stdlib.Option.Some "gcp")
+             (object_codec Beta_gcp_external_key_config.jsont) ~dec:(fun x ->
+               Gcp x)
+         in
+         let case_Azure =
+           Jsont.Object.Case.map (Stdlib.Option.Some "azure")
+             (object_codec Beta_azure_external_key_config_params.jsont)
+             ~dec:(fun x -> Azure x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:"Beta_external_key_update_params_provider_config" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Aws x -> Jsont.Object.Case.value case_Aws x
+                | Gcp x -> Jsont.Object.Case.value case_Gcp x
+                | Azure x -> Jsont.Object.Case.value case_Azure x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Aws; make case_Gcp; make case_Azure; make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -1011,21 +1135,24 @@ module Beta_external_key_update_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_external_key_update_params"
-      (fun display_name geo provider_config ->
-        { display_name; geo; provider_config })
-    |> Jsont.Object.mem "display_name" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "geo" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.geo)
-    |> Jsont.Object.mem "provider_config"
-         (Openapi_runtime.nullable
-            Beta_external_key_update_params_provider_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provider_config)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_external_key_update_params"
+           (fun display_name geo provider_config ->
+             { display_name; geo; provider_config })
+        |> Jsont.Object.mem "display_name"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "geo" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.geo)
+        |> Jsont.Object.mem "provider_config"
+             (Openapi_runtime.nullable
+                Beta_external_key_update_params_provider_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provider_config)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_name ?geo ?provider_config () =
     {
@@ -1039,15 +1166,20 @@ module Beta_aws_external_storage_config = struct
   type t = { account_id : string; bucket_name : string; region : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_aws_external_storage_config"
-      (fun account_id bucket_name region -> { account_id; bucket_name; region })
-    |> Jsont.Object.mem "account_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "bucket_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket_name)
-    |> Jsont.Object.mem "region" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_aws_external_storage_config"
+           (fun account_id bucket_name region ->
+             { account_id; bucket_name; region })
+        |> Jsont.Object.mem "account_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "bucket_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket_name)
+        |> Jsont.Object.mem "region" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_id ~bucket_name ~region () =
     { account_id; bucket_name; region }
@@ -1057,17 +1189,20 @@ module Beta_gcp_external_storage_config = struct
   type t = { bucket_name : string; project_number : string; region : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_gcp_external_storage_config"
-      (fun bucket_name project_number region ->
-        { bucket_name; project_number; region })
-    |> Jsont.Object.mem "bucket_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket_name)
-    |> Jsont.Object.mem "project_number"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.project_number)
-    |> Jsont.Object.mem "region" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_gcp_external_storage_config"
+           (fun bucket_name project_number region ->
+             { bucket_name; project_number; region })
+        |> Jsont.Object.mem "bucket_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket_name)
+        |> Jsont.Object.mem "project_number"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.project_number)
+        |> Jsont.Object.mem "region" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bucket_name ~project_number ~region () =
     { bucket_name; project_number; region }
@@ -1082,38 +1217,50 @@ module Beta_external_storage_provider_config = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "aws"; "gcp" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Aws =
-      Jsont.Object.Case.map (Stdlib.Option.Some "aws")
-        Beta_aws_external_storage_config.jsont ~dec:(fun x -> Aws x)
-    in
-    let case_Gcp =
-      Jsont.Object.Case.map (Stdlib.Option.Some "gcp")
-        Beta_gcp_external_storage_config.jsont ~dec:(fun x -> Gcp x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_external_storage_provider_config" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Aws x -> Jsont.Object.Case.value case_Aws x
-           | Gcp x -> Jsont.Object.Case.value case_Gcp x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Aws; make case_Gcp; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "aws"; "gcp" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Aws =
+           Jsont.Object.Case.map (Stdlib.Option.Some "aws")
+             (object_codec Beta_aws_external_storage_config.jsont)
+             ~dec:(fun x -> Aws x)
+         in
+         let case_Gcp =
+           Jsont.Object.Case.map (Stdlib.Option.Some "gcp")
+             (object_codec Beta_gcp_external_storage_config.jsont)
+             ~dec:(fun x -> Gcp x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_external_storage_provider_config"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Aws x -> Jsont.Object.Case.value case_Aws x
+                | Gcp x -> Jsont.Object.Case.value case_Gcp x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Aws; make case_Gcp; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -1122,15 +1269,17 @@ module Beta_available_external_storage_status = struct
   type t = { healthy : bool; last_checked_at : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_available_external_storage_status"
-      (fun healthy last_checked_at -> { healthy; last_checked_at })
-    |> Jsont.Object.mem "healthy" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.healthy)
-    |> Jsont.Object.mem "last_checked_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_checked_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_available_external_storage_status"
+           (fun healthy last_checked_at -> { healthy; last_checked_at })
+        |> Jsont.Object.mem "healthy" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.healthy)
+        |> Jsont.Object.mem "last_checked_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_checked_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~healthy ?last_checked_at () = { healthy; last_checked_at }
 end
@@ -1139,15 +1288,17 @@ module Beta_active_external_storage_status = struct
   type t = { healthy : bool; last_checked_at : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_active_external_storage_status"
-      (fun healthy last_checked_at -> { healthy; last_checked_at })
-    |> Jsont.Object.mem "healthy" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.healthy)
-    |> Jsont.Object.mem "last_checked_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_checked_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_active_external_storage_status"
+           (fun healthy last_checked_at -> { healthy; last_checked_at })
+        |> Jsont.Object.mem "healthy" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.healthy)
+        |> Jsont.Object.mem "last_checked_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_checked_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~healthy ?last_checked_at () = { healthy; last_checked_at }
 end
@@ -1160,19 +1311,21 @@ module Beta_draining_external_storage_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_draining_external_storage_status"
-      (fun healthy last_checked_at removal_started ->
-        { healthy; last_checked_at; removal_started })
-    |> Jsont.Object.mem "healthy" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.healthy)
-    |> Jsont.Object.mem "last_checked_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_checked_at)
-    |> Jsont.Object.mem "removal_started"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.removal_started)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_draining_external_storage_status"
+           (fun healthy last_checked_at removal_started ->
+             { healthy; last_checked_at; removal_started })
+        |> Jsont.Object.mem "healthy" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.healthy)
+        |> Jsont.Object.mem "last_checked_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_checked_at)
+        |> Jsont.Object.mem "removal_started"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.removal_started)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~healthy ?last_checked_at ?(removal_started = false) () =
     { healthy; last_checked_at; removal_started }
@@ -1189,60 +1342,72 @@ module Beta_external_storage_status = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known =
-      [ "pending_configuration"; "available"; "active"; "draining" ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Pending_configuration =
-      Jsont.Object.Case.map (Stdlib.Option.Some "pending_configuration")
-        (Jsont.Object.map ~kind:"pending_configuration" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Pending_configuration)
-    in
-    let case_Available =
-      Jsont.Object.Case.map (Stdlib.Option.Some "available")
-        Beta_available_external_storage_status.jsont ~dec:(fun x -> Available x)
-    in
-    let case_Active =
-      Jsont.Object.Case.map (Stdlib.Option.Some "active")
-        Beta_active_external_storage_status.jsont ~dec:(fun x -> Active x)
-    in
-    let case_Draining =
-      Jsont.Object.Case.map (Stdlib.Option.Some "draining")
-        Beta_draining_external_storage_status.jsont ~dec:(fun x -> Draining x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_external_storage_status" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Pending_configuration ->
-               Jsont.Object.Case.value case_Pending_configuration ()
-           | Available x -> Jsont.Object.Case.value case_Available x
-           | Active x -> Jsont.Object.Case.value case_Active x
-           | Draining x -> Jsont.Object.Case.value case_Draining x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Pending_configuration;
-             make case_Available;
-             make case_Active;
-             make case_Draining;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known =
+           [ "pending_configuration"; "available"; "active"; "draining" ]
+         in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Pending_configuration =
+           Jsont.Object.Case.map (Stdlib.Option.Some "pending_configuration")
+             (Jsont.Object.map ~kind:"pending_configuration" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Pending_configuration)
+         in
+         let case_Available =
+           Jsont.Object.Case.map (Stdlib.Option.Some "available")
+             (object_codec Beta_available_external_storage_status.jsont)
+             ~dec:(fun x -> Available x)
+         in
+         let case_Active =
+           Jsont.Object.Case.map (Stdlib.Option.Some "active")
+             (object_codec Beta_active_external_storage_status.jsont)
+             ~dec:(fun x -> Active x)
+         in
+         let case_Draining =
+           Jsont.Object.Case.map (Stdlib.Option.Some "draining")
+             (object_codec Beta_draining_external_storage_status.jsont)
+             ~dec:(fun x -> Draining x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_external_storage_status" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Pending_configuration ->
+                    Jsont.Object.Case.value case_Pending_configuration ()
+                | Available x -> Jsont.Object.Case.value case_Available x
+                | Active x -> Jsont.Object.Case.value case_Active x
+                | Draining x -> Jsont.Object.Case.value case_Draining x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Pending_configuration;
+                  make case_Available;
+                  make case_Active;
+                  make case_Draining;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -1261,54 +1426,57 @@ module Beta_external_storage = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_external_storage"
-      (fun
-        created_at
-        display_name
-        id
-        provider_config
-        setup_template_version
-        status
-        type_
-        updated_at
-        user_profile_id
-      ->
-        {
-          created_at;
-          display_name;
-          id;
-          provider_config;
-          setup_template_version;
-          status;
-          type_;
-          updated_at;
-          user_profile_id;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "provider_config"
-         Beta_external_storage_provider_config.jsont ~enc:(fun (r : t) ->
-           r.provider_config)
-    |> Jsont.Object.mem "setup_template_version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.setup_template_version)
-    |> Jsont.Object.mem "status" Beta_external_storage_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "user_profile_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user_profile_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_external_storage"
+           (fun
+             created_at
+             display_name
+             id
+             provider_config
+             setup_template_version
+             status
+             type_
+             updated_at
+             user_profile_id
+           ->
+             {
+               created_at;
+               display_name;
+               id;
+               provider_config;
+               setup_template_version;
+               status;
+               type_;
+               updated_at;
+               user_profile_id;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "provider_config"
+             Beta_external_storage_provider_config.jsont ~enc:(fun (r : t) ->
+               r.provider_config)
+        |> Jsont.Object.mem "setup_template_version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.setup_template_version)
+        |> Jsont.Object.mem "status" Beta_external_storage_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "user_profile_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.user_profile_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?display_name ~id ~provider_config
       ?setup_template_version ~status ?updated_at ?user_profile_id () =
@@ -1329,15 +1497,20 @@ module Beta_aws_external_storage_config_params = struct
   type t = { account_id : string; bucket_name : string; region : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_aws_external_storage_config_params"
-      (fun account_id bucket_name region -> { account_id; bucket_name; region })
-    |> Jsont.Object.mem "account_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "bucket_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket_name)
-    |> Jsont.Object.mem "region" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_aws_external_storage_config_params"
+           (fun account_id bucket_name region ->
+             { account_id; bucket_name; region })
+        |> Jsont.Object.mem "account_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "bucket_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket_name)
+        |> Jsont.Object.mem "region" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_id ~bucket_name ~region () =
     { account_id; bucket_name; region }
@@ -1347,17 +1520,20 @@ module Beta_gcp_external_storage_config_params = struct
   type t = { bucket_name : string; project_number : string; region : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_gcp_external_storage_config_params"
-      (fun bucket_name project_number region ->
-        { bucket_name; project_number; region })
-    |> Jsont.Object.mem "bucket_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket_name)
-    |> Jsont.Object.mem "project_number"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.project_number)
-    |> Jsont.Object.mem "region" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_gcp_external_storage_config_params"
+           (fun bucket_name project_number region ->
+             { bucket_name; project_number; region })
+        |> Jsont.Object.mem "bucket_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket_name)
+        |> Jsont.Object.mem "project_number"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.project_number)
+        |> Jsont.Object.mem "region" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bucket_name ~project_number ~region () =
     { bucket_name; project_number; region }
@@ -1372,38 +1548,51 @@ module Beta_external_storage_create_params_provider_config = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "aws"; "gcp" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Aws =
-      Jsont.Object.Case.map (Stdlib.Option.Some "aws")
-        Beta_aws_external_storage_config_params.jsont ~dec:(fun x -> Aws x)
-    in
-    let case_Gcp =
-      Jsont.Object.Case.map (Stdlib.Option.Some "gcp")
-        Beta_gcp_external_storage_config_params.jsont ~dec:(fun x -> Gcp x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_external_storage_create_params_provider_config"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Aws x -> Jsont.Object.Case.value case_Aws x
-           | Gcp x -> Jsont.Object.Case.value case_Gcp x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Aws; make case_Gcp; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "aws"; "gcp" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Aws =
+           Jsont.Object.Case.map (Stdlib.Option.Some "aws")
+             (object_codec Beta_aws_external_storage_config_params.jsont)
+             ~dec:(fun x -> Aws x)
+         in
+         let case_Gcp =
+           Jsont.Object.Case.map (Stdlib.Option.Some "gcp")
+             (object_codec Beta_gcp_external_storage_config_params.jsont)
+             ~dec:(fun x -> Gcp x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:"Beta_external_storage_create_params_provider_config"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Aws x -> Jsont.Object.Case.value case_Aws x
+                | Gcp x -> Jsont.Object.Case.value case_Gcp x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Aws; make case_Gcp; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -1416,20 +1605,23 @@ module Beta_external_storage_create_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_external_storage_create_params"
-      (fun display_name provider_config user_profile_id ->
-        { display_name; provider_config; user_profile_id })
-    |> Jsont.Object.mem "display_name" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "provider_config"
-         Beta_external_storage_create_params_provider_config.jsont
-         ~enc:(fun (r : t) -> r.provider_config)
-    |> Jsont.Object.mem "user_profile_id"
-         (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_profile_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_external_storage_create_params"
+           (fun display_name provider_config user_profile_id ->
+             { display_name; provider_config; user_profile_id })
+        |> Jsont.Object.mem "display_name"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "provider_config"
+             Beta_external_storage_create_params_provider_config.jsont
+             ~enc:(fun (r : t) -> r.provider_config)
+        |> Jsont.Object.mem "user_profile_id"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_profile_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_name ~provider_config ?user_profile_id () =
     {
@@ -1443,13 +1635,15 @@ module Beta_external_storage_deleted_response = struct
   type t = { id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_external_storage_deleted_response"
-      (fun id type_ -> { id; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_external_storage_deleted_response"
+           (fun id type_ -> { id; type_ })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id; type_ = "external_storage_deleted" }
 end
@@ -1458,11 +1652,13 @@ module Beta_external_storage_update_params = struct
   type t = { display_name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_external_storage_update_params"
-      (fun display_name -> { display_name })
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_external_storage_update_params"
+           (fun display_name -> { display_name })
+        |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display_name () = { display_name }
 end
@@ -1474,15 +1670,19 @@ module Beta_jwks_discovery = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_jwks_discovery"
-      (fun ca_cert_pem discovery_base -> { ca_cert_pem; discovery_base })
-    |> Jsont.Object.mem "ca_cert_pem" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ca_cert_pem)
-    |> Jsont.Object.mem "discovery_base" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discovery_base)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_jwks_discovery"
+           (fun ca_cert_pem discovery_base -> { ca_cert_pem; discovery_base })
+        |> Jsont.Object.mem "ca_cert_pem"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ca_cert_pem)
+        |> Jsont.Object.mem "discovery_base"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discovery_base)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ca_cert_pem ?discovery_base () =
     {
@@ -1495,14 +1695,17 @@ module Beta_jwks_explicit_url = struct
   type t = { ca_cert_pem : string option option; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_jwks_explicit_url" (fun ca_cert_pem url ->
-        { ca_cert_pem; url })
-    |> Jsont.Object.mem "ca_cert_pem" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ca_cert_pem)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_jwks_explicit_url" (fun ca_cert_pem url ->
+             { ca_cert_pem; url })
+        |> Jsont.Object.mem "ca_cert_pem"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ca_cert_pem)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ca_cert_pem ~url () =
     { ca_cert_pem = Stdlib.Option.map Stdlib.Option.some ca_cert_pem; url }
@@ -1512,12 +1715,14 @@ module Beta_jwks_inline = struct
   type t = { keys : Jsont.json list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_jwks_inline" (fun keys -> { keys })
-    |> Jsont.Object.mem "keys"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.keys)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_jwks_inline" (fun keys -> { keys })
+        |> Jsont.Object.mem "keys"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.json))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.keys)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~keys () = { keys }
 end
@@ -1532,49 +1737,60 @@ module Beta_federation_issuer_jwks = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "discovery"; "explicit_url"; "inline" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Discovery =
-      Jsont.Object.Case.map (Stdlib.Option.Some "discovery")
-        Beta_jwks_discovery.jsont ~dec:(fun x -> Discovery x)
-    in
-    let case_Explicit_url =
-      Jsont.Object.Case.map (Stdlib.Option.Some "explicit_url")
-        Beta_jwks_explicit_url.jsont ~dec:(fun x -> Explicit_url x)
-    in
-    let case_Inline =
-      Jsont.Object.Case.map (Stdlib.Option.Some "inline") Beta_jwks_inline.jsont
-        ~dec:(fun x -> Inline x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_federation_issuer_jwks" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Discovery x -> Jsont.Object.Case.value case_Discovery x
-           | Explicit_url x -> Jsont.Object.Case.value case_Explicit_url x
-           | Inline x -> Jsont.Object.Case.value case_Inline x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Discovery;
-             make case_Explicit_url;
-             make case_Inline;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "discovery"; "explicit_url"; "inline" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Discovery =
+           Jsont.Object.Case.map (Stdlib.Option.Some "discovery")
+             (object_codec Beta_jwks_discovery.jsont) ~dec:(fun x ->
+               Discovery x)
+         in
+         let case_Explicit_url =
+           Jsont.Object.Case.map (Stdlib.Option.Some "explicit_url")
+             (object_codec Beta_jwks_explicit_url.jsont) ~dec:(fun x ->
+               Explicit_url x)
+         in
+         let case_Inline =
+           Jsont.Object.Case.map (Stdlib.Option.Some "inline")
+             (object_codec Beta_jwks_inline.jsont) ~dec:(fun x -> Inline x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_federation_issuer_jwks" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Discovery x -> Jsont.Object.Case.value case_Discovery x
+                | Explicit_url x -> Jsont.Object.Case.value case_Explicit_url x
+                | Inline x -> Jsont.Object.Case.value case_Inline x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Discovery;
+                  make case_Explicit_url;
+                  make case_Inline;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -1587,21 +1803,23 @@ module Beta_issuer_poll_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_issuer_poll_status"
-      (fun consecutive_failures last_fetched_at next_poll_at ->
-        { consecutive_failures; last_fetched_at; next_poll_at })
-    |> Jsont.Object.mem "consecutive_failures"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.consecutive_failures)
-    |> Jsont.Object.mem "last_fetched_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_fetched_at)
-    |> Jsont.Object.mem "next_poll_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_poll_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_issuer_poll_status"
+           (fun consecutive_failures last_fetched_at next_poll_at ->
+             { consecutive_failures; last_fetched_at; next_poll_at })
+        |> Jsont.Object.mem "consecutive_failures"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.consecutive_failures)
+        |> Jsont.Object.mem "last_fetched_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_fetched_at)
+        |> Jsont.Object.mem "next_poll_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_poll_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~consecutive_failures ?last_fetched_at ?next_poll_at () =
     { consecutive_failures; last_fetched_at; next_poll_at }
@@ -1627,85 +1845,89 @@ module Beta_federation_issuer = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_federation_issuer"
-      (fun
-        archived_at
-        archived_by_actor_id
-        check_jti
-        created_at
-        created_by_actor_id
-        id
-        issuer_url
-        jwks
-        jwks_polling_disabled_at
-        max_jwt_lifetime_seconds
-        name
-        poll_status
-        type_
-        updated_at
-        updated_by_actor_id
-      ->
-        {
-          archived_at;
-          archived_by_actor_id;
-          check_jti;
-          created_at;
-          created_by_actor_id;
-          id;
-          issuer_url;
-          jwks;
-          jwks_polling_disabled_at;
-          max_jwt_lifetime_seconds;
-          name;
-          poll_status;
-          type_;
-          updated_at;
-          updated_by_actor_id;
-        })
-    |> Jsont.Object.mem "archived_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.archived_at)
-    |> Jsont.Object.mem "archived_by_actor_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.archived_by_actor_id)
-    |> Jsont.Object.mem "check_jti" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.check_jti)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "created_by_actor_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.created_by_actor_id)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "issuer_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.issuer_url)
-    |> Jsont.Object.mem "jwks" Beta_federation_issuer_jwks.jsont
-         ~enc:(fun (r : t) -> r.jwks)
-    |> Jsont.Object.mem "jwks_polling_disabled_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jwks_polling_disabled_at)
-    |> Jsont.Object.mem "max_jwt_lifetime_seconds"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.max_jwt_lifetime_seconds)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "poll_status"
-         (Jsont.option Beta_issuer_poll_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.poll_status)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "updated_by_actor_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.updated_by_actor_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_federation_issuer"
+           (fun
+             archived_at
+             archived_by_actor_id
+             check_jti
+             created_at
+             created_by_actor_id
+             id
+             issuer_url
+             jwks
+             jwks_polling_disabled_at
+             max_jwt_lifetime_seconds
+             name
+             poll_status
+             type_
+             updated_at
+             updated_by_actor_id
+           ->
+             {
+               archived_at;
+               archived_by_actor_id;
+               check_jti;
+               created_at;
+               created_by_actor_id;
+               id;
+               issuer_url;
+               jwks;
+               jwks_polling_disabled_at;
+               max_jwt_lifetime_seconds;
+               name;
+               poll_status;
+               type_;
+               updated_at;
+               updated_by_actor_id;
+             })
+        |> Jsont.Object.mem "archived_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.archived_at)
+        |> Jsont.Object.mem "archived_by_actor_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.archived_by_actor_id)
+        |> Jsont.Object.mem "check_jti"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.check_jti)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "created_by_actor_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.created_by_actor_id)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "issuer_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issuer_url)
+        |> Jsont.Object.mem "jwks" Beta_federation_issuer_jwks.jsont
+             ~enc:(fun (r : t) -> r.jwks)
+        |> Jsont.Object.mem "jwks_polling_disabled_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jwks_polling_disabled_at)
+        |> Jsont.Object.mem "max_jwt_lifetime_seconds"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.max_jwt_lifetime_seconds)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "poll_status"
+             (Jsont.option Beta_issuer_poll_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.poll_status)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "updated_by_actor_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.updated_by_actor_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?archived_at ?archived_by_actor_id ~check_jti ?created_at
       ?created_by_actor_id ~id ~issuer_url ~jwks ?jwks_polling_disabled_at
@@ -1740,49 +1962,60 @@ module Beta_federation_issuer_create_params_jwks = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "discovery"; "explicit_url"; "inline" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Discovery =
-      Jsont.Object.Case.map (Stdlib.Option.Some "discovery")
-        Beta_jwks_discovery.jsont ~dec:(fun x -> Discovery x)
-    in
-    let case_Explicit_url =
-      Jsont.Object.Case.map (Stdlib.Option.Some "explicit_url")
-        Beta_jwks_explicit_url.jsont ~dec:(fun x -> Explicit_url x)
-    in
-    let case_Inline =
-      Jsont.Object.Case.map (Stdlib.Option.Some "inline") Beta_jwks_inline.jsont
-        ~dec:(fun x -> Inline x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_federation_issuer_create_params_jwks"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Discovery x -> Jsont.Object.Case.value case_Discovery x
-           | Explicit_url x -> Jsont.Object.Case.value case_Explicit_url x
-           | Inline x -> Jsont.Object.Case.value case_Inline x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Discovery;
-             make case_Explicit_url;
-             make case_Inline;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "discovery"; "explicit_url"; "inline" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Discovery =
+           Jsont.Object.Case.map (Stdlib.Option.Some "discovery")
+             (object_codec Beta_jwks_discovery.jsont) ~dec:(fun x ->
+               Discovery x)
+         in
+         let case_Explicit_url =
+           Jsont.Object.Case.map (Stdlib.Option.Some "explicit_url")
+             (object_codec Beta_jwks_explicit_url.jsont) ~dec:(fun x ->
+               Explicit_url x)
+         in
+         let case_Inline =
+           Jsont.Object.Case.map (Stdlib.Option.Some "inline")
+             (object_codec Beta_jwks_inline.jsont) ~dec:(fun x -> Inline x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_federation_issuer_create_params_jwks"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Discovery x -> Jsont.Object.Case.value case_Discovery x
+                | Explicit_url x -> Jsont.Object.Case.value case_Explicit_url x
+                | Inline x -> Jsont.Object.Case.value case_Inline x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Discovery;
+                  make case_Explicit_url;
+                  make case_Inline;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -1797,25 +2030,28 @@ module Beta_federation_issuer_create_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_federation_issuer_create_params"
-      (fun check_jti issuer_url jwks max_jwt_lifetime_seconds name ->
-        { check_jti; issuer_url; jwks; max_jwt_lifetime_seconds; name })
-    |> Jsont.Object.mem "check_jti" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.check_jti)
-    |> Jsont.Object.mem "issuer_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.issuer_url)
-    |> Jsont.Object.mem "jwks"
-         (Jsont.option Beta_federation_issuer_create_params_jwks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jwks)
-    |> Jsont.Object.mem "max_jwt_lifetime_seconds"
-         (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_jwt_lifetime_seconds)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_federation_issuer_create_params"
+           (fun check_jti issuer_url jwks max_jwt_lifetime_seconds name ->
+             { check_jti; issuer_url; jwks; max_jwt_lifetime_seconds; name })
+        |> Jsont.Object.mem "check_jti" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.check_jti)
+        |> Jsont.Object.mem "issuer_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issuer_url)
+        |> Jsont.Object.mem "jwks"
+             (Jsont.option Beta_federation_issuer_create_params_jwks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jwks)
+        |> Jsont.Object.mem "max_jwt_lifetime_seconds"
+             (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_jwt_lifetime_seconds)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?check_jti ~issuer_url ?jwks ?max_jwt_lifetime_seconds ~name () =
     {
@@ -1838,49 +2074,60 @@ module Beta_federation_issuer_update_params_jwks = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "discovery"; "explicit_url"; "inline" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Discovery =
-      Jsont.Object.Case.map (Stdlib.Option.Some "discovery")
-        Beta_jwks_discovery.jsont ~dec:(fun x -> Discovery x)
-    in
-    let case_Explicit_url =
-      Jsont.Object.Case.map (Stdlib.Option.Some "explicit_url")
-        Beta_jwks_explicit_url.jsont ~dec:(fun x -> Explicit_url x)
-    in
-    let case_Inline =
-      Jsont.Object.Case.map (Stdlib.Option.Some "inline") Beta_jwks_inline.jsont
-        ~dec:(fun x -> Inline x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_federation_issuer_update_params_jwks"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Discovery x -> Jsont.Object.Case.value case_Discovery x
-           | Explicit_url x -> Jsont.Object.Case.value case_Explicit_url x
-           | Inline x -> Jsont.Object.Case.value case_Inline x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Discovery;
-             make case_Explicit_url;
-             make case_Inline;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "discovery"; "explicit_url"; "inline" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Discovery =
+           Jsont.Object.Case.map (Stdlib.Option.Some "discovery")
+             (object_codec Beta_jwks_discovery.jsont) ~dec:(fun x ->
+               Discovery x)
+         in
+         let case_Explicit_url =
+           Jsont.Object.Case.map (Stdlib.Option.Some "explicit_url")
+             (object_codec Beta_jwks_explicit_url.jsont) ~dec:(fun x ->
+               Explicit_url x)
+         in
+         let case_Inline =
+           Jsont.Object.Case.map (Stdlib.Option.Some "inline")
+             (object_codec Beta_jwks_inline.jsont) ~dec:(fun x -> Inline x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_federation_issuer_update_params_jwks"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Discovery x -> Jsont.Object.Case.value case_Discovery x
+                | Explicit_url x -> Jsont.Object.Case.value case_Explicit_url x
+                | Inline x -> Jsont.Object.Case.value case_Inline x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Discovery;
+                  make case_Explicit_url;
+                  make case_Inline;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -1896,46 +2143,48 @@ module Beta_federation_issuer_update_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_federation_issuer_update_params"
-      (fun
-        check_jti
-        issuer_url
-        jwks
-        jwks_polling_disabled
-        max_jwt_lifetime_seconds
-        name
-      ->
-        {
-          check_jti;
-          issuer_url;
-          jwks;
-          jwks_polling_disabled;
-          max_jwt_lifetime_seconds;
-          name;
-        })
-    |> Jsont.Object.mem "check_jti" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.check_jti)
-    |> Jsont.Object.mem "issuer_url" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issuer_url)
-    |> Jsont.Object.mem "jwks"
-         (Openapi_runtime.nullable
-            Beta_federation_issuer_update_params_jwks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jwks)
-    |> Jsont.Object.mem "jwks_polling_disabled"
-         (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jwks_polling_disabled)
-    |> Jsont.Object.mem "max_jwt_lifetime_seconds"
-         (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_jwt_lifetime_seconds)
-    |> Jsont.Object.mem "name" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_federation_issuer_update_params"
+           (fun
+             check_jti
+             issuer_url
+             jwks
+             jwks_polling_disabled
+             max_jwt_lifetime_seconds
+             name
+           ->
+             {
+               check_jti;
+               issuer_url;
+               jwks;
+               jwks_polling_disabled;
+               max_jwt_lifetime_seconds;
+               name;
+             })
+        |> Jsont.Object.mem "check_jti" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.check_jti)
+        |> Jsont.Object.mem "issuer_url" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issuer_url)
+        |> Jsont.Object.mem "jwks"
+             (Openapi_runtime.nullable
+                Beta_federation_issuer_update_params_jwks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jwks)
+        |> Jsont.Object.mem "jwks_polling_disabled"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jwks_polling_disabled)
+        |> Jsont.Object.mem "max_jwt_lifetime_seconds"
+             (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_jwt_lifetime_seconds)
+        |> Jsont.Object.mem "name" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?check_jti ?issuer_url ?jwks ?jwks_polling_disabled
       ?max_jwt_lifetime_seconds ?name () =
@@ -1960,23 +2209,27 @@ module Beta_rule_match = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_rule_match"
-      (fun audience claims condition subject_prefix ->
-        { audience; claims; condition; subject_prefix })
-    |> Jsont.Object.mem "audience" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audience)
-    |> Jsont.Object.mem "claims"
-         (Openapi_runtime.nullable (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.claims)
-    |> Jsont.Object.mem "condition" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "subject_prefix" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subject_prefix)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_rule_match"
+           (fun audience claims condition subject_prefix ->
+             { audience; claims; condition; subject_prefix })
+        |> Jsont.Object.mem "audience" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audience)
+        |> Jsont.Object.mem "claims"
+             (Openapi_runtime.nullable
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.claims)
+        |> Jsont.Object.mem "condition" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.condition)
+        |> Jsont.Object.mem "subject_prefix"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subject_prefix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?audience ?claims ?condition ?subject_prefix () =
     {
@@ -1997,43 +2250,46 @@ module Beta_federation_rule_target = struct
   }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "service_account" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Service_account =
-      Jsont.Object.Case.map (Stdlib.Option.Some "service_account")
-        (Jsont.Object.map ~kind:"service_account" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Service_account)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_federation_rule_target"
-      (fun service_account_id service_account_name type_ ->
-        { service_account_id; service_account_name; type_ })
-    |> Jsont.Object.mem "service_account_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.service_account_id)
-    |> Jsont.Object.mem "service_account_name"
-         (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_account_name)
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Service_account -> Jsont.Object.Case.value case_Service_account ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Service_account; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "service_account" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Service_account =
+           Jsont.Object.Case.map (Stdlib.Option.Some "service_account")
+             (Jsont.Object.map ~kind:"service_account" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Service_account)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_federation_rule_target"
+           (fun service_account_id service_account_name type_ ->
+             { service_account_id; service_account_name; type_ })
+         |> Jsont.Object.mem "service_account_id"
+              (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+              ~enc:(fun (r : t) -> r.service_account_id)
+         |> Jsont.Object.mem "service_account_name"
+              (Openapi_runtime.nullable Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+              ~enc:(fun (r : t) -> r.service_account_name)
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Service_account ->
+                    Jsont.Object.Case.value case_Service_account ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.[ make case_Service_account; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~service_account_id ?service_account_name ~type_ () =
     {
@@ -2069,107 +2325,111 @@ module Beta_federation_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_federation_rule"
-      (fun
-        applies_to_all_workspaces
-        archived_at
-        archived_by_actor_id
-        attributes
-        created_at
-        created_by_actor_id
-        description
-        id
-        issuer_id
-        issuer_name
-        match_
-        name
-        oauth_scope
-        target
-        token_lifetime_seconds
-        type_
-        updated_at
-        updated_by_actor_id
-        workspace_id
-        workspace_ids
-      ->
-        {
-          applies_to_all_workspaces;
-          archived_at;
-          archived_by_actor_id;
-          attributes;
-          created_at;
-          created_by_actor_id;
-          description;
-          id;
-          issuer_id;
-          issuer_name;
-          match_;
-          name;
-          oauth_scope;
-          target;
-          token_lifetime_seconds;
-          type_;
-          updated_at;
-          updated_by_actor_id;
-          workspace_id;
-          workspace_ids;
-        })
-    |> Jsont.Object.mem "applies_to_all_workspaces"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.applies_to_all_workspaces)
-    |> Jsont.Object.mem "archived_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.archived_at)
-    |> Jsont.Object.mem "archived_by_actor_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.archived_by_actor_id)
-    |> Jsont.Object.mem "attributes"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.attributes)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "created_by_actor_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.created_by_actor_id)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "issuer_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.issuer_id)
-    |> Jsont.Object.mem "issuer_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.issuer_name)
-    |> Jsont.Object.mem "match" Beta_rule_match.jsont ~enc:(fun (r : t) ->
-        r.match_)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "oauth_scope" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.oauth_scope)
-    |> Jsont.Object.mem "target" Beta_federation_rule_target.jsont
-         ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.mem "token_lifetime_seconds"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.token_lifetime_seconds)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "updated_by_actor_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.updated_by_actor_id)
-    |> Jsont.Object.mem "workspace_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workspace_id)
-    |> Jsont.Object.mem "workspace_ids"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.workspace_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_federation_rule"
+           (fun
+             applies_to_all_workspaces
+             archived_at
+             archived_by_actor_id
+             attributes
+             created_at
+             created_by_actor_id
+             description
+             id
+             issuer_id
+             issuer_name
+             match_
+             name
+             oauth_scope
+             target
+             token_lifetime_seconds
+             type_
+             updated_at
+             updated_by_actor_id
+             workspace_id
+             workspace_ids
+           ->
+             {
+               applies_to_all_workspaces;
+               archived_at;
+               archived_by_actor_id;
+               attributes;
+               created_at;
+               created_by_actor_id;
+               description;
+               id;
+               issuer_id;
+               issuer_name;
+               match_;
+               name;
+               oauth_scope;
+               target;
+               token_lifetime_seconds;
+               type_;
+               updated_at;
+               updated_by_actor_id;
+               workspace_id;
+               workspace_ids;
+             })
+        |> Jsont.Object.mem "applies_to_all_workspaces"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.applies_to_all_workspaces)
+        |> Jsont.Object.mem "archived_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.archived_at)
+        |> Jsont.Object.mem "archived_by_actor_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.archived_by_actor_id)
+        |> Jsont.Object.mem "attributes"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.attributes)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "created_by_actor_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.created_by_actor_id)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "issuer_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issuer_id)
+        |> Jsont.Object.mem "issuer_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.issuer_name)
+        |> Jsont.Object.mem "match" Beta_rule_match.jsont ~enc:(fun (r : t) ->
+            r.match_)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "oauth_scope"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.oauth_scope)
+        |> Jsont.Object.mem "target" Beta_federation_rule_target.jsont
+             ~enc:(fun (r : t) -> r.target)
+        |> Jsont.Object.mem "token_lifetime_seconds"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.token_lifetime_seconds)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "updated_by_actor_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.updated_by_actor_id)
+        |> Jsont.Object.mem "workspace_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workspace_id)
+        |> Jsont.Object.mem "workspace_ids"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.workspace_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~applies_to_all_workspaces ?archived_at ?archived_by_actor_id
       ?attributes ?created_at ?created_by_actor_id ?description ~id ~issuer_id
@@ -2214,58 +2474,66 @@ module Beta_federation_rule_create_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_federation_rule_create_params"
-      (fun
-        applies_to_all_workspaces
-        attributes
-        description
-        issuer_id
-        match_
-        name
-        oauth_scope
-        target
-        token_lifetime_seconds
-        workspace_id
-      ->
-        {
-          applies_to_all_workspaces;
-          attributes;
-          description;
-          issuer_id;
-          match_;
-          name;
-          oauth_scope;
-          target;
-          token_lifetime_seconds;
-          workspace_id;
-        })
-    |> Jsont.Object.mem "applies_to_all_workspaces" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.applies_to_all_workspaces)
-    |> Jsont.Object.mem "attributes"
-         (Openapi_runtime.nullable (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attributes)
-    |> Jsont.Object.mem "description" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "issuer_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.issuer_id)
-    |> Jsont.Object.mem "match" Beta_rule_match.jsont ~enc:(fun (r : t) ->
-        r.match_)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "oauth_scope" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.oauth_scope)
-    |> Jsont.Object.mem "target" Beta_federation_rule_target.jsont
-         ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.mem "token_lifetime_seconds" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_lifetime_seconds)
-    |> Jsont.Object.mem "workspace_id" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workspace_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_federation_rule_create_params"
+           (fun
+             applies_to_all_workspaces
+             attributes
+             description
+             issuer_id
+             match_
+             name
+             oauth_scope
+             target
+             token_lifetime_seconds
+             workspace_id
+           ->
+             {
+               applies_to_all_workspaces;
+               attributes;
+               description;
+               issuer_id;
+               match_;
+               name;
+               oauth_scope;
+               target;
+               token_lifetime_seconds;
+               workspace_id;
+             })
+        |> Jsont.Object.mem "applies_to_all_workspaces"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.applies_to_all_workspaces)
+        |> Jsont.Object.mem "attributes"
+             (Openapi_runtime.nullable
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attributes)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "issuer_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issuer_id)
+        |> Jsont.Object.mem "match" Beta_rule_match.jsont ~enc:(fun (r : t) ->
+            r.match_)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "oauth_scope"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.oauth_scope)
+        |> Jsont.Object.mem "target" Beta_federation_rule_target.jsont
+             ~enc:(fun (r : t) -> r.target)
+        |> Jsont.Object.mem "token_lifetime_seconds" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_lifetime_seconds)
+        |> Jsont.Object.mem "workspace_id"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workspace_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?applies_to_all_workspaces ?attributes ?description ~issuer_id
       ~match_ ~name ~oauth_scope ~target ?token_lifetime_seconds ?workspace_id
@@ -2292,19 +2560,21 @@ module Beta_service_account_target = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_service_account_target"
-      (fun service_account_id service_account_name type_ ->
-        { service_account_id; service_account_name; type_ })
-    |> Jsont.Object.mem "service_account_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.service_account_id)
-    |> Jsont.Object.mem "service_account_name"
-         (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_account_name)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_service_account_target"
+           (fun service_account_id service_account_name type_ ->
+             { service_account_id; service_account_name; type_ })
+        |> Jsont.Object.mem "service_account_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.service_account_id)
+        |> Jsont.Object.mem "service_account_name"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_account_name)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~service_account_id ?service_account_name () =
     {
@@ -2329,61 +2599,68 @@ module Beta_federation_rule_update_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_federation_rule_update_params"
-      (fun
-        applies_to_all_workspaces
-        attributes
-        description
-        match_
-        name
-        oauth_scope
-        target
-        token_lifetime_seconds
-        workspace_id
-      ->
-        {
-          applies_to_all_workspaces;
-          attributes;
-          description;
-          match_;
-          name;
-          oauth_scope;
-          target;
-          token_lifetime_seconds;
-          workspace_id;
-        })
-    |> Jsont.Object.mem "applies_to_all_workspaces"
-         (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.applies_to_all_workspaces)
-    |> Jsont.Object.mem "attributes"
-         (Openapi_runtime.nullable (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attributes)
-    |> Jsont.Object.mem "description" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "match" (Openapi_runtime.nullable Beta_rule_match.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.match_)
-    |> Jsont.Object.mem "name" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "oauth_scope" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.oauth_scope)
-    |> Jsont.Object.mem "target"
-         (Openapi_runtime.nullable Beta_service_account_target.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.mem "token_lifetime_seconds"
-         (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_lifetime_seconds)
-    |> Jsont.Object.mem "workspace_id" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workspace_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_federation_rule_update_params"
+           (fun
+             applies_to_all_workspaces
+             attributes
+             description
+             match_
+             name
+             oauth_scope
+             target
+             token_lifetime_seconds
+             workspace_id
+           ->
+             {
+               applies_to_all_workspaces;
+               attributes;
+               description;
+               match_;
+               name;
+               oauth_scope;
+               target;
+               token_lifetime_seconds;
+               workspace_id;
+             })
+        |> Jsont.Object.mem "applies_to_all_workspaces"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.applies_to_all_workspaces)
+        |> Jsont.Object.mem "attributes"
+             (Openapi_runtime.nullable
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attributes)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "match"
+             (Openapi_runtime.nullable Beta_rule_match.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.match_)
+        |> Jsont.Object.mem "name" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "oauth_scope"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.oauth_scope)
+        |> Jsont.Object.mem "target"
+             (Openapi_runtime.nullable Beta_service_account_target.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target)
+        |> Jsont.Object.mem "token_lifetime_seconds"
+             (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_lifetime_seconds)
+        |> Jsont.Object.mem "workspace_id"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workspace_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?applies_to_all_workspaces ?attributes ?description ?match_ ?name
       ?oauth_scope ?target ?token_lifetime_seconds ?workspace_id () =
@@ -2413,40 +2690,44 @@ module Beta_federation_rule_workspace = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_federation_rule_workspace"
-      (fun
-        created_at
-        created_by_actor_id
-        federation_rule_id
-        type_
-        workspace_id
-        workspace_name
-      ->
-        {
-          created_at;
-          created_by_actor_id;
-          federation_rule_id;
-          type_;
-          workspace_id;
-          workspace_name;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "created_by_actor_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.created_by_actor_id)
-    |> Jsont.Object.mem "federation_rule_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.federation_rule_id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "workspace_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.workspace_id)
-    |> Jsont.Object.mem "workspace_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workspace_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_federation_rule_workspace"
+           (fun
+             created_at
+             created_by_actor_id
+             federation_rule_id
+             type_
+             workspace_id
+             workspace_name
+           ->
+             {
+               created_at;
+               created_by_actor_id;
+               federation_rule_id;
+               type_;
+               workspace_id;
+               workspace_name;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "created_by_actor_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.created_by_actor_id)
+        |> Jsont.Object.mem "federation_rule_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.federation_rule_id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "workspace_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.workspace_id)
+        |> Jsont.Object.mem "workspace_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.workspace_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?created_by_actor_id ~federation_rule_id ~workspace_id
       ?workspace_name () =
@@ -2468,19 +2749,21 @@ module Beta_retired_key = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_retired_key"
-      (fun expires_at external_key_id region ->
-        { expires_at; external_key_id; region })
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "external_key_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.external_key_id)
-    |> Jsont.Object.mem "region" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_retired_key"
+           (fun expires_at external_key_id region ->
+             { expires_at; external_key_id; region })
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "external_key_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.external_key_id)
+        |> Jsont.Object.mem "region" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?expires_at ~external_key_id ~region () =
     { expires_at; external_key_id; region }
@@ -2490,10 +2773,13 @@ module Beta_cmek_region_pending = struct
   type t = { error : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_cmek_region_pending" (fun error -> { error })
-    |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_cmek_region_pending" (fun error ->
+             { error })
+        |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error () = { error }
 end
@@ -2506,20 +2792,22 @@ module Beta_cmek_region_active = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_cmek_region_active"
-      (fun error last_checked_at validated_at ->
-        { error; last_checked_at; validated_at })
-    |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "last_checked_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_checked_at)
-    |> Jsont.Object.mem "validated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_cmek_region_active"
+           (fun error last_checked_at validated_at ->
+             { error; last_checked_at; validated_at })
+        |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.mem "last_checked_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_checked_at)
+        |> Jsont.Object.mem "validated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?error ?last_checked_at ?validated_at () =
     { error; last_checked_at; validated_at }
@@ -2529,10 +2817,13 @@ module Beta_cmek_region_failed = struct
   type t = { error : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_cmek_region_failed" (fun error -> { error })
-    |> Jsont.Object.mem "error" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_cmek_region_failed" (fun error ->
+             { error })
+        |> Jsont.Object.mem "error" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~error () = { error }
 end
@@ -2549,71 +2840,84 @@ module Beta_cmek_control_enabled_status_value = struct
   type t = { effective_external_key_id : string option; type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known =
-      [ "not_configured"; "pending"; "active"; "failed"; "suspended" ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Not_configured =
-      Jsont.Object.Case.map (Stdlib.Option.Some "not_configured")
-        (Jsont.Object.map ~kind:"not_configured" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Not_configured)
-    in
-    let case_Pending =
-      Jsont.Object.Case.map (Stdlib.Option.Some "pending")
-        Beta_cmek_region_pending.jsont ~dec:(fun x -> Pending x)
-    in
-    let case_Active =
-      Jsont.Object.Case.map (Stdlib.Option.Some "active")
-        Beta_cmek_region_active.jsont ~dec:(fun x -> Active x)
-    in
-    let case_Failed =
-      Jsont.Object.Case.map (Stdlib.Option.Some "failed")
-        Beta_cmek_region_failed.jsont ~dec:(fun x -> Failed x)
-    in
-    let case_Suspended =
-      Jsont.Object.Case.map (Stdlib.Option.Some "suspended")
-        (Jsont.Object.map ~kind:"suspended" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Suspended)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_cmek_control_enabled_status_value"
-      (fun effective_external_key_id type_ ->
-        { effective_external_key_id; type_ })
-    |> Jsont.Object.mem "effective_external_key_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.effective_external_key_id)
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Not_configured -> Jsont.Object.Case.value case_Not_configured ()
-           | Pending x -> Jsont.Object.Case.value case_Pending x
-           | Active x -> Jsont.Object.Case.value case_Active x
-           | Failed x -> Jsont.Object.Case.value case_Failed x
-           | Suspended -> Jsont.Object.Case.value case_Suspended ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Not_configured;
-             make case_Pending;
-             make case_Active;
-             make case_Failed;
-             make case_Suspended;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known =
+           [ "not_configured"; "pending"; "active"; "failed"; "suspended" ]
+         in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Not_configured =
+           Jsont.Object.Case.map (Stdlib.Option.Some "not_configured")
+             (Jsont.Object.map ~kind:"not_configured" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Not_configured)
+         in
+         let case_Pending =
+           Jsont.Object.Case.map (Stdlib.Option.Some "pending")
+             (object_codec Beta_cmek_region_pending.jsont) ~dec:(fun x ->
+               Pending x)
+         in
+         let case_Active =
+           Jsont.Object.Case.map (Stdlib.Option.Some "active")
+             (object_codec Beta_cmek_region_active.jsont) ~dec:(fun x ->
+               Active x)
+         in
+         let case_Failed =
+           Jsont.Object.Case.map (Stdlib.Option.Some "failed")
+             (object_codec Beta_cmek_region_failed.jsont) ~dec:(fun x ->
+               Failed x)
+         in
+         let case_Suspended =
+           Jsont.Object.Case.map (Stdlib.Option.Some "suspended")
+             (Jsont.Object.map ~kind:"suspended" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Suspended)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_cmek_control_enabled_status_value"
+           (fun effective_external_key_id type_ ->
+             { effective_external_key_id; type_ })
+         |> Jsont.Object.mem "effective_external_key_id"
+              (Jsont.option Jsont.string) ~dec_absent:Stdlib.Option.None
+              ~enc:(fun (r : t) -> r.effective_external_key_id)
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Not_configured ->
+                    Jsont.Object.Case.value case_Not_configured ()
+                | Pending x -> Jsont.Object.Case.value case_Pending x
+                | Active x -> Jsont.Object.Case.value case_Active x
+                | Failed x -> Jsont.Object.Case.value case_Failed x
+                | Suspended -> Jsont.Object.Case.value case_Suspended ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Not_configured;
+                  make case_Pending;
+                  make case_Active;
+                  make case_Failed;
+                  make case_Suspended;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ?effective_external_key_id ~type_ () =
     { effective_external_key_id; type_ }
@@ -2627,20 +2931,22 @@ module Beta_cmek_control_enabled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_cmek_control_enabled"
-      (fun external_key_ids status -> { external_key_ids; status })
-    |> Jsont.Object.mem "external_key_ids"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.external_key_ids)
-    |> Jsont.Object.mem "status"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map
-               Beta_cmek_control_enabled_status_value.jsont))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_cmek_control_enabled"
+           (fun external_key_ids status -> { external_key_ids; status })
+        |> Jsont.Object.mem "external_key_ids"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Jsont.string))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.external_key_ids)
+        |> Jsont.Object.mem "status"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map
+                   Beta_cmek_control_enabled_status_value.jsont))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~external_key_ids ~status () = { external_key_ids; status }
 end
@@ -2654,45 +2960,55 @@ module Beta_google_managed_project_data_controls_cmek = struct
   type t = { retired_keys : Beta_retired_key.t list; type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "disabled"; "enabled" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Disabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
-        (Jsont.Object.map ~kind:"disabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disabled)
-    in
-    let case_Enabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
-        Beta_cmek_control_enabled.jsont ~dec:(fun x -> Enabled x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_google_managed_project_data_controls_cmek"
-      (fun retired_keys type_ -> { retired_keys; type_ })
-    |> Jsont.Object.mem "retired_keys"
-         (Openapi_runtime.lenient [] (Jsont.list Beta_retired_key.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.retired_keys)
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Disabled -> Jsont.Object.Case.value case_Disabled ()
-           | Enabled x -> Jsont.Object.Case.value case_Enabled x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Disabled; make case_Enabled; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "disabled"; "enabled" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Disabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+             (Jsont.Object.map ~kind:"disabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Disabled)
+         in
+         let case_Enabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+             (object_codec Beta_cmek_control_enabled.jsont) ~dec:(fun x ->
+               Enabled x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_google_managed_project_data_controls_cmek"
+           (fun retired_keys type_ -> { retired_keys; type_ })
+         |> Jsont.Object.mem "retired_keys"
+              (Openapi_runtime.lenient [] (Jsont.list Beta_retired_key.jsont))
+              ~dec_absent:[]
+              ~enc:(fun (r : t) -> r.retired_keys)
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Disabled -> Jsont.Object.Case.value case_Disabled ()
+                | Enabled x -> Jsont.Object.Case.value case_Enabled x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Disabled; make case_Enabled; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~retired_keys ~type_ () = { retired_keys; type_ }
 end
@@ -2706,21 +3022,24 @@ module Beta_retired_bucket = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_retired_bucket"
-      (fun bucket_name expires_at project_number region ->
-        { bucket_name; expires_at; project_number; region })
-    |> Jsont.Object.mem "bucket_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket_name)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "project_number"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.project_number)
-    |> Jsont.Object.mem "region" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_retired_bucket"
+           (fun bucket_name expires_at project_number region ->
+             { bucket_name; expires_at; project_number; region })
+        |> Jsont.Object.mem "bucket_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket_name)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "project_number"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.project_number)
+        |> Jsont.Object.mem "region" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bucket_name ?expires_at ~project_number ~region () =
     { bucket_name; expires_at; project_number; region }
@@ -2736,21 +3055,24 @@ module Beta_storage_bucket = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_storage_bucket"
-      (fun bucket_name kms_key_name location project_id project_number ->
-        { bucket_name; kms_key_name; location; project_id; project_number })
-    |> Jsont.Object.mem "bucket_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket_name)
-    |> Jsont.Object.mem "kms_key_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.kms_key_name)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "project_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.project_id)
-    |> Jsont.Object.mem "project_number"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.project_number)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_storage_bucket"
+           (fun bucket_name kms_key_name location project_id project_number ->
+             { bucket_name; kms_key_name; location; project_id; project_number })
+        |> Jsont.Object.mem "bucket_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket_name)
+        |> Jsont.Object.mem "kms_key_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.kms_key_name)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "project_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.project_id)
+        |> Jsont.Object.mem "project_number"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.project_number)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bucket_name ?kms_key_name ?location ?project_id ~project_number () =
     { bucket_name; kms_key_name; location; project_id; project_number }
@@ -2760,14 +3082,17 @@ module Beta_effective_bucket = struct
   type t = { bucket_name : string; project_number : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_effective_bucket"
-      (fun bucket_name project_number -> { bucket_name; project_number })
-    |> Jsont.Object.mem "bucket_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket_name)
-    |> Jsont.Object.mem "project_number"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.project_number)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_effective_bucket"
+           (fun bucket_name project_number -> { bucket_name; project_number })
+        |> Jsont.Object.mem "bucket_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket_name)
+        |> Jsont.Object.mem "project_number"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.project_number)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bucket_name ~project_number () = { bucket_name; project_number }
 end
@@ -2776,12 +3101,15 @@ module Beta_storage_region_not_configured = struct
   type t = { effective_bucket : Beta_effective_bucket.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_storage_region_not_configured"
-      (fun effective_bucket -> { effective_bucket })
-    |> Jsont.Object.mem "effective_bucket"
-         (Jsont.option Beta_effective_bucket.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.effective_bucket)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_storage_region_not_configured"
+           (fun effective_bucket -> { effective_bucket })
+        |> Jsont.Object.mem "effective_bucket"
+             (Jsont.option Beta_effective_bucket.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.effective_bucket)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective_bucket () = { effective_bucket }
 end
@@ -2830,8 +3158,10 @@ module Beta_storage_failed_check_check = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_storage_failed_check_check" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_storage_failed_check_check" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_storage_failed_check_role = struct
@@ -2860,8 +3190,10 @@ module Beta_storage_failed_check_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_storage_failed_check_role" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_storage_failed_check_role" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_storage_failed_check = struct
@@ -2872,16 +3204,18 @@ module Beta_storage_failed_check = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_storage_failed_check"
-      (fun check message role -> { check; message; role })
-    |> Jsont.Object.mem "check" Beta_storage_failed_check_check.jsont
-         ~enc:(fun (r : t) -> r.check)
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "role"
-         (Jsont.option Beta_storage_failed_check_role.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_storage_failed_check"
+           (fun check message role -> { check; message; role })
+        |> Jsont.Object.mem "check" Beta_storage_failed_check_check.jsont
+             ~enc:(fun (r : t) -> r.check)
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "role"
+             (Jsont.option Beta_storage_failed_check_role.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~check ~message ?role () = { check; message; role }
 end
@@ -2893,18 +3227,21 @@ module Beta_storage_region_pending = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_storage_region_pending"
-      (fun effective_bucket failed_checks ->
-        { effective_bucket; failed_checks })
-    |> Jsont.Object.mem "effective_bucket"
-         (Jsont.option Beta_effective_bucket.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.effective_bucket)
-    |> Jsont.Object.mem "failed_checks"
-         (Openapi_runtime.lenient []
-            (Jsont.list Beta_storage_failed_check.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.failed_checks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_storage_region_pending"
+           (fun effective_bucket failed_checks ->
+             { effective_bucket; failed_checks })
+        |> Jsont.Object.mem "effective_bucket"
+             (Jsont.option Beta_effective_bucket.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.effective_bucket)
+        |> Jsont.Object.mem "failed_checks"
+             (Openapi_runtime.lenient []
+                (Jsont.list Beta_storage_failed_check.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.failed_checks)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective_bucket ~failed_checks () =
     { effective_bucket; failed_checks }
@@ -2918,22 +3255,25 @@ module Beta_storage_region_active = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_storage_region_active"
-      (fun effective_bucket failed_checks validated_at ->
-        { effective_bucket; failed_checks; validated_at })
-    |> Jsont.Object.mem "effective_bucket"
-         (Jsont.option Beta_effective_bucket.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.effective_bucket)
-    |> Jsont.Object.mem "failed_checks"
-         (Openapi_runtime.lenient []
-            (Jsont.list Beta_storage_failed_check.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.failed_checks)
-    |> Jsont.Object.mem "validated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_storage_region_active"
+           (fun effective_bucket failed_checks validated_at ->
+             { effective_bucket; failed_checks; validated_at })
+        |> Jsont.Object.mem "effective_bucket"
+             (Jsont.option Beta_effective_bucket.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.effective_bucket)
+        |> Jsont.Object.mem "failed_checks"
+             (Openapi_runtime.lenient []
+                (Jsont.list Beta_storage_failed_check.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.failed_checks)
+        |> Jsont.Object.mem "validated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective_bucket ~failed_checks ?validated_at () =
     { effective_bucket; failed_checks; validated_at }
@@ -2946,18 +3286,21 @@ module Beta_storage_region_failed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_storage_region_failed"
-      (fun effective_bucket failed_checks ->
-        { effective_bucket; failed_checks })
-    |> Jsont.Object.mem "effective_bucket"
-         (Jsont.option Beta_effective_bucket.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.effective_bucket)
-    |> Jsont.Object.mem "failed_checks"
-         (Openapi_runtime.lenient []
-            (Jsont.list Beta_storage_failed_check.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.failed_checks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_storage_region_failed"
+           (fun effective_bucket failed_checks ->
+             { effective_bucket; failed_checks })
+        |> Jsont.Object.mem "effective_bucket"
+             (Jsont.option Beta_effective_bucket.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.effective_bucket)
+        |> Jsont.Object.mem "failed_checks"
+             (Openapi_runtime.lenient []
+                (Jsont.list Beta_storage_failed_check.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.failed_checks)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective_bucket ~failed_checks () =
     { effective_bucket; failed_checks }
@@ -2967,12 +3310,15 @@ module Beta_storage_region_suspended = struct
   type t = { effective_bucket : Beta_effective_bucket.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_storage_region_suspended"
-      (fun effective_bucket -> { effective_bucket })
-    |> Jsont.Object.mem "effective_bucket"
-         (Jsont.option Beta_effective_bucket.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.effective_bucket)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_storage_region_suspended"
+           (fun effective_bucket -> { effective_bucket })
+        |> Jsont.Object.mem "effective_bucket"
+             (Jsont.option Beta_effective_bucket.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.effective_bucket)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?effective_bucket () = { effective_bucket }
 end
@@ -2989,64 +3335,78 @@ module Beta_storage_control_enabled_status_value = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known =
-      [ "not_configured"; "pending"; "active"; "failed"; "suspended" ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Not_configured =
-      Jsont.Object.Case.map (Stdlib.Option.Some "not_configured")
-        Beta_storage_region_not_configured.jsont ~dec:(fun x ->
-          Not_configured x)
-    in
-    let case_Pending =
-      Jsont.Object.Case.map (Stdlib.Option.Some "pending")
-        Beta_storage_region_pending.jsont ~dec:(fun x -> Pending x)
-    in
-    let case_Active =
-      Jsont.Object.Case.map (Stdlib.Option.Some "active")
-        Beta_storage_region_active.jsont ~dec:(fun x -> Active x)
-    in
-    let case_Failed =
-      Jsont.Object.Case.map (Stdlib.Option.Some "failed")
-        Beta_storage_region_failed.jsont ~dec:(fun x -> Failed x)
-    in
-    let case_Suspended =
-      Jsont.Object.Case.map (Stdlib.Option.Some "suspended")
-        Beta_storage_region_suspended.jsont ~dec:(fun x -> Suspended x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_storage_control_enabled_status_value"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Not_configured x -> Jsont.Object.Case.value case_Not_configured x
-           | Pending x -> Jsont.Object.Case.value case_Pending x
-           | Active x -> Jsont.Object.Case.value case_Active x
-           | Failed x -> Jsont.Object.Case.value case_Failed x
-           | Suspended x -> Jsont.Object.Case.value case_Suspended x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Not_configured;
-             make case_Pending;
-             make case_Active;
-             make case_Failed;
-             make case_Suspended;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known =
+           [ "not_configured"; "pending"; "active"; "failed"; "suspended" ]
+         in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Not_configured =
+           Jsont.Object.Case.map (Stdlib.Option.Some "not_configured")
+             (object_codec Beta_storage_region_not_configured.jsont)
+             ~dec:(fun x -> Not_configured x)
+         in
+         let case_Pending =
+           Jsont.Object.Case.map (Stdlib.Option.Some "pending")
+             (object_codec Beta_storage_region_pending.jsont) ~dec:(fun x ->
+               Pending x)
+         in
+         let case_Active =
+           Jsont.Object.Case.map (Stdlib.Option.Some "active")
+             (object_codec Beta_storage_region_active.jsont) ~dec:(fun x ->
+               Active x)
+         in
+         let case_Failed =
+           Jsont.Object.Case.map (Stdlib.Option.Some "failed")
+             (object_codec Beta_storage_region_failed.jsont) ~dec:(fun x ->
+               Failed x)
+         in
+         let case_Suspended =
+           Jsont.Object.Case.map (Stdlib.Option.Some "suspended")
+             (object_codec Beta_storage_region_suspended.jsont) ~dec:(fun x ->
+               Suspended x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_storage_control_enabled_status_value"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Not_configured x ->
+                    Jsont.Object.Case.value case_Not_configured x
+                | Pending x -> Jsont.Object.Case.value case_Pending x
+                | Active x -> Jsont.Object.Case.value case_Active x
+                | Failed x -> Jsont.Object.Case.value case_Failed x
+                | Suspended x -> Jsont.Object.Case.value case_Suspended x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Not_configured;
+                  make case_Pending;
+                  make case_Active;
+                  make case_Failed;
+                  make case_Suspended;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -3059,20 +3419,22 @@ module Beta_storage_control_enabled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_storage_control_enabled" (fun buckets status ->
-        { buckets; status })
-    |> Jsont.Object.mem "buckets"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Beta_storage_bucket.jsont))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.buckets)
-    |> Jsont.Object.mem "status"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map
-               Beta_storage_control_enabled_status_value.jsont))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_storage_control_enabled"
+           (fun buckets status -> { buckets; status })
+        |> Jsont.Object.mem "buckets"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Beta_storage_bucket.jsont))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.buckets)
+        |> Jsont.Object.mem "status"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map
+                   Beta_storage_control_enabled_status_value.jsont))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~buckets ~status () = { buckets; status }
 end
@@ -3086,45 +3448,57 @@ module Beta_google_managed_project_data_controls_storage = struct
   type t = { retired_buckets : Beta_retired_bucket.t list; type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "disabled"; "enabled" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Disabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
-        (Jsont.Object.map ~kind:"disabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disabled)
-    in
-    let case_Enabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
-        Beta_storage_control_enabled.jsont ~dec:(fun x -> Enabled x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_google_managed_project_data_controls_storage"
-      (fun retired_buckets type_ -> { retired_buckets; type_ })
-    |> Jsont.Object.mem "retired_buckets"
-         (Openapi_runtime.lenient [] (Jsont.list Beta_retired_bucket.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.retired_buckets)
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Disabled -> Jsont.Object.Case.value case_Disabled ()
-           | Enabled x -> Jsont.Object.Case.value case_Enabled x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Disabled; make case_Enabled; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "disabled"; "enabled" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Disabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+             (Jsont.Object.map ~kind:"disabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Disabled)
+         in
+         let case_Enabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+             (object_codec Beta_storage_control_enabled.jsont) ~dec:(fun x ->
+               Enabled x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:"Beta_google_managed_project_data_controls_storage"
+           (fun retired_buckets type_ -> { retired_buckets; type_ })
+         |> Jsont.Object.mem "retired_buckets"
+              (Openapi_runtime.lenient []
+                 (Jsont.list Beta_retired_bucket.jsont))
+              ~dec_absent:[]
+              ~enc:(fun (r : t) -> r.retired_buckets)
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Disabled -> Jsont.Object.Case.value case_Disabled ()
+                | Enabled x -> Jsont.Object.Case.value case_Enabled x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Disabled; make case_Enabled; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~retired_buckets ~type_ () = { retired_buckets; type_ }
 end
@@ -3139,25 +3513,27 @@ module Beta_google_managed_project_data_controls = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_google_managed_project_data_controls"
-      (fun cmek project_number storage type_ updated_at ->
-        { cmek; project_number; storage; type_; updated_at })
-    |> Jsont.Object.mem "cmek"
-         Beta_google_managed_project_data_controls_cmek.jsont
-         ~enc:(fun (r : t) -> r.cmek)
-    |> Jsont.Object.mem "project_number"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.project_number)
-    |> Jsont.Object.mem "storage"
-         Beta_google_managed_project_data_controls_storage.jsont
-         ~enc:(fun (r : t) -> r.storage)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_google_managed_project_data_controls"
+           (fun cmek project_number storage type_ updated_at ->
+             { cmek; project_number; storage; type_; updated_at })
+        |> Jsont.Object.mem "cmek"
+             Beta_google_managed_project_data_controls_cmek.jsont
+             ~enc:(fun (r : t) -> r.cmek)
+        |> Jsont.Object.mem "project_number"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.project_number)
+        |> Jsont.Object.mem "storage"
+             Beta_google_managed_project_data_controls_storage.jsont
+             ~enc:(fun (r : t) -> r.storage)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cmek ~project_number ~storage ?updated_at () =
     {
@@ -3175,13 +3551,16 @@ module Beta_cmek_control_enabled_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_cmek_control_enabled_params"
-      (fun external_key_ids -> { external_key_ids })
-    |> Jsont.Object.mem "external_key_ids"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_key_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_cmek_control_enabled_params"
+           (fun external_key_ids -> { external_key_ids })
+        |> Jsont.Object.mem "external_key_ids"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_key_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?external_key_ids () = { external_key_ids }
 end
@@ -3195,42 +3574,52 @@ module Beta_google_managed_project_data_controls_update_params_cmek = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "disabled"; "enabled" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Disabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
-        (Jsont.Object.map ~kind:"disabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disabled)
-    in
-    let case_Enabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
-        Beta_cmek_control_enabled_params.jsont ~dec:(fun x -> Enabled x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map
-      ~kind:"Beta_google_managed_project_data_controls_update_params_cmek"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Disabled -> Jsont.Object.Case.value case_Disabled ()
-           | Enabled x -> Jsont.Object.Case.value case_Enabled x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Disabled; make case_Enabled; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "disabled"; "enabled" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Disabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+             (Jsont.Object.map ~kind:"disabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Disabled)
+         in
+         let case_Enabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+             (object_codec Beta_cmek_control_enabled_params.jsont)
+             ~dec:(fun x -> Enabled x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:"Beta_google_managed_project_data_controls_update_params_cmek"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Disabled -> Jsont.Object.Case.value case_Disabled ()
+                | Enabled x -> Jsont.Object.Case.value case_Enabled x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Disabled; make case_Enabled; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -3239,14 +3628,17 @@ module Beta_bucket_reference = struct
   type t = { bucket_name : string; project_number : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_bucket_reference"
-      (fun bucket_name project_number -> { bucket_name; project_number })
-    |> Jsont.Object.mem "bucket_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket_name)
-    |> Jsont.Object.mem "project_number"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.project_number)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_bucket_reference"
+           (fun bucket_name project_number -> { bucket_name; project_number })
+        |> Jsont.Object.mem "bucket_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.bucket_name)
+        |> Jsont.Object.mem "project_number"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.project_number)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bucket_name ~project_number () = { bucket_name; project_number }
 end
@@ -3257,15 +3649,17 @@ module Beta_storage_control_enabled_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_storage_control_enabled_params" (fun buckets ->
-        { buckets })
-    |> Jsont.Object.mem "buckets"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               (Jsont.option Beta_bucket_reference.jsont)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.buckets)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_storage_control_enabled_params"
+           (fun buckets -> { buckets })
+        |> Jsont.Object.mem "buckets"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   (Jsont.option Beta_bucket_reference.jsont)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.buckets)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?buckets () = { buckets }
 end
@@ -3279,42 +3673,53 @@ module Beta_google_managed_project_data_controls_update_params_storage = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "disabled"; "enabled" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Disabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
-        (Jsont.Object.map ~kind:"disabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disabled)
-    in
-    let case_Enabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
-        Beta_storage_control_enabled_params.jsont ~dec:(fun x -> Enabled x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map
-      ~kind:"Beta_google_managed_project_data_controls_update_params_storage"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Disabled -> Jsont.Object.Case.value case_Disabled ()
-           | Enabled x -> Jsont.Object.Case.value case_Enabled x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Disabled; make case_Enabled; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "disabled"; "enabled" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Disabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+             (Jsont.Object.map ~kind:"disabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Disabled)
+         in
+         let case_Enabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+             (object_codec Beta_storage_control_enabled_params.jsont)
+             ~dec:(fun x -> Enabled x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:
+             "Beta_google_managed_project_data_controls_update_params_storage"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Disabled -> Jsont.Object.Case.value case_Disabled ()
+                | Enabled x -> Jsont.Object.Case.value case_Enabled x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Disabled; make case_Enabled; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -3328,21 +3733,24 @@ module Beta_google_managed_project_data_controls_update_params = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_google_managed_project_data_controls_update_params"
-      (fun cmek storage -> { cmek; storage })
-    |> Jsont.Object.mem "cmek"
-         (Jsont.option
-            Beta_google_managed_project_data_controls_update_params_cmek.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cmek)
-    |> Jsont.Object.mem "storage"
-         (Jsont.option
-            Beta_google_managed_project_data_controls_update_params_storage
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.storage)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_google_managed_project_data_controls_update_params"
+           (fun cmek storage -> { cmek; storage })
+        |> Jsont.Object.mem "cmek"
+             (Jsont.option
+                Beta_google_managed_project_data_controls_update_params_cmek
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cmek)
+        |> Jsont.Object.mem "storage"
+             (Jsont.option
+                Beta_google_managed_project_data_controls_update_params_storage
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.storage)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cmek ?storage () = { cmek; storage }
 end
@@ -3385,8 +3793,10 @@ module Beta_organization_role_schema = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_organization_role_schema" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_organization_role_schema" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_invite_status_schema = struct
@@ -3407,8 +3817,10 @@ module Beta_invite_status_schema = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_invite_status_schema" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_invite_status_schema" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_invite_schema = struct
@@ -3425,56 +3837,58 @@ module Beta_invite_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_invite_schema"
-      (fun
-        accepted_at
-        email
-        expires_at
-        id
-        invited_at
-        rbac_group_ids
-        role
-        status
-        type_
-      ->
-        {
-          accepted_at;
-          email;
-          expires_at;
-          id;
-          invited_at;
-          rbac_group_ids;
-          role;
-          status;
-          type_;
-        })
-    |> Jsont.Object.mem "accepted_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.accepted_at)
-    |> Jsont.Object.mem "email" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "invited_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.invited_at)
-    |> Jsont.Object.mem "rbac_group_ids"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.rbac_group_ids)
-    |> Jsont.Object.mem "role" Beta_organization_role_schema.jsont
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.mem "status" Beta_invite_status_schema.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_invite_schema"
+           (fun
+             accepted_at
+             email
+             expires_at
+             id
+             invited_at
+             rbac_group_ids
+             role
+             status
+             type_
+           ->
+             {
+               accepted_at;
+               email;
+               expires_at;
+               id;
+               invited_at;
+               rbac_group_ids;
+               role;
+               status;
+               type_;
+             })
+        |> Jsont.Object.mem "accepted_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.accepted_at)
+        |> Jsont.Object.mem "email" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "invited_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.invited_at)
+        |> Jsont.Object.mem "rbac_group_ids"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.rbac_group_ids)
+        |> Jsont.Object.mem "role" Beta_organization_role_schema.jsont
+             ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.mem "status" Beta_invite_status_schema.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?accepted_at ~email ?expires_at ~id ?invited_at ~rbac_group_ids ~role
       ~status () =
@@ -3529,8 +3943,10 @@ module Beta_messages_usage_report_group_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_messages_usage_report_group_by" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_messages_usage_report_group_by" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_messages_usage_report_item = struct
@@ -3555,79 +3971,85 @@ module Beta_messages_usage_report_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_messages_usage_report_item"
-      (fun
-        uncached_input_tokens
-        cache_creation
-        cache_read_input_tokens
-        output_tokens
-        server_tool_use
-        api_key_id
-        workspace_id
-        account_id
-        service_account_id
-        model
-        service_tier
-        context_window
-        inference_geo
-        speed
-      ->
-        {
-          uncached_input_tokens;
-          cache_creation;
-          cache_read_input_tokens;
-          output_tokens;
-          server_tool_use;
-          api_key_id;
-          workspace_id;
-          account_id;
-          service_account_id;
-          model;
-          service_tier;
-          context_window;
-          inference_geo;
-          speed;
-        })
-    |> Jsont.Object.mem "uncached_input_tokens"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.uncached_input_tokens)
-    |> Jsont.Object.mem "cache_creation"
-         Schemas_5df9e350.Beta_cache_creation.jsont ~enc:(fun (r : t) ->
-           r.cache_creation)
-    |> Jsont.Object.mem "cache_read_input_tokens"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.cache_read_input_tokens)
-    |> Jsont.Object.mem "output_tokens" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.output_tokens)
-    |> Jsont.Object.mem "server_tool_use"
-         Schemas_beta_organizations.Beta_server_tool_use.jsont
-         ~enc:(fun (r : t) -> r.server_tool_use)
-    |> Jsont.Object.mem "api_key_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.api_key_id)
-    |> Jsont.Object.mem "workspace_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workspace_id)
-    |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "service_account_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.service_account_id)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "service_tier"
-         (Jsont.option
-            Schemas_beta_organizations.Beta_usage_report_service_tier.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.service_tier)
-    |> Jsont.Object.mem "context_window"
-         (Jsont.option
-            Schemas_beta_organizations.Beta_messages_usage_report_context_window
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.context_window)
-    |> Jsont.Object.mem "inference_geo"
-         (Jsont.option Beta_inference_geo_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.inference_geo)
-    |> Jsont.Object.mem "speed" (Jsont.option Schemas_b4ba460e.Beta_speed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.speed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_messages_usage_report_item"
+           (fun
+             uncached_input_tokens
+             cache_creation
+             cache_read_input_tokens
+             output_tokens
+             server_tool_use
+             api_key_id
+             workspace_id
+             account_id
+             service_account_id
+             model
+             service_tier
+             context_window
+             inference_geo
+             speed
+           ->
+             {
+               uncached_input_tokens;
+               cache_creation;
+               cache_read_input_tokens;
+               output_tokens;
+               server_tool_use;
+               api_key_id;
+               workspace_id;
+               account_id;
+               service_account_id;
+               model;
+               service_tier;
+               context_window;
+               inference_geo;
+               speed;
+             })
+        |> Jsont.Object.mem "uncached_input_tokens"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.uncached_input_tokens)
+        |> Jsont.Object.mem "cache_creation"
+             Schemas_5df9e350.Beta_cache_creation.jsont ~enc:(fun (r : t) ->
+               r.cache_creation)
+        |> Jsont.Object.mem "cache_read_input_tokens"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.cache_read_input_tokens)
+        |> Jsont.Object.mem "output_tokens"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.output_tokens)
+        |> Jsont.Object.mem "server_tool_use"
+             Schemas_beta_organizations.Beta_server_tool_use.jsont
+             ~enc:(fun (r : t) -> r.server_tool_use)
+        |> Jsont.Object.mem "api_key_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.api_key_id)
+        |> Jsont.Object.mem "workspace_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workspace_id)
+        |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "service_account_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.service_account_id)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "service_tier"
+             (Jsont.option
+                Schemas_beta_organizations.Beta_usage_report_service_tier.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.service_tier)
+        |> Jsont.Object.mem "context_window"
+             (Jsont.option
+                Schemas_beta_organizations
+                .Beta_messages_usage_report_context_window
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.context_window)
+        |> Jsont.Object.mem "inference_geo"
+             (Jsont.option Beta_inference_geo_filter.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.inference_geo)
+        |> Jsont.Object.mem "speed"
+             (Jsont.option Schemas_b4ba460e.Beta_speed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.speed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~uncached_input_tokens ~cache_creation ~cache_read_input_tokens
       ~output_tokens ~server_tool_use ?api_key_id ?workspace_id ?account_id

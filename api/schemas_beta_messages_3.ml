@@ -18,85 +18,102 @@ module Beta_message_stream_event = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known =
-      [
-        "message_start";
-        "message_delta";
-        "message_stop";
-        "content_block_start";
-        "content_block_delta";
-        "content_block_stop";
-      ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Message_start =
-      Jsont.Object.Case.map (Stdlib.Option.Some "message_start")
-        Schemas_beta_messages_2.Beta_message_start_event.jsont ~dec:(fun x ->
-          Message_start x)
-    in
-    let case_Message_delta =
-      Jsont.Object.Case.map (Stdlib.Option.Some "message_delta")
-        Schemas_beta_messages_2.Beta_message_delta_event.jsont ~dec:(fun x ->
-          Message_delta x)
-    in
-    let case_Message_stop =
-      Jsont.Object.Case.map (Stdlib.Option.Some "message_stop")
-        (Jsont.Object.map ~kind:"message_stop" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Message_stop)
-    in
-    let case_Content_block_start =
-      Jsont.Object.Case.map (Stdlib.Option.Some "content_block_start")
-        Schemas_beta_messages_2.Beta_content_block_start_event.jsont
-        ~dec:(fun x -> Content_block_start x)
-    in
-    let case_Content_block_delta =
-      Jsont.Object.Case.map (Stdlib.Option.Some "content_block_delta")
-        Schemas_beta_messages_2.Beta_content_block_delta_event.jsont
-        ~dec:(fun x -> Content_block_delta x)
-    in
-    let case_Content_block_stop =
-      Jsont.Object.Case.map (Stdlib.Option.Some "content_block_stop")
-        Schemas_beta_messages_2.Beta_content_block_stop_event.jsont
-        ~dec:(fun x -> Content_block_stop x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_message_stream_event" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Message_start x -> Jsont.Object.Case.value case_Message_start x
-           | Message_delta x -> Jsont.Object.Case.value case_Message_delta x
-           | Message_stop -> Jsont.Object.Case.value case_Message_stop ()
-           | Content_block_start x ->
-               Jsont.Object.Case.value case_Content_block_start x
-           | Content_block_delta x ->
-               Jsont.Object.Case.value case_Content_block_delta x
-           | Content_block_stop x ->
-               Jsont.Object.Case.value case_Content_block_stop x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known =
            [
-             make case_Message_start;
-             make case_Message_delta;
-             make case_Message_stop;
-             make case_Content_block_start;
-             make case_Content_block_delta;
-             make case_Content_block_stop;
-             make case_other;
+             "message_start";
+             "message_delta";
+             "message_stop";
+             "content_block_start";
+             "content_block_delta";
+             "content_block_stop";
            ]
-    |> Jsont.Object.finish
+         in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Message_start =
+           Jsont.Object.Case.map (Stdlib.Option.Some "message_start")
+             (object_codec
+                Schemas_beta_messages_2.Beta_message_start_event.jsont)
+             ~dec:(fun x -> Message_start x)
+         in
+         let case_Message_delta =
+           Jsont.Object.Case.map (Stdlib.Option.Some "message_delta")
+             (object_codec
+                Schemas_beta_messages_2.Beta_message_delta_event.jsont)
+             ~dec:(fun x -> Message_delta x)
+         in
+         let case_Message_stop =
+           Jsont.Object.Case.map (Stdlib.Option.Some "message_stop")
+             (Jsont.Object.map ~kind:"message_stop" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Message_stop)
+         in
+         let case_Content_block_start =
+           Jsont.Object.Case.map (Stdlib.Option.Some "content_block_start")
+             (object_codec
+                Schemas_beta_messages_2.Beta_content_block_start_event.jsont)
+             ~dec:(fun x -> Content_block_start x)
+         in
+         let case_Content_block_delta =
+           Jsont.Object.Case.map (Stdlib.Option.Some "content_block_delta")
+             (object_codec
+                Schemas_beta_messages_2.Beta_content_block_delta_event.jsont)
+             ~dec:(fun x -> Content_block_delta x)
+         in
+         let case_Content_block_stop =
+           Jsont.Object.Case.map (Stdlib.Option.Some "content_block_stop")
+             (object_codec
+                Schemas_beta_messages_2.Beta_content_block_stop_event.jsont)
+             ~dec:(fun x -> Content_block_stop x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_message_stream_event" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Message_start x ->
+                    Jsont.Object.Case.value case_Message_start x
+                | Message_delta x ->
+                    Jsont.Object.Case.value case_Message_delta x
+                | Message_stop -> Jsont.Object.Case.value case_Message_stop ()
+                | Content_block_start x ->
+                    Jsont.Object.Case.value case_Content_block_start x
+                | Content_block_delta x ->
+                    Jsont.Object.Case.value case_Content_block_delta x
+                | Content_block_stop x ->
+                    Jsont.Object.Case.value case_Content_block_stop x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Message_start;
+                  make case_Message_delta;
+                  make case_Message_stop;
+                  make case_Content_block_start;
+                  make case_Content_block_delta;
+                  make case_Content_block_stop;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end

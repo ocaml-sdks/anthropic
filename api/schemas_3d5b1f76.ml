@@ -6,13 +6,15 @@ module Beta_managed_agents_person_actor = struct
   type t = { issuer : string; subject : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_person_actor"
-      (fun issuer subject -> { issuer; subject })
-    |> Jsont.Object.mem "issuer" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.issuer)
-    |> Jsont.Object.mem "subject" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subject)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_person_actor"
+           (fun issuer subject -> { issuer; subject })
+        |> Jsont.Object.mem "issuer" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.issuer)
+        |> Jsont.Object.mem "subject" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.subject)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~issuer ~subject () = { issuer; subject }
 end
@@ -21,13 +23,15 @@ module Beta_managed_agents_role_actor = struct
   type t = { role_id : string; arn : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_managed_agents_role_actor" (fun role_id arn ->
-        { role_id; arn })
-    |> Jsont.Object.mem "role_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.role_id)
-    |> Jsont.Object.mem "arn" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.arn)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_managed_agents_role_actor"
+           (fun role_id arn -> { role_id; arn })
+        |> Jsont.Object.mem "role_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.role_id)
+        |> Jsont.Object.mem "arn" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.arn)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~role_id ~arn () = { role_id; arn }
 end
@@ -41,39 +45,52 @@ module Beta_managed_agents_caller_identity = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "person_actor"; "role_actor" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Person_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "person_actor")
-        Beta_managed_agents_person_actor.jsont ~dec:(fun x -> Person_actor x)
-    in
-    let case_Role_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "role_actor")
-        Beta_managed_agents_role_actor.jsont ~dec:(fun x -> Role_actor x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_managed_agents_caller_identity" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Person_actor x -> Jsont.Object.Case.value case_Person_actor x
-           | Role_actor x -> Jsont.Object.Case.value case_Role_actor x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Person_actor; make case_Role_actor; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "person_actor"; "role_actor" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Person_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "person_actor")
+             (object_codec Beta_managed_agents_person_actor.jsont)
+             ~dec:(fun x -> Person_actor x)
+         in
+         let case_Role_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "role_actor")
+             (object_codec Beta_managed_agents_role_actor.jsont) ~dec:(fun x ->
+               Role_actor x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_managed_agents_caller_identity"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Person_actor x -> Jsont.Object.Case.value case_Person_actor x
+                | Role_actor x -> Jsont.Object.Case.value case_Role_actor x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Person_actor; make case_Role_actor; make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end

@@ -9,26 +9,29 @@ module Count_message_tokens_params_system = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Schemas_messages.Request_text_block_3.jsont) (fun x ->
-              List x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | List x ->
-          Openapi_runtime.Untagged.encode
-            (Jsont.list Schemas_messages.Request_text_block_3.jsont)
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Count_message_tokens_params_system" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+                 (Jsont.list Schemas_messages.Request_text_block_3.jsont)
+                 (fun x -> List x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | List x ->
+               Openapi_runtime.Untagged.encode
+                 (Jsont.list Schemas_messages.Request_text_block_3.jsont)
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Count_message_tokens_params_system" ~dec ~enc
+           Jsont.json))
 end
 
 module Thinking_display_mode = struct
@@ -45,8 +48,10 @@ module Thinking_display_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Thinking_display_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Thinking_display_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Thinking_config_enabled = struct
@@ -56,15 +61,18 @@ module Thinking_config_enabled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Thinking_config_enabled"
-      (fun budget_tokens display -> { budget_tokens; display })
-    |> Jsont.Object.mem "budget_tokens" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.budget_tokens)
-    |> Jsont.Object.mem "display"
-         (Openapi_runtime.nullable Thinking_display_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Thinking_config_enabled"
+           (fun budget_tokens display -> { budget_tokens; display })
+        |> Jsont.Object.mem "budget_tokens"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.budget_tokens)
+        |> Jsont.Object.mem "display"
+             (Openapi_runtime.nullable Thinking_display_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~budget_tokens ?display () =
     { budget_tokens; display = Stdlib.Option.map Stdlib.Option.some display }
@@ -74,13 +82,15 @@ module Thinking_config_adaptive = struct
   type t = { display : Thinking_display_mode.t option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Thinking_config_adaptive" (fun display ->
-        { display })
-    |> Jsont.Object.mem "display"
-         (Openapi_runtime.nullable Thinking_display_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Thinking_config_adaptive" (fun display ->
+             { display })
+        |> Jsont.Object.mem "display"
+             (Openapi_runtime.nullable Thinking_display_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?display () =
     { display = Stdlib.Option.map Stdlib.Option.some display }
@@ -97,58 +107,69 @@ module Thinking_config_param = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "enabled"; "disabled"; "between_tools"; "adaptive" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Enabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
-        Thinking_config_enabled.jsont ~dec:(fun x -> Enabled x)
-    in
-    let case_Disabled =
-      Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
-        (Jsont.Object.map ~kind:"disabled" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disabled)
-    in
-    let case_Between_tools =
-      Jsont.Object.Case.map (Stdlib.Option.Some "between_tools")
-        (Jsont.Object.map ~kind:"between_tools" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Between_tools)
-    in
-    let case_Adaptive =
-      Jsont.Object.Case.map (Stdlib.Option.Some "adaptive")
-        Thinking_config_adaptive.jsont ~dec:(fun x -> Adaptive x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Thinking_config_param" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Enabled x -> Jsont.Object.Case.value case_Enabled x
-           | Disabled -> Jsont.Object.Case.value case_Disabled ()
-           | Between_tools -> Jsont.Object.Case.value case_Between_tools ()
-           | Adaptive x -> Jsont.Object.Case.value case_Adaptive x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Enabled;
-             make case_Disabled;
-             make case_Between_tools;
-             make case_Adaptive;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "enabled"; "disabled"; "between_tools"; "adaptive" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Enabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "enabled")
+             (object_codec Thinking_config_enabled.jsont) ~dec:(fun x ->
+               Enabled x)
+         in
+         let case_Disabled =
+           Jsont.Object.Case.map (Stdlib.Option.Some "disabled")
+             (Jsont.Object.map ~kind:"disabled" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Disabled)
+         in
+         let case_Between_tools =
+           Jsont.Object.Case.map (Stdlib.Option.Some "between_tools")
+             (Jsont.Object.map ~kind:"between_tools" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Between_tools)
+         in
+         let case_Adaptive =
+           Jsont.Object.Case.map (Stdlib.Option.Some "adaptive")
+             (object_codec Thinking_config_adaptive.jsont) ~dec:(fun x ->
+               Adaptive x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Thinking_config_param" (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Enabled x -> Jsont.Object.Case.value case_Enabled x
+                | Disabled -> Jsont.Object.Case.value case_Disabled ()
+                | Between_tools -> Jsont.Object.Case.value case_Between_tools ()
+                | Adaptive x -> Jsont.Object.Case.value case_Adaptive x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Enabled;
+                  make case_Disabled;
+                  make case_Between_tools;
+                  make case_Adaptive;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -157,12 +178,15 @@ module Tool_choice_auto = struct
   type t = { disable_parallel_tool_use : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tool_choice_auto" (fun disable_parallel_tool_use ->
-        { disable_parallel_tool_use })
-    |> Jsont.Object.mem "disable_parallel_tool_use" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disable_parallel_tool_use)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tool_choice_auto"
+           (fun disable_parallel_tool_use -> { disable_parallel_tool_use })
+        |> Jsont.Object.mem "disable_parallel_tool_use"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.disable_parallel_tool_use)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disable_parallel_tool_use () = { disable_parallel_tool_use }
 end
@@ -171,12 +195,15 @@ module Tool_choice_any = struct
   type t = { disable_parallel_tool_use : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tool_choice_any" (fun disable_parallel_tool_use ->
-        { disable_parallel_tool_use })
-    |> Jsont.Object.mem "disable_parallel_tool_use" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disable_parallel_tool_use)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tool_choice_any"
+           (fun disable_parallel_tool_use -> { disable_parallel_tool_use })
+        |> Jsont.Object.mem "disable_parallel_tool_use"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.disable_parallel_tool_use)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disable_parallel_tool_use () = { disable_parallel_tool_use }
 end
@@ -185,15 +212,18 @@ module Tool_choice_tool = struct
   type t = { disable_parallel_tool_use : bool option; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tool_choice_tool"
-      (fun disable_parallel_tool_use name ->
-        { disable_parallel_tool_use; name })
-    |> Jsont.Object.mem "disable_parallel_tool_use" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disable_parallel_tool_use)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tool_choice_tool"
+           (fun disable_parallel_tool_use name ->
+             { disable_parallel_tool_use; name })
+        |> Jsont.Object.mem "disable_parallel_tool_use"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.disable_parallel_tool_use)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?disable_parallel_tool_use ~name () =
     { disable_parallel_tool_use; name }
@@ -210,56 +240,65 @@ module Tool_choice = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "auto"; "any"; "tool"; "none" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Auto =
-      Jsont.Object.Case.map (Stdlib.Option.Some "auto") Tool_choice_auto.jsont
-        ~dec:(fun x -> Auto x)
-    in
-    let case_Any =
-      Jsont.Object.Case.map (Stdlib.Option.Some "any") Tool_choice_any.jsont
-        ~dec:(fun x -> Any x)
-    in
-    let case_Tool =
-      Jsont.Object.Case.map (Stdlib.Option.Some "tool") Tool_choice_tool.jsont
-        ~dec:(fun x -> Tool x)
-    in
-    let case_None =
-      Jsont.Object.Case.map (Stdlib.Option.Some "none")
-        (Jsont.Object.map ~kind:"none" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> None)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Tool_choice" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Auto x -> Jsont.Object.Case.value case_Auto x
-           | Any x -> Jsont.Object.Case.value case_Any x
-           | Tool x -> Jsont.Object.Case.value case_Tool x
-           | None -> Jsont.Object.Case.value case_None ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Auto;
-             make case_Any;
-             make case_Tool;
-             make case_None;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "auto"; "any"; "tool"; "none" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Auto =
+           Jsont.Object.Case.map (Stdlib.Option.Some "auto")
+             (object_codec Tool_choice_auto.jsont) ~dec:(fun x -> Auto x)
+         in
+         let case_Any =
+           Jsont.Object.Case.map (Stdlib.Option.Some "any")
+             (object_codec Tool_choice_any.jsont) ~dec:(fun x -> Any x)
+         in
+         let case_Tool =
+           Jsont.Object.Case.map (Stdlib.Option.Some "tool")
+             (object_codec Tool_choice_tool.jsont) ~dec:(fun x -> Tool x)
+         in
+         let case_None =
+           Jsont.Object.Case.map (Stdlib.Option.Some "none")
+             (Jsont.Object.map ~kind:"none" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> None)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Tool_choice" (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Auto x -> Jsont.Object.Case.value case_Auto x
+                | Any x -> Jsont.Object.Case.value case_Any x
+                | Tool x -> Jsont.Object.Case.value case_Tool x
+                | None -> Jsont.Object.Case.value case_None ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Auto;
+                  make case_Any;
+                  make case_Tool;
+                  make case_None;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -272,18 +311,20 @@ module Input_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Input_schema" (fun properties required type_ ->
-        { properties; required; type_ })
-    |> Jsont.Object.mem "properties" (Openapi_runtime.nullable Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.mem "required"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Input_schema" (fun properties required type_ ->
+             { properties; required; type_ })
+        |> Jsont.Object.mem "properties" (Openapi_runtime.nullable Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.properties)
+        |> Jsont.Object.mem "required"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.required)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?properties ?required () =
     {
@@ -316,7 +357,10 @@ module Allowed_caller = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Allowed_caller" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Allowed_caller" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Tool = struct
@@ -334,64 +378,66 @@ module Tool = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tool"
-      (fun
-        type_
-        description
-        name
-        input_schema
-        cache_control
-        strict
-        eager_input_streaming
-        allowed_callers
-        defer_loading
-        input_examples
-      ->
-        {
-          type_;
-          description;
-          name;
-          input_schema;
-          cache_control;
-          strict;
-          eager_input_streaming;
-          allowed_callers;
-          defer_loading;
-          input_examples;
-        })
-    |> Jsont.Object.mem "type" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "input_schema" Input_schema.jsont ~enc:(fun (r : t) ->
-        r.input_schema)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "eager_input_streaming"
-         (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.eager_input_streaming)
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "input_examples"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_examples)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tool"
+           (fun
+             type_
+             description
+             name
+             input_schema
+             cache_control
+             strict
+             eager_input_streaming
+             allowed_callers
+             defer_loading
+             input_examples
+           ->
+             {
+               type_;
+               description;
+               name;
+               input_schema;
+               cache_control;
+               strict;
+               eager_input_streaming;
+               allowed_callers;
+               defer_loading;
+               input_examples;
+             })
+        |> Jsont.Object.mem "type" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "input_schema" Input_schema.jsont
+             ~enc:(fun (r : t) -> r.input_schema)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "eager_input_streaming"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.eager_input_streaming)
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "input_examples"
+             (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_examples)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ ?description ~name ~input_schema ?cache_control ?strict
       ?eager_input_streaming ?allowed_callers ?defer_loading ?input_examples ()
@@ -423,48 +469,50 @@ module Bash_tool_20250124 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bash_tool_20250124"
-      (fun
-        allowed_callers
-        cache_control
-        defer_loading
-        input_examples
-        name
-        strict
-        type_
-      ->
-        {
-          allowed_callers;
-          cache_control;
-          defer_loading;
-          input_examples;
-          name;
-          strict;
-          type_;
-        })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "input_examples"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_examples)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bash_tool_20250124"
+           (fun
+             allowed_callers
+             cache_control
+             defer_loading
+             input_examples
+             name
+             strict
+             type_
+           ->
+             {
+               allowed_callers;
+               cache_control;
+               defer_loading;
+               input_examples;
+               name;
+               strict;
+               type_;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "input_examples"
+             (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_examples)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?cache_control ?defer_loading ?input_examples
       ?strict () =
@@ -490,28 +538,37 @@ module Code_execution_tool_20250522 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_execution_tool_20250522"
-      (fun allowed_callers cache_control defer_loading name strict type_ ->
-        { allowed_callers; cache_control; defer_loading; name; strict; type_ })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_execution_tool_20250522"
+           (fun allowed_callers cache_control defer_loading name strict type_ ->
+             {
+               allowed_callers;
+               cache_control;
+               defer_loading;
+               name;
+               strict;
+               type_;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?cache_control ?defer_loading ?strict () =
     {
@@ -535,28 +592,37 @@ module Code_execution_tool_20250825 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_execution_tool_20250825"
-      (fun allowed_callers cache_control defer_loading name strict type_ ->
-        { allowed_callers; cache_control; defer_loading; name; strict; type_ })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_execution_tool_20250825"
+           (fun allowed_callers cache_control defer_loading name strict type_ ->
+             {
+               allowed_callers;
+               cache_control;
+               defer_loading;
+               name;
+               strict;
+               type_;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?cache_control ?defer_loading ?strict () =
     {
@@ -580,28 +646,37 @@ module Code_execution_tool_20260120 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_execution_tool_20260120"
-      (fun allowed_callers cache_control defer_loading name strict type_ ->
-        { allowed_callers; cache_control; defer_loading; name; strict; type_ })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_execution_tool_20260120"
+           (fun allowed_callers cache_control defer_loading name strict type_ ->
+             {
+               allowed_callers;
+               cache_control;
+               defer_loading;
+               name;
+               strict;
+               type_;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?cache_control ?defer_loading ?strict () =
     {
@@ -625,28 +700,37 @@ module Code_execution_tool_20260521 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_execution_tool_20260521"
-      (fun allowed_callers cache_control defer_loading name strict type_ ->
-        { allowed_callers; cache_control; defer_loading; name; strict; type_ })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_execution_tool_20260521"
+           (fun allowed_callers cache_control defer_loading name strict type_ ->
+             {
+               allowed_callers;
+               cache_control;
+               defer_loading;
+               name;
+               strict;
+               type_;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?cache_control ?defer_loading ?strict () =
     {
@@ -663,15 +747,18 @@ module Browser_close_tab_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_close_tab_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_close_tab_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -684,15 +771,18 @@ module Browser_double_click_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_double_click_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_double_click_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -705,15 +795,18 @@ module Browser_file_upload_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_file_upload_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_file_upload_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -726,15 +819,18 @@ module Browser_find_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_find_config" (fun defer_loading enabled ->
-        { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_find_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -747,15 +843,18 @@ module Browser_form_input_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_form_input_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_form_input_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -768,15 +867,18 @@ module Browser_get_page_text_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_get_page_text_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_get_page_text_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -789,15 +891,18 @@ module Browser_hold_key_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_hold_key_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_hold_key_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -810,15 +915,18 @@ module Browser_hover_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_hover_config" (fun defer_loading enabled ->
-        { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_hover_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -831,15 +939,18 @@ module Browser_javascript_exec_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_javascript_exec_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_javascript_exec_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -852,15 +963,18 @@ module Browser_key_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_key_config" (fun defer_loading enabled ->
-        { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_key_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -873,15 +987,18 @@ module Browser_left_click_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_left_click_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_left_click_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -894,15 +1011,18 @@ module Browser_left_click_drag_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_left_click_drag_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_left_click_drag_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -915,15 +1035,18 @@ module Browser_left_mouse_down_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_left_mouse_down_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_left_mouse_down_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -936,15 +1059,18 @@ module Browser_left_mouse_up_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_left_mouse_up_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_left_mouse_up_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -957,15 +1083,18 @@ module Browser_list_tabs_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_list_tabs_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_list_tabs_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -978,15 +1107,18 @@ module Browser_middle_click_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_middle_click_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_middle_click_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -999,15 +1131,18 @@ module Browser_mouse_move_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_mouse_move_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_mouse_move_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1020,15 +1155,18 @@ module Browser_navigate_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_navigate_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_navigate_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1041,15 +1179,18 @@ module Browser_new_tab_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_new_tab_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_new_tab_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1062,15 +1203,18 @@ module Browser_read_console_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_read_console_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_read_console_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1083,15 +1227,18 @@ module Browser_read_network_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_read_network_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_read_network_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1104,15 +1251,18 @@ module Browser_read_page_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_read_page_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_read_page_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1125,15 +1275,18 @@ module Browser_right_click_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_right_click_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_right_click_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1146,15 +1299,18 @@ module Browser_screenshot_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_screenshot_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_screenshot_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1167,15 +1323,18 @@ module Browser_scroll_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_scroll_config" (fun defer_loading enabled ->
-        { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_scroll_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1188,15 +1347,18 @@ module Browser_scroll_to_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_scroll_to_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_scroll_to_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1209,15 +1371,18 @@ module Browser_switch_tab_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_switch_tab_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_switch_tab_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1230,15 +1395,18 @@ module Browser_triple_click_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_triple_click_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_triple_click_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1251,15 +1419,18 @@ module Browser_type_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_type_config" (fun defer_loading enabled ->
-        { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_type_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1272,15 +1443,18 @@ module Browser_wait_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_wait_config" (fun defer_loading enabled ->
-        { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_wait_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1293,15 +1467,18 @@ module Browser_zoom_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_zoom_config" (fun defer_loading enabled ->
-        { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_zoom_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1346,198 +1523,200 @@ module Browser_toolset_configs = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_toolset_configs"
-      (fun
-        close_tab
-        double_click
-        file_upload
-        find
-        form_input
-        get_page_text
-        hold_key
-        hover
-        javascript_exec
-        key
-        left_click
-        left_click_drag
-        left_mouse_down
-        left_mouse_up
-        list_tabs
-        middle_click
-        mouse_move
-        navigate
-        new_tab
-        read_console
-        read_network
-        read_page
-        right_click
-        screenshot
-        scroll
-        scroll_to
-        switch_tab
-        triple_click
-        type_
-        wait
-        zoom
-      ->
-        {
-          close_tab;
-          double_click;
-          file_upload;
-          find;
-          form_input;
-          get_page_text;
-          hold_key;
-          hover;
-          javascript_exec;
-          key;
-          left_click;
-          left_click_drag;
-          left_mouse_down;
-          left_mouse_up;
-          list_tabs;
-          middle_click;
-          mouse_move;
-          navigate;
-          new_tab;
-          read_console;
-          read_network;
-          read_page;
-          right_click;
-          screenshot;
-          scroll;
-          scroll_to;
-          switch_tab;
-          triple_click;
-          type_;
-          wait;
-          zoom;
-        })
-    |> Jsont.Object.mem "close_tab"
-         (Openapi_runtime.nullable Browser_close_tab_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.close_tab)
-    |> Jsont.Object.mem "double_click"
-         (Openapi_runtime.nullable Browser_double_click_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.double_click)
-    |> Jsont.Object.mem "file_upload"
-         (Openapi_runtime.nullable Browser_file_upload_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_upload)
-    |> Jsont.Object.mem "find"
-         (Openapi_runtime.nullable Browser_find_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.find)
-    |> Jsont.Object.mem "form_input"
-         (Openapi_runtime.nullable Browser_form_input_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.form_input)
-    |> Jsont.Object.mem "get_page_text"
-         (Openapi_runtime.nullable Browser_get_page_text_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.get_page_text)
-    |> Jsont.Object.mem "hold_key"
-         (Openapi_runtime.nullable Browser_hold_key_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hold_key)
-    |> Jsont.Object.mem "hover"
-         (Openapi_runtime.nullable Browser_hover_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hover)
-    |> Jsont.Object.mem "javascript_exec"
-         (Openapi_runtime.nullable Browser_javascript_exec_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.javascript_exec)
-    |> Jsont.Object.mem "key"
-         (Openapi_runtime.nullable Browser_key_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "left_click"
-         (Openapi_runtime.nullable Browser_left_click_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.left_click)
-    |> Jsont.Object.mem "left_click_drag"
-         (Openapi_runtime.nullable Browser_left_click_drag_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.left_click_drag)
-    |> Jsont.Object.mem "left_mouse_down"
-         (Openapi_runtime.nullable Browser_left_mouse_down_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.left_mouse_down)
-    |> Jsont.Object.mem "left_mouse_up"
-         (Openapi_runtime.nullable Browser_left_mouse_up_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.left_mouse_up)
-    |> Jsont.Object.mem "list_tabs"
-         (Openapi_runtime.nullable Browser_list_tabs_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.list_tabs)
-    |> Jsont.Object.mem "middle_click"
-         (Openapi_runtime.nullable Browser_middle_click_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.middle_click)
-    |> Jsont.Object.mem "mouse_move"
-         (Openapi_runtime.nullable Browser_mouse_move_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mouse_move)
-    |> Jsont.Object.mem "navigate"
-         (Openapi_runtime.nullable Browser_navigate_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.navigate)
-    |> Jsont.Object.mem "new_tab"
-         (Openapi_runtime.nullable Browser_new_tab_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.new_tab)
-    |> Jsont.Object.mem "read_console"
-         (Openapi_runtime.nullable Browser_read_console_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_console)
-    |> Jsont.Object.mem "read_network"
-         (Openapi_runtime.nullable Browser_read_network_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_network)
-    |> Jsont.Object.mem "read_page"
-         (Openapi_runtime.nullable Browser_read_page_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read_page)
-    |> Jsont.Object.mem "right_click"
-         (Openapi_runtime.nullable Browser_right_click_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.right_click)
-    |> Jsont.Object.mem "screenshot"
-         (Openapi_runtime.nullable Browser_screenshot_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.screenshot)
-    |> Jsont.Object.mem "scroll"
-         (Openapi_runtime.nullable Browser_scroll_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scroll)
-    |> Jsont.Object.mem "scroll_to"
-         (Openapi_runtime.nullable Browser_scroll_to_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scroll_to)
-    |> Jsont.Object.mem "switch_tab"
-         (Openapi_runtime.nullable Browser_switch_tab_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.switch_tab)
-    |> Jsont.Object.mem "triple_click"
-         (Openapi_runtime.nullable Browser_triple_click_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.triple_click)
-    |> Jsont.Object.mem "type"
-         (Openapi_runtime.nullable Browser_type_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "wait"
-         (Openapi_runtime.nullable Browser_wait_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wait)
-    |> Jsont.Object.mem "zoom"
-         (Openapi_runtime.nullable Browser_zoom_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zoom)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_toolset_configs"
+           (fun
+             close_tab
+             double_click
+             file_upload
+             find
+             form_input
+             get_page_text
+             hold_key
+             hover
+             javascript_exec
+             key
+             left_click
+             left_click_drag
+             left_mouse_down
+             left_mouse_up
+             list_tabs
+             middle_click
+             mouse_move
+             navigate
+             new_tab
+             read_console
+             read_network
+             read_page
+             right_click
+             screenshot
+             scroll
+             scroll_to
+             switch_tab
+             triple_click
+             type_
+             wait
+             zoom
+           ->
+             {
+               close_tab;
+               double_click;
+               file_upload;
+               find;
+               form_input;
+               get_page_text;
+               hold_key;
+               hover;
+               javascript_exec;
+               key;
+               left_click;
+               left_click_drag;
+               left_mouse_down;
+               left_mouse_up;
+               list_tabs;
+               middle_click;
+               mouse_move;
+               navigate;
+               new_tab;
+               read_console;
+               read_network;
+               read_page;
+               right_click;
+               screenshot;
+               scroll;
+               scroll_to;
+               switch_tab;
+               triple_click;
+               type_;
+               wait;
+               zoom;
+             })
+        |> Jsont.Object.mem "close_tab"
+             (Openapi_runtime.nullable Browser_close_tab_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.close_tab)
+        |> Jsont.Object.mem "double_click"
+             (Openapi_runtime.nullable Browser_double_click_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.double_click)
+        |> Jsont.Object.mem "file_upload"
+             (Openapi_runtime.nullable Browser_file_upload_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_upload)
+        |> Jsont.Object.mem "find"
+             (Openapi_runtime.nullable Browser_find_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.find)
+        |> Jsont.Object.mem "form_input"
+             (Openapi_runtime.nullable Browser_form_input_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.form_input)
+        |> Jsont.Object.mem "get_page_text"
+             (Openapi_runtime.nullable Browser_get_page_text_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.get_page_text)
+        |> Jsont.Object.mem "hold_key"
+             (Openapi_runtime.nullable Browser_hold_key_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hold_key)
+        |> Jsont.Object.mem "hover"
+             (Openapi_runtime.nullable Browser_hover_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hover)
+        |> Jsont.Object.mem "javascript_exec"
+             (Openapi_runtime.nullable Browser_javascript_exec_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.javascript_exec)
+        |> Jsont.Object.mem "key"
+             (Openapi_runtime.nullable Browser_key_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "left_click"
+             (Openapi_runtime.nullable Browser_left_click_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.left_click)
+        |> Jsont.Object.mem "left_click_drag"
+             (Openapi_runtime.nullable Browser_left_click_drag_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.left_click_drag)
+        |> Jsont.Object.mem "left_mouse_down"
+             (Openapi_runtime.nullable Browser_left_mouse_down_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.left_mouse_down)
+        |> Jsont.Object.mem "left_mouse_up"
+             (Openapi_runtime.nullable Browser_left_mouse_up_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.left_mouse_up)
+        |> Jsont.Object.mem "list_tabs"
+             (Openapi_runtime.nullable Browser_list_tabs_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.list_tabs)
+        |> Jsont.Object.mem "middle_click"
+             (Openapi_runtime.nullable Browser_middle_click_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.middle_click)
+        |> Jsont.Object.mem "mouse_move"
+             (Openapi_runtime.nullable Browser_mouse_move_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mouse_move)
+        |> Jsont.Object.mem "navigate"
+             (Openapi_runtime.nullable Browser_navigate_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.navigate)
+        |> Jsont.Object.mem "new_tab"
+             (Openapi_runtime.nullable Browser_new_tab_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.new_tab)
+        |> Jsont.Object.mem "read_console"
+             (Openapi_runtime.nullable Browser_read_console_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_console)
+        |> Jsont.Object.mem "read_network"
+             (Openapi_runtime.nullable Browser_read_network_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_network)
+        |> Jsont.Object.mem "read_page"
+             (Openapi_runtime.nullable Browser_read_page_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read_page)
+        |> Jsont.Object.mem "right_click"
+             (Openapi_runtime.nullable Browser_right_click_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.right_click)
+        |> Jsont.Object.mem "screenshot"
+             (Openapi_runtime.nullable Browser_screenshot_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.screenshot)
+        |> Jsont.Object.mem "scroll"
+             (Openapi_runtime.nullable Browser_scroll_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scroll)
+        |> Jsont.Object.mem "scroll_to"
+             (Openapi_runtime.nullable Browser_scroll_to_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scroll_to)
+        |> Jsont.Object.mem "switch_tab"
+             (Openapi_runtime.nullable Browser_switch_tab_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.switch_tab)
+        |> Jsont.Object.mem "triple_click"
+             (Openapi_runtime.nullable Browser_triple_click_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.triple_click)
+        |> Jsont.Object.mem "type"
+             (Openapi_runtime.nullable Browser_type_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "wait"
+             (Openapi_runtime.nullable Browser_wait_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wait)
+        |> Jsont.Object.mem "zoom"
+             (Openapi_runtime.nullable Browser_zoom_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zoom)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?close_tab ?double_click ?file_upload ?find ?form_input
       ?get_page_text ?hold_key ?hover ?javascript_exec ?key ?left_click
@@ -1588,19 +1767,22 @@ module Browser_toolset_20260801 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Browser_toolset_20260801"
-      (fun cache_control configs type_ -> { cache_control; configs; type_ })
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "configs"
-         (Openapi_runtime.nullable Browser_toolset_configs.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.configs)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Browser_toolset_20260801"
+           (fun cache_control configs type_ ->
+             { cache_control; configs; type_ })
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "configs"
+             (Openapi_runtime.nullable Browser_toolset_configs.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.configs)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cache_control ?configs () =
     {
@@ -1622,48 +1804,50 @@ module Memory_tool_20250818 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Memory_tool_20250818"
-      (fun
-        allowed_callers
-        cache_control
-        defer_loading
-        input_examples
-        name
-        strict
-        type_
-      ->
-        {
-          allowed_callers;
-          cache_control;
-          defer_loading;
-          input_examples;
-          name;
-          strict;
-          type_;
-        })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "input_examples"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_examples)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Memory_tool_20250818"
+           (fun
+             allowed_callers
+             cache_control
+             defer_loading
+             input_examples
+             name
+             strict
+             type_
+           ->
+             {
+               allowed_callers;
+               cache_control;
+               defer_loading;
+               input_examples;
+               name;
+               strict;
+               type_;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "input_examples"
+             (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_examples)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?cache_control ?defer_loading ?input_examples
       ?strict () =
@@ -1682,15 +1866,18 @@ module Computer_cursor_position_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_cursor_position_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_cursor_position_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1703,15 +1890,18 @@ module Computer_double_click_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_double_click_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_double_click_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1724,15 +1914,18 @@ module Computer_hold_key_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_hold_key_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_hold_key_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1745,15 +1938,18 @@ module Computer_key_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_key_config" (fun defer_loading enabled ->
-        { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_key_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1766,15 +1962,18 @@ module Computer_left_click_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_left_click_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_left_click_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1787,15 +1986,18 @@ module Computer_left_click_drag_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_left_click_drag_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_left_click_drag_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1808,15 +2010,18 @@ module Computer_left_mouse_down_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_left_mouse_down_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_left_mouse_down_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1829,15 +2034,18 @@ module Computer_left_mouse_up_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_left_mouse_up_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_left_mouse_up_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1850,15 +2058,18 @@ module Computer_middle_click_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_middle_click_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_middle_click_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1871,15 +2082,18 @@ module Computer_mouse_move_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_mouse_move_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_mouse_move_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1892,15 +2106,18 @@ module Computer_right_click_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_right_click_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_right_click_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1913,15 +2130,18 @@ module Computer_screenshot_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_screenshot_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_screenshot_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1934,15 +2154,18 @@ module Computer_scroll_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_scroll_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_scroll_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1955,15 +2178,18 @@ module Computer_triple_click_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_triple_click_config"
-      (fun defer_loading enabled -> { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_triple_click_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1976,15 +2202,18 @@ module Computer_type_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_type_config" (fun defer_loading enabled ->
-        { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_type_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -1997,15 +2226,18 @@ module Computer_wait_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_wait_config" (fun defer_loading enabled ->
-        { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_wait_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -2018,15 +2250,18 @@ module Computer_zoom_config = struct
   type t = { defer_loading : bool option option; enabled : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_zoom_config" (fun defer_loading enabled ->
-        { defer_loading; enabled })
-    |> Jsont.Object.mem "defer_loading" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_zoom_config"
+           (fun defer_loading enabled -> { defer_loading; enabled })
+        |> Jsont.Object.mem "defer_loading"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?defer_loading ?enabled () =
     {
@@ -2057,114 +2292,116 @@ module Computer_toolset_configs = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_toolset_configs"
-      (fun
-        cursor_position
-        double_click
-        hold_key
-        key
-        left_click
-        left_click_drag
-        left_mouse_down
-        left_mouse_up
-        middle_click
-        mouse_move
-        right_click
-        screenshot
-        scroll
-        triple_click
-        type_
-        wait
-        zoom
-      ->
-        {
-          cursor_position;
-          double_click;
-          hold_key;
-          key;
-          left_click;
-          left_click_drag;
-          left_mouse_down;
-          left_mouse_up;
-          middle_click;
-          mouse_move;
-          right_click;
-          screenshot;
-          scroll;
-          triple_click;
-          type_;
-          wait;
-          zoom;
-        })
-    |> Jsont.Object.mem "cursor_position"
-         (Openapi_runtime.nullable Computer_cursor_position_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cursor_position)
-    |> Jsont.Object.mem "double_click"
-         (Openapi_runtime.nullable Computer_double_click_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.double_click)
-    |> Jsont.Object.mem "hold_key"
-         (Openapi_runtime.nullable Computer_hold_key_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hold_key)
-    |> Jsont.Object.mem "key"
-         (Openapi_runtime.nullable Computer_key_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "left_click"
-         (Openapi_runtime.nullable Computer_left_click_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.left_click)
-    |> Jsont.Object.mem "left_click_drag"
-         (Openapi_runtime.nullable Computer_left_click_drag_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.left_click_drag)
-    |> Jsont.Object.mem "left_mouse_down"
-         (Openapi_runtime.nullable Computer_left_mouse_down_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.left_mouse_down)
-    |> Jsont.Object.mem "left_mouse_up"
-         (Openapi_runtime.nullable Computer_left_mouse_up_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.left_mouse_up)
-    |> Jsont.Object.mem "middle_click"
-         (Openapi_runtime.nullable Computer_middle_click_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.middle_click)
-    |> Jsont.Object.mem "mouse_move"
-         (Openapi_runtime.nullable Computer_mouse_move_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mouse_move)
-    |> Jsont.Object.mem "right_click"
-         (Openapi_runtime.nullable Computer_right_click_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.right_click)
-    |> Jsont.Object.mem "screenshot"
-         (Openapi_runtime.nullable Computer_screenshot_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.screenshot)
-    |> Jsont.Object.mem "scroll"
-         (Openapi_runtime.nullable Computer_scroll_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scroll)
-    |> Jsont.Object.mem "triple_click"
-         (Openapi_runtime.nullable Computer_triple_click_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.triple_click)
-    |> Jsont.Object.mem "type"
-         (Openapi_runtime.nullable Computer_type_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "wait"
-         (Openapi_runtime.nullable Computer_wait_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wait)
-    |> Jsont.Object.mem "zoom"
-         (Openapi_runtime.nullable Computer_zoom_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.zoom)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_toolset_configs"
+           (fun
+             cursor_position
+             double_click
+             hold_key
+             key
+             left_click
+             left_click_drag
+             left_mouse_down
+             left_mouse_up
+             middle_click
+             mouse_move
+             right_click
+             screenshot
+             scroll
+             triple_click
+             type_
+             wait
+             zoom
+           ->
+             {
+               cursor_position;
+               double_click;
+               hold_key;
+               key;
+               left_click;
+               left_click_drag;
+               left_mouse_down;
+               left_mouse_up;
+               middle_click;
+               mouse_move;
+               right_click;
+               screenshot;
+               scroll;
+               triple_click;
+               type_;
+               wait;
+               zoom;
+             })
+        |> Jsont.Object.mem "cursor_position"
+             (Openapi_runtime.nullable Computer_cursor_position_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cursor_position)
+        |> Jsont.Object.mem "double_click"
+             (Openapi_runtime.nullable Computer_double_click_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.double_click)
+        |> Jsont.Object.mem "hold_key"
+             (Openapi_runtime.nullable Computer_hold_key_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hold_key)
+        |> Jsont.Object.mem "key"
+             (Openapi_runtime.nullable Computer_key_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "left_click"
+             (Openapi_runtime.nullable Computer_left_click_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.left_click)
+        |> Jsont.Object.mem "left_click_drag"
+             (Openapi_runtime.nullable Computer_left_click_drag_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.left_click_drag)
+        |> Jsont.Object.mem "left_mouse_down"
+             (Openapi_runtime.nullable Computer_left_mouse_down_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.left_mouse_down)
+        |> Jsont.Object.mem "left_mouse_up"
+             (Openapi_runtime.nullable Computer_left_mouse_up_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.left_mouse_up)
+        |> Jsont.Object.mem "middle_click"
+             (Openapi_runtime.nullable Computer_middle_click_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.middle_click)
+        |> Jsont.Object.mem "mouse_move"
+             (Openapi_runtime.nullable Computer_mouse_move_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mouse_move)
+        |> Jsont.Object.mem "right_click"
+             (Openapi_runtime.nullable Computer_right_click_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.right_click)
+        |> Jsont.Object.mem "screenshot"
+             (Openapi_runtime.nullable Computer_screenshot_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.screenshot)
+        |> Jsont.Object.mem "scroll"
+             (Openapi_runtime.nullable Computer_scroll_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scroll)
+        |> Jsont.Object.mem "triple_click"
+             (Openapi_runtime.nullable Computer_triple_click_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.triple_click)
+        |> Jsont.Object.mem "type"
+             (Openapi_runtime.nullable Computer_type_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "wait"
+             (Openapi_runtime.nullable Computer_wait_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wait)
+        |> Jsont.Object.mem "zoom"
+             (Openapi_runtime.nullable Computer_zoom_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.zoom)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cursor_position ?double_click ?hold_key ?key ?left_click
       ?left_click_drag ?left_mouse_down ?left_mouse_up ?middle_click ?mouse_move
@@ -2198,19 +2435,22 @@ module Computer_toolset_20260801 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Computer_toolset_20260801"
-      (fun cache_control configs type_ -> { cache_control; configs; type_ })
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "configs"
-         (Openapi_runtime.nullable Computer_toolset_configs.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.configs)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Computer_toolset_20260801"
+           (fun cache_control configs type_ ->
+             { cache_control; configs; type_ })
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "configs"
+             (Openapi_runtime.nullable Computer_toolset_configs.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.configs)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cache_control ?configs () =
     {
@@ -2232,48 +2472,50 @@ module Text_editor_20250124 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Text_editor_20250124"
-      (fun
-        allowed_callers
-        cache_control
-        defer_loading
-        input_examples
-        name
-        strict
-        type_
-      ->
-        {
-          allowed_callers;
-          cache_control;
-          defer_loading;
-          input_examples;
-          name;
-          strict;
-          type_;
-        })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "input_examples"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_examples)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Text_editor_20250124"
+           (fun
+             allowed_callers
+             cache_control
+             defer_loading
+             input_examples
+             name
+             strict
+             type_
+           ->
+             {
+               allowed_callers;
+               cache_control;
+               defer_loading;
+               input_examples;
+               name;
+               strict;
+               type_;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "input_examples"
+             (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_examples)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?cache_control ?defer_loading ?input_examples
       ?strict () =
@@ -2300,48 +2542,50 @@ module Text_editor_20250429 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Text_editor_20250429"
-      (fun
-        allowed_callers
-        cache_control
-        defer_loading
-        input_examples
-        name
-        strict
-        type_
-      ->
-        {
-          allowed_callers;
-          cache_control;
-          defer_loading;
-          input_examples;
-          name;
-          strict;
-          type_;
-        })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "input_examples"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_examples)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Text_editor_20250429"
+           (fun
+             allowed_callers
+             cache_control
+             defer_loading
+             input_examples
+             name
+             strict
+             type_
+           ->
+             {
+               allowed_callers;
+               cache_control;
+               defer_loading;
+               input_examples;
+               name;
+               strict;
+               type_;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "input_examples"
+             (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_examples)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?cache_control ?defer_loading ?input_examples
       ?strict () =
@@ -2369,53 +2613,56 @@ module Text_editor_20250728 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Text_editor_20250728"
-      (fun
-        allowed_callers
-        cache_control
-        defer_loading
-        input_examples
-        max_characters
-        name
-        strict
-        type_
-      ->
-        {
-          allowed_callers;
-          cache_control;
-          defer_loading;
-          input_examples;
-          max_characters;
-          name;
-          strict;
-          type_;
-        })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "input_examples"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.input_examples)
-    |> Jsont.Object.mem "max_characters" (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_characters)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Text_editor_20250728"
+           (fun
+             allowed_callers
+             cache_control
+             defer_loading
+             input_examples
+             max_characters
+             name
+             strict
+             type_
+           ->
+             {
+               allowed_callers;
+               cache_control;
+               defer_loading;
+               input_examples;
+               max_characters;
+               name;
+               strict;
+               type_;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "input_examples"
+             (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.input_examples)
+        |> Jsont.Object.mem "max_characters"
+             (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_characters)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?cache_control ?defer_loading ?input_examples
       ?max_characters ?strict () =
@@ -2441,24 +2688,26 @@ module User_location = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_location"
-      (fun city country region timezone type_ ->
-        { city; country; region; timezone; type_ })
-    |> Jsont.Object.mem "city" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.city)
-    |> Jsont.Object.mem "country" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "region" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "timezone" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timezone)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_location"
+           (fun city country region timezone type_ ->
+             { city; country; region; timezone; type_ })
+        |> Jsont.Object.mem "city" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.city)
+        |> Jsont.Object.mem "country" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.country)
+        |> Jsont.Object.mem "region" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.mem "timezone" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timezone)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?city ?country ?region ?timezone () =
     {
@@ -2485,65 +2734,67 @@ module Web_search_tool_20250305 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Web_search_tool_20250305"
-      (fun
-        allowed_callers
-        allowed_domains
-        blocked_domains
-        cache_control
-        defer_loading
-        max_uses
-        name
-        strict
-        type_
-        user_location
-      ->
-        {
-          allowed_callers;
-          allowed_domains;
-          blocked_domains;
-          cache_control;
-          defer_loading;
-          max_uses;
-          name;
-          strict;
-          type_;
-          user_location;
-        })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "allowed_domains"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_domains)
-    |> Jsont.Object.mem "blocked_domains"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blocked_domains)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "max_uses" (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_uses)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "user_location"
-         (Openapi_runtime.nullable User_location.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_location)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Web_search_tool_20250305"
+           (fun
+             allowed_callers
+             allowed_domains
+             blocked_domains
+             cache_control
+             defer_loading
+             max_uses
+             name
+             strict
+             type_
+             user_location
+           ->
+             {
+               allowed_callers;
+               allowed_domains;
+               blocked_domains;
+               cache_control;
+               defer_loading;
+               max_uses;
+               name;
+               strict;
+               type_;
+               user_location;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "allowed_domains"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_domains)
+        |> Jsont.Object.mem "blocked_domains"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blocked_domains)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "max_uses" (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_uses)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "user_location"
+             (Openapi_runtime.nullable User_location.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_location)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?allowed_domains ?blocked_domains ?cache_control
       ?defer_loading ?max_uses ?strict ?user_location () =
@@ -2565,13 +2816,15 @@ module Web_fetch_url_source_tool_reference = struct
   type t = { name : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Web_fetch_url_source_tool_reference"
-      (fun name type_ -> { name; type_ })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Web_fetch_url_source_tool_reference"
+           (fun name type_ -> { name; type_ })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name () = { name; type_ = "tool_reference" }
 end
@@ -2580,13 +2833,16 @@ module Web_fetch_url_source_only = struct
   type t = { tools : Web_fetch_url_source_tool_reference.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Web_fetch_url_source_only" (fun tools -> { tools })
-    |> Jsont.Object.mem "tools"
-         (Openapi_runtime.lenient []
-            (Jsont.list Web_fetch_url_source_tool_reference.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Web_fetch_url_source_only" (fun tools ->
+             { tools })
+        |> Jsont.Object.mem "tools"
+             (Openapi_runtime.lenient []
+                (Jsont.list Web_fetch_url_source_tool_reference.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~tools () = { tools }
 end
@@ -2595,14 +2851,16 @@ module Web_fetch_url_source_except = struct
   type t = { tools : Web_fetch_url_source_tool_reference.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Web_fetch_url_source_except" (fun tools ->
-        { tools })
-    |> Jsont.Object.mem "tools"
-         (Openapi_runtime.lenient []
-            (Jsont.list Web_fetch_url_source_tool_reference.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Web_fetch_url_source_except" (fun tools ->
+             { tools })
+        |> Jsont.Object.mem "tools"
+             (Openapi_runtime.lenient []
+                (Jsont.list Web_fetch_url_source_tool_reference.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~tools () = { tools }
 end
@@ -2618,59 +2876,70 @@ module Web_fetch_url_sources_client_tool_results = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "all"; "none"; "only"; "except" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_All =
-      Jsont.Object.Case.map (Stdlib.Option.Some "all")
-        (Jsont.Object.map ~kind:"all" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> All)
-    in
-    let case_None =
-      Jsont.Object.Case.map (Stdlib.Option.Some "none")
-        (Jsont.Object.map ~kind:"none" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> None)
-    in
-    let case_Only =
-      Jsont.Object.Case.map (Stdlib.Option.Some "only")
-        Web_fetch_url_source_only.jsont ~dec:(fun x -> Only x)
-    in
-    let case_Except =
-      Jsont.Object.Case.map (Stdlib.Option.Some "except")
-        Web_fetch_url_source_except.jsont ~dec:(fun x -> Except x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Web_fetch_url_sources_client_tool_results"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | All -> Jsont.Object.Case.value case_All ()
-           | None -> Jsont.Object.Case.value case_None ()
-           | Only x -> Jsont.Object.Case.value case_Only x
-           | Except x -> Jsont.Object.Case.value case_Except x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_All;
-             make case_None;
-             make case_Only;
-             make case_Except;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "all"; "none"; "only"; "except" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_All =
+           Jsont.Object.Case.map (Stdlib.Option.Some "all")
+             (Jsont.Object.map ~kind:"all" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> All)
+         in
+         let case_None =
+           Jsont.Object.Case.map (Stdlib.Option.Some "none")
+             (Jsont.Object.map ~kind:"none" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> None)
+         in
+         let case_Only =
+           Jsont.Object.Case.map (Stdlib.Option.Some "only")
+             (object_codec Web_fetch_url_source_only.jsont) ~dec:(fun x ->
+               Only x)
+         in
+         let case_Except =
+           Jsont.Object.Case.map (Stdlib.Option.Some "except")
+             (object_codec Web_fetch_url_source_except.jsont) ~dec:(fun x ->
+               Except x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Web_fetch_url_sources_client_tool_results"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | All -> Jsont.Object.Case.value case_All ()
+                | None -> Jsont.Object.Case.value case_None ()
+                | Only x -> Jsont.Object.Case.value case_Only x
+                | Except x -> Jsont.Object.Case.value case_Except x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_All;
+                  make case_None;
+                  make case_Only;
+                  make case_Except;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -2686,59 +2955,70 @@ module Web_fetch_url_sources_server_tool_results = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "all"; "none"; "only"; "except" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_All =
-      Jsont.Object.Case.map (Stdlib.Option.Some "all")
-        (Jsont.Object.map ~kind:"all" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> All)
-    in
-    let case_None =
-      Jsont.Object.Case.map (Stdlib.Option.Some "none")
-        (Jsont.Object.map ~kind:"none" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> None)
-    in
-    let case_Only =
-      Jsont.Object.Case.map (Stdlib.Option.Some "only")
-        Web_fetch_url_source_only.jsont ~dec:(fun x -> Only x)
-    in
-    let case_Except =
-      Jsont.Object.Case.map (Stdlib.Option.Some "except")
-        Web_fetch_url_source_except.jsont ~dec:(fun x -> Except x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Web_fetch_url_sources_server_tool_results"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | All -> Jsont.Object.Case.value case_All ()
-           | None -> Jsont.Object.Case.value case_None ()
-           | Only x -> Jsont.Object.Case.value case_Only x
-           | Except x -> Jsont.Object.Case.value case_Except x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_All;
-             make case_None;
-             make case_Only;
-             make case_Except;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "all"; "none"; "only"; "except" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_All =
+           Jsont.Object.Case.map (Stdlib.Option.Some "all")
+             (Jsont.Object.map ~kind:"all" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> All)
+         in
+         let case_None =
+           Jsont.Object.Case.map (Stdlib.Option.Some "none")
+             (Jsont.Object.map ~kind:"none" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> None)
+         in
+         let case_Only =
+           Jsont.Object.Case.map (Stdlib.Option.Some "only")
+             (object_codec Web_fetch_url_source_only.jsont) ~dec:(fun x ->
+               Only x)
+         in
+         let case_Except =
+           Jsont.Object.Case.map (Stdlib.Option.Some "except")
+             (object_codec Web_fetch_url_source_except.jsont) ~dec:(fun x ->
+               Except x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Web_fetch_url_sources_server_tool_results"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | All -> Jsont.Object.Case.value case_All ()
+                | None -> Jsont.Object.Case.value case_None ()
+                | Only x -> Jsont.Object.Case.value case_Only x
+                | Except x -> Jsont.Object.Case.value case_Except x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_All;
+                  make case_None;
+                  make case_Only;
+                  make case_Except;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -2748,42 +3028,45 @@ module Web_fetch_url_sources_user_input = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "all"; "none" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_All =
-      Jsont.Object.Case.map (Stdlib.Option.Some "all")
-        (Jsont.Object.map ~kind:"all" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> All)
-    in
-    let case_None =
-      Jsont.Object.Case.map (Stdlib.Option.Some "none")
-        (Jsont.Object.map ~kind:"none" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> None)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Web_fetch_url_sources_user_input" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | All -> Jsont.Object.Case.value case_All ()
-           | None -> Jsont.Object.Case.value case_None ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_All; make case_None; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "all"; "none" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_All =
+           Jsont.Object.Case.map (Stdlib.Option.Some "all")
+             (Jsont.Object.map ~kind:"all" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> All)
+         in
+         let case_None =
+           Jsont.Object.Case.map (Stdlib.Option.Some "none")
+             (Jsont.Object.map ~kind:"none" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> None)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Web_fetch_url_sources_user_input" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | All -> Jsont.Object.Case.value case_All ()
+                | None -> Jsont.Object.Case.value case_None ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_All; make case_None; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -2796,22 +3079,24 @@ module Web_fetch_url_sources = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Web_fetch_url_sources"
-      (fun client_tool_results server_tool_results user_input ->
-        { client_tool_results; server_tool_results; user_input })
-    |> Jsont.Object.mem "client_tool_results"
-         (Jsont.option Web_fetch_url_sources_client_tool_results.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_tool_results)
-    |> Jsont.Object.mem "server_tool_results"
-         (Jsont.option Web_fetch_url_sources_server_tool_results.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.server_tool_results)
-    |> Jsont.Object.mem "user_input"
-         (Jsont.option Web_fetch_url_sources_user_input.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_input)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Web_fetch_url_sources"
+           (fun client_tool_results server_tool_results user_input ->
+             { client_tool_results; server_tool_results; user_input })
+        |> Jsont.Object.mem "client_tool_results"
+             (Jsont.option Web_fetch_url_sources_client_tool_results.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_tool_results)
+        |> Jsont.Object.mem "server_tool_results"
+             (Jsont.option Web_fetch_url_sources_server_tool_results.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.server_tool_results)
+        |> Jsont.Object.mem "user_input"
+             (Jsont.option Web_fetch_url_sources_user_input.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_input)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?client_tool_results ?server_tool_results ?user_input () =
     { client_tool_results; server_tool_results; user_input }
@@ -2834,78 +3119,80 @@ module Web_fetch_tool_20250910 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Web_fetch_tool_20250910"
-      (fun
-        allowed_callers
-        allowed_domains
-        blocked_domains
-        cache_control
-        citations
-        defer_loading
-        max_content_tokens
-        max_uses
-        name
-        strict
-        type_
-        url_sources
-      ->
-        {
-          allowed_callers;
-          allowed_domains;
-          blocked_domains;
-          cache_control;
-          citations;
-          defer_loading;
-          max_content_tokens;
-          max_uses;
-          name;
-          strict;
-          type_;
-          url_sources;
-        })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "allowed_domains"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_domains)
-    |> Jsont.Object.mem "blocked_domains"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blocked_domains)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "citations"
-         (Openapi_runtime.nullable
-            Schemas_messages.Request_citations_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.citations)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "max_content_tokens"
-         (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_content_tokens)
-    |> Jsont.Object.mem "max_uses" (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_uses)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url_sources"
-         (Openapi_runtime.nullable Web_fetch_url_sources.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url_sources)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Web_fetch_tool_20250910"
+           (fun
+             allowed_callers
+             allowed_domains
+             blocked_domains
+             cache_control
+             citations
+             defer_loading
+             max_content_tokens
+             max_uses
+             name
+             strict
+             type_
+             url_sources
+           ->
+             {
+               allowed_callers;
+               allowed_domains;
+               blocked_domains;
+               cache_control;
+               citations;
+               defer_loading;
+               max_content_tokens;
+               max_uses;
+               name;
+               strict;
+               type_;
+               url_sources;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "allowed_domains"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_domains)
+        |> Jsont.Object.mem "blocked_domains"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blocked_domains)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "citations"
+             (Openapi_runtime.nullable
+                Schemas_messages.Request_citations_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.citations)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "max_content_tokens"
+             (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_content_tokens)
+        |> Jsont.Object.mem "max_uses" (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_uses)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url_sources"
+             (Openapi_runtime.nullable Web_fetch_url_sources.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url_sources)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?allowed_domains ?blocked_domains ?cache_control
       ?citations ?defer_loading ?max_content_tokens ?max_uses ?strict
@@ -2942,65 +3229,67 @@ module Web_search_tool_20260209 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Web_search_tool_20260209"
-      (fun
-        allowed_callers
-        allowed_domains
-        blocked_domains
-        cache_control
-        defer_loading
-        max_uses
-        name
-        strict
-        type_
-        user_location
-      ->
-        {
-          allowed_callers;
-          allowed_domains;
-          blocked_domains;
-          cache_control;
-          defer_loading;
-          max_uses;
-          name;
-          strict;
-          type_;
-          user_location;
-        })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "allowed_domains"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_domains)
-    |> Jsont.Object.mem "blocked_domains"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blocked_domains)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "max_uses" (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_uses)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "user_location"
-         (Openapi_runtime.nullable User_location.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_location)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Web_search_tool_20260209"
+           (fun
+             allowed_callers
+             allowed_domains
+             blocked_domains
+             cache_control
+             defer_loading
+             max_uses
+             name
+             strict
+             type_
+             user_location
+           ->
+             {
+               allowed_callers;
+               allowed_domains;
+               blocked_domains;
+               cache_control;
+               defer_loading;
+               max_uses;
+               name;
+               strict;
+               type_;
+               user_location;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "allowed_domains"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_domains)
+        |> Jsont.Object.mem "blocked_domains"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blocked_domains)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "max_uses" (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_uses)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "user_location"
+             (Openapi_runtime.nullable User_location.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_location)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?allowed_domains ?blocked_domains ?cache_control
       ?defer_loading ?max_uses ?strict ?user_location () =
@@ -3035,78 +3324,80 @@ module Web_fetch_tool_20260209 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Web_fetch_tool_20260209"
-      (fun
-        allowed_callers
-        allowed_domains
-        blocked_domains
-        cache_control
-        citations
-        defer_loading
-        max_content_tokens
-        max_uses
-        name
-        strict
-        type_
-        url_sources
-      ->
-        {
-          allowed_callers;
-          allowed_domains;
-          blocked_domains;
-          cache_control;
-          citations;
-          defer_loading;
-          max_content_tokens;
-          max_uses;
-          name;
-          strict;
-          type_;
-          url_sources;
-        })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "allowed_domains"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_domains)
-    |> Jsont.Object.mem "blocked_domains"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blocked_domains)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "citations"
-         (Openapi_runtime.nullable
-            Schemas_messages.Request_citations_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.citations)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "max_content_tokens"
-         (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_content_tokens)
-    |> Jsont.Object.mem "max_uses" (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_uses)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url_sources"
-         (Openapi_runtime.nullable Web_fetch_url_sources.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url_sources)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Web_fetch_tool_20260209"
+           (fun
+             allowed_callers
+             allowed_domains
+             blocked_domains
+             cache_control
+             citations
+             defer_loading
+             max_content_tokens
+             max_uses
+             name
+             strict
+             type_
+             url_sources
+           ->
+             {
+               allowed_callers;
+               allowed_domains;
+               blocked_domains;
+               cache_control;
+               citations;
+               defer_loading;
+               max_content_tokens;
+               max_uses;
+               name;
+               strict;
+               type_;
+               url_sources;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "allowed_domains"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_domains)
+        |> Jsont.Object.mem "blocked_domains"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blocked_domains)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "citations"
+             (Openapi_runtime.nullable
+                Schemas_messages.Request_citations_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.citations)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "max_content_tokens"
+             (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_content_tokens)
+        |> Jsont.Object.mem "max_uses" (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_uses)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url_sources"
+             (Openapi_runtime.nullable Web_fetch_url_sources.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url_sources)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?allowed_domains ?blocked_domains ?cache_control
       ?citations ?defer_loading ?max_content_tokens ?max_uses ?strict
@@ -3146,83 +3437,85 @@ module Web_fetch_tool_20260309 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Web_fetch_tool_20260309"
-      (fun
-        allowed_callers
-        allowed_domains
-        blocked_domains
-        cache_control
-        citations
-        defer_loading
-        max_content_tokens
-        max_uses
-        name
-        strict
-        type_
-        url_sources
-        use_cache
-      ->
-        {
-          allowed_callers;
-          allowed_domains;
-          blocked_domains;
-          cache_control;
-          citations;
-          defer_loading;
-          max_content_tokens;
-          max_uses;
-          name;
-          strict;
-          type_;
-          url_sources;
-          use_cache;
-        })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "allowed_domains"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_domains)
-    |> Jsont.Object.mem "blocked_domains"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blocked_domains)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "citations"
-         (Openapi_runtime.nullable
-            Schemas_messages.Request_citations_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.citations)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "max_content_tokens"
-         (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_content_tokens)
-    |> Jsont.Object.mem "max_uses" (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_uses)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url_sources"
-         (Openapi_runtime.nullable Web_fetch_url_sources.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url_sources)
-    |> Jsont.Object.mem "use_cache" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_cache)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Web_fetch_tool_20260309"
+           (fun
+             allowed_callers
+             allowed_domains
+             blocked_domains
+             cache_control
+             citations
+             defer_loading
+             max_content_tokens
+             max_uses
+             name
+             strict
+             type_
+             url_sources
+             use_cache
+           ->
+             {
+               allowed_callers;
+               allowed_domains;
+               blocked_domains;
+               cache_control;
+               citations;
+               defer_loading;
+               max_content_tokens;
+               max_uses;
+               name;
+               strict;
+               type_;
+               url_sources;
+               use_cache;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "allowed_domains"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_domains)
+        |> Jsont.Object.mem "blocked_domains"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blocked_domains)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "citations"
+             (Openapi_runtime.nullable
+                Schemas_messages.Request_citations_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.citations)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "max_content_tokens"
+             (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_content_tokens)
+        |> Jsont.Object.mem "max_uses" (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_uses)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url_sources"
+             (Openapi_runtime.nullable Web_fetch_url_sources.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url_sources)
+        |> Jsont.Object.mem "use_cache" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_cache)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?allowed_domains ?blocked_domains ?cache_control
       ?citations ?defer_loading ?max_content_tokens ?max_uses ?strict
@@ -3262,72 +3555,75 @@ module Web_search_tool_20260318 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Web_search_tool_20260318"
-      (fun
-        allowed_callers
-        allowed_domains
-        blocked_domains
-        cache_control
-        defer_loading
-        max_uses
-        name
-        response_inclusion
-        strict
-        type_
-        user_location
-      ->
-        {
-          allowed_callers;
-          allowed_domains;
-          blocked_domains;
-          cache_control;
-          defer_loading;
-          max_uses;
-          name;
-          response_inclusion;
-          strict;
-          type_;
-          user_location;
-        })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "allowed_domains"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_domains)
-    |> Jsont.Object.mem "blocked_domains"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blocked_domains)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "max_uses" (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_uses)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "response_inclusion"
-         (Jsont.option
-            Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response_inclusion)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "user_location"
-         (Openapi_runtime.nullable User_location.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_location)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Web_search_tool_20260318"
+           (fun
+             allowed_callers
+             allowed_domains
+             blocked_domains
+             cache_control
+             defer_loading
+             max_uses
+             name
+             response_inclusion
+             strict
+             type_
+             user_location
+           ->
+             {
+               allowed_callers;
+               allowed_domains;
+               blocked_domains;
+               cache_control;
+               defer_loading;
+               max_uses;
+               name;
+               response_inclusion;
+               strict;
+               type_;
+               user_location;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "allowed_domains"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_domains)
+        |> Jsont.Object.mem "blocked_domains"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blocked_domains)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "max_uses" (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_uses)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "response_inclusion"
+             (Jsont.option
+                Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response_inclusion)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "user_location"
+             (Openapi_runtime.nullable User_location.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_location)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?allowed_domains ?blocked_domains ?cache_control
       ?defer_loading ?max_uses ?response_inclusion ?strict ?user_location () =
@@ -3366,90 +3662,93 @@ module Web_fetch_tool_20260318 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Web_fetch_tool_20260318"
-      (fun
-        allowed_callers
-        allowed_domains
-        blocked_domains
-        cache_control
-        citations
-        defer_loading
-        max_content_tokens
-        max_uses
-        name
-        response_inclusion
-        strict
-        type_
-        url_sources
-        use_cache
-      ->
-        {
-          allowed_callers;
-          allowed_domains;
-          blocked_domains;
-          cache_control;
-          citations;
-          defer_loading;
-          max_content_tokens;
-          max_uses;
-          name;
-          response_inclusion;
-          strict;
-          type_;
-          url_sources;
-          use_cache;
-        })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "allowed_domains"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_domains)
-    |> Jsont.Object.mem "blocked_domains"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blocked_domains)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "citations"
-         (Openapi_runtime.nullable
-            Schemas_messages.Request_citations_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.citations)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "max_content_tokens"
-         (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_content_tokens)
-    |> Jsont.Object.mem "max_uses" (Openapi_runtime.nullable Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_uses)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "response_inclusion"
-         (Jsont.option
-            Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.response_inclusion)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url_sources"
-         (Openapi_runtime.nullable Web_fetch_url_sources.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url_sources)
-    |> Jsont.Object.mem "use_cache" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_cache)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Web_fetch_tool_20260318"
+           (fun
+             allowed_callers
+             allowed_domains
+             blocked_domains
+             cache_control
+             citations
+             defer_loading
+             max_content_tokens
+             max_uses
+             name
+             response_inclusion
+             strict
+             type_
+             url_sources
+             use_cache
+           ->
+             {
+               allowed_callers;
+               allowed_domains;
+               blocked_domains;
+               cache_control;
+               citations;
+               defer_loading;
+               max_content_tokens;
+               max_uses;
+               name;
+               response_inclusion;
+               strict;
+               type_;
+               url_sources;
+               use_cache;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "allowed_domains"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_domains)
+        |> Jsont.Object.mem "blocked_domains"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blocked_domains)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "citations"
+             (Openapi_runtime.nullable
+                Schemas_messages.Request_citations_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.citations)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "max_content_tokens"
+             (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_content_tokens)
+        |> Jsont.Object.mem "max_uses" (Openapi_runtime.nullable Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_uses)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "response_inclusion"
+             (Jsont.option
+                Schemas_6522d5bc.Web_fetch_tool_20260318_response_inclusion
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.response_inclusion)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url_sources"
+             (Openapi_runtime.nullable Web_fetch_url_sources.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url_sources)
+        |> Jsont.Object.mem "use_cache" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_cache)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?allowed_domains ?blocked_domains ?cache_control
       ?citations ?defer_loading ?max_content_tokens ?max_uses
@@ -3484,29 +3783,38 @@ module Tool_search_tool_bm25_20251119 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tool_search_tool_bm25_20251119"
-      (fun allowed_callers cache_control defer_loading name strict type_ ->
-        { allowed_callers; cache_control; defer_loading; name; strict; type_ })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type"
-         Schemas_6522d5bc.Tool_search_tool_bm25_20251119_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tool_search_tool_bm25_20251119"
+           (fun allowed_callers cache_control defer_loading name strict type_ ->
+             {
+               allowed_callers;
+               cache_control;
+               defer_loading;
+               name;
+               strict;
+               type_;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type"
+             Schemas_6522d5bc.Tool_search_tool_bm25_20251119_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?cache_control ?defer_loading ?strict ~type_ () =
     {
@@ -3530,29 +3838,38 @@ module Tool_search_tool_regex_20251119 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Tool_search_tool_regex_20251119"
-      (fun allowed_callers cache_control defer_loading name strict type_ ->
-        { allowed_callers; cache_control; defer_loading; name; strict; type_ })
-    |> Jsont.Object.mem "allowed_callers"
-         (Jsont.option (Jsont.list Allowed_caller.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_callers)
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defer_loading)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.strict)
-    |> Jsont.Object.mem "type"
-         Schemas_6522d5bc.Tool_search_tool_regex_20251119_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Tool_search_tool_regex_20251119"
+           (fun allowed_callers cache_control defer_loading name strict type_ ->
+             {
+               allowed_callers;
+               cache_control;
+               defer_loading;
+               name;
+               strict;
+               type_;
+             })
+        |> Jsont.Object.mem "allowed_callers"
+             (Jsont.option (Jsont.list Allowed_caller.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_callers)
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable Schemas_messages.Tool_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "defer_loading" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defer_loading)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.strict)
+        |> Jsont.Object.mem "type"
+             Schemas_6522d5bc.Tool_search_tool_regex_20251119_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_callers ?cache_control ?defer_loading ?strict ~type_ () =
     {
@@ -3591,365 +3908,372 @@ module Create_message_params_tools_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "type";
-                   "description";
-                   "name";
-                   "input_schema";
-                   "cache_control";
-                   "strict";
-                   "eager_input_streaming";
-                   "allowed_callers";
-                   "defer_loading";
-                   "input_examples";
-                 ],
-                 [ "name"; "input_schema" ] ))
-            Tool.jsont
-            (fun x -> Tool x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "cache_control";
-                   "defer_loading";
-                   "input_examples";
-                   "name";
-                   "strict";
-                   "type";
-                 ],
-                 [ "name"; "type" ] ))
-            Bash_tool_20250124.jsont
-            (fun x -> Bash_tool_20250124 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "cache_control";
-                   "defer_loading";
-                   "name";
-                   "strict";
-                   "type";
-                 ],
-                 [ "name"; "type" ] ))
-            Code_execution_tool_20250522.jsont
-            (fun x -> Code_execution_tool_20250522 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "cache_control";
-                   "defer_loading";
-                   "name";
-                   "strict";
-                   "type";
-                 ],
-                 [ "name"; "type" ] ))
-            Code_execution_tool_20250825.jsont
-            (fun x -> Code_execution_tool_20250825 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "cache_control";
-                   "defer_loading";
-                   "name";
-                   "strict";
-                   "type";
-                 ],
-                 [ "name"; "type" ] ))
-            Code_execution_tool_20260120.jsont
-            (fun x -> Code_execution_tool_20260120 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "cache_control";
-                   "defer_loading";
-                   "name";
-                   "strict";
-                   "type";
-                 ],
-                 [ "name"; "type" ] ))
-            Code_execution_tool_20260521.jsont
-            (fun x -> Code_execution_tool_20260521 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "cache_control"; "configs"; "type" ], [ "type" ]))
-            Browser_toolset_20260801.jsont
-            (fun x -> Browser_toolset_20260801 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "cache_control";
-                   "defer_loading";
-                   "input_examples";
-                   "name";
-                   "strict";
-                   "type";
-                 ],
-                 [ "name"; "type" ] ))
-            Memory_tool_20250818.jsont
-            (fun x -> Memory_tool_20250818 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "cache_control"; "configs"; "type" ], [ "type" ]))
-            Computer_toolset_20260801.jsont
-            (fun x -> Computer_toolset_20260801 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "cache_control";
-                   "defer_loading";
-                   "input_examples";
-                   "name";
-                   "strict";
-                   "type";
-                 ],
-                 [ "name"; "type" ] ))
-            Text_editor_20250124.jsont
-            (fun x -> Text_editor_20250124 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "cache_control";
-                   "defer_loading";
-                   "input_examples";
-                   "name";
-                   "strict";
-                   "type";
-                 ],
-                 [ "name"; "type" ] ))
-            Text_editor_20250429.jsont
-            (fun x -> Text_editor_20250429 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "cache_control";
-                   "defer_loading";
-                   "input_examples";
-                   "max_characters";
-                   "name";
-                   "strict";
-                   "type";
-                 ],
-                 [ "name"; "type" ] ))
-            Text_editor_20250728.jsont
-            (fun x -> Text_editor_20250728 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "allowed_domains";
-                   "blocked_domains";
-                   "cache_control";
-                   "defer_loading";
-                   "max_uses";
-                   "name";
-                   "strict";
-                   "type";
-                   "user_location";
-                 ],
-                 [ "name"; "type" ] ))
-            Web_search_tool_20250305.jsont
-            (fun x -> Web_search_tool_20250305 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "allowed_domains";
-                   "blocked_domains";
-                   "cache_control";
-                   "citations";
-                   "defer_loading";
-                   "max_content_tokens";
-                   "max_uses";
-                   "name";
-                   "strict";
-                   "type";
-                   "url_sources";
-                 ],
-                 [ "name"; "type" ] ))
-            Web_fetch_tool_20250910.jsont
-            (fun x -> Web_fetch_tool_20250910 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "allowed_domains";
-                   "blocked_domains";
-                   "cache_control";
-                   "defer_loading";
-                   "max_uses";
-                   "name";
-                   "strict";
-                   "type";
-                   "user_location";
-                 ],
-                 [ "name"; "type" ] ))
-            Web_search_tool_20260209.jsont
-            (fun x -> Web_search_tool_20260209 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "allowed_domains";
-                   "blocked_domains";
-                   "cache_control";
-                   "citations";
-                   "defer_loading";
-                   "max_content_tokens";
-                   "max_uses";
-                   "name";
-                   "strict";
-                   "type";
-                   "url_sources";
-                 ],
-                 [ "name"; "type" ] ))
-            Web_fetch_tool_20260209.jsont
-            (fun x -> Web_fetch_tool_20260209 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "allowed_domains";
-                   "blocked_domains";
-                   "cache_control";
-                   "citations";
-                   "defer_loading";
-                   "max_content_tokens";
-                   "max_uses";
-                   "name";
-                   "strict";
-                   "type";
-                   "url_sources";
-                   "use_cache";
-                 ],
-                 [ "name"; "type" ] ))
-            Web_fetch_tool_20260309.jsont
-            (fun x -> Web_fetch_tool_20260309 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "allowed_domains";
-                   "blocked_domains";
-                   "cache_control";
-                   "defer_loading";
-                   "max_uses";
-                   "name";
-                   "response_inclusion";
-                   "strict";
-                   "type";
-                   "user_location";
-                 ],
-                 [ "name"; "type" ] ))
-            Web_search_tool_20260318.jsont
-            (fun x -> Web_search_tool_20260318 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "allowed_domains";
-                   "blocked_domains";
-                   "cache_control";
-                   "citations";
-                   "defer_loading";
-                   "max_content_tokens";
-                   "max_uses";
-                   "name";
-                   "response_inclusion";
-                   "strict";
-                   "type";
-                   "url_sources";
-                   "use_cache";
-                 ],
-                 [ "name"; "type" ] ))
-            Web_fetch_tool_20260318.jsont
-            (fun x -> Web_fetch_tool_20260318 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "cache_control";
-                   "defer_loading";
-                   "name";
-                   "strict";
-                   "type";
-                 ],
-                 [ "name"; "type" ] ))
-            Tool_search_tool_bm25_20251119.jsont
-            (fun x -> Tool_search_tool_bm25_20251119 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "allowed_callers";
-                   "cache_control";
-                   "defer_loading";
-                   "name";
-                   "strict";
-                   "type";
-                 ],
-                 [ "name"; "type" ] ))
-            Tool_search_tool_regex_20251119.jsont
-            (fun x -> Tool_search_tool_regex_20251119 x);
-        ]
-    in
-    let enc = function
-      | Tool x -> Openapi_runtime.Untagged.encode Tool.jsont x
-      | Bash_tool_20250124 x ->
-          Openapi_runtime.Untagged.encode Bash_tool_20250124.jsont x
-      | Code_execution_tool_20250522 x ->
-          Openapi_runtime.Untagged.encode Code_execution_tool_20250522.jsont x
-      | Code_execution_tool_20250825 x ->
-          Openapi_runtime.Untagged.encode Code_execution_tool_20250825.jsont x
-      | Code_execution_tool_20260120 x ->
-          Openapi_runtime.Untagged.encode Code_execution_tool_20260120.jsont x
-      | Code_execution_tool_20260521 x ->
-          Openapi_runtime.Untagged.encode Code_execution_tool_20260521.jsont x
-      | Browser_toolset_20260801 x ->
-          Openapi_runtime.Untagged.encode Browser_toolset_20260801.jsont x
-      | Memory_tool_20250818 x ->
-          Openapi_runtime.Untagged.encode Memory_tool_20250818.jsont x
-      | Computer_toolset_20260801 x ->
-          Openapi_runtime.Untagged.encode Computer_toolset_20260801.jsont x
-      | Text_editor_20250124 x ->
-          Openapi_runtime.Untagged.encode Text_editor_20250124.jsont x
-      | Text_editor_20250429 x ->
-          Openapi_runtime.Untagged.encode Text_editor_20250429.jsont x
-      | Text_editor_20250728 x ->
-          Openapi_runtime.Untagged.encode Text_editor_20250728.jsont x
-      | Web_search_tool_20250305 x ->
-          Openapi_runtime.Untagged.encode Web_search_tool_20250305.jsont x
-      | Web_fetch_tool_20250910 x ->
-          Openapi_runtime.Untagged.encode Web_fetch_tool_20250910.jsont x
-      | Web_search_tool_20260209 x ->
-          Openapi_runtime.Untagged.encode Web_search_tool_20260209.jsont x
-      | Web_fetch_tool_20260209 x ->
-          Openapi_runtime.Untagged.encode Web_fetch_tool_20260209.jsont x
-      | Web_fetch_tool_20260309 x ->
-          Openapi_runtime.Untagged.encode Web_fetch_tool_20260309.jsont x
-      | Web_search_tool_20260318 x ->
-          Openapi_runtime.Untagged.encode Web_search_tool_20260318.jsont x
-      | Web_fetch_tool_20260318 x ->
-          Openapi_runtime.Untagged.encode Web_fetch_tool_20260318.jsont x
-      | Tool_search_tool_bm25_20251119 x ->
-          Openapi_runtime.Untagged.encode Tool_search_tool_bm25_20251119.jsont x
-      | Tool_search_tool_regex_20251119 x ->
-          Openapi_runtime.Untagged.encode Tool_search_tool_regex_20251119.jsont
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_message_params_tools_item" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "type";
+                        "description";
+                        "name";
+                        "input_schema";
+                        "cache_control";
+                        "strict";
+                        "eager_input_streaming";
+                        "allowed_callers";
+                        "defer_loading";
+                        "input_examples";
+                      ],
+                      [ "name"; "input_schema" ] ))
+                 Tool.jsont
+                 (fun x -> Tool x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "cache_control";
+                        "defer_loading";
+                        "input_examples";
+                        "name";
+                        "strict";
+                        "type";
+                      ],
+                      [ "name"; "type" ] ))
+                 Bash_tool_20250124.jsont
+                 (fun x -> Bash_tool_20250124 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "cache_control";
+                        "defer_loading";
+                        "name";
+                        "strict";
+                        "type";
+                      ],
+                      [ "name"; "type" ] ))
+                 Code_execution_tool_20250522.jsont
+                 (fun x -> Code_execution_tool_20250522 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "cache_control";
+                        "defer_loading";
+                        "name";
+                        "strict";
+                        "type";
+                      ],
+                      [ "name"; "type" ] ))
+                 Code_execution_tool_20250825.jsont
+                 (fun x -> Code_execution_tool_20250825 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "cache_control";
+                        "defer_loading";
+                        "name";
+                        "strict";
+                        "type";
+                      ],
+                      [ "name"; "type" ] ))
+                 Code_execution_tool_20260120.jsont
+                 (fun x -> Code_execution_tool_20260120 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "cache_control";
+                        "defer_loading";
+                        "name";
+                        "strict";
+                        "type";
+                      ],
+                      [ "name"; "type" ] ))
+                 Code_execution_tool_20260521.jsont
+                 (fun x -> Code_execution_tool_20260521 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "cache_control"; "configs"; "type" ], [ "type" ]))
+                 Browser_toolset_20260801.jsont
+                 (fun x -> Browser_toolset_20260801 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "cache_control";
+                        "defer_loading";
+                        "input_examples";
+                        "name";
+                        "strict";
+                        "type";
+                      ],
+                      [ "name"; "type" ] ))
+                 Memory_tool_20250818.jsont
+                 (fun x -> Memory_tool_20250818 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "cache_control"; "configs"; "type" ], [ "type" ]))
+                 Computer_toolset_20260801.jsont
+                 (fun x -> Computer_toolset_20260801 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "cache_control";
+                        "defer_loading";
+                        "input_examples";
+                        "name";
+                        "strict";
+                        "type";
+                      ],
+                      [ "name"; "type" ] ))
+                 Text_editor_20250124.jsont
+                 (fun x -> Text_editor_20250124 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "cache_control";
+                        "defer_loading";
+                        "input_examples";
+                        "name";
+                        "strict";
+                        "type";
+                      ],
+                      [ "name"; "type" ] ))
+                 Text_editor_20250429.jsont
+                 (fun x -> Text_editor_20250429 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "cache_control";
+                        "defer_loading";
+                        "input_examples";
+                        "max_characters";
+                        "name";
+                        "strict";
+                        "type";
+                      ],
+                      [ "name"; "type" ] ))
+                 Text_editor_20250728.jsont
+                 (fun x -> Text_editor_20250728 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "allowed_domains";
+                        "blocked_domains";
+                        "cache_control";
+                        "defer_loading";
+                        "max_uses";
+                        "name";
+                        "strict";
+                        "type";
+                        "user_location";
+                      ],
+                      [ "name"; "type" ] ))
+                 Web_search_tool_20250305.jsont
+                 (fun x -> Web_search_tool_20250305 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "allowed_domains";
+                        "blocked_domains";
+                        "cache_control";
+                        "citations";
+                        "defer_loading";
+                        "max_content_tokens";
+                        "max_uses";
+                        "name";
+                        "strict";
+                        "type";
+                        "url_sources";
+                      ],
+                      [ "name"; "type" ] ))
+                 Web_fetch_tool_20250910.jsont
+                 (fun x -> Web_fetch_tool_20250910 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "allowed_domains";
+                        "blocked_domains";
+                        "cache_control";
+                        "defer_loading";
+                        "max_uses";
+                        "name";
+                        "strict";
+                        "type";
+                        "user_location";
+                      ],
+                      [ "name"; "type" ] ))
+                 Web_search_tool_20260209.jsont
+                 (fun x -> Web_search_tool_20260209 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "allowed_domains";
+                        "blocked_domains";
+                        "cache_control";
+                        "citations";
+                        "defer_loading";
+                        "max_content_tokens";
+                        "max_uses";
+                        "name";
+                        "strict";
+                        "type";
+                        "url_sources";
+                      ],
+                      [ "name"; "type" ] ))
+                 Web_fetch_tool_20260209.jsont
+                 (fun x -> Web_fetch_tool_20260209 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "allowed_domains";
+                        "blocked_domains";
+                        "cache_control";
+                        "citations";
+                        "defer_loading";
+                        "max_content_tokens";
+                        "max_uses";
+                        "name";
+                        "strict";
+                        "type";
+                        "url_sources";
+                        "use_cache";
+                      ],
+                      [ "name"; "type" ] ))
+                 Web_fetch_tool_20260309.jsont
+                 (fun x -> Web_fetch_tool_20260309 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "allowed_domains";
+                        "blocked_domains";
+                        "cache_control";
+                        "defer_loading";
+                        "max_uses";
+                        "name";
+                        "response_inclusion";
+                        "strict";
+                        "type";
+                        "user_location";
+                      ],
+                      [ "name"; "type" ] ))
+                 Web_search_tool_20260318.jsont
+                 (fun x -> Web_search_tool_20260318 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "allowed_domains";
+                        "blocked_domains";
+                        "cache_control";
+                        "citations";
+                        "defer_loading";
+                        "max_content_tokens";
+                        "max_uses";
+                        "name";
+                        "response_inclusion";
+                        "strict";
+                        "type";
+                        "url_sources";
+                        "use_cache";
+                      ],
+                      [ "name"; "type" ] ))
+                 Web_fetch_tool_20260318.jsont
+                 (fun x -> Web_fetch_tool_20260318 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "cache_control";
+                        "defer_loading";
+                        "name";
+                        "strict";
+                        "type";
+                      ],
+                      [ "name"; "type" ] ))
+                 Tool_search_tool_bm25_20251119.jsont
+                 (fun x -> Tool_search_tool_bm25_20251119 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "allowed_callers";
+                        "cache_control";
+                        "defer_loading";
+                        "name";
+                        "strict";
+                        "type";
+                      ],
+                      [ "name"; "type" ] ))
+                 Tool_search_tool_regex_20251119.jsont
+                 (fun x -> Tool_search_tool_regex_20251119 x);
+             ]
+         in
+         let enc = function
+           | Tool x -> Openapi_runtime.Untagged.encode Tool.jsont x
+           | Bash_tool_20250124 x ->
+               Openapi_runtime.Untagged.encode Bash_tool_20250124.jsont x
+           | Code_execution_tool_20250522 x ->
+               Openapi_runtime.Untagged.encode
+                 Code_execution_tool_20250522.jsont x
+           | Code_execution_tool_20250825 x ->
+               Openapi_runtime.Untagged.encode
+                 Code_execution_tool_20250825.jsont x
+           | Code_execution_tool_20260120 x ->
+               Openapi_runtime.Untagged.encode
+                 Code_execution_tool_20260120.jsont x
+           | Code_execution_tool_20260521 x ->
+               Openapi_runtime.Untagged.encode
+                 Code_execution_tool_20260521.jsont x
+           | Browser_toolset_20260801 x ->
+               Openapi_runtime.Untagged.encode Browser_toolset_20260801.jsont x
+           | Memory_tool_20250818 x ->
+               Openapi_runtime.Untagged.encode Memory_tool_20250818.jsont x
+           | Computer_toolset_20260801 x ->
+               Openapi_runtime.Untagged.encode Computer_toolset_20260801.jsont x
+           | Text_editor_20250124 x ->
+               Openapi_runtime.Untagged.encode Text_editor_20250124.jsont x
+           | Text_editor_20250429 x ->
+               Openapi_runtime.Untagged.encode Text_editor_20250429.jsont x
+           | Text_editor_20250728 x ->
+               Openapi_runtime.Untagged.encode Text_editor_20250728.jsont x
+           | Web_search_tool_20250305 x ->
+               Openapi_runtime.Untagged.encode Web_search_tool_20250305.jsont x
+           | Web_fetch_tool_20250910 x ->
+               Openapi_runtime.Untagged.encode Web_fetch_tool_20250910.jsont x
+           | Web_search_tool_20260209 x ->
+               Openapi_runtime.Untagged.encode Web_search_tool_20260209.jsont x
+           | Web_fetch_tool_20260209 x ->
+               Openapi_runtime.Untagged.encode Web_fetch_tool_20260209.jsont x
+           | Web_fetch_tool_20260309 x ->
+               Openapi_runtime.Untagged.encode Web_fetch_tool_20260309.jsont x
+           | Web_search_tool_20260318 x ->
+               Openapi_runtime.Untagged.encode Web_search_tool_20260318.jsont x
+           | Web_fetch_tool_20260318 x ->
+               Openapi_runtime.Untagged.encode Web_fetch_tool_20260318.jsont x
+           | Tool_search_tool_bm25_20251119 x ->
+               Openapi_runtime.Untagged.encode
+                 Tool_search_tool_bm25_20251119.jsont x
+           | Tool_search_tool_regex_20251119 x ->
+               Openapi_runtime.Untagged.encode
+                 Tool_search_tool_regex_20251119.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_message_params_tools_item" ~dec ~enc Jsont.json))
 end
 
 module Count_message_tokens_params = struct
@@ -3967,64 +4291,67 @@ module Count_message_tokens_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Count_message_tokens_params"
-      (fun
-        cache_control
-        messages
-        model
-        output_config
-        speed
-        system
-        thinking
-        tool_choice
-        tools
-      ->
-        {
-          cache_control;
-          messages;
-          model;
-          output_config;
-          speed;
-          system;
-          thinking;
-          tool_choice;
-          tools;
-        })
-    |> Jsont.Object.mem "cache_control"
-         (Openapi_runtime.nullable
-            Schemas_messages.Create_message_params_cache_control.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "messages"
-         (Openapi_runtime.lenient []
-            (Jsont.list Schemas_messages.Input_message_union.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.messages)
-    |> Jsont.Object.mem "model" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "output_config"
-         (Jsont.option Schemas_messages.Output_config.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.output_config)
-    |> Jsont.Object.mem "speed"
-         (Openapi_runtime.nullable Schemas_messages.Speed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.speed)
-    |> Jsont.Object.mem "system"
-         (Jsont.option Count_message_tokens_params_system.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.system)
-    |> Jsont.Object.mem "thinking" (Jsont.option Thinking_config_param.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.thinking)
-    |> Jsont.Object.mem "tool_choice" (Jsont.option Tool_choice.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tool_choice)
-    |> Jsont.Object.mem "tools"
-         (Jsont.option (Jsont.list Create_message_params_tools_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Count_message_tokens_params"
+           (fun
+             cache_control
+             messages
+             model
+             output_config
+             speed
+             system
+             thinking
+             tool_choice
+             tools
+           ->
+             {
+               cache_control;
+               messages;
+               model;
+               output_config;
+               speed;
+               system;
+               thinking;
+               tool_choice;
+               tools;
+             })
+        |> Jsont.Object.mem "cache_control"
+             (Openapi_runtime.nullable
+                Schemas_messages.Create_message_params_cache_control.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cache_control)
+        |> Jsont.Object.mem "messages"
+             (Openapi_runtime.lenient []
+                (Jsont.list Schemas_messages.Input_message_union.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.messages)
+        |> Jsont.Object.mem "model" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "output_config"
+             (Jsont.option Schemas_messages.Output_config.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.output_config)
+        |> Jsont.Object.mem "speed"
+             (Openapi_runtime.nullable Schemas_messages.Speed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.speed)
+        |> Jsont.Object.mem "system"
+             (Jsont.option Count_message_tokens_params_system.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.system)
+        |> Jsont.Object.mem "thinking"
+             (Jsont.option Thinking_config_param.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.thinking)
+        |> Jsont.Object.mem "tool_choice" (Jsont.option Tool_choice.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tool_choice)
+        |> Jsont.Object.mem "tools"
+             (Jsont.option (Jsont.list Create_message_params_tools_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cache_control ~messages ~model ?output_config ?speed ?system
       ?thinking ?tool_choice ?tools () =
@@ -4045,11 +4372,13 @@ module Count_message_tokens_response = struct
   type t = { input_tokens : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Count_message_tokens_response" (fun input_tokens ->
-        { input_tokens })
-    |> Jsont.Object.mem "input_tokens" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.input_tokens)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Count_message_tokens_response"
+           (fun input_tokens -> { input_tokens })
+        |> Jsont.Object.mem "input_tokens" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.input_tokens)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~input_tokens () = { input_tokens }
 end
@@ -4068,8 +4397,10 @@ module Skill_params_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Skill_params_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Skill_params_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Skill_params = struct
@@ -4080,16 +4411,18 @@ module Skill_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Skill_params" (fun skill_id type_ version ->
-        { skill_id; type_; version })
-    |> Jsont.Object.mem "skill_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
-    |> Jsont.Object.mem "type" Skill_params_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Skill_params" (fun skill_id type_ version ->
+             { skill_id; type_; version })
+        |> Jsont.Object.mem "skill_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
+        |> Jsont.Object.mem "type" Skill_params_type.jsont ~enc:(fun (r : t) ->
+            r.type_)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~skill_id ~type_ ?version () = { skill_id; type_; version }
 end
@@ -4101,15 +4434,18 @@ module Container_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Container_params" (fun id skills -> { id; skills })
-    |> Jsont.Object.mem "id" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "skills"
-         (Openapi_runtime.nullable (Jsont.list Skill_params.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.skills)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Container_params" (fun id skills ->
+             { id; skills })
+        |> Jsont.Object.mem "id" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "skills"
+             (Openapi_runtime.nullable (Jsont.list Skill_params.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.skills)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?skills () =
     {
@@ -4125,38 +4461,42 @@ module Create_message_params_container = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "id"; "skills" ], []))
-            Container_params.jsont
-            (fun x -> Container_params x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Container_params x ->
-          Openapi_runtime.Untagged.encode Container_params.jsont x
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_message_params_container" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "id"; "skills" ], []))
+                 Container_params.jsont
+                 (fun x -> Container_params x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+             ]
+         in
+         let enc = function
+           | Container_params x ->
+               Openapi_runtime.Untagged.encode Container_params.jsont x
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_message_params_container" ~dec ~enc Jsont.json))
 end
 
 module Diagnostics_param = struct
   type t = { previous_message_id : string option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Diagnostics_param" (fun previous_message_id ->
-        { previous_message_id })
-    |> Jsont.Object.mem "previous_message_id"
-         (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_message_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Diagnostics_param" (fun previous_message_id ->
+             { previous_message_id })
+        |> Jsont.Object.mem "previous_message_id"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_message_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?previous_message_id () =
     {
@@ -4169,11 +4509,13 @@ module Metadata = struct
   type t = { user_id : string option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Metadata" (fun user_id -> { user_id })
-    |> Jsont.Object.mem "user_id" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Metadata" (fun user_id -> { user_id })
+        |> Jsont.Object.mem "user_id" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?user_id () =
     { user_id = Stdlib.Option.map Stdlib.Option.some user_id }
@@ -4186,24 +4528,26 @@ module Create_message_params_system = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Schemas_messages.Request_text_block_3.jsont) (fun x ->
-              List x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | List x ->
-          Openapi_runtime.Untagged.encode
-            (Jsont.list Schemas_messages.Request_text_block_3.jsont)
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_message_params_system" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+                 (Jsont.list Schemas_messages.Request_text_block_3.jsont)
+                 (fun x -> List x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | List x ->
+               Openapi_runtime.Untagged.encode
+                 (Jsont.list Schemas_messages.Request_text_block_3.jsont)
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_message_params_system" ~dec ~enc Jsont.json))
 end

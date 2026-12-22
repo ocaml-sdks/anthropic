@@ -16,6 +16,8 @@ module Beta_managed_agents_trigger_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_managed_agents_trigger_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_managed_agents_trigger_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end

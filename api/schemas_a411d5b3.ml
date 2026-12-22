@@ -18,8 +18,10 @@ module Analytics_skill_activity_share_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Analytics_skill_activity_share_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Analytics_skill_activity_share_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Created_by_type = struct
@@ -36,7 +38,10 @@ module Created_by_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Created_by_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Created_by_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Api_key_status = struct
@@ -57,7 +62,10 @@ module Api_key_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Api_key_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Api_key_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Api_key_update_params_status = struct
@@ -76,8 +84,10 @@ module Api_key_update_params_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Api_key_update_params_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Api_key_update_params_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_invite_params_role = struct
@@ -106,8 +116,10 @@ module Create_invite_params_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_invite_params_role" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_invite_params_role" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Rbac_group_source_type = struct
@@ -117,8 +129,10 @@ module Rbac_group_source_type = struct
   let to_string = function Direct -> "direct" | Scim -> "scim" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rbac_group_source_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Rbac_group_source_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Service_account_organization_role = struct
@@ -135,8 +149,10 @@ module Service_account_organization_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Service_account_organization_role" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Service_account_organization_role" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Service_account_create_params_organization_role = struct
@@ -153,8 +169,10 @@ module Service_account_create_params_organization_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Service_account_create_params_organization_role"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Service_account_create_params_organization_role"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Service_account_update_params_organization_role = struct
@@ -171,8 +189,10 @@ module Service_account_update_params_organization_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Service_account_update_params_organization_role"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Service_account_update_params_organization_role"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_user_params_role = struct
@@ -201,8 +221,10 @@ module Update_user_params_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_user_params_role" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_user_params_role" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Validate_external_key_response_status = struct
@@ -219,8 +241,10 @@ module Validate_external_key_response_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Validate_external_key_response_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Validate_external_key_response_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Workspace_rate_limit_update_value_type = struct
@@ -263,6 +287,8 @@ module Workspace_rate_limit_update_value_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Workspace_rate_limit_update_value_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Workspace_rate_limit_update_value_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end

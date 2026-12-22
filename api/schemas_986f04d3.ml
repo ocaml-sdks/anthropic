@@ -18,6 +18,8 @@ module Model_info_lifecycle = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Model_info_lifecycle" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Model_info_lifecycle" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end

@@ -16,8 +16,10 @@ module User_profile_cyber_tier_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"User_profile_cyber_tier_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"User_profile_cyber_tier_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module User_profile_efs_feature_status = struct
@@ -34,6 +36,8 @@ module User_profile_efs_feature_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"User_profile_efs_feature_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"User_profile_efs_feature_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end

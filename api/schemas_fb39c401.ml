@@ -20,8 +20,10 @@ module Base64_image_source_media_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Base64_image_source_media_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Base64_image_source_media_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Request_image_transformations_oversized_image = struct
@@ -38,8 +40,10 @@ module Request_image_transformations_oversized_image = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Request_image_transformations_oversized_image"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Request_image_transformations_oversized_image"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_message_params_service_tier = struct
@@ -56,8 +60,10 @@ module Create_message_params_service_tier = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_message_params_service_tier" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_message_params_service_tier" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Message_batch_processing_status = struct
@@ -76,6 +82,8 @@ module Message_batch_processing_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Message_batch_processing_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Message_batch_processing_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end

@@ -6,13 +6,16 @@ module Beta_analytics_plugin_chat_cowork_unified_metrics = struct
   type t = { distinct_session_plugin_used_count : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_plugin_chat_cowork_unified_metrics"
-      (fun distinct_session_plugin_used_count ->
-        { distinct_session_plugin_used_count })
-    |> Jsont.Object.mem "distinct_session_plugin_used_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_session_plugin_used_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_analytics_plugin_chat_cowork_unified_metrics"
+           (fun distinct_session_plugin_used_count ->
+             { distinct_session_plugin_used_count })
+        |> Jsont.Object.mem "distinct_session_plugin_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_session_plugin_used_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?distinct_session_plugin_used_count () =
     { distinct_session_plugin_used_count }
@@ -22,13 +25,15 @@ module Beta_analytics_plugin_claude_code_metrics = struct
   type t = { distinct_session_plugin_used_count : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_plugin_claude_code_metrics"
-      (fun distinct_session_plugin_used_count ->
-        { distinct_session_plugin_used_count })
-    |> Jsont.Object.mem "distinct_session_plugin_used_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_session_plugin_used_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_plugin_claude_code_metrics"
+           (fun distinct_session_plugin_used_count ->
+             { distinct_session_plugin_used_count })
+        |> Jsont.Object.mem "distinct_session_plugin_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_session_plugin_used_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?distinct_session_plugin_used_count () =
     { distinct_session_plugin_used_count }
@@ -38,13 +43,15 @@ module Beta_analytics_plugin_cowork_metrics = struct
   type t = { distinct_session_plugin_used_count : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_plugin_cowork_metrics"
-      (fun distinct_session_plugin_used_count ->
-        { distinct_session_plugin_used_count })
-    |> Jsont.Object.mem "distinct_session_plugin_used_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_session_plugin_used_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_plugin_cowork_metrics"
+           (fun distinct_session_plugin_used_count ->
+             { distinct_session_plugin_used_count })
+        |> Jsont.Object.mem "distinct_session_plugin_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_session_plugin_used_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?distinct_session_plugin_used_count () =
     { distinct_session_plugin_used_count }
@@ -68,69 +75,75 @@ module Beta_analytics_plugin_activity = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_plugin_activity"
-      (fun
-        chat_cowork_unified_metrics
-        claude_code_metrics
-        cowork_metrics
-        distinct_user_count
-        install_count
-        invocation_count
-        plugin_id
-        plugin_name
-        product
-        rbac_group_id
-        rbac_group_name
-        user_id
-      ->
-        {
-          chat_cowork_unified_metrics;
-          claude_code_metrics;
-          cowork_metrics;
-          distinct_user_count;
-          install_count;
-          invocation_count;
-          plugin_id;
-          plugin_name;
-          product;
-          rbac_group_id;
-          rbac_group_name;
-          user_id;
-        })
-    |> Jsont.Object.mem "chat_cowork_unified_metrics"
-         (Jsont.option Beta_analytics_plugin_chat_cowork_unified_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chat_cowork_unified_metrics)
-    |> Jsont.Object.mem "claude_code_metrics"
-         Beta_analytics_plugin_claude_code_metrics.jsont ~enc:(fun (r : t) ->
-           r.claude_code_metrics)
-    |> Jsont.Object.mem "cowork_metrics"
-         Beta_analytics_plugin_cowork_metrics.jsont ~enc:(fun (r : t) ->
-           r.cowork_metrics)
-    |> Jsont.Object.mem "distinct_user_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_user_count)
-    |> Jsont.Object.mem "install_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.install_count)
-    |> Jsont.Object.mem "invocation_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.invocation_count)
-    |> Jsont.Object.mem "plugin_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.plugin_id)
-    |> Jsont.Object.mem "plugin_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.plugin_name)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "rbac_group_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rbac_group_id)
-    |> Jsont.Object.mem "rbac_group_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rbac_group_name)
-    |> Jsont.Object.mem "user_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_plugin_activity"
+           (fun
+             chat_cowork_unified_metrics
+             claude_code_metrics
+             cowork_metrics
+             distinct_user_count
+             install_count
+             invocation_count
+             plugin_id
+             plugin_name
+             product
+             rbac_group_id
+             rbac_group_name
+             user_id
+           ->
+             {
+               chat_cowork_unified_metrics;
+               claude_code_metrics;
+               cowork_metrics;
+               distinct_user_count;
+               install_count;
+               invocation_count;
+               plugin_id;
+               plugin_name;
+               product;
+               rbac_group_id;
+               rbac_group_name;
+               user_id;
+             })
+        |> Jsont.Object.mem "chat_cowork_unified_metrics"
+             (Jsont.option
+                Beta_analytics_plugin_chat_cowork_unified_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chat_cowork_unified_metrics)
+        |> Jsont.Object.mem "claude_code_metrics"
+             Beta_analytics_plugin_claude_code_metrics.jsont
+             ~enc:(fun (r : t) -> r.claude_code_metrics)
+        |> Jsont.Object.mem "cowork_metrics"
+             Beta_analytics_plugin_cowork_metrics.jsont ~enc:(fun (r : t) ->
+               r.cowork_metrics)
+        |> Jsont.Object.mem "distinct_user_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_user_count)
+        |> Jsont.Object.mem "install_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.install_count)
+        |> Jsont.Object.mem "invocation_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.invocation_count)
+        |> Jsont.Object.mem "plugin_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.plugin_id)
+        |> Jsont.Object.mem "plugin_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.plugin_name)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "rbac_group_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rbac_group_id)
+        |> Jsont.Object.mem "rbac_group_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rbac_group_name)
+        |> Jsont.Object.mem "user_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?chat_cowork_unified_metrics ~claude_code_metrics ~cowork_metrics
       ~distinct_user_count ?install_count ~invocation_count ?plugin_id
@@ -167,8 +180,10 @@ module Beta_analytics_plugin_group_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_analytics_plugin_group_by" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_analytics_plugin_group_by" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_analytics_product_filter = struct
@@ -206,24 +221,28 @@ module Beta_analytics_product_filter = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_analytics_product_filter" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_analytics_product_filter" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_analytics_user = struct
   type t = { email_address : string; id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_user" (fun email_address id type_ ->
-        { email_address; id; type_ })
-    |> Jsont.Object.mem "email_address"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.email_address)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_user"
+           (fun email_address id type_ -> { email_address; id; type_ })
+        |> Jsont.Object.mem "email_address"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.email_address)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~email_address ~id () = { email_address; id; type_ = "user" }
 end
@@ -243,59 +262,65 @@ module Beta_analytics_project_activity = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_project_activity"
-      (fun
-        created_at
-        created_by
-        distinct_conversation_count
-        distinct_user_count
-        message_count
-        project_id
-        project_name
-        rbac_group_id
-        rbac_group_name
-        user_id
-      ->
-        {
-          created_at;
-          created_by;
-          distinct_conversation_count;
-          distinct_user_count;
-          message_count;
-          project_id;
-          project_name;
-          rbac_group_id;
-          rbac_group_name;
-          user_id;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "created_by" (Jsont.option Beta_analytics_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_by)
-    |> Jsont.Object.mem "distinct_conversation_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_conversation_count)
-    |> Jsont.Object.mem "distinct_user_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_user_count)
-    |> Jsont.Object.mem "message_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.message_count)
-    |> Jsont.Object.mem "project_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.project_id)
-    |> Jsont.Object.mem "project_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.project_name)
-    |> Jsont.Object.mem "rbac_group_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rbac_group_id)
-    |> Jsont.Object.mem "rbac_group_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rbac_group_name)
-    |> Jsont.Object.mem "user_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_project_activity"
+           (fun
+             created_at
+             created_by
+             distinct_conversation_count
+             distinct_user_count
+             message_count
+             project_id
+             project_name
+             rbac_group_id
+             rbac_group_name
+             user_id
+           ->
+             {
+               created_at;
+               created_by;
+               distinct_conversation_count;
+               distinct_user_count;
+               message_count;
+               project_id;
+               project_name;
+               rbac_group_id;
+               rbac_group_name;
+               user_id;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "created_by"
+             (Jsont.option Beta_analytics_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_by)
+        |> Jsont.Object.mem "distinct_conversation_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_conversation_count)
+        |> Jsont.Object.mem "distinct_user_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_user_count)
+        |> Jsont.Object.mem "message_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.message_count)
+        |> Jsont.Object.mem "project_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.project_id)
+        |> Jsont.Object.mem "project_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.project_name)
+        |> Jsont.Object.mem "rbac_group_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rbac_group_id)
+        |> Jsont.Object.mem "rbac_group_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rbac_group_name)
+        |> Jsont.Object.mem "user_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?created_by ?distinct_conversation_count
       ~distinct_user_count ~message_count ~project_id ~project_name
@@ -328,24 +353,29 @@ module Beta_analytics_project_group_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_analytics_project_group_by" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_analytics_project_group_by" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_analytics_project_creator_actor = struct
   type t = { email_address : string; type_ : string; user_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_project_creator_actor"
-      (fun email_address type_ user_id -> { email_address; type_; user_id })
-    |> Jsont.Object.mem "email_address"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.email_address)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_project_creator_actor"
+           (fun email_address type_ user_id ->
+             { email_address; type_; user_id })
+        |> Jsont.Object.mem "email_address"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.email_address)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~email_address ~user_id () =
     { email_address; type_ = "user_actor"; user_id }
@@ -365,8 +395,11 @@ module Beta_analytics_session_project_activity_project_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_analytics_session_project_activity_project_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Beta_analytics_session_project_activity_project_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Beta_analytics_session_project_activity = struct
@@ -390,85 +423,90 @@ module Beta_analytics_session_project_activity = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_session_project_activity"
-      (fun
-        attributed_list_price
-        created_at
-        created_by
-        currency
-        distinct_session_count
-        distinct_user_count
-        estimated_overage_spend
-        message_count
-        product
-        project_id
-        project_name
-        project_status
-        rbac_group_id
-        rbac_group_name
-        user_id
-      ->
-        {
-          attributed_list_price;
-          created_at;
-          created_by;
-          currency;
-          distinct_session_count;
-          distinct_user_count;
-          estimated_overage_spend;
-          message_count;
-          product;
-          project_id;
-          project_name;
-          project_status;
-          rbac_group_id;
-          rbac_group_name;
-          user_id;
-        })
-    |> Jsont.Object.mem "attributed_list_price" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.attributed_list_price)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "created_by"
-         (Jsont.option Beta_analytics_project_creator_actor.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_by)
-    |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "distinct_session_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_session_count)
-    |> Jsont.Object.mem "distinct_user_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_user_count)
-    |> Jsont.Object.mem "estimated_overage_spend" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.estimated_overage_spend)
-    |> Jsont.Object.mem "message_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.message_count)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "project_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.project_id)
-    |> Jsont.Object.mem "project_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.project_name)
-    |> Jsont.Object.mem "project_status"
-         (Jsont.option
-            Beta_analytics_session_project_activity_project_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.project_status)
-    |> Jsont.Object.mem "rbac_group_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rbac_group_id)
-    |> Jsont.Object.mem "rbac_group_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rbac_group_name)
-    |> Jsont.Object.mem "user_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_session_project_activity"
+           (fun
+             attributed_list_price
+             created_at
+             created_by
+             currency
+             distinct_session_count
+             distinct_user_count
+             estimated_overage_spend
+             message_count
+             product
+             project_id
+             project_name
+             project_status
+             rbac_group_id
+             rbac_group_name
+             user_id
+           ->
+             {
+               attributed_list_price;
+               created_at;
+               created_by;
+               currency;
+               distinct_session_count;
+               distinct_user_count;
+               estimated_overage_spend;
+               message_count;
+               product;
+               project_id;
+               project_name;
+               project_status;
+               rbac_group_id;
+               rbac_group_name;
+               user_id;
+             })
+        |> Jsont.Object.mem "attributed_list_price" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.attributed_list_price)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "created_by"
+             (Jsont.option Beta_analytics_project_creator_actor.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_by)
+        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "distinct_session_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.distinct_session_count)
+        |> Jsont.Object.mem "distinct_user_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_user_count)
+        |> Jsont.Object.mem "estimated_overage_spend"
+             (Jsont.option Jsont.string) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.estimated_overage_spend)
+        |> Jsont.Object.mem "message_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.message_count)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "project_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.project_id)
+        |> Jsont.Object.mem "project_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.project_name)
+        |> Jsont.Object.mem "project_status"
+             (Jsont.option
+                Beta_analytics_session_project_activity_project_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.project_status)
+        |> Jsont.Object.mem "rbac_group_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rbac_group_id)
+        |> Jsont.Object.mem "rbac_group_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rbac_group_name)
+        |> Jsont.Object.mem "user_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attributed_list_price ?created_at ?created_by ?currency
       ?distinct_session_count ~distinct_user_count ?estimated_overage_spend
@@ -507,8 +545,10 @@ module Beta_analytics_session_project_group_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_analytics_session_project_group_by" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_analytics_session_project_group_by"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Beta_analytics_single_day_activity_summary = struct
@@ -551,208 +591,213 @@ module Beta_analytics_single_day_activity_summary = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_single_day_activity_summary"
-      (fun
-        assigned_seat_count
-        chat_cowork_unified_daily_active_user_count
-        chat_cowork_unified_monthly_active_user_count
-        chat_cowork_unified_weekly_active_user_count
-        chat_daily_active_user_count
-        chat_monthly_active_user_count
-        chat_weekly_active_user_count
-        claude_code_daily_active_user_count
-        claude_code_monthly_active_user_count
-        claude_code_weekly_active_user_count
-        claude_design_daily_active_user_count
-        claude_design_monthly_active_user_count
-        claude_design_weekly_active_user_count
-        claude_tag_daily_active_user_count
-        claude_tag_monthly_active_user_count
-        claude_tag_weekly_active_user_count
-        cowork_daily_active_user_count
-        cowork_monthly_active_user_count
-        cowork_weekly_active_user_count
-        daily_active_user_count
-        daily_adoption_rate
-        ending_at
-        monthly_active_user_count
-        monthly_adoption_rate
-        office_agent_daily_active_user_count
-        office_agent_monthly_active_user_count
-        office_agent_weekly_active_user_count
-        pending_invite_count
-        science_daily_active_user_count
-        science_entitled_user_count
-        science_monthly_active_user_count
-        science_weekly_active_user_count
-        starting_at
-        weekly_active_user_count
-        weekly_adoption_rate
-      ->
-        {
-          assigned_seat_count;
-          chat_cowork_unified_daily_active_user_count;
-          chat_cowork_unified_monthly_active_user_count;
-          chat_cowork_unified_weekly_active_user_count;
-          chat_daily_active_user_count;
-          chat_monthly_active_user_count;
-          chat_weekly_active_user_count;
-          claude_code_daily_active_user_count;
-          claude_code_monthly_active_user_count;
-          claude_code_weekly_active_user_count;
-          claude_design_daily_active_user_count;
-          claude_design_monthly_active_user_count;
-          claude_design_weekly_active_user_count;
-          claude_tag_daily_active_user_count;
-          claude_tag_monthly_active_user_count;
-          claude_tag_weekly_active_user_count;
-          cowork_daily_active_user_count;
-          cowork_monthly_active_user_count;
-          cowork_weekly_active_user_count;
-          daily_active_user_count;
-          daily_adoption_rate;
-          ending_at;
-          monthly_active_user_count;
-          monthly_adoption_rate;
-          office_agent_daily_active_user_count;
-          office_agent_monthly_active_user_count;
-          office_agent_weekly_active_user_count;
-          pending_invite_count;
-          science_daily_active_user_count;
-          science_entitled_user_count;
-          science_monthly_active_user_count;
-          science_weekly_active_user_count;
-          starting_at;
-          weekly_active_user_count;
-          weekly_adoption_rate;
-        })
-    |> Jsont.Object.mem "assigned_seat_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.assigned_seat_count)
-    |> Jsont.Object.mem "chat_cowork_unified_daily_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.chat_cowork_unified_daily_active_user_count)
-    |> Jsont.Object.mem "chat_cowork_unified_monthly_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.chat_cowork_unified_monthly_active_user_count)
-    |> Jsont.Object.mem "chat_cowork_unified_weekly_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.chat_cowork_unified_weekly_active_user_count)
-    |> Jsont.Object.mem "chat_daily_active_user_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chat_daily_active_user_count)
-    |> Jsont.Object.mem "chat_monthly_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.chat_monthly_active_user_count)
-    |> Jsont.Object.mem "chat_weekly_active_user_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chat_weekly_active_user_count)
-    |> Jsont.Object.mem "claude_code_daily_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.claude_code_daily_active_user_count)
-    |> Jsont.Object.mem "claude_code_monthly_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.claude_code_monthly_active_user_count)
-    |> Jsont.Object.mem "claude_code_weekly_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.claude_code_weekly_active_user_count)
-    |> Jsont.Object.mem "claude_design_daily_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.claude_design_daily_active_user_count)
-    |> Jsont.Object.mem "claude_design_monthly_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.claude_design_monthly_active_user_count)
-    |> Jsont.Object.mem "claude_design_weekly_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.claude_design_weekly_active_user_count)
-    |> Jsont.Object.mem "claude_tag_daily_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.claude_tag_daily_active_user_count)
-    |> Jsont.Object.mem "claude_tag_monthly_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.claude_tag_monthly_active_user_count)
-    |> Jsont.Object.mem "claude_tag_weekly_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.claude_tag_weekly_active_user_count)
-    |> Jsont.Object.mem "cowork_daily_active_user_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.cowork_daily_active_user_count)
-    |> Jsont.Object.mem "cowork_monthly_active_user_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.cowork_monthly_active_user_count)
-    |> Jsont.Object.mem "cowork_weekly_active_user_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.cowork_weekly_active_user_count)
-    |> Jsont.Object.mem "daily_active_user_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.daily_active_user_count)
-    |> Jsont.Object.mem "daily_adoption_rate" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.daily_adoption_rate)
-    |> Jsont.Object.mem "ending_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ending_at)
-    |> Jsont.Object.mem "monthly_active_user_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.monthly_active_user_count)
-    |> Jsont.Object.mem "monthly_adoption_rate" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.monthly_adoption_rate)
-    |> Jsont.Object.mem "office_agent_daily_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.office_agent_daily_active_user_count)
-    |> Jsont.Object.mem "office_agent_monthly_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.office_agent_monthly_active_user_count)
-    |> Jsont.Object.mem "office_agent_weekly_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.office_agent_weekly_active_user_count)
-    |> Jsont.Object.mem "pending_invite_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.pending_invite_count)
-    |> Jsont.Object.mem "science_daily_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.science_daily_active_user_count)
-    |> Jsont.Object.mem "science_entitled_user_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.science_entitled_user_count)
-    |> Jsont.Object.mem "science_monthly_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.science_monthly_active_user_count)
-    |> Jsont.Object.mem "science_weekly_active_user_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.science_weekly_active_user_count)
-    |> Jsont.Object.mem "starting_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starting_at)
-    |> Jsont.Object.mem "weekly_active_user_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.weekly_active_user_count)
-    |> Jsont.Object.mem "weekly_adoption_rate" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.weekly_adoption_rate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_single_day_activity_summary"
+           (fun
+             assigned_seat_count
+             chat_cowork_unified_daily_active_user_count
+             chat_cowork_unified_monthly_active_user_count
+             chat_cowork_unified_weekly_active_user_count
+             chat_daily_active_user_count
+             chat_monthly_active_user_count
+             chat_weekly_active_user_count
+             claude_code_daily_active_user_count
+             claude_code_monthly_active_user_count
+             claude_code_weekly_active_user_count
+             claude_design_daily_active_user_count
+             claude_design_monthly_active_user_count
+             claude_design_weekly_active_user_count
+             claude_tag_daily_active_user_count
+             claude_tag_monthly_active_user_count
+             claude_tag_weekly_active_user_count
+             cowork_daily_active_user_count
+             cowork_monthly_active_user_count
+             cowork_weekly_active_user_count
+             daily_active_user_count
+             daily_adoption_rate
+             ending_at
+             monthly_active_user_count
+             monthly_adoption_rate
+             office_agent_daily_active_user_count
+             office_agent_monthly_active_user_count
+             office_agent_weekly_active_user_count
+             pending_invite_count
+             science_daily_active_user_count
+             science_entitled_user_count
+             science_monthly_active_user_count
+             science_weekly_active_user_count
+             starting_at
+             weekly_active_user_count
+             weekly_adoption_rate
+           ->
+             {
+               assigned_seat_count;
+               chat_cowork_unified_daily_active_user_count;
+               chat_cowork_unified_monthly_active_user_count;
+               chat_cowork_unified_weekly_active_user_count;
+               chat_daily_active_user_count;
+               chat_monthly_active_user_count;
+               chat_weekly_active_user_count;
+               claude_code_daily_active_user_count;
+               claude_code_monthly_active_user_count;
+               claude_code_weekly_active_user_count;
+               claude_design_daily_active_user_count;
+               claude_design_monthly_active_user_count;
+               claude_design_weekly_active_user_count;
+               claude_tag_daily_active_user_count;
+               claude_tag_monthly_active_user_count;
+               claude_tag_weekly_active_user_count;
+               cowork_daily_active_user_count;
+               cowork_monthly_active_user_count;
+               cowork_weekly_active_user_count;
+               daily_active_user_count;
+               daily_adoption_rate;
+               ending_at;
+               monthly_active_user_count;
+               monthly_adoption_rate;
+               office_agent_daily_active_user_count;
+               office_agent_monthly_active_user_count;
+               office_agent_weekly_active_user_count;
+               pending_invite_count;
+               science_daily_active_user_count;
+               science_entitled_user_count;
+               science_monthly_active_user_count;
+               science_weekly_active_user_count;
+               starting_at;
+               weekly_active_user_count;
+               weekly_adoption_rate;
+             })
+        |> Jsont.Object.mem "assigned_seat_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.assigned_seat_count)
+        |> Jsont.Object.mem "chat_cowork_unified_daily_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.chat_cowork_unified_daily_active_user_count)
+        |> Jsont.Object.mem "chat_cowork_unified_monthly_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.chat_cowork_unified_monthly_active_user_count)
+        |> Jsont.Object.mem "chat_cowork_unified_weekly_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.chat_cowork_unified_weekly_active_user_count)
+        |> Jsont.Object.mem "chat_daily_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.chat_daily_active_user_count)
+        |> Jsont.Object.mem "chat_monthly_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.chat_monthly_active_user_count)
+        |> Jsont.Object.mem "chat_weekly_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.chat_weekly_active_user_count)
+        |> Jsont.Object.mem "claude_code_daily_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.claude_code_daily_active_user_count)
+        |> Jsont.Object.mem "claude_code_monthly_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.claude_code_monthly_active_user_count)
+        |> Jsont.Object.mem "claude_code_weekly_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.claude_code_weekly_active_user_count)
+        |> Jsont.Object.mem "claude_design_daily_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.claude_design_daily_active_user_count)
+        |> Jsont.Object.mem "claude_design_monthly_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.claude_design_monthly_active_user_count)
+        |> Jsont.Object.mem "claude_design_weekly_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.claude_design_weekly_active_user_count)
+        |> Jsont.Object.mem "claude_tag_daily_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.claude_tag_daily_active_user_count)
+        |> Jsont.Object.mem "claude_tag_monthly_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.claude_tag_monthly_active_user_count)
+        |> Jsont.Object.mem "claude_tag_weekly_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.claude_tag_weekly_active_user_count)
+        |> Jsont.Object.mem "cowork_daily_active_user_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.cowork_daily_active_user_count)
+        |> Jsont.Object.mem "cowork_monthly_active_user_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.cowork_monthly_active_user_count)
+        |> Jsont.Object.mem "cowork_weekly_active_user_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.cowork_weekly_active_user_count)
+        |> Jsont.Object.mem "daily_active_user_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.daily_active_user_count)
+        |> Jsont.Object.mem "daily_adoption_rate" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.daily_adoption_rate)
+        |> Jsont.Object.mem "ending_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ending_at)
+        |> Jsont.Object.mem "monthly_active_user_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.monthly_active_user_count)
+        |> Jsont.Object.mem "monthly_adoption_rate" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.monthly_adoption_rate)
+        |> Jsont.Object.mem "office_agent_daily_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.office_agent_daily_active_user_count)
+        |> Jsont.Object.mem "office_agent_monthly_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.office_agent_monthly_active_user_count)
+        |> Jsont.Object.mem "office_agent_weekly_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.office_agent_weekly_active_user_count)
+        |> Jsont.Object.mem "pending_invite_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.pending_invite_count)
+        |> Jsont.Object.mem "science_daily_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.science_daily_active_user_count)
+        |> Jsont.Object.mem "science_entitled_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.science_entitled_user_count)
+        |> Jsont.Object.mem "science_monthly_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.science_monthly_active_user_count)
+        |> Jsont.Object.mem "science_weekly_active_user_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.science_weekly_active_user_count)
+        |> Jsont.Object.mem "starting_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starting_at)
+        |> Jsont.Object.mem "weekly_active_user_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.weekly_active_user_count)
+        |> Jsont.Object.mem "weekly_adoption_rate" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.weekly_adoption_rate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?assigned_seat_count ?chat_cowork_unified_daily_active_user_count
       ?chat_cowork_unified_monthly_active_user_count
@@ -818,14 +863,16 @@ module Beta_analytics_skill_chat_cowork_unified_chat_metrics = struct
   type t = { distinct_conversation_skill_used_count : int option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_analytics_skill_chat_cowork_unified_chat_metrics"
-      (fun distinct_conversation_skill_used_count ->
-        { distinct_conversation_skill_used_count })
-    |> Jsont.Object.mem "distinct_conversation_skill_used_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_conversation_skill_used_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_analytics_skill_chat_cowork_unified_chat_metrics"
+           (fun distinct_conversation_skill_used_count ->
+             { distinct_conversation_skill_used_count })
+        |> Jsont.Object.mem "distinct_conversation_skill_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_conversation_skill_used_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?distinct_conversation_skill_used_count () =
     { distinct_conversation_skill_used_count }
@@ -835,14 +882,16 @@ module Beta_analytics_skill_chat_cowork_unified_sessions_metrics = struct
   type t = { distinct_session_skill_used_count : int option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_analytics_skill_chat_cowork_unified_sessions_metrics"
-      (fun distinct_session_skill_used_count ->
-        { distinct_session_skill_used_count })
-    |> Jsont.Object.mem "distinct_session_skill_used_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_session_skill_used_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_analytics_skill_chat_cowork_unified_sessions_metrics"
+           (fun distinct_session_skill_used_count ->
+             { distinct_session_skill_used_count })
+        |> Jsont.Object.mem "distinct_session_skill_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_session_skill_used_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?distinct_session_skill_used_count () =
     { distinct_session_skill_used_count }
@@ -855,15 +904,18 @@ module Beta_analytics_skill_chat_cowork_unified_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_skill_chat_cowork_unified_metrics"
-      (fun chat sessions -> { chat; sessions })
-    |> Jsont.Object.mem "chat"
-         Beta_analytics_skill_chat_cowork_unified_chat_metrics.jsont
-         ~enc:(fun (r : t) -> r.chat)
-    |> Jsont.Object.mem "sessions"
-         Beta_analytics_skill_chat_cowork_unified_sessions_metrics.jsont
-         ~enc:(fun (r : t) -> r.sessions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_analytics_skill_chat_cowork_unified_metrics"
+           (fun chat sessions -> { chat; sessions })
+        |> Jsont.Object.mem "chat"
+             Beta_analytics_skill_chat_cowork_unified_chat_metrics.jsont
+             ~enc:(fun (r : t) -> r.chat)
+        |> Jsont.Object.mem "sessions"
+             Beta_analytics_skill_chat_cowork_unified_sessions_metrics.jsont
+             ~enc:(fun (r : t) -> r.sessions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~chat ~sessions () = { chat; sessions }
 end
@@ -872,13 +924,15 @@ module Beta_analytics_skill_chat_metrics = struct
   type t = { distinct_conversation_skill_used_count : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_skill_chat_metrics"
-      (fun distinct_conversation_skill_used_count ->
-        { distinct_conversation_skill_used_count })
-    |> Jsont.Object.mem "distinct_conversation_skill_used_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_conversation_skill_used_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_skill_chat_metrics"
+           (fun distinct_conversation_skill_used_count ->
+             { distinct_conversation_skill_used_count })
+        |> Jsont.Object.mem "distinct_conversation_skill_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_conversation_skill_used_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?distinct_conversation_skill_used_count () =
     { distinct_conversation_skill_used_count }
@@ -888,13 +942,15 @@ module Beta_analytics_skill_claude_code_metrics = struct
   type t = { distinct_session_skill_used_count : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_skill_claude_code_metrics"
-      (fun distinct_session_skill_used_count ->
-        { distinct_session_skill_used_count })
-    |> Jsont.Object.mem "distinct_session_skill_used_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_session_skill_used_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_skill_claude_code_metrics"
+           (fun distinct_session_skill_used_count ->
+             { distinct_session_skill_used_count })
+        |> Jsont.Object.mem "distinct_session_skill_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_session_skill_used_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?distinct_session_skill_used_count () =
     { distinct_session_skill_used_count }
@@ -904,13 +960,15 @@ module Beta_analytics_skill_cowork_metrics = struct
   type t = { distinct_session_skill_used_count : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_skill_cowork_metrics"
-      (fun distinct_session_skill_used_count ->
-        { distinct_session_skill_used_count })
-    |> Jsont.Object.mem "distinct_session_skill_used_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_session_skill_used_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_skill_cowork_metrics"
+           (fun distinct_session_skill_used_count ->
+             { distinct_session_skill_used_count })
+        |> Jsont.Object.mem "distinct_session_skill_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_session_skill_used_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?distinct_session_skill_used_count () =
     { distinct_session_skill_used_count }
@@ -920,13 +978,15 @@ module Beta_analytics_skill_office_product_metrics = struct
   type t = { distinct_session_skill_used_count : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_skill_office_product_metrics"
-      (fun distinct_session_skill_used_count ->
-        { distinct_session_skill_used_count })
-    |> Jsont.Object.mem "distinct_session_skill_used_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_session_skill_used_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_skill_office_product_metrics"
+           (fun distinct_session_skill_used_count ->
+             { distinct_session_skill_used_count })
+        |> Jsont.Object.mem "distinct_session_skill_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_session_skill_used_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?distinct_session_skill_used_count () =
     { distinct_session_skill_used_count }
@@ -941,21 +1001,24 @@ module Beta_analytics_skill_office_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_skill_office_metrics"
-      (fun excel outlook powerpoint word ->
-        { excel; outlook; powerpoint; word })
-    |> Jsont.Object.mem "excel"
-         Beta_analytics_skill_office_product_metrics.jsont ~enc:(fun (r : t) ->
-           r.excel)
-    |> Jsont.Object.mem "outlook"
-         Beta_analytics_skill_office_product_metrics.jsont ~enc:(fun (r : t) ->
-           r.outlook)
-    |> Jsont.Object.mem "powerpoint"
-         Beta_analytics_skill_office_product_metrics.jsont ~enc:(fun (r : t) ->
-           r.powerpoint)
-    |> Jsont.Object.mem "word" Beta_analytics_skill_office_product_metrics.jsont
-         ~enc:(fun (r : t) -> r.word)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_skill_office_metrics"
+           (fun excel outlook powerpoint word ->
+             { excel; outlook; powerpoint; word })
+        |> Jsont.Object.mem "excel"
+             Beta_analytics_skill_office_product_metrics.jsont
+             ~enc:(fun (r : t) -> r.excel)
+        |> Jsont.Object.mem "outlook"
+             Beta_analytics_skill_office_product_metrics.jsont
+             ~enc:(fun (r : t) -> r.outlook)
+        |> Jsont.Object.mem "powerpoint"
+             Beta_analytics_skill_office_product_metrics.jsont
+             ~enc:(fun (r : t) -> r.powerpoint)
+        |> Jsont.Object.mem "word"
+             Beta_analytics_skill_office_product_metrics.jsont
+             ~enc:(fun (r : t) -> r.word)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~excel ~outlook ~powerpoint ~word () =
     { excel; outlook; powerpoint; word }
@@ -987,103 +1050,109 @@ module Beta_analytics_skill_activity = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_skill_activity"
-      (fun
-        attributed_list_price
-        chat_cowork_unified_metrics
-        chat_metrics
-        claude_code_metrics
-        cowork_metrics
-        currency
-        distinct_user_count
-        enable_count
-        estimated_overage_spend
-        invocation_count
-        office_metrics
-        plugin_id
-        product
-        rbac_group_id
-        rbac_group_name
-        share_status
-        skill_display_name
-        skill_name
-        user_id
-      ->
-        {
-          attributed_list_price;
-          chat_cowork_unified_metrics;
-          chat_metrics;
-          claude_code_metrics;
-          cowork_metrics;
-          currency;
-          distinct_user_count;
-          enable_count;
-          estimated_overage_spend;
-          invocation_count;
-          office_metrics;
-          plugin_id;
-          product;
-          rbac_group_id;
-          rbac_group_name;
-          share_status;
-          skill_display_name;
-          skill_name;
-          user_id;
-        })
-    |> Jsont.Object.mem "attributed_list_price" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.attributed_list_price)
-    |> Jsont.Object.mem "chat_cowork_unified_metrics"
-         (Jsont.option Beta_analytics_skill_chat_cowork_unified_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chat_cowork_unified_metrics)
-    |> Jsont.Object.mem "chat_metrics" Beta_analytics_skill_chat_metrics.jsont
-         ~enc:(fun (r : t) -> r.chat_metrics)
-    |> Jsont.Object.mem "claude_code_metrics"
-         Beta_analytics_skill_claude_code_metrics.jsont ~enc:(fun (r : t) ->
-           r.claude_code_metrics)
-    |> Jsont.Object.mem "cowork_metrics"
-         Beta_analytics_skill_cowork_metrics.jsont ~enc:(fun (r : t) ->
-           r.cowork_metrics)
-    |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "distinct_user_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_user_count)
-    |> Jsont.Object.mem "enable_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.enable_count)
-    |> Jsont.Object.mem "estimated_overage_spend" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.estimated_overage_spend)
-    |> Jsont.Object.mem "invocation_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.invocation_count)
-    |> Jsont.Object.mem "office_metrics"
-         Beta_analytics_skill_office_metrics.jsont ~enc:(fun (r : t) ->
-           r.office_metrics)
-    |> Jsont.Object.mem "plugin_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.plugin_id)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "rbac_group_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rbac_group_id)
-    |> Jsont.Object.mem "rbac_group_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rbac_group_name)
-    |> Jsont.Object.mem "share_status"
-         (Jsont.option
-            Schemas_a411d5b3.Analytics_skill_activity_share_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.share_status)
-    |> Jsont.Object.mem "skill_display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.skill_display_name)
-    |> Jsont.Object.mem "skill_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_name)
-    |> Jsont.Object.mem "user_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_skill_activity"
+           (fun
+             attributed_list_price
+             chat_cowork_unified_metrics
+             chat_metrics
+             claude_code_metrics
+             cowork_metrics
+             currency
+             distinct_user_count
+             enable_count
+             estimated_overage_spend
+             invocation_count
+             office_metrics
+             plugin_id
+             product
+             rbac_group_id
+             rbac_group_name
+             share_status
+             skill_display_name
+             skill_name
+             user_id
+           ->
+             {
+               attributed_list_price;
+               chat_cowork_unified_metrics;
+               chat_metrics;
+               claude_code_metrics;
+               cowork_metrics;
+               currency;
+               distinct_user_count;
+               enable_count;
+               estimated_overage_spend;
+               invocation_count;
+               office_metrics;
+               plugin_id;
+               product;
+               rbac_group_id;
+               rbac_group_name;
+               share_status;
+               skill_display_name;
+               skill_name;
+               user_id;
+             })
+        |> Jsont.Object.mem "attributed_list_price" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.attributed_list_price)
+        |> Jsont.Object.mem "chat_cowork_unified_metrics"
+             (Jsont.option
+                Beta_analytics_skill_chat_cowork_unified_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chat_cowork_unified_metrics)
+        |> Jsont.Object.mem "chat_metrics"
+             Beta_analytics_skill_chat_metrics.jsont ~enc:(fun (r : t) ->
+               r.chat_metrics)
+        |> Jsont.Object.mem "claude_code_metrics"
+             Beta_analytics_skill_claude_code_metrics.jsont ~enc:(fun (r : t) ->
+               r.claude_code_metrics)
+        |> Jsont.Object.mem "cowork_metrics"
+             Beta_analytics_skill_cowork_metrics.jsont ~enc:(fun (r : t) ->
+               r.cowork_metrics)
+        |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "distinct_user_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_user_count)
+        |> Jsont.Object.mem "enable_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.enable_count)
+        |> Jsont.Object.mem "estimated_overage_spend"
+             (Jsont.option Jsont.string) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.estimated_overage_spend)
+        |> Jsont.Object.mem "invocation_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.invocation_count)
+        |> Jsont.Object.mem "office_metrics"
+             Beta_analytics_skill_office_metrics.jsont ~enc:(fun (r : t) ->
+               r.office_metrics)
+        |> Jsont.Object.mem "plugin_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.plugin_id)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "rbac_group_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rbac_group_id)
+        |> Jsont.Object.mem "rbac_group_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rbac_group_name)
+        |> Jsont.Object.mem "share_status"
+             (Jsont.option
+                Schemas_a411d5b3.Analytics_skill_activity_share_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.share_status)
+        |> Jsont.Object.mem "skill_display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.skill_display_name)
+        |> Jsont.Object.mem "skill_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.skill_name)
+        |> Jsont.Object.mem "user_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attributed_list_price ?chat_cowork_unified_metrics ~chat_metrics
       ~claude_code_metrics ~cowork_metrics ?currency ~distinct_user_count
@@ -1129,8 +1198,10 @@ module Beta_analytics_skill_group_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_analytics_skill_group_by" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_analytics_skill_group_by" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_analytics_sort_order = struct
@@ -1140,8 +1211,10 @@ module Beta_analytics_sort_order = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_analytics_sort_order" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_analytics_sort_order" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_analytics_time_bucket_width = struct
@@ -1160,8 +1233,10 @@ module Beta_analytics_time_bucket_width = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_analytics_time_bucket_width" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_analytics_time_bucket_width" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_analytics_usage_cost_product_filter = struct
@@ -1211,8 +1286,10 @@ module Beta_analytics_usage_cost_product_filter = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_analytics_usage_cost_product_filter" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_analytics_usage_cost_product_filter"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Beta_analytics_usage_cost_sort_order = struct
@@ -1222,8 +1299,10 @@ module Beta_analytics_usage_cost_sort_order = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_analytics_usage_cost_sort_order" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_analytics_usage_cost_sort_order" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_analytics_usage_group_by = struct
@@ -1297,8 +1376,10 @@ module Beta_analytics_usage_group_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_analytics_usage_group_by" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_analytics_usage_group_by" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_analytics_usage_bucketed_result = struct
@@ -1325,86 +1406,94 @@ module Beta_analytics_usage_bucketed_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_usage_bucketed_result"
-      (fun
-        cache_creation
-        cache_read_input_tokens
-        claude_tag_category
-        claude_tag_user_id
-        context_window
-        inference_geo
-        model
-        output_tokens
-        product
-        rbac_group_id
-        requests
-        server_tool_use
-        slack_channel_id
-        speed
-        uncached_input_tokens
-      ->
-        {
-          cache_creation;
-          cache_read_input_tokens;
-          claude_tag_category;
-          claude_tag_user_id;
-          context_window;
-          inference_geo;
-          model;
-          output_tokens;
-          product;
-          rbac_group_id;
-          requests;
-          server_tool_use;
-          slack_channel_id;
-          speed;
-          uncached_input_tokens;
-        })
-    |> Jsont.Object.mem "cache_creation"
-         Schemas_5df9e350.Beta_cache_creation.jsont ~enc:(fun (r : t) ->
-           r.cache_creation)
-    |> Jsont.Object.mem "cache_read_input_tokens"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.cache_read_input_tokens)
-    |> Jsont.Object.mem "claude_tag_category"
-         (Jsont.option
-            Schemas_beta_organizations.Beta_analytics_claude_tag_category.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.claude_tag_category)
-    |> Jsont.Object.mem "claude_tag_user_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.claude_tag_user_id)
-    |> Jsont.Object.mem "context_window"
-         (Jsont.option
-            Schemas_beta_organizations.Beta_messages_usage_report_context_window
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.context_window)
-    |> Jsont.Object.mem "inference_geo"
-         (Jsont.option Schemas_beta_organizations.Beta_inference_geo.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.inference_geo)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "output_tokens" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.output_tokens)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "rbac_group_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.rbac_group_id)
-    |> Jsont.Object.mem "requests" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.requests)
-    |> Jsont.Object.mem "server_tool_use"
-         Schemas_beta_organizations.Beta_server_tool_use.jsont
-         ~enc:(fun (r : t) -> r.server_tool_use)
-    |> Jsont.Object.mem "slack_channel_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.slack_channel_id)
-    |> Jsont.Object.mem "speed"
-         (Jsont.option
-            Schemas_beta_organizations.Beta_analytics_cost_users_item_speed
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.speed)
-    |> Jsont.Object.mem "uncached_input_tokens"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.uncached_input_tokens)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_usage_bucketed_result"
+           (fun
+             cache_creation
+             cache_read_input_tokens
+             claude_tag_category
+             claude_tag_user_id
+             context_window
+             inference_geo
+             model
+             output_tokens
+             product
+             rbac_group_id
+             requests
+             server_tool_use
+             slack_channel_id
+             speed
+             uncached_input_tokens
+           ->
+             {
+               cache_creation;
+               cache_read_input_tokens;
+               claude_tag_category;
+               claude_tag_user_id;
+               context_window;
+               inference_geo;
+               model;
+               output_tokens;
+               product;
+               rbac_group_id;
+               requests;
+               server_tool_use;
+               slack_channel_id;
+               speed;
+               uncached_input_tokens;
+             })
+        |> Jsont.Object.mem "cache_creation"
+             Schemas_5df9e350.Beta_cache_creation.jsont ~enc:(fun (r : t) ->
+               r.cache_creation)
+        |> Jsont.Object.mem "cache_read_input_tokens"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.cache_read_input_tokens)
+        |> Jsont.Object.mem "claude_tag_category"
+             (Jsont.option
+                Schemas_beta_organizations.Beta_analytics_claude_tag_category
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.claude_tag_category)
+        |> Jsont.Object.mem "claude_tag_user_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.claude_tag_user_id)
+        |> Jsont.Object.mem "context_window"
+             (Jsont.option
+                Schemas_beta_organizations
+                .Beta_messages_usage_report_context_window
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.context_window)
+        |> Jsont.Object.mem "inference_geo"
+             (Jsont.option Schemas_beta_organizations.Beta_inference_geo.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.inference_geo)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "output_tokens"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.output_tokens)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "rbac_group_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.rbac_group_id)
+        |> Jsont.Object.mem "requests" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.requests)
+        |> Jsont.Object.mem "server_tool_use"
+             Schemas_beta_organizations.Beta_server_tool_use.jsont
+             ~enc:(fun (r : t) -> r.server_tool_use)
+        |> Jsont.Object.mem "slack_channel_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.slack_channel_id)
+        |> Jsont.Object.mem "speed"
+             (Jsont.option
+                Schemas_beta_organizations.Beta_analytics_cost_users_item_speed
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.speed)
+        |> Jsont.Object.mem "uncached_input_tokens"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.uncached_input_tokens)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cache_creation ~cache_read_input_tokens ?claude_tag_category
       ?claude_tag_user_id ?context_window ?inference_geo ?model ~output_tokens
@@ -1437,22 +1526,25 @@ module Beta_analytics_usage_report_time_bucket = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_usage_report_time_bucket"
-      (fun ending_at results starting_at -> { ending_at; results; starting_at })
-    |> Jsont.Object.mem "ending_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ending_at)
-    |> Jsont.Object.mem "results"
-         (Openapi_runtime.lenient []
-            (Jsont.list Beta_analytics_usage_bucketed_result.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.results)
-    |> Jsont.Object.mem "starting_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starting_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_usage_report_time_bucket"
+           (fun ending_at results starting_at ->
+             { ending_at; results; starting_at })
+        |> Jsont.Object.mem "ending_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ending_at)
+        |> Jsont.Object.mem "results"
+             (Openapi_runtime.lenient []
+                (Jsont.list Beta_analytics_usage_bucketed_result.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.results)
+        |> Jsont.Object.mem "starting_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starting_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ending_at ~results ?starting_at () =
     { ending_at; results; starting_at }
@@ -1486,107 +1578,115 @@ module Beta_analytics_usage_users_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_usage_users_item"
-      (fun
-        actor
-        cache_creation
-        cache_read_input_tokens
-        claude_tag_category
-        claude_tag_user_id
-        context_window
-        ending_at
-        inference_geo
-        model
-        output_tokens
-        product
-        rbac_group_id
-        requests
-        server_tool_use
-        slack_channel_id
-        speed
-        starting_at
-        total_tokens
-        uncached_input_tokens
-      ->
-        {
-          actor;
-          cache_creation;
-          cache_read_input_tokens;
-          claude_tag_category;
-          claude_tag_user_id;
-          context_window;
-          ending_at;
-          inference_geo;
-          model;
-          output_tokens;
-          product;
-          rbac_group_id;
-          requests;
-          server_tool_use;
-          slack_channel_id;
-          speed;
-          starting_at;
-          total_tokens;
-          uncached_input_tokens;
-        })
-    |> Jsont.Object.mem "actor"
-         Schemas_beta_organizations.Beta_analytics_cost_users_item_actor.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "cache_creation"
-         Schemas_5df9e350.Beta_cache_creation.jsont ~enc:(fun (r : t) ->
-           r.cache_creation)
-    |> Jsont.Object.mem "cache_read_input_tokens"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.cache_read_input_tokens)
-    |> Jsont.Object.mem "claude_tag_category"
-         (Jsont.option
-            Schemas_beta_organizations.Beta_analytics_claude_tag_category.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.claude_tag_category)
-    |> Jsont.Object.mem "claude_tag_user_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.claude_tag_user_id)
-    |> Jsont.Object.mem "context_window"
-         (Jsont.option
-            Schemas_beta_organizations.Beta_messages_usage_report_context_window
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.context_window)
-    |> Jsont.Object.mem "ending_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ending_at)
-    |> Jsont.Object.mem "inference_geo"
-         (Jsont.option Schemas_beta_organizations.Beta_inference_geo.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.inference_geo)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "output_tokens" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.output_tokens)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "rbac_group_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.rbac_group_id)
-    |> Jsont.Object.mem "requests" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.requests)
-    |> Jsont.Object.mem "server_tool_use"
-         Schemas_beta_organizations.Beta_server_tool_use.jsont
-         ~enc:(fun (r : t) -> r.server_tool_use)
-    |> Jsont.Object.mem "slack_channel_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.slack_channel_id)
-    |> Jsont.Object.mem "speed"
-         (Jsont.option
-            Schemas_beta_organizations.Beta_analytics_cost_users_item_speed
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.speed)
-    |> Jsont.Object.mem "starting_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starting_at)
-    |> Jsont.Object.mem "total_tokens" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_tokens)
-    |> Jsont.Object.mem "uncached_input_tokens"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.uncached_input_tokens)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_usage_users_item"
+           (fun
+             actor
+             cache_creation
+             cache_read_input_tokens
+             claude_tag_category
+             claude_tag_user_id
+             context_window
+             ending_at
+             inference_geo
+             model
+             output_tokens
+             product
+             rbac_group_id
+             requests
+             server_tool_use
+             slack_channel_id
+             speed
+             starting_at
+             total_tokens
+             uncached_input_tokens
+           ->
+             {
+               actor;
+               cache_creation;
+               cache_read_input_tokens;
+               claude_tag_category;
+               claude_tag_user_id;
+               context_window;
+               ending_at;
+               inference_geo;
+               model;
+               output_tokens;
+               product;
+               rbac_group_id;
+               requests;
+               server_tool_use;
+               slack_channel_id;
+               speed;
+               starting_at;
+               total_tokens;
+               uncached_input_tokens;
+             })
+        |> Jsont.Object.mem "actor"
+             Schemas_beta_organizations.Beta_analytics_cost_users_item_actor
+             .jsont ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "cache_creation"
+             Schemas_5df9e350.Beta_cache_creation.jsont ~enc:(fun (r : t) ->
+               r.cache_creation)
+        |> Jsont.Object.mem "cache_read_input_tokens"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.cache_read_input_tokens)
+        |> Jsont.Object.mem "claude_tag_category"
+             (Jsont.option
+                Schemas_beta_organizations.Beta_analytics_claude_tag_category
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.claude_tag_category)
+        |> Jsont.Object.mem "claude_tag_user_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.claude_tag_user_id)
+        |> Jsont.Object.mem "context_window"
+             (Jsont.option
+                Schemas_beta_organizations
+                .Beta_messages_usage_report_context_window
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.context_window)
+        |> Jsont.Object.mem "ending_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ending_at)
+        |> Jsont.Object.mem "inference_geo"
+             (Jsont.option Schemas_beta_organizations.Beta_inference_geo.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.inference_geo)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "output_tokens"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.output_tokens)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "rbac_group_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.rbac_group_id)
+        |> Jsont.Object.mem "requests" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.requests)
+        |> Jsont.Object.mem "server_tool_use"
+             Schemas_beta_organizations.Beta_server_tool_use.jsont
+             ~enc:(fun (r : t) -> r.server_tool_use)
+        |> Jsont.Object.mem "slack_channel_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.slack_channel_id)
+        |> Jsont.Object.mem "speed"
+             (Jsont.option
+                Schemas_beta_organizations.Beta_analytics_cost_users_item_speed
+                .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.speed)
+        |> Jsont.Object.mem "starting_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starting_at)
+        |> Jsont.Object.mem "total_tokens" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_tokens)
+        |> Jsont.Object.mem "uncached_input_tokens"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.uncached_input_tokens)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actor ~cache_creation ~cache_read_input_tokens ?claude_tag_category
       ?claude_tag_user_id ?context_window ?ending_at ?inference_geo ?model
@@ -1639,8 +1739,10 @@ module Beta_analytics_usage_users_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_analytics_usage_users_order_by" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_analytics_usage_users_order_by" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_analytics_chat_cowork_unified_chat_metrics = struct
@@ -1660,71 +1762,75 @@ module Beta_analytics_chat_cowork_unified_chat_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_chat_cowork_unified_chat_metrics"
-      (fun
-        connectors_used_count
-        distinct_artifacts_created_count
-        distinct_connectors_used_count
-        distinct_conversation_count
-        distinct_files_uploaded_count
-        distinct_projects_created_count
-        distinct_projects_used_count
-        distinct_shared_artifacts_viewed_count
-        distinct_skills_used_count
-        message_count
-        shared_conversations_viewed_count
-        thinking_message_count
-      ->
-        {
-          connectors_used_count;
-          distinct_artifacts_created_count;
-          distinct_connectors_used_count;
-          distinct_conversation_count;
-          distinct_files_uploaded_count;
-          distinct_projects_created_count;
-          distinct_projects_used_count;
-          distinct_shared_artifacts_viewed_count;
-          distinct_skills_used_count;
-          message_count;
-          shared_conversations_viewed_count;
-          thinking_message_count;
-        })
-    |> Jsont.Object.mem "connectors_used_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.connectors_used_count)
-    |> Jsont.Object.mem "distinct_artifacts_created_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_artifacts_created_count)
-    |> Jsont.Object.mem "distinct_connectors_used_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_connectors_used_count)
-    |> Jsont.Object.mem "distinct_conversation_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_conversation_count)
-    |> Jsont.Object.mem "distinct_files_uploaded_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_files_uploaded_count)
-    |> Jsont.Object.mem "distinct_projects_created_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_projects_created_count)
-    |> Jsont.Object.mem "distinct_projects_used_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_projects_used_count)
-    |> Jsont.Object.mem "distinct_shared_artifacts_viewed_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_shared_artifacts_viewed_count)
-    |> Jsont.Object.mem "distinct_skills_used_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_skills_used_count)
-    |> Jsont.Object.mem "message_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.message_count)
-    |> Jsont.Object.mem "shared_conversations_viewed_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.shared_conversations_viewed_count)
-    |> Jsont.Object.mem "thinking_message_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.thinking_message_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_analytics_chat_cowork_unified_chat_metrics"
+           (fun
+             connectors_used_count
+             distinct_artifacts_created_count
+             distinct_connectors_used_count
+             distinct_conversation_count
+             distinct_files_uploaded_count
+             distinct_projects_created_count
+             distinct_projects_used_count
+             distinct_shared_artifacts_viewed_count
+             distinct_skills_used_count
+             message_count
+             shared_conversations_viewed_count
+             thinking_message_count
+           ->
+             {
+               connectors_used_count;
+               distinct_artifacts_created_count;
+               distinct_connectors_used_count;
+               distinct_conversation_count;
+               distinct_files_uploaded_count;
+               distinct_projects_created_count;
+               distinct_projects_used_count;
+               distinct_shared_artifacts_viewed_count;
+               distinct_skills_used_count;
+               message_count;
+               shared_conversations_viewed_count;
+               thinking_message_count;
+             })
+        |> Jsont.Object.mem "connectors_used_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.connectors_used_count)
+        |> Jsont.Object.mem "distinct_artifacts_created_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_artifacts_created_count)
+        |> Jsont.Object.mem "distinct_connectors_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_connectors_used_count)
+        |> Jsont.Object.mem "distinct_conversation_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_conversation_count)
+        |> Jsont.Object.mem "distinct_files_uploaded_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_files_uploaded_count)
+        |> Jsont.Object.mem "distinct_projects_created_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_projects_created_count)
+        |> Jsont.Object.mem "distinct_projects_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_projects_used_count)
+        |> Jsont.Object.mem "distinct_shared_artifacts_viewed_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_shared_artifacts_viewed_count)
+        |> Jsont.Object.mem "distinct_skills_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_skills_used_count)
+        |> Jsont.Object.mem "message_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.message_count)
+        |> Jsont.Object.mem "shared_conversations_viewed_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.shared_conversations_viewed_count)
+        |> Jsont.Object.mem "thinking_message_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.thinking_message_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~connectors_used_count ~distinct_artifacts_created_count
       ?distinct_connectors_used_count ?distinct_conversation_count
@@ -1770,92 +1876,99 @@ module Beta_analytics_chat_cowork_unified_sessions_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_chat_cowork_unified_sessions_metrics"
-      (fun
-        action_count
-        artifacts_created_count
-        connectors_used_count
-        dispatch_turn_count
-        distinct_connectors_used_count
-        distinct_plugins_used_count
-        distinct_session_count
-        distinct_skills_used_count
-        edit_tool_count
-        file_edit_count
-        message_count
-        multi_edit_tool_count
-        notebook_edit_tool_count
-        plugins_used_count
-        sessions_with_file_edits_count
-        skills_used_count
-        write_tool_count
-      ->
-        {
-          action_count;
-          artifacts_created_count;
-          connectors_used_count;
-          dispatch_turn_count;
-          distinct_connectors_used_count;
-          distinct_plugins_used_count;
-          distinct_session_count;
-          distinct_skills_used_count;
-          edit_tool_count;
-          file_edit_count;
-          message_count;
-          multi_edit_tool_count;
-          notebook_edit_tool_count;
-          plugins_used_count;
-          sessions_with_file_edits_count;
-          skills_used_count;
-          write_tool_count;
-        })
-    |> Jsont.Object.mem "action_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.action_count)
-    |> Jsont.Object.mem "artifacts_created_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.artifacts_created_count)
-    |> Jsont.Object.mem "connectors_used_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.connectors_used_count)
-    |> Jsont.Object.mem "dispatch_turn_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.dispatch_turn_count)
-    |> Jsont.Object.mem "distinct_connectors_used_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_connectors_used_count)
-    |> Jsont.Object.mem "distinct_plugins_used_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_plugins_used_count)
-    |> Jsont.Object.mem "distinct_session_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_session_count)
-    |> Jsont.Object.mem "distinct_skills_used_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_skills_used_count)
-    |> Jsont.Object.mem "edit_tool_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.edit_tool_count)
-    |> Jsont.Object.mem "file_edit_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.file_edit_count)
-    |> Jsont.Object.mem "message_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.message_count)
-    |> Jsont.Object.mem "multi_edit_tool_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.multi_edit_tool_count)
-    |> Jsont.Object.mem "notebook_edit_tool_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.notebook_edit_tool_count)
-    |> Jsont.Object.mem "plugins_used_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.plugins_used_count)
-    |> Jsont.Object.mem "sessions_with_file_edits_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.sessions_with_file_edits_count)
-    |> Jsont.Object.mem "skills_used_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.skills_used_count)
-    |> Jsont.Object.mem "write_tool_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.write_tool_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_analytics_chat_cowork_unified_sessions_metrics"
+           (fun
+             action_count
+             artifacts_created_count
+             connectors_used_count
+             dispatch_turn_count
+             distinct_connectors_used_count
+             distinct_plugins_used_count
+             distinct_session_count
+             distinct_skills_used_count
+             edit_tool_count
+             file_edit_count
+             message_count
+             multi_edit_tool_count
+             notebook_edit_tool_count
+             plugins_used_count
+             sessions_with_file_edits_count
+             skills_used_count
+             write_tool_count
+           ->
+             {
+               action_count;
+               artifacts_created_count;
+               connectors_used_count;
+               dispatch_turn_count;
+               distinct_connectors_used_count;
+               distinct_plugins_used_count;
+               distinct_session_count;
+               distinct_skills_used_count;
+               edit_tool_count;
+               file_edit_count;
+               message_count;
+               multi_edit_tool_count;
+               notebook_edit_tool_count;
+               plugins_used_count;
+               sessions_with_file_edits_count;
+               skills_used_count;
+               write_tool_count;
+             })
+        |> Jsont.Object.mem "action_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.action_count)
+        |> Jsont.Object.mem "artifacts_created_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.artifacts_created_count)
+        |> Jsont.Object.mem "connectors_used_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.connectors_used_count)
+        |> Jsont.Object.mem "dispatch_turn_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.dispatch_turn_count)
+        |> Jsont.Object.mem "distinct_connectors_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_connectors_used_count)
+        |> Jsont.Object.mem "distinct_plugins_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_plugins_used_count)
+        |> Jsont.Object.mem "distinct_session_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.distinct_session_count)
+        |> Jsont.Object.mem "distinct_skills_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_skills_used_count)
+        |> Jsont.Object.mem "edit_tool_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.edit_tool_count)
+        |> Jsont.Object.mem "file_edit_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.file_edit_count)
+        |> Jsont.Object.mem "message_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.message_count)
+        |> Jsont.Object.mem "multi_edit_tool_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.multi_edit_tool_count)
+        |> Jsont.Object.mem "notebook_edit_tool_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.notebook_edit_tool_count)
+        |> Jsont.Object.mem "plugins_used_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.plugins_used_count)
+        |> Jsont.Object.mem "sessions_with_file_edits_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.sessions_with_file_edits_count)
+        |> Jsont.Object.mem "skills_used_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.skills_used_count)
+        |> Jsont.Object.mem "write_tool_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.write_tool_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action_count ~artifacts_created_count ~connectors_used_count
       ~dispatch_turn_count ?distinct_connectors_used_count
@@ -1892,15 +2005,17 @@ module Beta_analytics_chat_cowork_unified_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_chat_cowork_unified_metrics"
-      (fun chat sessions -> { chat; sessions })
-    |> Jsont.Object.mem "chat"
-         Beta_analytics_chat_cowork_unified_chat_metrics.jsont
-         ~enc:(fun (r : t) -> r.chat)
-    |> Jsont.Object.mem "sessions"
-         Beta_analytics_chat_cowork_unified_sessions_metrics.jsont
-         ~enc:(fun (r : t) -> r.sessions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_chat_cowork_unified_metrics"
+           (fun chat sessions -> { chat; sessions })
+        |> Jsont.Object.mem "chat"
+             Beta_analytics_chat_cowork_unified_chat_metrics.jsont
+             ~enc:(fun (r : t) -> r.chat)
+        |> Jsont.Object.mem "sessions"
+             Beta_analytics_chat_cowork_unified_sessions_metrics.jsont
+             ~enc:(fun (r : t) -> r.sessions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~chat ~sessions () = { chat; sessions }
 end
@@ -1922,71 +2037,74 @@ module Beta_analytics_chat_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_chat_metrics"
-      (fun
-        connectors_used_count
-        distinct_artifacts_created_count
-        distinct_connectors_used_count
-        distinct_conversation_count
-        distinct_files_uploaded_count
-        distinct_projects_created_count
-        distinct_projects_used_count
-        distinct_shared_artifacts_viewed_count
-        distinct_skills_used_count
-        message_count
-        shared_conversations_viewed_count
-        thinking_message_count
-      ->
-        {
-          connectors_used_count;
-          distinct_artifacts_created_count;
-          distinct_connectors_used_count;
-          distinct_conversation_count;
-          distinct_files_uploaded_count;
-          distinct_projects_created_count;
-          distinct_projects_used_count;
-          distinct_shared_artifacts_viewed_count;
-          distinct_skills_used_count;
-          message_count;
-          shared_conversations_viewed_count;
-          thinking_message_count;
-        })
-    |> Jsont.Object.mem "connectors_used_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.connectors_used_count)
-    |> Jsont.Object.mem "distinct_artifacts_created_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_artifacts_created_count)
-    |> Jsont.Object.mem "distinct_connectors_used_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_connectors_used_count)
-    |> Jsont.Object.mem "distinct_conversation_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_conversation_count)
-    |> Jsont.Object.mem "distinct_files_uploaded_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_files_uploaded_count)
-    |> Jsont.Object.mem "distinct_projects_created_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_projects_created_count)
-    |> Jsont.Object.mem "distinct_projects_used_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_projects_used_count)
-    |> Jsont.Object.mem "distinct_shared_artifacts_viewed_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_shared_artifacts_viewed_count)
-    |> Jsont.Object.mem "distinct_skills_used_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_skills_used_count)
-    |> Jsont.Object.mem "message_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.message_count)
-    |> Jsont.Object.mem "shared_conversations_viewed_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.shared_conversations_viewed_count)
-    |> Jsont.Object.mem "thinking_message_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.thinking_message_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_chat_metrics"
+           (fun
+             connectors_used_count
+             distinct_artifacts_created_count
+             distinct_connectors_used_count
+             distinct_conversation_count
+             distinct_files_uploaded_count
+             distinct_projects_created_count
+             distinct_projects_used_count
+             distinct_shared_artifacts_viewed_count
+             distinct_skills_used_count
+             message_count
+             shared_conversations_viewed_count
+             thinking_message_count
+           ->
+             {
+               connectors_used_count;
+               distinct_artifacts_created_count;
+               distinct_connectors_used_count;
+               distinct_conversation_count;
+               distinct_files_uploaded_count;
+               distinct_projects_created_count;
+               distinct_projects_used_count;
+               distinct_shared_artifacts_viewed_count;
+               distinct_skills_used_count;
+               message_count;
+               shared_conversations_viewed_count;
+               thinking_message_count;
+             })
+        |> Jsont.Object.mem "connectors_used_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.connectors_used_count)
+        |> Jsont.Object.mem "distinct_artifacts_created_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_artifacts_created_count)
+        |> Jsont.Object.mem "distinct_connectors_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_connectors_used_count)
+        |> Jsont.Object.mem "distinct_conversation_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_conversation_count)
+        |> Jsont.Object.mem "distinct_files_uploaded_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_files_uploaded_count)
+        |> Jsont.Object.mem "distinct_projects_created_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_projects_created_count)
+        |> Jsont.Object.mem "distinct_projects_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_projects_used_count)
+        |> Jsont.Object.mem "distinct_shared_artifacts_viewed_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_shared_artifacts_viewed_count)
+        |> Jsont.Object.mem "distinct_skills_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_skills_used_count)
+        |> Jsont.Object.mem "message_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.message_count)
+        |> Jsont.Object.mem "shared_conversations_viewed_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.shared_conversations_viewed_count)
+        |> Jsont.Object.mem "thinking_message_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.thinking_message_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~connectors_used_count ~distinct_artifacts_created_count
       ?distinct_connectors_used_count ?distinct_conversation_count
@@ -2014,13 +2132,16 @@ module Beta_analytics_lines_of_code = struct
   type t = { added_count : int; removed_count : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_lines_of_code"
-      (fun added_count removed_count -> { added_count; removed_count })
-    |> Jsont.Object.mem "added_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.added_count)
-    |> Jsont.Object.mem "removed_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.removed_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_lines_of_code"
+           (fun added_count removed_count -> { added_count; removed_count })
+        |> Jsont.Object.mem "added_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.added_count)
+        |> Jsont.Object.mem "removed_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.removed_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~added_count ~removed_count () = { added_count; removed_count }
 end
@@ -2035,35 +2156,37 @@ module Beta_analytics_core_code_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_core_code_metrics"
-      (fun
-        artifacts_created_count
-        commit_count
-        distinct_session_count
-        lines_of_code
-        pull_request_count
-      ->
-        {
-          artifacts_created_count;
-          commit_count;
-          distinct_session_count;
-          lines_of_code;
-          pull_request_count;
-        })
-    |> Jsont.Object.mem "artifacts_created_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.artifacts_created_count)
-    |> Jsont.Object.mem "commit_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.commit_count)
-    |> Jsont.Object.mem "distinct_session_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_session_count)
-    |> Jsont.Object.mem "lines_of_code" Beta_analytics_lines_of_code.jsont
-         ~enc:(fun (r : t) -> r.lines_of_code)
-    |> Jsont.Object.mem "pull_request_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.pull_request_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_core_code_metrics"
+           (fun
+             artifacts_created_count
+             commit_count
+             distinct_session_count
+             lines_of_code
+             pull_request_count
+           ->
+             {
+               artifacts_created_count;
+               commit_count;
+               distinct_session_count;
+               lines_of_code;
+               pull_request_count;
+             })
+        |> Jsont.Object.mem "artifacts_created_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.artifacts_created_count)
+        |> Jsont.Object.mem "commit_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.commit_count)
+        |> Jsont.Object.mem "distinct_session_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.distinct_session_count)
+        |> Jsont.Object.mem "lines_of_code" Beta_analytics_lines_of_code.jsont
+             ~enc:(fun (r : t) -> r.lines_of_code)
+        |> Jsont.Object.mem "pull_request_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.pull_request_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~artifacts_created_count ~commit_count ?distinct_session_count
       ~lines_of_code ~pull_request_count () =
@@ -2080,13 +2203,18 @@ module Beta_analytics_tool_action_counts = struct
   type t = { accepted_count : int; rejected_count : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_tool_action_counts"
-      (fun accepted_count rejected_count -> { accepted_count; rejected_count })
-    |> Jsont.Object.mem "accepted_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.accepted_count)
-    |> Jsont.Object.mem "rejected_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.rejected_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_tool_action_counts"
+           (fun accepted_count rejected_count ->
+             { accepted_count; rejected_count })
+        |> Jsont.Object.mem "accepted_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.accepted_count)
+        |> Jsont.Object.mem "rejected_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.rejected_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~accepted_count ~rejected_count () =
     { accepted_count; rejected_count }
@@ -2101,20 +2229,22 @@ module Beta_analytics_tool_actions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_tool_actions"
-      (fun edit_tool multi_edit_tool notebook_edit_tool write_tool ->
-        { edit_tool; multi_edit_tool; notebook_edit_tool; write_tool })
-    |> Jsont.Object.mem "edit_tool" Beta_analytics_tool_action_counts.jsont
-         ~enc:(fun (r : t) -> r.edit_tool)
-    |> Jsont.Object.mem "multi_edit_tool"
-         Beta_analytics_tool_action_counts.jsont ~enc:(fun (r : t) ->
-           r.multi_edit_tool)
-    |> Jsont.Object.mem "notebook_edit_tool"
-         Beta_analytics_tool_action_counts.jsont ~enc:(fun (r : t) ->
-           r.notebook_edit_tool)
-    |> Jsont.Object.mem "write_tool" Beta_analytics_tool_action_counts.jsont
-         ~enc:(fun (r : t) -> r.write_tool)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_tool_actions"
+           (fun edit_tool multi_edit_tool notebook_edit_tool write_tool ->
+             { edit_tool; multi_edit_tool; notebook_edit_tool; write_tool })
+        |> Jsont.Object.mem "edit_tool" Beta_analytics_tool_action_counts.jsont
+             ~enc:(fun (r : t) -> r.edit_tool)
+        |> Jsont.Object.mem "multi_edit_tool"
+             Beta_analytics_tool_action_counts.jsont ~enc:(fun (r : t) ->
+               r.multi_edit_tool)
+        |> Jsont.Object.mem "notebook_edit_tool"
+             Beta_analytics_tool_action_counts.jsont ~enc:(fun (r : t) ->
+               r.notebook_edit_tool)
+        |> Jsont.Object.mem "write_tool" Beta_analytics_tool_action_counts.jsont
+             ~enc:(fun (r : t) -> r.write_tool)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~edit_tool ~multi_edit_tool ~notebook_edit_tool ~write_tool () =
     { edit_tool; multi_edit_tool; notebook_edit_tool; write_tool }
@@ -2127,13 +2257,16 @@ module Beta_analytics_claude_code_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_claude_code_metrics"
-      (fun core_metrics tool_actions -> { core_metrics; tool_actions })
-    |> Jsont.Object.mem "core_metrics" Beta_analytics_core_code_metrics.jsont
-         ~enc:(fun (r : t) -> r.core_metrics)
-    |> Jsont.Object.mem "tool_actions" Beta_analytics_tool_actions.jsont
-         ~enc:(fun (r : t) -> r.tool_actions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_claude_code_metrics"
+           (fun core_metrics tool_actions -> { core_metrics; tool_actions })
+        |> Jsont.Object.mem "core_metrics"
+             Beta_analytics_core_code_metrics.jsont ~enc:(fun (r : t) ->
+               r.core_metrics)
+        |> Jsont.Object.mem "tool_actions" Beta_analytics_tool_actions.jsont
+             ~enc:(fun (r : t) -> r.tool_actions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~core_metrics ~tool_actions () = { core_metrics; tool_actions }
 end
@@ -2142,15 +2275,18 @@ module Beta_analytics_claude_tag_metrics = struct
   type t = { active_day_count : int option; active_message_count : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_claude_tag_metrics"
-      (fun active_day_count active_message_count ->
-        { active_day_count; active_message_count })
-    |> Jsont.Object.mem "active_day_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.active_day_count)
-    |> Jsont.Object.mem "active_message_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.active_message_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_claude_tag_metrics"
+           (fun active_day_count active_message_count ->
+             { active_day_count; active_message_count })
+        |> Jsont.Object.mem "active_day_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.active_day_count)
+        |> Jsont.Object.mem "active_message_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.active_message_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_day_count ?active_message_count () =
     { active_day_count; active_message_count }
@@ -2178,92 +2314,98 @@ module Beta_analytics_cowork_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_cowork_metrics"
-      (fun
-        action_count
-        artifacts_created_count
-        connectors_used_count
-        dispatch_turn_count
-        distinct_connectors_used_count
-        distinct_plugins_used_count
-        distinct_session_count
-        distinct_skills_used_count
-        edit_tool_count
-        file_edit_count
-        message_count
-        multi_edit_tool_count
-        notebook_edit_tool_count
-        plugins_used_count
-        sessions_with_file_edits_count
-        skills_used_count
-        write_tool_count
-      ->
-        {
-          action_count;
-          artifacts_created_count;
-          connectors_used_count;
-          dispatch_turn_count;
-          distinct_connectors_used_count;
-          distinct_plugins_used_count;
-          distinct_session_count;
-          distinct_skills_used_count;
-          edit_tool_count;
-          file_edit_count;
-          message_count;
-          multi_edit_tool_count;
-          notebook_edit_tool_count;
-          plugins_used_count;
-          sessions_with_file_edits_count;
-          skills_used_count;
-          write_tool_count;
-        })
-    |> Jsont.Object.mem "action_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.action_count)
-    |> Jsont.Object.mem "artifacts_created_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.artifacts_created_count)
-    |> Jsont.Object.mem "connectors_used_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.connectors_used_count)
-    |> Jsont.Object.mem "dispatch_turn_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.dispatch_turn_count)
-    |> Jsont.Object.mem "distinct_connectors_used_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_connectors_used_count)
-    |> Jsont.Object.mem "distinct_plugins_used_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_plugins_used_count)
-    |> Jsont.Object.mem "distinct_session_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_session_count)
-    |> Jsont.Object.mem "distinct_skills_used_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_skills_used_count)
-    |> Jsont.Object.mem "edit_tool_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.edit_tool_count)
-    |> Jsont.Object.mem "file_edit_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.file_edit_count)
-    |> Jsont.Object.mem "message_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.message_count)
-    |> Jsont.Object.mem "multi_edit_tool_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.multi_edit_tool_count)
-    |> Jsont.Object.mem "notebook_edit_tool_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.notebook_edit_tool_count)
-    |> Jsont.Object.mem "plugins_used_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.plugins_used_count)
-    |> Jsont.Object.mem "sessions_with_file_edits_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.sessions_with_file_edits_count)
-    |> Jsont.Object.mem "skills_used_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.skills_used_count)
-    |> Jsont.Object.mem "write_tool_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.write_tool_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_cowork_metrics"
+           (fun
+             action_count
+             artifacts_created_count
+             connectors_used_count
+             dispatch_turn_count
+             distinct_connectors_used_count
+             distinct_plugins_used_count
+             distinct_session_count
+             distinct_skills_used_count
+             edit_tool_count
+             file_edit_count
+             message_count
+             multi_edit_tool_count
+             notebook_edit_tool_count
+             plugins_used_count
+             sessions_with_file_edits_count
+             skills_used_count
+             write_tool_count
+           ->
+             {
+               action_count;
+               artifacts_created_count;
+               connectors_used_count;
+               dispatch_turn_count;
+               distinct_connectors_used_count;
+               distinct_plugins_used_count;
+               distinct_session_count;
+               distinct_skills_used_count;
+               edit_tool_count;
+               file_edit_count;
+               message_count;
+               multi_edit_tool_count;
+               notebook_edit_tool_count;
+               plugins_used_count;
+               sessions_with_file_edits_count;
+               skills_used_count;
+               write_tool_count;
+             })
+        |> Jsont.Object.mem "action_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.action_count)
+        |> Jsont.Object.mem "artifacts_created_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.artifacts_created_count)
+        |> Jsont.Object.mem "connectors_used_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.connectors_used_count)
+        |> Jsont.Object.mem "dispatch_turn_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.dispatch_turn_count)
+        |> Jsont.Object.mem "distinct_connectors_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_connectors_used_count)
+        |> Jsont.Object.mem "distinct_plugins_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_plugins_used_count)
+        |> Jsont.Object.mem "distinct_session_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.distinct_session_count)
+        |> Jsont.Object.mem "distinct_skills_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_skills_used_count)
+        |> Jsont.Object.mem "edit_tool_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.edit_tool_count)
+        |> Jsont.Object.mem "file_edit_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.file_edit_count)
+        |> Jsont.Object.mem "message_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.message_count)
+        |> Jsont.Object.mem "multi_edit_tool_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.multi_edit_tool_count)
+        |> Jsont.Object.mem "notebook_edit_tool_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.notebook_edit_tool_count)
+        |> Jsont.Object.mem "plugins_used_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.plugins_used_count)
+        |> Jsont.Object.mem "sessions_with_file_edits_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.sessions_with_file_edits_count)
+        |> Jsont.Object.mem "skills_used_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.skills_used_count)
+        |> Jsont.Object.mem "write_tool_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.write_tool_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~action_count ~artifacts_created_count ~connectors_used_count
       ~dispatch_turn_count ?distinct_connectors_used_count
@@ -2302,31 +2444,34 @@ module Beta_analytics_design_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_design_metrics"
-      (fun
-        distinct_projects_created_count
-        distinct_projects_used_count
-        distinct_session_count
-        message_count
-      ->
-        {
-          distinct_projects_created_count;
-          distinct_projects_used_count;
-          distinct_session_count;
-          message_count;
-        })
-    |> Jsont.Object.mem "distinct_projects_created_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.distinct_projects_created_count)
-    |> Jsont.Object.mem "distinct_projects_used_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_projects_used_count)
-    |> Jsont.Object.mem "distinct_session_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_session_count)
-    |> Jsont.Object.mem "message_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.message_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_design_metrics"
+           (fun
+             distinct_projects_created_count
+             distinct_projects_used_count
+             distinct_session_count
+             message_count
+           ->
+             {
+               distinct_projects_created_count;
+               distinct_projects_used_count;
+               distinct_session_count;
+               message_count;
+             })
+        |> Jsont.Object.mem "distinct_projects_created_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.distinct_projects_created_count)
+        |> Jsont.Object.mem "distinct_projects_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_projects_used_count)
+        |> Jsont.Object.mem "distinct_session_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.distinct_session_count)
+        |> Jsont.Object.mem "message_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.message_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~distinct_projects_created_count ?distinct_projects_used_count
       ?distinct_session_count ~message_count () =
@@ -2349,41 +2494,44 @@ module Beta_analytics_office_product_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_office_product_metrics"
-      (fun
-        connectors_used_count
-        distinct_connectors_used_count
-        distinct_session_count
-        distinct_skills_used_count
-        message_count
-        skills_used_count
-      ->
-        {
-          connectors_used_count;
-          distinct_connectors_used_count;
-          distinct_session_count;
-          distinct_skills_used_count;
-          message_count;
-          skills_used_count;
-        })
-    |> Jsont.Object.mem "connectors_used_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.connectors_used_count)
-    |> Jsont.Object.mem "distinct_connectors_used_count"
-         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.distinct_connectors_used_count)
-    |> Jsont.Object.mem "distinct_session_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_session_count)
-    |> Jsont.Object.mem "distinct_skills_used_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_skills_used_count)
-    |> Jsont.Object.mem "message_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.message_count)
-    |> Jsont.Object.mem "skills_used_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.skills_used_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_office_product_metrics"
+           (fun
+             connectors_used_count
+             distinct_connectors_used_count
+             distinct_session_count
+             distinct_skills_used_count
+             message_count
+             skills_used_count
+           ->
+             {
+               connectors_used_count;
+               distinct_connectors_used_count;
+               distinct_session_count;
+               distinct_skills_used_count;
+               message_count;
+               skills_used_count;
+             })
+        |> Jsont.Object.mem "connectors_used_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.connectors_used_count)
+        |> Jsont.Object.mem "distinct_connectors_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_connectors_used_count)
+        |> Jsont.Object.mem "distinct_session_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.distinct_session_count)
+        |> Jsont.Object.mem "distinct_skills_used_count"
+             (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.distinct_skills_used_count)
+        |> Jsont.Object.mem "message_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.message_count)
+        |> Jsont.Object.mem "skills_used_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.skills_used_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~connectors_used_count ?distinct_connectors_used_count
       ?distinct_session_count ?distinct_skills_used_count ~message_count
@@ -2407,18 +2555,22 @@ module Beta_analytics_office_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_office_metrics"
-      (fun excel outlook powerpoint word ->
-        { excel; outlook; powerpoint; word })
-    |> Jsont.Object.mem "excel" Beta_analytics_office_product_metrics.jsont
-         ~enc:(fun (r : t) -> r.excel)
-    |> Jsont.Object.mem "outlook" Beta_analytics_office_product_metrics.jsont
-         ~enc:(fun (r : t) -> r.outlook)
-    |> Jsont.Object.mem "powerpoint" Beta_analytics_office_product_metrics.jsont
-         ~enc:(fun (r : t) -> r.powerpoint)
-    |> Jsont.Object.mem "word" Beta_analytics_office_product_metrics.jsont
-         ~enc:(fun (r : t) -> r.word)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_office_metrics"
+           (fun excel outlook powerpoint word ->
+             { excel; outlook; powerpoint; word })
+        |> Jsont.Object.mem "excel" Beta_analytics_office_product_metrics.jsont
+             ~enc:(fun (r : t) -> r.excel)
+        |> Jsont.Object.mem "outlook"
+             Beta_analytics_office_product_metrics.jsont ~enc:(fun (r : t) ->
+               r.outlook)
+        |> Jsont.Object.mem "powerpoint"
+             Beta_analytics_office_product_metrics.jsont ~enc:(fun (r : t) ->
+               r.powerpoint)
+        |> Jsont.Object.mem "word" Beta_analytics_office_product_metrics.jsont
+             ~enc:(fun (r : t) -> r.word)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~excel ~outlook ~powerpoint ~word () =
     { excel; outlook; powerpoint; word }
@@ -2434,35 +2586,39 @@ module Beta_analytics_science_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_science_metrics"
-      (fun
-        delegation_count
-        distinct_session_count
-        message_count
-        remote_compute_job_count
-        skills_used_count
-      ->
-        {
-          delegation_count;
-          distinct_session_count;
-          message_count;
-          remote_compute_job_count;
-          skills_used_count;
-        })
-    |> Jsont.Object.mem "delegation_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.delegation_count)
-    |> Jsont.Object.mem "distinct_session_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_session_count)
-    |> Jsont.Object.mem "message_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.message_count)
-    |> Jsont.Object.mem "remote_compute_job_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.remote_compute_job_count)
-    |> Jsont.Object.mem "skills_used_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.skills_used_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_science_metrics"
+           (fun
+             delegation_count
+             distinct_session_count
+             message_count
+             remote_compute_job_count
+             skills_used_count
+           ->
+             {
+               delegation_count;
+               distinct_session_count;
+               message_count;
+               remote_compute_job_count;
+               skills_used_count;
+             })
+        |> Jsont.Object.mem "delegation_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.delegation_count)
+        |> Jsont.Object.mem "distinct_session_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.distinct_session_count)
+        |> Jsont.Object.mem "message_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.message_count)
+        |> Jsont.Object.mem "remote_compute_job_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.remote_compute_job_count)
+        |> Jsont.Object.mem "skills_used_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.skills_used_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~delegation_count ?distinct_session_count ~message_count
       ~remote_compute_job_count ~skills_used_count () =
@@ -2495,78 +2651,82 @@ module Beta_analytics_user_activity = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_analytics_user_activity"
-      (fun
-        chat_cowork_unified_metrics
-        chat_metrics
-        claude_code_metrics
-        claude_tag_metrics
-        cowork_metrics
-        design_metrics
-        distinct_user_count
-        last_activity_date
-        office_metrics
-        rbac_group_id
-        rbac_group_name
-        science_metrics
-        user
-        web_search_count
-      ->
-        {
-          chat_cowork_unified_metrics;
-          chat_metrics;
-          claude_code_metrics;
-          claude_tag_metrics;
-          cowork_metrics;
-          design_metrics;
-          distinct_user_count;
-          last_activity_date;
-          office_metrics;
-          rbac_group_id;
-          rbac_group_name;
-          science_metrics;
-          user;
-          web_search_count;
-        })
-    |> Jsont.Object.mem "chat_cowork_unified_metrics"
-         (Jsont.option Beta_analytics_chat_cowork_unified_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.chat_cowork_unified_metrics)
-    |> Jsont.Object.mem "chat_metrics" Beta_analytics_chat_metrics.jsont
-         ~enc:(fun (r : t) -> r.chat_metrics)
-    |> Jsont.Object.mem "claude_code_metrics"
-         Beta_analytics_claude_code_metrics.jsont ~enc:(fun (r : t) ->
-           r.claude_code_metrics)
-    |> Jsont.Object.mem "claude_tag_metrics"
-         (Jsont.option Beta_analytics_claude_tag_metrics.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.claude_tag_metrics)
-    |> Jsont.Object.mem "cowork_metrics" Beta_analytics_cowork_metrics.jsont
-         ~enc:(fun (r : t) -> r.cowork_metrics)
-    |> Jsont.Object.mem "design_metrics" Beta_analytics_design_metrics.jsont
-         ~enc:(fun (r : t) -> r.design_metrics)
-    |> Jsont.Object.mem "distinct_user_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.distinct_user_count)
-    |> Jsont.Object.mem "last_activity_date"
-         (Openapi_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_activity_date)
-    |> Jsont.Object.mem "office_metrics" Beta_analytics_office_metrics.jsont
-         ~enc:(fun (r : t) -> r.office_metrics)
-    |> Jsont.Object.mem "rbac_group_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rbac_group_id)
-    |> Jsont.Object.mem "rbac_group_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rbac_group_name)
-    |> Jsont.Object.mem "science_metrics" Beta_analytics_science_metrics.jsont
-         ~enc:(fun (r : t) -> r.science_metrics)
-    |> Jsont.Object.mem "user" (Jsont.option Beta_analytics_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "web_search_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.web_search_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_analytics_user_activity"
+           (fun
+             chat_cowork_unified_metrics
+             chat_metrics
+             claude_code_metrics
+             claude_tag_metrics
+             cowork_metrics
+             design_metrics
+             distinct_user_count
+             last_activity_date
+             office_metrics
+             rbac_group_id
+             rbac_group_name
+             science_metrics
+             user
+             web_search_count
+           ->
+             {
+               chat_cowork_unified_metrics;
+               chat_metrics;
+               claude_code_metrics;
+               claude_tag_metrics;
+               cowork_metrics;
+               design_metrics;
+               distinct_user_count;
+               last_activity_date;
+               office_metrics;
+               rbac_group_id;
+               rbac_group_name;
+               science_metrics;
+               user;
+               web_search_count;
+             })
+        |> Jsont.Object.mem "chat_cowork_unified_metrics"
+             (Jsont.option Beta_analytics_chat_cowork_unified_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.chat_cowork_unified_metrics)
+        |> Jsont.Object.mem "chat_metrics" Beta_analytics_chat_metrics.jsont
+             ~enc:(fun (r : t) -> r.chat_metrics)
+        |> Jsont.Object.mem "claude_code_metrics"
+             Beta_analytics_claude_code_metrics.jsont ~enc:(fun (r : t) ->
+               r.claude_code_metrics)
+        |> Jsont.Object.mem "claude_tag_metrics"
+             (Jsont.option Beta_analytics_claude_tag_metrics.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.claude_tag_metrics)
+        |> Jsont.Object.mem "cowork_metrics" Beta_analytics_cowork_metrics.jsont
+             ~enc:(fun (r : t) -> r.cowork_metrics)
+        |> Jsont.Object.mem "design_metrics" Beta_analytics_design_metrics.jsont
+             ~enc:(fun (r : t) -> r.design_metrics)
+        |> Jsont.Object.mem "distinct_user_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.distinct_user_count)
+        |> Jsont.Object.mem "last_activity_date"
+             (Openapi_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_activity_date)
+        |> Jsont.Object.mem "office_metrics" Beta_analytics_office_metrics.jsont
+             ~enc:(fun (r : t) -> r.office_metrics)
+        |> Jsont.Object.mem "rbac_group_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rbac_group_id)
+        |> Jsont.Object.mem "rbac_group_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rbac_group_name)
+        |> Jsont.Object.mem "science_metrics"
+             Beta_analytics_science_metrics.jsont ~enc:(fun (r : t) ->
+               r.science_metrics)
+        |> Jsont.Object.mem "user" (Jsont.option Beta_analytics_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "web_search_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.web_search_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?chat_cowork_unified_metrics ~chat_metrics ~claude_code_metrics
       ?claude_tag_metrics ~cowork_metrics ~design_metrics ?distinct_user_count
@@ -2594,12 +2754,15 @@ module Beta_created_by = struct
   type t = { id : string; type_ : Schemas_a411d5b3.Created_by_type.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_created_by" (fun id type_ -> { id; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" Schemas_a411d5b3.Created_by_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_created_by" (fun id type_ ->
+             { id; type_ })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" Schemas_a411d5b3.Created_by_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~type_ () = { id; type_ }
 end
@@ -2608,11 +2771,13 @@ module Beta_api_key_user_actor = struct
   type t = { user_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_api_key_user_actor" (fun user_id ->
-        { user_id })
-    |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_api_key_user_actor" (fun user_id ->
+             { user_id })
+        |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~user_id () = { user_id }
 end
@@ -2621,12 +2786,14 @@ module Beta_api_key_service_account_actor = struct
   type t = { service_account_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_api_key_service_account_actor"
-      (fun service_account_id -> { service_account_id })
-    |> Jsont.Object.mem "service_account_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.service_account_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_api_key_service_account_actor"
+           (fun service_account_id -> { service_account_id })
+        |> Jsont.Object.mem "service_account_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.service_account_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~service_account_id () = { service_account_id }
 end
@@ -2640,44 +2807,55 @@ module Beta_api_key_principal = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "user_actor"; "service_account_actor" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_User_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "user_actor")
-        Beta_api_key_user_actor.jsont ~dec:(fun x -> User_actor x)
-    in
-    let case_Service_account_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "service_account_actor")
-        Beta_api_key_service_account_actor.jsont ~dec:(fun x ->
-          Service_account_actor x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_api_key_principal" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | User_actor x -> Jsont.Object.Case.value case_User_actor x
-           | Service_account_actor x ->
-               Jsont.Object.Case.value case_Service_account_actor x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_User_actor;
-             make case_Service_account_actor;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "user_actor"; "service_account_actor" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_User_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "user_actor")
+             (object_codec Beta_api_key_user_actor.jsont) ~dec:(fun x ->
+               User_actor x)
+         in
+         let case_Service_account_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "service_account_actor")
+             (object_codec Beta_api_key_service_account_actor.jsont)
+             ~dec:(fun x -> Service_account_actor x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_api_key_principal" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | User_actor x -> Jsont.Object.Case.value case_User_actor x
+                | Service_account_actor x ->
+                    Jsont.Object.Case.value case_Service_account_actor x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_User_actor;
+                  make case_Service_account_actor;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -2686,11 +2864,14 @@ module Beta_api_key_workspace_scope = struct
   type t = { workspace_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_api_key_workspace_scope" (fun workspace_id ->
-        { workspace_id })
-    |> Jsont.Object.mem "workspace_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.workspace_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_api_key_workspace_scope"
+           (fun workspace_id -> { workspace_id })
+        |> Jsont.Object.mem "workspace_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.workspace_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~workspace_id () = { workspace_id }
 end
@@ -2704,40 +2885,50 @@ module Beta_api_key_scope = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "organization"; "workspace" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Organization =
-      Jsont.Object.Case.map (Stdlib.Option.Some "organization")
-        (Jsont.Object.map ~kind:"organization" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Organization)
-    in
-    let case_Workspace =
-      Jsont.Object.Case.map (Stdlib.Option.Some "workspace")
-        Beta_api_key_workspace_scope.jsont ~dec:(fun x -> Workspace x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_api_key_scope" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Organization -> Jsont.Object.Case.value case_Organization ()
-           | Workspace x -> Jsont.Object.Case.value case_Workspace x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Organization; make case_Workspace; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "organization"; "workspace" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Organization =
+           Jsont.Object.Case.map (Stdlib.Option.Some "organization")
+             (Jsont.Object.map ~kind:"organization" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Organization)
+         in
+         let case_Workspace =
+           Jsont.Object.Case.map (Stdlib.Option.Some "workspace")
+             (object_codec Beta_api_key_workspace_scope.jsont) ~dec:(fun x ->
+               Workspace x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_api_key_scope" (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Organization -> Jsont.Object.Case.value case_Organization ()
+                | Workspace x -> Jsont.Object.Case.value case_Workspace x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Organization; make case_Workspace; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -2757,56 +2948,60 @@ module Beta_api_key = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_api_key"
-      (fun
-        created_at
-        created_by
-        expires_at
-        id
-        name
-        partial_key_hint
-        principal
-        scope
-        status
-        type_
-      ->
-        {
-          created_at;
-          created_by;
-          expires_at;
-          id;
-          name;
-          partial_key_hint;
-          principal;
-          scope;
-          status;
-          type_;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "created_by" (Jsont.option Beta_created_by.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_by)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "partial_key_hint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.partial_key_hint)
-    |> Jsont.Object.mem "principal" (Jsont.option Beta_api_key_principal.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.principal)
-    |> Jsont.Object.mem "scope" Beta_api_key_scope.jsont ~enc:(fun (r : t) ->
-        r.scope)
-    |> Jsont.Object.mem "status" Schemas_a411d5b3.Api_key_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_api_key"
+           (fun
+             created_at
+             created_by
+             expires_at
+             id
+             name
+             partial_key_hint
+             principal
+             scope
+             status
+             type_
+           ->
+             {
+               created_at;
+               created_by;
+               expires_at;
+               id;
+               name;
+               partial_key_hint;
+               principal;
+               scope;
+               status;
+               type_;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "created_by" (Jsont.option Beta_created_by.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_by)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "partial_key_hint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.partial_key_hint)
+        |> Jsont.Object.mem "principal"
+             (Jsont.option Beta_api_key_principal.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.principal)
+        |> Jsont.Object.mem "scope" Beta_api_key_scope.jsont
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "status" Schemas_a411d5b3.Api_key_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?created_by ?expires_at ~id ~name ?partial_key_hint
       ?principal ~scope ~status () =
@@ -2831,17 +3026,19 @@ module Beta_api_key_update_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_api_key_update_params" (fun name status ->
-        { name; status })
-    |> Jsont.Object.mem "name" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "status"
-         (Openapi_runtime.nullable
-            Schemas_a411d5b3.Api_key_update_params_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_api_key_update_params" (fun name status ->
+             { name; status })
+        |> Jsont.Object.mem "name" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "status"
+             (Openapi_runtime.nullable
+                Schemas_a411d5b3.Api_key_update_params_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?status () =
     {
@@ -2866,8 +3063,10 @@ module Beta_spend_limit_period = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_spend_limit_period" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_spend_limit_period" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Beta_approve_spend_limit_increase_request_params = struct
@@ -2878,19 +3077,22 @@ module Beta_approve_spend_limit_increase_request_params = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_approve_spend_limit_increase_request_params"
-      (fun amount period suppress_notification ->
-        { amount; period; suppress_notification })
-    |> Jsont.Object.mem "amount" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "period"
-         (Openapi_runtime.nullable Beta_spend_limit_period.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.period)
-    |> Jsont.Object.mem "suppress_notification" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.suppress_notification)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_approve_spend_limit_increase_request_params"
+           (fun amount period suppress_notification ->
+             { amount; period; suppress_notification })
+        |> Jsont.Object.mem "amount" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "period"
+             (Openapi_runtime.nullable Beta_spend_limit_period.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.period)
+        |> Jsont.Object.mem "suppress_notification" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.suppress_notification)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ?period ?suppress_notification () =
     {
@@ -2909,18 +3111,21 @@ module Beta_user_actor_schema = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_user_actor_schema"
-      (fun deleted email_address name user_id ->
-        { deleted; email_address; name; user_id })
-    |> Jsont.Object.mem "deleted" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "email_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.email_address)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_user_actor_schema"
+           (fun deleted email_address name user_id ->
+             { deleted; email_address; name; user_id })
+        |> Jsont.Object.mem "deleted" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.mem "email_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.email_address)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(deleted = false) ?email_address ?name ~user_id () =
     { deleted; email_address; name; user_id }
@@ -2930,12 +3135,14 @@ module Beta_scoped_api_key_actor_schema = struct
   type t = { scoped_api_key_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_scoped_api_key_actor_schema"
-      (fun scoped_api_key_id -> { scoped_api_key_id })
-    |> Jsont.Object.mem "scoped_api_key_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.scoped_api_key_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_scoped_api_key_actor_schema"
+           (fun scoped_api_key_id -> { scoped_api_key_id })
+        |> Jsont.Object.mem "scoped_api_key_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.scoped_api_key_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~scoped_api_key_id () = { scoped_api_key_id }
 end
@@ -2949,45 +3156,55 @@ module Beta_spend_limit_increase_request_actor = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "user_actor"; "scoped_api_key_actor" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_User_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "user_actor")
-        Beta_user_actor_schema.jsont ~dec:(fun x -> User_actor x)
-    in
-    let case_Scoped_api_key_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "scoped_api_key_actor")
-        Beta_scoped_api_key_actor_schema.jsont ~dec:(fun x ->
-          Scoped_api_key_actor x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_spend_limit_increase_request_actor"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | User_actor x -> Jsont.Object.Case.value case_User_actor x
-           | Scoped_api_key_actor x ->
-               Jsont.Object.Case.value case_Scoped_api_key_actor x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_User_actor;
-             make case_Scoped_api_key_actor;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "user_actor"; "scoped_api_key_actor" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_User_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "user_actor")
+             (object_codec Beta_user_actor_schema.jsont) ~dec:(fun x ->
+               User_actor x)
+         in
+         let case_Scoped_api_key_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "scoped_api_key_actor")
+             (object_codec Beta_scoped_api_key_actor_schema.jsont)
+             ~dec:(fun x -> Scoped_api_key_actor x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_spend_limit_increase_request_actor"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | User_actor x -> Jsont.Object.Case.value case_User_actor x
+                | Scoped_api_key_actor x ->
+                    Jsont.Object.Case.value case_Scoped_api_key_actor x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_User_actor;
+                  make case_Scoped_api_key_actor;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -3001,45 +3218,55 @@ module Beta_spend_limit_increase_request_resolved_by = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "user_actor"; "scoped_api_key_actor" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_User_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "user_actor")
-        Beta_user_actor_schema.jsont ~dec:(fun x -> User_actor x)
-    in
-    let case_Scoped_api_key_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "scoped_api_key_actor")
-        Beta_scoped_api_key_actor_schema.jsont ~dec:(fun x ->
-          Scoped_api_key_actor x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_spend_limit_increase_request_resolved_by"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | User_actor x -> Jsont.Object.Case.value case_User_actor x
-           | Scoped_api_key_actor x ->
-               Jsont.Object.Case.value case_Scoped_api_key_actor x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_User_actor;
-             make case_Scoped_api_key_actor;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "user_actor"; "scoped_api_key_actor" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_User_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "user_actor")
+             (object_codec Beta_user_actor_schema.jsont) ~dec:(fun x ->
+               User_actor x)
+         in
+         let case_Scoped_api_key_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "scoped_api_key_actor")
+             (object_codec Beta_scoped_api_key_actor_schema.jsont)
+             ~dec:(fun x -> Scoped_api_key_actor x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_spend_limit_increase_request_resolved_by"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | User_actor x -> Jsont.Object.Case.value case_User_actor x
+                | Scoped_api_key_actor x ->
+                    Jsont.Object.Case.value case_Scoped_api_key_actor x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_User_actor;
+                  make case_Scoped_api_key_actor;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -3048,10 +3275,12 @@ module Beta_user_scope = struct
   type t = { user_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_user_scope" (fun user_id -> { user_id })
-    |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_user_scope" (fun user_id -> { user_id })
+        |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~user_id () = { user_id }
 end
@@ -3060,11 +3289,14 @@ module Beta_seat_tier_scope = struct
   type t = { seat_tier : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_seat_tier_scope" (fun seat_tier ->
-        { seat_tier })
-    |> Jsont.Object.mem "seat_tier" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.seat_tier)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_seat_tier_scope" (fun seat_tier ->
+             { seat_tier })
+        |> Jsont.Object.mem "seat_tier"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.seat_tier)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~seat_tier () = { seat_tier }
 end
@@ -3073,12 +3305,14 @@ module Beta_rbac_group_scope = struct
   type t = { rbac_group_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_rbac_group_scope" (fun rbac_group_id ->
-        { rbac_group_id })
-    |> Jsont.Object.mem "rbac_group_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.rbac_group_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_rbac_group_scope" (fun rbac_group_id ->
+             { rbac_group_id })
+        |> Jsont.Object.mem "rbac_group_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rbac_group_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~rbac_group_id () = { rbac_group_id }
 end
@@ -3087,10 +3321,13 @@ module Beta_org_service_scope = struct
   type t = { service : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_org_service_scope" (fun service -> { service })
-    |> Jsont.Object.mem "service" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.service)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_org_service_scope" (fun service ->
+             { service })
+        |> Jsont.Object.mem "service" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.service)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~service () = { service }
 end
@@ -3099,11 +3336,14 @@ module Beta_workspace_scope = struct
   type t = { workspace_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_workspace_scope" (fun workspace_id ->
-        { workspace_id })
-    |> Jsont.Object.mem "workspace_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.workspace_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_workspace_scope" (fun workspace_id ->
+             { workspace_id })
+        |> Jsont.Object.mem "workspace_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.workspace_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~workspace_id () = { workspace_id }
 end
@@ -3122,87 +3362,101 @@ module Beta_spend_limit_scope = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known =
-      [
-        "user";
-        "seat_tier";
-        "rbac_group";
-        "organization_service";
-        "organization";
-        "workspace";
-        "usage_tier";
-      ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_User =
-      Jsont.Object.Case.map (Stdlib.Option.Some "user") Beta_user_scope.jsont
-        ~dec:(fun x -> User x)
-    in
-    let case_Seat_tier =
-      Jsont.Object.Case.map (Stdlib.Option.Some "seat_tier")
-        Beta_seat_tier_scope.jsont ~dec:(fun x -> Seat_tier x)
-    in
-    let case_Rbac_group =
-      Jsont.Object.Case.map (Stdlib.Option.Some "rbac_group")
-        Beta_rbac_group_scope.jsont ~dec:(fun x -> Rbac_group x)
-    in
-    let case_Organization_service =
-      Jsont.Object.Case.map (Stdlib.Option.Some "organization_service")
-        Beta_org_service_scope.jsont ~dec:(fun x -> Organization_service x)
-    in
-    let case_Organization =
-      Jsont.Object.Case.map (Stdlib.Option.Some "organization")
-        (Jsont.Object.map ~kind:"organization" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Organization)
-    in
-    let case_Workspace =
-      Jsont.Object.Case.map (Stdlib.Option.Some "workspace")
-        Beta_workspace_scope.jsont ~dec:(fun x -> Workspace x)
-    in
-    let case_Usage_tier =
-      Jsont.Object.Case.map (Stdlib.Option.Some "usage_tier")
-        (Jsont.Object.map ~kind:"usage_tier" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Usage_tier)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_spend_limit_scope" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | User x -> Jsont.Object.Case.value case_User x
-           | Seat_tier x -> Jsont.Object.Case.value case_Seat_tier x
-           | Rbac_group x -> Jsont.Object.Case.value case_Rbac_group x
-           | Organization_service x ->
-               Jsont.Object.Case.value case_Organization_service x
-           | Organization -> Jsont.Object.Case.value case_Organization ()
-           | Workspace x -> Jsont.Object.Case.value case_Workspace x
-           | Usage_tier -> Jsont.Object.Case.value case_Usage_tier ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known =
            [
-             make case_User;
-             make case_Seat_tier;
-             make case_Rbac_group;
-             make case_Organization_service;
-             make case_Organization;
-             make case_Workspace;
-             make case_Usage_tier;
-             make case_other;
+             "user";
+             "seat_tier";
+             "rbac_group";
+             "organization_service";
+             "organization";
+             "workspace";
+             "usage_tier";
            ]
-    |> Jsont.Object.finish
+         in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_User =
+           Jsont.Object.Case.map (Stdlib.Option.Some "user")
+             (object_codec Beta_user_scope.jsont) ~dec:(fun x -> User x)
+         in
+         let case_Seat_tier =
+           Jsont.Object.Case.map (Stdlib.Option.Some "seat_tier")
+             (object_codec Beta_seat_tier_scope.jsont) ~dec:(fun x ->
+               Seat_tier x)
+         in
+         let case_Rbac_group =
+           Jsont.Object.Case.map (Stdlib.Option.Some "rbac_group")
+             (object_codec Beta_rbac_group_scope.jsont) ~dec:(fun x ->
+               Rbac_group x)
+         in
+         let case_Organization_service =
+           Jsont.Object.Case.map (Stdlib.Option.Some "organization_service")
+             (object_codec Beta_org_service_scope.jsont) ~dec:(fun x ->
+               Organization_service x)
+         in
+         let case_Organization =
+           Jsont.Object.Case.map (Stdlib.Option.Some "organization")
+             (Jsont.Object.map ~kind:"organization" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Organization)
+         in
+         let case_Workspace =
+           Jsont.Object.Case.map (Stdlib.Option.Some "workspace")
+             (object_codec Beta_workspace_scope.jsont) ~dec:(fun x ->
+               Workspace x)
+         in
+         let case_Usage_tier =
+           Jsont.Object.Case.map (Stdlib.Option.Some "usage_tier")
+             (Jsont.Object.map ~kind:"usage_tier" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Usage_tier)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_spend_limit_scope" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | User x -> Jsont.Object.Case.value case_User x
+                | Seat_tier x -> Jsont.Object.Case.value case_Seat_tier x
+                | Rbac_group x -> Jsont.Object.Case.value case_Rbac_group x
+                | Organization_service x ->
+                    Jsont.Object.Case.value case_Organization_service x
+                | Organization -> Jsont.Object.Case.value case_Organization ()
+                | Workspace x -> Jsont.Object.Case.value case_Workspace x
+                | Usage_tier -> Jsont.Object.Case.value case_Usage_tier ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_User;
+                  make case_Seat_tier;
+                  make case_Rbac_group;
+                  make case_Organization_service;
+                  make case_Organization;
+                  make case_Workspace;
+                  make case_Usage_tier;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -3221,52 +3475,55 @@ module Beta_spend_limit = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_spend_limit"
-      (fun
-        amount
-        created_at
-        currency
-        id
-        is_enabled
-        period
-        scope
-        type_
-        updated_at
-      ->
-        {
-          amount;
-          created_at;
-          currency;
-          id;
-          is_enabled;
-          period;
-          scope;
-          type_;
-          updated_at;
-        })
-    |> Jsont.Object.mem "amount" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.is_enabled)
-    |> Jsont.Object.mem "period" Beta_spend_limit_period.jsont
-         ~enc:(fun (r : t) -> r.period)
-    |> Jsont.Object.mem "scope" Beta_spend_limit_scope.jsont
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_spend_limit"
+           (fun
+             amount
+             created_at
+             currency
+             id
+             is_enabled
+             period
+             scope
+             type_
+             updated_at
+           ->
+             {
+               amount;
+               created_at;
+               currency;
+               id;
+               is_enabled;
+               period;
+               scope;
+               type_;
+               updated_at;
+             })
+        |> Jsont.Object.mem "amount" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_enabled"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_enabled)
+        |> Jsont.Object.mem "period" Beta_spend_limit_period.jsont
+             ~enc:(fun (r : t) -> r.period)
+        |> Jsont.Object.mem "scope" Beta_spend_limit_scope.jsont
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?amount ?created_at ~currency ~id ~is_enabled ~period ~scope
       ?updated_at () =
@@ -3292,44 +3549,55 @@ module Beta_spend_summary_actor = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "user_actor"; "scoped_api_key_actor" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_User_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "user_actor")
-        Beta_user_actor_schema.jsont ~dec:(fun x -> User_actor x)
-    in
-    let case_Scoped_api_key_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "scoped_api_key_actor")
-        Beta_scoped_api_key_actor_schema.jsont ~dec:(fun x ->
-          Scoped_api_key_actor x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_spend_summary_actor" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | User_actor x -> Jsont.Object.Case.value case_User_actor x
-           | Scoped_api_key_actor x ->
-               Jsont.Object.Case.value case_Scoped_api_key_actor x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_User_actor;
-             make case_Scoped_api_key_actor;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "user_actor"; "scoped_api_key_actor" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_User_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "user_actor")
+             (object_codec Beta_user_actor_schema.jsont) ~dec:(fun x ->
+               User_actor x)
+         in
+         let case_Scoped_api_key_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "scoped_api_key_actor")
+             (object_codec Beta_scoped_api_key_actor_schema.jsont)
+             ~dec:(fun x -> Scoped_api_key_actor x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_spend_summary_actor" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | User_actor x -> Jsont.Object.Case.value case_User_actor x
+                | Scoped_api_key_actor x ->
+                    Jsont.Object.Case.value case_Scoped_api_key_actor x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_User_actor;
+                  make case_Scoped_api_key_actor;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -3348,87 +3616,101 @@ module Beta_spend_summary_scope = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known =
-      [
-        "user";
-        "seat_tier";
-        "rbac_group";
-        "organization_service";
-        "organization";
-        "workspace";
-        "usage_tier";
-      ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_User =
-      Jsont.Object.Case.map (Stdlib.Option.Some "user") Beta_user_scope.jsont
-        ~dec:(fun x -> User x)
-    in
-    let case_Seat_tier =
-      Jsont.Object.Case.map (Stdlib.Option.Some "seat_tier")
-        Beta_seat_tier_scope.jsont ~dec:(fun x -> Seat_tier x)
-    in
-    let case_Rbac_group =
-      Jsont.Object.Case.map (Stdlib.Option.Some "rbac_group")
-        Beta_rbac_group_scope.jsont ~dec:(fun x -> Rbac_group x)
-    in
-    let case_Organization_service =
-      Jsont.Object.Case.map (Stdlib.Option.Some "organization_service")
-        Beta_org_service_scope.jsont ~dec:(fun x -> Organization_service x)
-    in
-    let case_Organization =
-      Jsont.Object.Case.map (Stdlib.Option.Some "organization")
-        (Jsont.Object.map ~kind:"organization" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Organization)
-    in
-    let case_Workspace =
-      Jsont.Object.Case.map (Stdlib.Option.Some "workspace")
-        Beta_workspace_scope.jsont ~dec:(fun x -> Workspace x)
-    in
-    let case_Usage_tier =
-      Jsont.Object.Case.map (Stdlib.Option.Some "usage_tier")
-        (Jsont.Object.map ~kind:"usage_tier" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Usage_tier)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_spend_summary_scope" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | User x -> Jsont.Object.Case.value case_User x
-           | Seat_tier x -> Jsont.Object.Case.value case_Seat_tier x
-           | Rbac_group x -> Jsont.Object.Case.value case_Rbac_group x
-           | Organization_service x ->
-               Jsont.Object.Case.value case_Organization_service x
-           | Organization -> Jsont.Object.Case.value case_Organization ()
-           | Workspace x -> Jsont.Object.Case.value case_Workspace x
-           | Usage_tier -> Jsont.Object.Case.value case_Usage_tier ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known =
            [
-             make case_User;
-             make case_Seat_tier;
-             make case_Rbac_group;
-             make case_Organization_service;
-             make case_Organization;
-             make case_Workspace;
-             make case_Usage_tier;
-             make case_other;
+             "user";
+             "seat_tier";
+             "rbac_group";
+             "organization_service";
+             "organization";
+             "workspace";
+             "usage_tier";
            ]
-    |> Jsont.Object.finish
+         in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_User =
+           Jsont.Object.Case.map (Stdlib.Option.Some "user")
+             (object_codec Beta_user_scope.jsont) ~dec:(fun x -> User x)
+         in
+         let case_Seat_tier =
+           Jsont.Object.Case.map (Stdlib.Option.Some "seat_tier")
+             (object_codec Beta_seat_tier_scope.jsont) ~dec:(fun x ->
+               Seat_tier x)
+         in
+         let case_Rbac_group =
+           Jsont.Object.Case.map (Stdlib.Option.Some "rbac_group")
+             (object_codec Beta_rbac_group_scope.jsont) ~dec:(fun x ->
+               Rbac_group x)
+         in
+         let case_Organization_service =
+           Jsont.Object.Case.map (Stdlib.Option.Some "organization_service")
+             (object_codec Beta_org_service_scope.jsont) ~dec:(fun x ->
+               Organization_service x)
+         in
+         let case_Organization =
+           Jsont.Object.Case.map (Stdlib.Option.Some "organization")
+             (Jsont.Object.map ~kind:"organization" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Organization)
+         in
+         let case_Workspace =
+           Jsont.Object.Case.map (Stdlib.Option.Some "workspace")
+             (object_codec Beta_workspace_scope.jsont) ~dec:(fun x ->
+               Workspace x)
+         in
+         let case_Usage_tier =
+           Jsont.Object.Case.map (Stdlib.Option.Some "usage_tier")
+             (Jsont.Object.map ~kind:"usage_tier" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Usage_tier)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_spend_summary_scope" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | User x -> Jsont.Object.Case.value case_User x
+                | Seat_tier x -> Jsont.Object.Case.value case_Seat_tier x
+                | Rbac_group x -> Jsont.Object.Case.value case_Rbac_group x
+                | Organization_service x ->
+                    Jsont.Object.Case.value case_Organization_service x
+                | Organization -> Jsont.Object.Case.value case_Organization ()
+                | Workspace x -> Jsont.Object.Case.value case_Workspace x
+                | Usage_tier -> Jsont.Object.Case.value case_Usage_tier ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_User;
+                  make case_Seat_tier;
+                  make case_Rbac_group;
+                  make case_Organization_service;
+                  make case_Organization;
+                  make case_Workspace;
+                  make case_Usage_tier;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -3447,87 +3729,101 @@ module Beta_spend_summary_source = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known =
-      [
-        "user";
-        "seat_tier";
-        "rbac_group";
-        "organization_service";
-        "organization";
-        "workspace";
-        "usage_tier";
-      ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_User =
-      Jsont.Object.Case.map (Stdlib.Option.Some "user") Beta_user_scope.jsont
-        ~dec:(fun x -> User x)
-    in
-    let case_Seat_tier =
-      Jsont.Object.Case.map (Stdlib.Option.Some "seat_tier")
-        Beta_seat_tier_scope.jsont ~dec:(fun x -> Seat_tier x)
-    in
-    let case_Rbac_group =
-      Jsont.Object.Case.map (Stdlib.Option.Some "rbac_group")
-        Beta_rbac_group_scope.jsont ~dec:(fun x -> Rbac_group x)
-    in
-    let case_Organization_service =
-      Jsont.Object.Case.map (Stdlib.Option.Some "organization_service")
-        Beta_org_service_scope.jsont ~dec:(fun x -> Organization_service x)
-    in
-    let case_Organization =
-      Jsont.Object.Case.map (Stdlib.Option.Some "organization")
-        (Jsont.Object.map ~kind:"organization" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Organization)
-    in
-    let case_Workspace =
-      Jsont.Object.Case.map (Stdlib.Option.Some "workspace")
-        Beta_workspace_scope.jsont ~dec:(fun x -> Workspace x)
-    in
-    let case_Usage_tier =
-      Jsont.Object.Case.map (Stdlib.Option.Some "usage_tier")
-        (Jsont.Object.map ~kind:"usage_tier" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Usage_tier)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_spend_summary_source" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | User x -> Jsont.Object.Case.value case_User x
-           | Seat_tier x -> Jsont.Object.Case.value case_Seat_tier x
-           | Rbac_group x -> Jsont.Object.Case.value case_Rbac_group x
-           | Organization_service x ->
-               Jsont.Object.Case.value case_Organization_service x
-           | Organization -> Jsont.Object.Case.value case_Organization ()
-           | Workspace x -> Jsont.Object.Case.value case_Workspace x
-           | Usage_tier -> Jsont.Object.Case.value case_Usage_tier ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known =
            [
-             make case_User;
-             make case_Seat_tier;
-             make case_Rbac_group;
-             make case_Organization_service;
-             make case_Organization;
-             make case_Workspace;
-             make case_Usage_tier;
-             make case_other;
+             "user";
+             "seat_tier";
+             "rbac_group";
+             "organization_service";
+             "organization";
+             "workspace";
+             "usage_tier";
            ]
-    |> Jsont.Object.finish
+         in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_User =
+           Jsont.Object.Case.map (Stdlib.Option.Some "user")
+             (object_codec Beta_user_scope.jsont) ~dec:(fun x -> User x)
+         in
+         let case_Seat_tier =
+           Jsont.Object.Case.map (Stdlib.Option.Some "seat_tier")
+             (object_codec Beta_seat_tier_scope.jsont) ~dec:(fun x ->
+               Seat_tier x)
+         in
+         let case_Rbac_group =
+           Jsont.Object.Case.map (Stdlib.Option.Some "rbac_group")
+             (object_codec Beta_rbac_group_scope.jsont) ~dec:(fun x ->
+               Rbac_group x)
+         in
+         let case_Organization_service =
+           Jsont.Object.Case.map (Stdlib.Option.Some "organization_service")
+             (object_codec Beta_org_service_scope.jsont) ~dec:(fun x ->
+               Organization_service x)
+         in
+         let case_Organization =
+           Jsont.Object.Case.map (Stdlib.Option.Some "organization")
+             (Jsont.Object.map ~kind:"organization" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Organization)
+         in
+         let case_Workspace =
+           Jsont.Object.Case.map (Stdlib.Option.Some "workspace")
+             (object_codec Beta_workspace_scope.jsont) ~dec:(fun x ->
+               Workspace x)
+         in
+         let case_Usage_tier =
+           Jsont.Object.Case.map (Stdlib.Option.Some "usage_tier")
+             (Jsont.Object.map ~kind:"usage_tier" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Usage_tier)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_spend_summary_source" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | User x -> Jsont.Object.Case.value case_User x
+                | Seat_tier x -> Jsont.Object.Case.value case_Seat_tier x
+                | Rbac_group x -> Jsont.Object.Case.value case_Rbac_group x
+                | Organization_service x ->
+                    Jsont.Object.Case.value case_Organization_service x
+                | Organization -> Jsont.Object.Case.value case_Organization ()
+                | Workspace x -> Jsont.Object.Case.value case_Workspace x
+                | Usage_tier -> Jsont.Object.Case.value case_Usage_tier ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_User;
+                  make case_Seat_tier;
+                  make case_Rbac_group;
+                  make case_Organization_service;
+                  make case_Organization;
+                  make case_Workspace;
+                  make case_Usage_tier;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -3545,46 +3841,48 @@ module Beta_spend_summary = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_spend_summary"
-      (fun
-        actor
-        amount
-        currency
-        period
-        period_to_date_spend
-        scope
-        source
-        spend_limit_id
-      ->
-        {
-          actor;
-          amount;
-          currency;
-          period;
-          period_to_date_spend;
-          scope;
-          source;
-          spend_limit_id;
-        })
-    |> Jsont.Object.mem "actor" Beta_spend_summary_actor.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "amount" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "period" Beta_spend_limit_period.jsont
-         ~enc:(fun (r : t) -> r.period)
-    |> Jsont.Object.mem "period_to_date_spend"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.period_to_date_spend)
-    |> Jsont.Object.mem "scope" Beta_spend_summary_scope.jsont
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "source" Beta_spend_summary_source.jsont
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "spend_limit_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.spend_limit_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_spend_summary"
+           (fun
+             actor
+             amount
+             currency
+             period
+             period_to_date_spend
+             scope
+             source
+             spend_limit_id
+           ->
+             {
+               actor;
+               amount;
+               currency;
+               period;
+               period_to_date_spend;
+               scope;
+               source;
+               spend_limit_id;
+             })
+        |> Jsont.Object.mem "actor" Beta_spend_summary_actor.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "amount" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.mem "period" Beta_spend_limit_period.jsont
+             ~enc:(fun (r : t) -> r.period)
+        |> Jsont.Object.mem "period_to_date_spend"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.period_to_date_spend)
+        |> Jsont.Object.mem "scope" Beta_spend_summary_scope.jsont
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "source" Beta_spend_summary_source.jsont
+             ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "spend_limit_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.spend_limit_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actor ?amount ~currency ~period ~period_to_date_spend ~scope ~source
       ~spend_limit_id () =
@@ -3616,8 +3914,10 @@ module Beta_spend_limit_increase_request_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_spend_limit_increase_request_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_spend_limit_increase_request_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Beta_approve_spend_limit_increase_request_response = struct
@@ -3635,57 +3935,64 @@ module Beta_approve_spend_limit_increase_request_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_approve_spend_limit_increase_request_response"
-      (fun
-        actor
-        created_at
-        id
-        period
-        resolved_at
-        resolved_by
-        spend_limit
-        spend_summary
-        status
-        type_
-      ->
-        {
-          actor;
-          created_at;
-          id;
-          period;
-          resolved_at;
-          resolved_by;
-          spend_limit;
-          spend_summary;
-          status;
-          type_;
-        })
-    |> Jsont.Object.mem "actor" Beta_spend_limit_increase_request_actor.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "period" Beta_spend_limit_period.jsont
-         ~enc:(fun (r : t) -> r.period)
-    |> Jsont.Object.mem "resolved_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolved_at)
-    |> Jsont.Object.mem "resolved_by"
-         (Jsont.option Beta_spend_limit_increase_request_resolved_by.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.resolved_by)
-    |> Jsont.Object.mem "spend_limit" (Jsont.option Beta_spend_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.spend_limit)
-    |> Jsont.Object.mem "spend_summary" (Jsont.option Beta_spend_summary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.spend_summary)
-    |> Jsont.Object.mem "status" Beta_spend_limit_increase_request_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_approve_spend_limit_increase_request_response"
+           (fun
+             actor
+             created_at
+             id
+             period
+             resolved_at
+             resolved_by
+             spend_limit
+             spend_summary
+             status
+             type_
+           ->
+             {
+               actor;
+               created_at;
+               id;
+               period;
+               resolved_at;
+               resolved_by;
+               spend_limit;
+               spend_summary;
+               status;
+               type_;
+             })
+        |> Jsont.Object.mem "actor"
+             Beta_spend_limit_increase_request_actor.jsont ~enc:(fun (r : t) ->
+               r.actor)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "period" Beta_spend_limit_period.jsont
+             ~enc:(fun (r : t) -> r.period)
+        |> Jsont.Object.mem "resolved_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolved_at)
+        |> Jsont.Object.mem "resolved_by"
+             (Jsont.option Beta_spend_limit_increase_request_resolved_by.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.resolved_by)
+        |> Jsont.Object.mem "spend_limit" (Jsont.option Beta_spend_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.spend_limit)
+        |> Jsont.Object.mem "spend_summary"
+             (Jsont.option Beta_spend_summary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.spend_summary)
+        |> Jsont.Object.mem "status"
+             Beta_spend_limit_increase_request_status.jsont ~enc:(fun (r : t) ->
+               r.status)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actor ?created_at ~id ~period ?resolved_at ?resolved_by ?spend_limit
       ?spend_summary ~status () =
@@ -3708,43 +4015,47 @@ module Beta_claude_code_managed_settings_mode = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "organization"; "rbac_groups" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Organization =
-      Jsont.Object.Case.map (Stdlib.Option.Some "organization")
-        (Jsont.Object.map ~kind:"organization" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Organization)
-    in
-    let case_Rbac_groups =
-      Jsont.Object.Case.map (Stdlib.Option.Some "rbac_groups")
-        (Jsont.Object.map ~kind:"rbac_groups" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Rbac_groups)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_claude_code_managed_settings_mode"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Organization -> Jsont.Object.Case.value case_Organization ()
-           | Rbac_groups -> Jsont.Object.Case.value case_Rbac_groups ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Organization; make case_Rbac_groups; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "organization"; "rbac_groups" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Organization =
+           Jsont.Object.Case.map (Stdlib.Option.Some "organization")
+             (Jsont.Object.map ~kind:"organization" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Organization)
+         in
+         let case_Rbac_groups =
+           Jsont.Object.Case.map (Stdlib.Option.Some "rbac_groups")
+             (Jsont.Object.map ~kind:"rbac_groups" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Rbac_groups)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_claude_code_managed_settings_mode"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Organization -> Jsont.Object.Case.value case_Organization ()
+                | Rbac_groups -> Jsont.Object.Case.value case_Rbac_groups ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Organization; make case_Rbac_groups; make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -3759,32 +4070,40 @@ module Beta_claude_code_managed_settings_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_claude_code_managed_settings_configuration"
-      (fun
-        mode mode_updated_at rbac_group_order rbac_group_order_version type_ ->
-        {
-          mode;
-          mode_updated_at;
-          rbac_group_order;
-          rbac_group_order_version;
-          type_;
-        })
-    |> Jsont.Object.mem "mode" Beta_claude_code_managed_settings_mode.jsont
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "mode_updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode_updated_at)
-    |> Jsont.Object.mem "rbac_group_order"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.rbac_group_order)
-    |> Jsont.Object.mem "rbac_group_order_version"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.rbac_group_order_version)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_claude_code_managed_settings_configuration"
+           (fun
+             mode
+             mode_updated_at
+             rbac_group_order
+             rbac_group_order_version
+             type_
+           ->
+             {
+               mode;
+               mode_updated_at;
+               rbac_group_order;
+               rbac_group_order_version;
+               type_;
+             })
+        |> Jsont.Object.mem "mode" Beta_claude_code_managed_settings_mode.jsont
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "mode_updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode_updated_at)
+        |> Jsont.Object.mem "rbac_group_order"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.rbac_group_order)
+        |> Jsont.Object.mem "rbac_group_order_version"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rbac_group_order_version)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~mode ?mode_updated_at ~rbac_group_order ~rbac_group_order_version ()
       =
@@ -3802,43 +4121,47 @@ module Beta_claude_code_managed_settings_mode_params = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "organization"; "rbac_groups" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Organization =
-      Jsont.Object.Case.map (Stdlib.Option.Some "organization")
-        (Jsont.Object.map ~kind:"organization" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Organization)
-    in
-    let case_Rbac_groups =
-      Jsont.Object.Case.map (Stdlib.Option.Some "rbac_groups")
-        (Jsont.Object.map ~kind:"rbac_groups" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Rbac_groups)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_claude_code_managed_settings_mode_params"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Organization -> Jsont.Object.Case.value case_Organization ()
-           | Rbac_groups -> Jsont.Object.Case.value case_Rbac_groups ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_Organization; make case_Rbac_groups; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "organization"; "rbac_groups" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Organization =
+           Jsont.Object.Case.map (Stdlib.Option.Some "organization")
+             (Jsont.Object.map ~kind:"organization" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Organization)
+         in
+         let case_Rbac_groups =
+           Jsont.Object.Case.map (Stdlib.Option.Some "rbac_groups")
+             (Jsont.Object.map ~kind:"rbac_groups" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Rbac_groups)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_claude_code_managed_settings_mode_params"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Organization -> Jsont.Object.Case.value case_Organization ()
+                | Rbac_groups -> Jsont.Object.Case.value case_Rbac_groups ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Organization; make case_Rbac_groups; make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -3851,22 +4174,25 @@ module Beta_claude_code_managed_settings_configuration_update_params = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_claude_code_managed_settings_configuration_update_params"
-      (fun mode rbac_group_order rbac_group_order_version ->
-        { mode; rbac_group_order; rbac_group_order_version })
-    |> Jsont.Object.mem "mode"
-         (Jsont.option Beta_claude_code_managed_settings_mode_params.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "rbac_group_order"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rbac_group_order)
-    |> Jsont.Object.mem "rbac_group_order_version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rbac_group_order_version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_claude_code_managed_settings_configuration_update_params"
+           (fun mode rbac_group_order rbac_group_order_version ->
+             { mode; rbac_group_order; rbac_group_order_version })
+        |> Jsont.Object.mem "mode"
+             (Jsont.option Beta_claude_code_managed_settings_mode_params.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "rbac_group_order"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rbac_group_order)
+        |> Jsont.Object.mem "rbac_group_order_version"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rbac_group_order_version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mode ?rbac_group_order ?rbac_group_order_version () =
     { mode; rbac_group_order; rbac_group_order_version }
@@ -3880,18 +4206,20 @@ module Beta_claude_code_rbac_group_default_managed_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_claude_code_rbac_group_default_managed_settings"
-      (fun settings type_ updated_at -> { settings; type_; updated_at })
-    |> Jsont.Object.mem "settings" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_claude_code_rbac_group_default_managed_settings"
+           (fun settings type_ updated_at -> { settings; type_; updated_at })
+        |> Jsont.Object.mem "settings" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?settings ?updated_at () =
     {
@@ -3906,12 +4234,15 @@ struct
   type t = { settings : Jsont.json option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_claude_code_rbac_group_default_managed_settings_update_params"
-      (fun settings -> { settings })
-    |> Jsont.Object.mem "settings" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Beta_claude_code_rbac_group_default_managed_settings_update_params"
+           (fun settings -> { settings })
+        |> Jsont.Object.mem "settings" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?settings () = { settings }
 end
@@ -3921,55 +4252,57 @@ module Beta_claude_code_rbac_group_status = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "active"; "deleted"; "unknown" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Active =
-      Jsont.Object.Case.map (Stdlib.Option.Some "active")
-        (Jsont.Object.map ~kind:"active" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Active)
-    in
-    let case_Deleted =
-      Jsont.Object.Case.map (Stdlib.Option.Some "deleted")
-        (Jsont.Object.map ~kind:"deleted" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Deleted)
-    in
-    let case_Unknown =
-      Jsont.Object.Case.map (Stdlib.Option.Some "unknown")
-        (Jsont.Object.map ~kind:"unknown" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Unknown)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_claude_code_rbac_group_status" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Active -> Jsont.Object.Case.value case_Active ()
-           | Deleted -> Jsont.Object.Case.value case_Deleted ()
-           | Unknown -> Jsont.Object.Case.value case_Unknown ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Active;
-             make case_Deleted;
-             make case_Unknown;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "active"; "deleted"; "unknown" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Active =
+           Jsont.Object.Case.map (Stdlib.Option.Some "active")
+             (Jsont.Object.map ~kind:"active" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Active)
+         in
+         let case_Deleted =
+           Jsont.Object.Case.map (Stdlib.Option.Some "deleted")
+             (Jsont.Object.map ~kind:"deleted" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Deleted)
+         in
+         let case_Unknown =
+           Jsont.Object.Case.map (Stdlib.Option.Some "unknown")
+             (Jsont.Object.map ~kind:"unknown" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Unknown)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_claude_code_rbac_group_status"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Active -> Jsont.Object.Case.value case_Active ()
+                | Deleted -> Jsont.Object.Case.value case_Deleted ()
+                | Unknown -> Jsont.Object.Case.value case_Unknown ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Active;
+                  make case_Deleted;
+                  make case_Unknown;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -3985,36 +4318,44 @@ module Beta_claude_code_rbac_group_managed_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_claude_code_rbac_group_managed_settings"
-      (fun
-        created_at rbac_group_id rbac_group_status settings type_ updated_at ->
-        {
-          created_at;
-          rbac_group_id;
-          rbac_group_status;
-          settings;
-          type_;
-          updated_at;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "rbac_group_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.rbac_group_id)
-    |> Jsont.Object.mem "rbac_group_status"
-         Beta_claude_code_rbac_group_status.jsont ~enc:(fun (r : t) ->
-           r.rbac_group_status)
-    |> Jsont.Object.mem "settings" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_claude_code_rbac_group_managed_settings"
+           (fun
+             created_at
+             rbac_group_id
+             rbac_group_status
+             settings
+             type_
+             updated_at
+           ->
+             {
+               created_at;
+               rbac_group_id;
+               rbac_group_status;
+               settings;
+               type_;
+               updated_at;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "rbac_group_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rbac_group_id)
+        |> Jsont.Object.mem "rbac_group_status"
+             Beta_claude_code_rbac_group_status.jsont ~enc:(fun (r : t) ->
+               r.rbac_group_status)
+        |> Jsont.Object.mem "settings" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.settings)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~rbac_group_id ~rbac_group_status ?settings ?updated_at
       () =
@@ -4032,15 +4373,17 @@ module Beta_claude_code_rbac_group_managed_settings_deleted = struct
   type t = { rbac_group_id : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_claude_code_rbac_group_managed_settings_deleted"
-      (fun rbac_group_id type_ -> { rbac_group_id; type_ })
-    |> Jsont.Object.mem "rbac_group_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.rbac_group_id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_claude_code_rbac_group_managed_settings_deleted"
+           (fun rbac_group_id type_ -> { rbac_group_id; type_ })
+        |> Jsont.Object.mem "rbac_group_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rbac_group_id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~rbac_group_id () =
     { rbac_group_id; type_ = "claude_code_rbac_group_managed_settings_deleted" }
@@ -4050,11 +4393,14 @@ module Beta_claude_code_rbac_group_managed_settings_set_params = struct
   type t = { settings : Jsont.json }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_claude_code_rbac_group_managed_settings_set_params"
-      (fun settings -> { settings })
-    |> Jsont.Object.mem "settings" Jsont.json ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_claude_code_rbac_group_managed_settings_set_params"
+           (fun settings -> { settings })
+        |> Jsont.Object.mem "settings" Jsont.json ~enc:(fun (r : t) ->
+            r.settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~settings () = { settings }
 end
@@ -4069,27 +4415,29 @@ module Beta_claude_code_rbac_group_managed_settings_summary = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Beta_claude_code_rbac_group_managed_settings_summary"
-      (fun created_at rbac_group_id rbac_group_status type_ updated_at ->
-        { created_at; rbac_group_id; rbac_group_status; type_; updated_at })
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "rbac_group_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.rbac_group_id)
-    |> Jsont.Object.mem "rbac_group_status"
-         Beta_claude_code_rbac_group_status.jsont ~enc:(fun (r : t) ->
-           r.rbac_group_status)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Beta_claude_code_rbac_group_managed_settings_summary"
+           (fun created_at rbac_group_id rbac_group_status type_ updated_at ->
+             { created_at; rbac_group_id; rbac_group_status; type_; updated_at })
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "rbac_group_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rbac_group_id)
+        |> Jsont.Object.mem "rbac_group_status"
+             Beta_claude_code_rbac_group_status.jsont ~enc:(fun (r : t) ->
+               r.rbac_group_status)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ~rbac_group_id ~rbac_group_status ?updated_at () =
     {
@@ -4105,12 +4453,14 @@ module Beta_claude_code_user_actor = struct
   type t = { email_address : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_claude_code_user_actor" (fun email_address ->
-        { email_address })
-    |> Jsont.Object.mem "email_address"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.email_address)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_claude_code_user_actor"
+           (fun email_address -> { email_address })
+        |> Jsont.Object.mem "email_address"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.email_address)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~email_address () = { email_address }
 end
@@ -4119,11 +4469,14 @@ module Beta_claude_code_api_actor = struct
   type t = { api_key_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_claude_code_api_actor" (fun api_key_name ->
-        { api_key_name })
-    |> Jsont.Object.mem "api_key_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.api_key_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_claude_code_api_actor"
+           (fun api_key_name -> { api_key_name })
+        |> Jsont.Object.mem "api_key_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.api_key_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~api_key_name () = { api_key_name }
 end
@@ -4137,39 +4490,50 @@ module Beta_claude_code_usage_report_item_actor = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "user_actor"; "api_actor" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_User_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "user_actor")
-        Beta_claude_code_user_actor.jsont ~dec:(fun x -> User_actor x)
-    in
-    let case_Api_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "api_actor")
-        Beta_claude_code_api_actor.jsont ~dec:(fun x -> Api_actor x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_claude_code_usage_report_item_actor"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | User_actor x -> Jsont.Object.Case.value case_User_actor x
-           | Api_actor x -> Jsont.Object.Case.value case_Api_actor x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [ make case_User_actor; make case_Api_actor; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "user_actor"; "api_actor" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_User_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "user_actor")
+             (object_codec Beta_claude_code_user_actor.jsont) ~dec:(fun x ->
+               User_actor x)
+         in
+         let case_Api_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "api_actor")
+             (object_codec Beta_claude_code_api_actor.jsont) ~dec:(fun x ->
+               Api_actor x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_claude_code_usage_report_item_actor"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | User_actor x -> Jsont.Object.Case.value case_User_actor x
+                | Api_actor x -> Jsont.Object.Case.value case_Api_actor x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_User_actor; make case_Api_actor; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -4178,13 +4542,15 @@ module Beta_lines_of_code = struct
   type t = { added : int; removed : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_lines_of_code" (fun added removed ->
-        { added; removed })
-    |> Jsont.Object.mem "added" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.added)
-    |> Jsont.Object.mem "removed" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.removed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_lines_of_code" (fun added removed ->
+             { added; removed })
+        |> Jsont.Object.mem "added" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.added)
+        |> Jsont.Object.mem "removed" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.removed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~added ~removed () = { added; removed }
 end
@@ -4198,30 +4564,32 @@ module Beta_core_metrics = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_core_metrics"
-      (fun
-        commits_by_claude_code
-        lines_of_code
-        num_sessions
-        pull_requests_by_claude_code
-      ->
-        {
-          commits_by_claude_code;
-          lines_of_code;
-          num_sessions;
-          pull_requests_by_claude_code;
-        })
-    |> Jsont.Object.mem "commits_by_claude_code"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.commits_by_claude_code)
-    |> Jsont.Object.mem "lines_of_code" Beta_lines_of_code.jsont
-         ~enc:(fun (r : t) -> r.lines_of_code)
-    |> Jsont.Object.mem "num_sessions" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.num_sessions)
-    |> Jsont.Object.mem "pull_requests_by_claude_code"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.pull_requests_by_claude_code)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_core_metrics"
+           (fun
+             commits_by_claude_code
+             lines_of_code
+             num_sessions
+             pull_requests_by_claude_code
+           ->
+             {
+               commits_by_claude_code;
+               lines_of_code;
+               num_sessions;
+               pull_requests_by_claude_code;
+             })
+        |> Jsont.Object.mem "commits_by_claude_code"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.commits_by_claude_code)
+        |> Jsont.Object.mem "lines_of_code" Beta_lines_of_code.jsont
+             ~enc:(fun (r : t) -> r.lines_of_code)
+        |> Jsont.Object.mem "num_sessions" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.num_sessions)
+        |> Jsont.Object.mem "pull_requests_by_claude_code"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.pull_requests_by_claude_code)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~commits_by_claude_code ~lines_of_code ~num_sessions
       ~pull_requests_by_claude_code () =
@@ -4247,21 +4615,25 @@ module Beta_customer_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_customer_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_customer_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Beta_estimated_cost = struct
   type t = { amount : int; currency : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_estimated_cost" (fun amount currency ->
-        { amount; currency })
-    |> Jsont.Object.mem "amount" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_estimated_cost" (fun amount currency ->
+             { amount; currency })
+        |> Jsont.Object.mem "amount" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.mem "currency" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.currency)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~amount ~currency () = { amount; currency }
 end
@@ -4270,18 +4642,21 @@ module Beta_token_usage = struct
   type t = { cache_creation : int; cache_read : int; input : int; output : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_token_usage"
-      (fun cache_creation cache_read input output ->
-        { cache_creation; cache_read; input; output })
-    |> Jsont.Object.mem "cache_creation" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.cache_creation)
-    |> Jsont.Object.mem "cache_read" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.cache_read)
-    |> Jsont.Object.mem "input" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.input)
-    |> Jsont.Object.mem "output" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.output)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_token_usage"
+           (fun cache_creation cache_read input output ->
+             { cache_creation; cache_read; input; output })
+        |> Jsont.Object.mem "cache_creation"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.cache_creation)
+        |> Jsont.Object.mem "cache_read" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.cache_read)
+        |> Jsont.Object.mem "input" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.input)
+        |> Jsont.Object.mem "output" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.output)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cache_creation ~cache_read ~input ~output () =
     { cache_creation; cache_read; input; output }
@@ -4295,15 +4670,18 @@ module Beta_model_breakdown = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_model_breakdown"
-      (fun estimated_cost model tokens -> { estimated_cost; model; tokens })
-    |> Jsont.Object.mem "estimated_cost" Beta_estimated_cost.jsont
-         ~enc:(fun (r : t) -> r.estimated_cost)
-    |> Jsont.Object.mem "model" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "tokens" Beta_token_usage.jsont ~enc:(fun (r : t) ->
-        r.tokens)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_model_breakdown"
+           (fun estimated_cost model tokens ->
+             { estimated_cost; model; tokens })
+        |> Jsont.Object.mem "estimated_cost" Beta_estimated_cost.jsont
+             ~enc:(fun (r : t) -> r.estimated_cost)
+        |> Jsont.Object.mem "model" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "tokens" Beta_token_usage.jsont ~enc:(fun (r : t) ->
+            r.tokens)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~estimated_cost ~model ~tokens () = { estimated_cost; model; tokens }
 end
@@ -4322,21 +4700,25 @@ module Beta_subscription_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_subscription_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_subscription_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Beta_approval_metrics = struct
   type t = { accepted : int; rejected : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_approval_metrics" (fun accepted rejected ->
-        { accepted; rejected })
-    |> Jsont.Object.mem "accepted" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.accepted)
-    |> Jsont.Object.mem "rejected" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.rejected)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_approval_metrics"
+           (fun accepted rejected -> { accepted; rejected })
+        |> Jsont.Object.mem "accepted" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.accepted)
+        |> Jsont.Object.mem "rejected" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.rejected)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~accepted ~rejected () = { accepted; rejected }
 end
@@ -4356,63 +4738,68 @@ module Beta_claude_code_usage_report_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_claude_code_usage_report_item"
-      (fun
-        actor
-        core_metrics
-        customer_type
-        date
-        is_remote
-        model_breakdown
-        organization_id
-        subscription_type
-        terminal_type
-        tool_actions
-      ->
-        {
-          actor;
-          core_metrics;
-          customer_type;
-          date;
-          is_remote;
-          model_breakdown;
-          organization_id;
-          subscription_type;
-          terminal_type;
-          tool_actions;
-        })
-    |> Jsont.Object.mem "actor" Beta_claude_code_usage_report_item_actor.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "core_metrics" Beta_core_metrics.jsont
-         ~enc:(fun (r : t) -> r.core_metrics)
-    |> Jsont.Object.mem "customer_type" Beta_customer_type.jsont
-         ~enc:(fun (r : t) -> r.customer_type)
-    |> Jsont.Object.mem "date"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.mem "is_remote" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.is_remote)
-    |> Jsont.Object.mem "model_breakdown"
-         (Openapi_runtime.lenient [] (Jsont.list Beta_model_breakdown.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.model_breakdown)
-    |> Jsont.Object.mem "organization_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.organization_id)
-    |> Jsont.Object.mem "subscription_type"
-         (Jsont.option Beta_subscription_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subscription_type)
-    |> Jsont.Object.mem "terminal_type"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.terminal_type)
-    |> Jsont.Object.mem "tool_actions"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Beta_approval_metrics.jsont))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.tool_actions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_claude_code_usage_report_item"
+           (fun
+             actor
+             core_metrics
+             customer_type
+             date
+             is_remote
+             model_breakdown
+             organization_id
+             subscription_type
+             terminal_type
+             tool_actions
+           ->
+             {
+               actor;
+               core_metrics;
+               customer_type;
+               date;
+               is_remote;
+               model_breakdown;
+               organization_id;
+               subscription_type;
+               terminal_type;
+               tool_actions;
+             })
+        |> Jsont.Object.mem "actor"
+             Beta_claude_code_usage_report_item_actor.jsont ~enc:(fun (r : t) ->
+               r.actor)
+        |> Jsont.Object.mem "core_metrics" Beta_core_metrics.jsont
+             ~enc:(fun (r : t) -> r.core_metrics)
+        |> Jsont.Object.mem "customer_type" Beta_customer_type.jsont
+             ~enc:(fun (r : t) -> r.customer_type)
+        |> Jsont.Object.mem "date"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "is_remote"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_remote)
+        |> Jsont.Object.mem "model_breakdown"
+             (Openapi_runtime.lenient []
+                (Jsont.list Beta_model_breakdown.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.model_breakdown)
+        |> Jsont.Object.mem "organization_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organization_id)
+        |> Jsont.Object.mem "subscription_type"
+             (Jsont.option Beta_subscription_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subscription_type)
+        |> Jsont.Object.mem "terminal_type"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.terminal_type)
+        |> Jsont.Object.mem "tool_actions"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Beta_approval_metrics.jsont))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.tool_actions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actor ~core_metrics ~customer_type ?date ~is_remote ~model_breakdown
       ~organization_id ?subscription_type ~terminal_type ~tool_actions () =
@@ -4444,6 +4831,8 @@ module Beta_human_review_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_human_review_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_human_review_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end

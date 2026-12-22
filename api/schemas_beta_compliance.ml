@@ -18,20 +18,24 @@ module Beta_compliance_review_case_close_reason_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_compliance_review_case_close_reason_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_compliance_review_case_close_reason_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Beta_compliance_review_case_close_reason = struct
   type t = { type_ : Beta_compliance_review_case_close_reason_type.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_compliance_review_case_close_reason"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         Beta_compliance_review_case_close_reason_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_compliance_review_case_close_reason"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type"
+             Beta_compliance_review_case_close_reason_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -40,11 +44,14 @@ module Beta_compliance_review_case_closed = struct
   type t = { reason : Beta_compliance_review_case_close_reason.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_compliance_review_case_closed" (fun reason ->
-        { reason })
-    |> Jsont.Object.mem "reason" Beta_compliance_review_case_close_reason.jsont
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_compliance_review_case_closed"
+           (fun reason -> { reason })
+        |> Jsont.Object.mem "reason"
+             Beta_compliance_review_case_close_reason.jsont ~enc:(fun (r : t) ->
+               r.reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~reason () = { reason }
 end
@@ -58,40 +65,51 @@ module Beta_compliance_review_case_status = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "open"; "closed" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Open =
-      Jsont.Object.Case.map (Stdlib.Option.Some "open")
-        (Jsont.Object.map ~kind:"open" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Open)
-    in
-    let case_Closed =
-      Jsont.Object.Case.map (Stdlib.Option.Some "closed")
-        Beta_compliance_review_case_closed.jsont ~dec:(fun x -> Closed x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_compliance_review_case_status" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Open -> Jsont.Object.Case.value case_Open ()
-           | Closed x -> Jsont.Object.Case.value case_Closed x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Open; make case_Closed; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "open"; "closed" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Open =
+           Jsont.Object.Case.map (Stdlib.Option.Some "open")
+             (Jsont.Object.map ~kind:"open" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Open)
+         in
+         let case_Closed =
+           Jsont.Object.Case.map (Stdlib.Option.Some "closed")
+             (object_codec Beta_compliance_review_case_closed.jsont)
+             ~dec:(fun x -> Closed x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_compliance_review_case_status"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Open -> Jsont.Object.Case.value case_Open ()
+                | Closed x -> Jsont.Object.Case.value case_Closed x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_Open; make case_Closed; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -164,19 +182,23 @@ module Beta_compliance_review_policy_category = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_compliance_review_policy_category" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_compliance_review_policy_category" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_compliance_review_enforcement_action = struct
   type t = { type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_compliance_review_enforcement_action"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_compliance_review_enforcement_action"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -185,13 +207,16 @@ module Beta_compliance_review_transcript = struct
   type t = { item_id : string; user_profile_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_compliance_review_transcript"
-      (fun item_id user_profile_id -> { item_id; user_profile_id })
-    |> Jsont.Object.mem "item_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.item_id)
-    |> Jsont.Object.mem "user_profile_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user_profile_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_compliance_review_transcript"
+           (fun item_id user_profile_id -> { item_id; user_profile_id })
+        |> Jsont.Object.mem "item_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.item_id)
+        |> Jsont.Object.mem "user_profile_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.user_profile_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~item_id ?user_profile_id () = { item_id; user_profile_id }
 end
@@ -211,65 +236,67 @@ module Beta_compliance_review_case = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_compliance_review_case"
-      (fun
-        type_
-        id
-        organization_id
-        status
-        created_at
-        updated_at
-        workspace_id
-        policy_categories
-        enforcement_action
-        transcripts
-      ->
-        {
-          type_;
-          id;
-          organization_id;
-          status;
-          created_at;
-          updated_at;
-          workspace_id;
-          policy_categories;
-          enforcement_action;
-          transcripts;
-        })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "organization_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.organization_id)
-    |> Jsont.Object.mem "status" Beta_compliance_review_case_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "workspace_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workspace_id)
-    |> Jsont.Object.mem "policy_categories"
-         (Openapi_runtime.lenient []
-            (Jsont.list Beta_compliance_review_policy_category.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.policy_categories)
-    |> Jsont.Object.mem "enforcement_action"
-         (Jsont.option Beta_compliance_review_enforcement_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.enforcement_action)
-    |> Jsont.Object.mem "transcripts"
-         (Openapi_runtime.lenient []
-            (Jsont.list Beta_compliance_review_transcript.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.transcripts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_compliance_review_case"
+           (fun
+             type_
+             id
+             organization_id
+             status
+             created_at
+             updated_at
+             workspace_id
+             policy_categories
+             enforcement_action
+             transcripts
+           ->
+             {
+               type_;
+               id;
+               organization_id;
+               status;
+               created_at;
+               updated_at;
+               workspace_id;
+               policy_categories;
+               enforcement_action;
+               transcripts;
+             })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "organization_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organization_id)
+        |> Jsont.Object.mem "status" Beta_compliance_review_case_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "workspace_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workspace_id)
+        |> Jsont.Object.mem "policy_categories"
+             (Openapi_runtime.lenient []
+                (Jsont.list Beta_compliance_review_policy_category.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.policy_categories)
+        |> Jsont.Object.mem "enforcement_action"
+             (Jsont.option Beta_compliance_review_enforcement_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.enforcement_action)
+        |> Jsont.Object.mem "transcripts"
+             (Openapi_runtime.lenient []
+                (Jsont.list Beta_compliance_review_transcript.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.transcripts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~organization_id ~status ?created_at ?updated_at ?workspace_id
       ~policy_categories ?enforcement_action ~transcripts () =
@@ -301,8 +328,10 @@ module Beta_compliance_review_case_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_compliance_review_case_order_by" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_compliance_review_case_order_by" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_compliance_review_case_status_filter = struct
@@ -312,21 +341,26 @@ module Beta_compliance_review_case_status_filter = struct
   let to_string = function Open -> "open" | Closed -> "closed" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_compliance_review_case_status_filter" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_compliance_review_case_status_filter"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Beta_compliance_review_user_actor = struct
   type t = { user_id : string; email_address : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_compliance_review_user_actor"
-      (fun user_id email_address -> { user_id; email_address })
-    |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
-    |> Jsont.Object.mem "email_address" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.email_address)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_compliance_review_user_actor"
+           (fun user_id email_address -> { user_id; email_address })
+        |> Jsont.Object.mem "user_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
+        |> Jsont.Object.mem "email_address" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.email_address)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~user_id ?email_address () = { user_id; email_address }
 end
@@ -335,11 +369,14 @@ module Beta_compliance_review_api_actor = struct
   type t = { api_key_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_compliance_review_api_actor" (fun api_key_id ->
-        { api_key_id })
-    |> Jsont.Object.mem "api_key_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.api_key_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_compliance_review_api_actor"
+           (fun api_key_id -> { api_key_id })
+        |> Jsont.Object.mem "api_key_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.api_key_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~api_key_id () = { api_key_id }
 end
@@ -348,12 +385,14 @@ module Beta_compliance_review_service_account_actor = struct
   type t = { service_account_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_compliance_review_service_account_actor"
-      (fun service_account_id -> { service_account_id })
-    |> Jsont.Object.mem "service_account_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.service_account_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_compliance_review_service_account_actor"
+           (fun service_account_id -> { service_account_id })
+        |> Jsont.Object.mem "service_account_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.service_account_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~service_account_id () = { service_account_id }
 end
@@ -368,51 +407,62 @@ module Beta_compliance_review_actor = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "user_actor"; "api_actor"; "service_account_actor" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_User_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "user_actor")
-        Beta_compliance_review_user_actor.jsont ~dec:(fun x -> User_actor x)
-    in
-    let case_Api_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "api_actor")
-        Beta_compliance_review_api_actor.jsont ~dec:(fun x -> Api_actor x)
-    in
-    let case_Service_account_actor =
-      Jsont.Object.Case.map (Stdlib.Option.Some "service_account_actor")
-        Beta_compliance_review_service_account_actor.jsont ~dec:(fun x ->
-          Service_account_actor x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_compliance_review_actor" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | User_actor x -> Jsont.Object.Case.value case_User_actor x
-           | Api_actor x -> Jsont.Object.Case.value case_Api_actor x
-           | Service_account_actor x ->
-               Jsont.Object.Case.value case_Service_account_actor x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_User_actor;
-             make case_Api_actor;
-             make case_Service_account_actor;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "user_actor"; "api_actor"; "service_account_actor" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_User_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "user_actor")
+             (object_codec Beta_compliance_review_user_actor.jsont)
+             ~dec:(fun x -> User_actor x)
+         in
+         let case_Api_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "api_actor")
+             (object_codec Beta_compliance_review_api_actor.jsont)
+             ~dec:(fun x -> Api_actor x)
+         in
+         let case_Service_account_actor =
+           Jsont.Object.Case.map (Stdlib.Option.Some "service_account_actor")
+             (object_codec Beta_compliance_review_service_account_actor.jsont)
+             ~dec:(fun x -> Service_account_actor x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_compliance_review_actor" (fun type_ ->
+             { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | User_actor x -> Jsont.Object.Case.value case_User_actor x
+                | Api_actor x -> Jsont.Object.Case.value case_Api_actor x
+                | Service_account_actor x ->
+                    Jsont.Object.Case.value case_Service_account_actor x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_User_actor;
+                  make case_Api_actor;
+                  make case_Service_account_actor;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -422,36 +472,38 @@ module Beta_compliance_review_read_reason = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "safeguards_review" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Safeguards_review =
-      Jsont.Object.Case.map (Stdlib.Option.Some "safeguards_review")
-        (Jsont.Object.map ~kind:"safeguards_review" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Safeguards_review)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_compliance_review_read_reason" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Safeguards_review ->
-               Jsont.Object.Case.value case_Safeguards_review ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Safeguards_review; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "safeguards_review" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Safeguards_review =
+           Jsont.Object.Case.map (Stdlib.Option.Some "safeguards_review")
+             (Jsont.Object.map ~kind:"safeguards_review" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Safeguards_review)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_compliance_review_read_reason"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Safeguards_review ->
+                    Jsont.Object.Case.value case_Safeguards_review ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.[ make case_Safeguards_review; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -466,39 +518,43 @@ module Beta_compliance_review_message_content = struct
   }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "create_message" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Create_message =
-      Jsont.Object.Case.map (Stdlib.Option.Some "create_message")
-        (Jsont.Object.map ~kind:"create_message" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Create_message)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_compliance_review_message_content"
-      (fun request response type_ -> { request; response; type_ })
-    |> Jsont.Object.mem "request" Jsont.json ~enc:(fun (r : t) -> r.request)
-    |> Jsont.Object.mem "response"
-         (Jsont.option Schemas_dc2badf7_3.Beta_message.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.response)
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Create_message -> Jsont.Object.Case.value case_Create_message ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Create_message; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "create_message" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Create_message =
+           Jsont.Object.Case.map (Stdlib.Option.Some "create_message")
+             (Jsont.Object.map ~kind:"create_message" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Create_message)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_compliance_review_message_content"
+           (fun request response type_ -> { request; response; type_ })
+         |> Jsont.Object.mem "request" Jsont.json ~enc:(fun (r : t) ->
+             r.request)
+         |> Jsont.Object.mem "response"
+              (Jsont.option Schemas_dc2badf7_3.Beta_message.jsont)
+              ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.response)
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Create_message ->
+                    Jsont.Object.Case.value case_Create_message ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.[ make case_Create_message; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~request ?response ~type_ () = { request; response; type_ }
 end
@@ -508,48 +564,51 @@ module Beta_compliance_review_content_unavailable_reason = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "not_captured"; "stored_copy_unavailable" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Not_captured =
-      Jsont.Object.Case.map (Stdlib.Option.Some "not_captured")
-        (Jsont.Object.map ~kind:"not_captured" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Not_captured)
-    in
-    let case_Stored_copy_unavailable =
-      Jsont.Object.Case.map (Stdlib.Option.Some "stored_copy_unavailable")
-        (Jsont.Object.map ~kind:"stored_copy_unavailable" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Stored_copy_unavailable)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_compliance_review_content_unavailable_reason"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Not_captured -> Jsont.Object.Case.value case_Not_captured ()
-           | Stored_copy_unavailable ->
-               Jsont.Object.Case.value case_Stored_copy_unavailable ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Not_captured;
-             make case_Stored_copy_unavailable;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "not_captured"; "stored_copy_unavailable" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Not_captured =
+           Jsont.Object.Case.map (Stdlib.Option.Some "not_captured")
+             (Jsont.Object.map ~kind:"not_captured" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Not_captured)
+         in
+         let case_Stored_copy_unavailable =
+           Jsont.Object.Case.map (Stdlib.Option.Some "stored_copy_unavailable")
+             (Jsont.Object.map ~kind:"stored_copy_unavailable" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Stored_copy_unavailable)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:"Beta_compliance_review_content_unavailable_reason"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Not_captured -> Jsont.Object.Case.value case_Not_captured ()
+                | Stored_copy_unavailable ->
+                    Jsont.Object.Case.value case_Stored_copy_unavailable ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Not_captured;
+                  make case_Stored_copy_unavailable;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -566,45 +625,48 @@ module Beta_compliance_review_item_details = struct
   }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "message" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Message =
-      Jsont.Object.Case.map (Stdlib.Option.Some "message")
-        (Jsont.Object.map ~kind:"message" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Message)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Beta_compliance_review_item_details"
-      (fun model content content_unavailable_reason type_ ->
-        { model; content; content_unavailable_reason; type_ })
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "content"
-         (Jsont.option Beta_compliance_review_message_content.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "content_unavailable_reason"
-         (Jsont.option Beta_compliance_review_content_unavailable_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.content_unavailable_reason)
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Message -> Jsont.Object.Case.value case_Message ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_Message; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "message" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let case_Message =
+           Jsont.Object.Case.map (Stdlib.Option.Some "message")
+             (Jsont.Object.map ~kind:"message" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Message)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Beta_compliance_review_item_details"
+           (fun model content content_unavailable_reason type_ ->
+             { model; content; content_unavailable_reason; type_ })
+         |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+              ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.model)
+         |> Jsont.Object.mem "content"
+              (Jsont.option Beta_compliance_review_message_content.jsont)
+              ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.content)
+         |> Jsont.Object.mem "content_unavailable_reason"
+              (Jsont.option
+                 Beta_compliance_review_content_unavailable_reason.jsont)
+              ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+                r.content_unavailable_reason)
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Message -> Jsont.Object.Case.value case_Message ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.[ make case_Message; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ?model ?content ?content_unavailable_reason ~type_ () =
     { model; content; content_unavailable_reason; type_ }
@@ -625,58 +687,62 @@ module Beta_compliance_review_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_compliance_review_item"
-      (fun
-        type_
-        id
-        organization_id
-        created_at
-        content_expires_at
-        workspace_id
-        actor
-        user_profile_id
-        read_reason
-        details
-      ->
-        {
-          type_;
-          id;
-          organization_id;
-          created_at;
-          content_expires_at;
-          workspace_id;
-          actor;
-          user_profile_id;
-          read_reason;
-          details;
-        })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "organization_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.organization_id)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "content_expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content_expires_at)
-    |> Jsont.Object.mem "workspace_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workspace_id)
-    |> Jsont.Object.mem "actor"
-         (Jsont.option Beta_compliance_review_actor.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "user_profile_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user_profile_id)
-    |> Jsont.Object.mem "read_reason" Beta_compliance_review_read_reason.jsont
-         ~enc:(fun (r : t) -> r.read_reason)
-    |> Jsont.Object.mem "details" Beta_compliance_review_item_details.jsont
-         ~enc:(fun (r : t) -> r.details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_compliance_review_item"
+           (fun
+             type_
+             id
+             organization_id
+             created_at
+             content_expires_at
+             workspace_id
+             actor
+             user_profile_id
+             read_reason
+             details
+           ->
+             {
+               type_;
+               id;
+               organization_id;
+               created_at;
+               content_expires_at;
+               workspace_id;
+               actor;
+               user_profile_id;
+               read_reason;
+               details;
+             })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "organization_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organization_id)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "content_expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content_expires_at)
+        |> Jsont.Object.mem "workspace_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workspace_id)
+        |> Jsont.Object.mem "actor"
+             (Jsont.option Beta_compliance_review_actor.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "user_profile_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.user_profile_id)
+        |> Jsont.Object.mem "read_reason"
+             Beta_compliance_review_read_reason.jsont ~enc:(fun (r : t) ->
+               r.read_reason)
+        |> Jsont.Object.mem "details" Beta_compliance_review_item_details.jsont
+             ~enc:(fun (r : t) -> r.details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~organization_id ?created_at ?content_expires_at ?workspace_id
       ?actor ?user_profile_id ~read_reason ~details () =
@@ -710,19 +776,23 @@ module Beta_compliance_review_notice_kind_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_compliance_review_notice_kind_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_compliance_review_notice_kind_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Beta_compliance_review_notice_kind = struct
   type t = { type_ : Beta_compliance_review_notice_kind_type.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_compliance_review_notice_kind" (fun type_ ->
-        { type_ })
-    |> Jsont.Object.mem "type" Beta_compliance_review_notice_kind_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_compliance_review_notice_kind"
+           (fun type_ -> { type_ })
+        |> Jsont.Object.mem "type" Beta_compliance_review_notice_kind_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -740,43 +810,53 @@ module Beta_compliance_review_notice = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_compliance_review_notice"
-      (fun
-        type_ id organization_id case_ids kind created_at message respond_by ->
-        {
-          type_;
-          id;
-          organization_id;
-          case_ids;
-          kind;
-          created_at;
-          message;
-          respond_by;
-        })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "organization_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.organization_id)
-    |> Jsont.Object.mem "case_ids"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.case_ids)
-    |> Jsont.Object.mem "kind" Beta_compliance_review_notice_kind.jsont
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "respond_by"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.respond_by)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_compliance_review_notice"
+           (fun
+             type_
+             id
+             organization_id
+             case_ids
+             kind
+             created_at
+             message
+             respond_by
+           ->
+             {
+               type_;
+               id;
+               organization_id;
+               case_ids;
+               kind;
+               created_at;
+               message;
+               respond_by;
+             })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "organization_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organization_id)
+        |> Jsont.Object.mem "case_ids"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.case_ids)
+        |> Jsont.Object.mem "kind" Beta_compliance_review_notice_kind.jsont
+             ~enc:(fun (r : t) -> r.kind)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "respond_by"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.respond_by)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~organization_id ~case_ids ~kind ?created_at ~message ?respond_by
       () =
@@ -799,8 +879,10 @@ module Beta_compliance_review_order = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_compliance_review_order" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_compliance_review_order" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_compliance_review_determination = struct
@@ -817,8 +899,10 @@ module Beta_compliance_review_determination = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_compliance_review_determination" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_compliance_review_determination" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Beta_compliance_review_violated_policy_category = struct
@@ -883,8 +967,10 @@ module Beta_compliance_review_violated_policy_category = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Beta_compliance_review_violated_policy_category"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Beta_compliance_review_violated_policy_category"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Beta_compliance_review_verdict = struct
@@ -896,20 +982,22 @@ module Beta_compliance_review_verdict = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_compliance_review_verdict"
-      (fun item_id determination policy_category ->
-        { item_id; determination; policy_category })
-    |> Jsont.Object.mem "item_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.item_id)
-    |> Jsont.Object.mem "determination"
-         Beta_compliance_review_determination.jsont ~enc:(fun (r : t) ->
-           r.determination)
-    |> Jsont.Object.mem "policy_category"
-         (Openapi_runtime.nullable
-            Beta_compliance_review_violated_policy_category.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy_category)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_compliance_review_verdict"
+           (fun item_id determination policy_category ->
+             { item_id; determination; policy_category })
+        |> Jsont.Object.mem "item_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.item_id)
+        |> Jsont.Object.mem "determination"
+             Beta_compliance_review_determination.jsont ~enc:(fun (r : t) ->
+               r.determination)
+        |> Jsont.Object.mem "policy_category"
+             (Openapi_runtime.nullable
+                Beta_compliance_review_violated_policy_category.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy_category)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~item_id ~determination ?policy_category () =
     {
@@ -928,22 +1016,25 @@ module Beta_respond_to_review_case_request_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Beta_respond_to_review_case_request_body"
-      (fun determination policy_categories verdicts ->
-        { determination; policy_categories; verdicts })
-    |> Jsont.Object.mem "determination"
-         Beta_compliance_review_determination.jsont ~enc:(fun (r : t) ->
-           r.determination)
-    |> Jsont.Object.mem "policy_categories"
-         (Jsont.option
-            (Jsont.list Beta_compliance_review_violated_policy_category.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.policy_categories)
-    |> Jsont.Object.mem "verdicts"
-         (Jsont.option (Jsont.list Beta_compliance_review_verdict.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verdicts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Beta_respond_to_review_case_request_body"
+           (fun determination policy_categories verdicts ->
+             { determination; policy_categories; verdicts })
+        |> Jsont.Object.mem "determination"
+             Beta_compliance_review_determination.jsont ~enc:(fun (r : t) ->
+               r.determination)
+        |> Jsont.Object.mem "policy_categories"
+             (Jsont.option
+                (Jsont.list
+                   Beta_compliance_review_violated_policy_category.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.policy_categories)
+        |> Jsont.Object.mem "verdicts"
+             (Jsont.option (Jsont.list Beta_compliance_review_verdict.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verdicts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~determination ?policy_categories ?verdicts () =
     { determination; policy_categories; verdicts }

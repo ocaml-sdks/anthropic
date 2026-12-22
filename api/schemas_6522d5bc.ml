@@ -18,9 +18,12 @@ module Request_text_editor_code_execution_view_result_block_file_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Request_text_editor_code_execution_view_result_block_file_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Request_text_editor_code_execution_view_result_block_file_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Request_text_block_cache_control_ttl = struct
@@ -30,8 +33,10 @@ module Request_text_block_cache_control_ttl = struct
   let to_string = function M5m -> "5m" | M1h -> "1h" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Request_text_block_cache_control_ttl" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Request_text_block_cache_control_ttl" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Web_fetch_tool_20260318_response_inclusion = struct
@@ -48,8 +53,10 @@ module Web_fetch_tool_20260318_response_inclusion = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Web_fetch_tool_20260318_response_inclusion" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Web_fetch_tool_20260318_response_inclusion"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Tool_search_tool_bm25_20251119_type = struct
@@ -69,8 +76,10 @@ module Tool_search_tool_bm25_20251119_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tool_search_tool_bm25_20251119_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tool_search_tool_bm25_20251119_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Tool_search_tool_regex_20251119_type = struct
@@ -90,8 +99,10 @@ module Tool_search_tool_regex_20251119_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tool_search_tool_regex_20251119_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Tool_search_tool_regex_20251119_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Usage_service_tier = struct
@@ -110,6 +121,8 @@ module Usage_service_tier = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Usage_service_tier" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Usage_service_tier" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
