@@ -4,5 +4,5 @@
 ; files_batch_check a batch of two.
 (executables
  (names models_check stream_check files_batch_check)
- (libraries anthropic_api anthropic_lwt anthropic_stream jsont jsont.bytesrw openapi-lwt-curl openapi-runtime
+ (libraries anthropic_api anthropic_lwt anthropic_stream jsont jsont.bytesrw openapi-runtime
   openapi-runtime.runner lwt lwt.unix unix))

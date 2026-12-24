@@ -18,7 +18,7 @@
 (package
  (name anthropic-api-lwt)
  (synopsis "Run the Claude API's operations with Lwt, natively and in JavaScript")
- (description "openapi-lwt with the Claude API's base URL, version, key, retry rules and timeout, and streamed messages. openapi-lwt is a dune virtual library: link one of openapi-lwt-curl, openapi-lwt-cohttp (native) or openapi-lwt-js (js_of_ocaml / wasm_of_ocaml).")
+ (description "openapi-lwt with the Claude API's base URL, version, key, retry rules and timeout, and streamed messages. Natively, openapi-lwt sends the requests with httpc; a program compiled with js_of_ocaml or wasm_of_ocaml links openapi-lwt-js.")
  (tags (anthropic claude lwt))
  (depends (ocaml (>= 4.14)) dune (anthropic-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-lwt (>= 0.1.0)) (lwt (>= 5.7.0))))
 
@@ -32,6 +32,6 @@
 (package
  (name anthropic-api-async)
  (synopsis "Run the Claude API's operations with Async")
- (description "openapi-async with the Claude API's base URL, version, key, retry rules and timeout, and streamed messages. A program links openapi-async's backend too: openapi-async-curl, with libcurl.")
+ (description "openapi-async with the Claude API's base URL, version, key, retry rules and timeout, and streamed messages. openapi-async sends the requests with httpc.")
  (tags (anthropic claude async))
  (depends (ocaml (>= 5.1)) dune (anthropic-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-async (>= 0.1.0)) (async_kernel (>= v0.16))))

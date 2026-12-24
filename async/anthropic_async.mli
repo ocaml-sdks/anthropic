@@ -10,7 +10,8 @@
     and a base URL in [ANTHROPIC_BASE_URL], and [ANTHROPIC_LOG=debug] logs
     every request on stderr.
 
-    [openapi-async] uses libcurl. *)
+    [openapi-async] sends the requests with httpc, unless the program
+    links [openapi-async-curl], for libcurl. *)
 
 open Async_kernel
 include Openapi_async.S

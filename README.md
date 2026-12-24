@@ -21,15 +21,16 @@ The generator, the runtime and the runners are a separate project,
 ## Getting started
 
 The packages are not released yet. Pin them from this repository, from
-openapi-gen, and from navette, whose `navette-kit` openapi-gen's runtime
-uses:
+openapi-gen, and from navette, whose httpc sends the requests:
 
 <!-- $MDX skip -->
 ```sh
-opam pin add -n navette-kit.0.1 git+https://github.com/ocaml-sdks/navette.git
+for p in navette-kit navette-wire httpc httpd navette-lwt navette-eio navette-async; do
+  opam pin add -n $p.0.1 git+https://github.com/ocaml-sdks/navette.git
+done
 opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git
 opam pin add -n git+https://github.com/ocaml-sdks/anthropic.git
-opam install anthropic-api-lwt openapi-lwt-curl
+opam install anthropic-api-lwt
 ```
 
 ### A first message
@@ -41,7 +42,7 @@ file:
 ```dune
 (executable
  (name main)
- (libraries anthropic-api anthropic-api-lwt openapi-lwt-curl lwt.unix))
+ (libraries anthropic-api anthropic-api-lwt lwt.unix))
 ```
 
 and `main.ml`:
@@ -185,13 +186,14 @@ do, but this has not been tried.
 ### With Eio or Async
 
 `anthropic-api-eio` and `anthropic-api-async` have the same functions,
-in `Anthropic_eio` and `Anthropic_async`. With Eio, a client needs the
-network and a clock:
+in `Anthropic_eio` and `Anthropic_async`. With Eio, a client needs a
+switch, which holds its connections, the network and a clock:
 
 ```ocaml
 let eio_models () =
   Eio_main.run @@ fun env ->
-  let conn = Openapi_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
+  Eio.Switch.run @@ fun sw ->
+  let conn = Openapi_eio.make ~sw ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
   let client = Anthropic_eio.Client.from_env conn in
   List.iter (fun (m : A.Model_info.t) -> print_endline m.id) (Anthropic_eio.all client (A.Models.list ()))
 ```
@@ -201,9 +203,9 @@ let eio_models () =
 | Package | What it has |
 |---|---|
 | `anthropic-api` | The operations and their types, with no I/O; `anthropic-api.stream`, which rebuilds a message from its events |
-| `anthropic-api-lwt` | The runner for Lwt: link `openapi-lwt-curl` or `openapi-lwt-cohttp` natively, or `openapi-lwt-js` in JavaScript |
+| `anthropic-api-lwt` | The runner for Lwt. Natively, it sends the requests with httpc; link `openapi-lwt-js` in JavaScript |
 | `anthropic-api-eio` | The runner for Eio (OCaml 5.1 or later) |
-| `anthropic-api-async` | The runner for Async (OCaml 5.1 or later): link `openapi-async-curl` |
+| `anthropic-api-async` | The runner for Async (OCaml 5.1 or later) |
 
 ## Working on the bindings
 

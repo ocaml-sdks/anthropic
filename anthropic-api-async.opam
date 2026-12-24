@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Run the Claude API's operations with Async"
 description:
-  "openapi-async with the Claude API's base URL, version, key, retry rules and timeout, and streamed messages. A program links openapi-async's backend too: openapi-async-curl, with libcurl."
+  "openapi-async with the Claude API's base URL, version, key, retry rules and timeout, and streamed messages. openapi-async sends the requests with httpc."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"

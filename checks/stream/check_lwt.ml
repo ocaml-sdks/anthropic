@@ -1,4 +1,4 @@
-(* checks/stream with Anthropic_lwt and libcurl. *)
+(* checks/stream with Anthropic_lwt and httpc. *)
 
 open Common
 
